@@ -148,6 +148,14 @@ Use `.lp-hero` for single-column or `.lp-hero.lp-hero--split` for text beside a 
 
 Draggable yearly-km → euro savings calculator built on ui-sdk `<ui-slider>` (`min`/`max`/`step`, default 0–30.000 / 1.000). Styles live in `/_design-system/components.css`. Load `/_design-system/km-slider.js` to keep the km pill, euro readout (`data-lp-km-euro`), and CTA `?km=` (`data-lp-km-cta`) in sync while dragging. Tune the formula with `data-kwh-per-km` and `data-euro-per-kwh` on `[data-lp-km-slider]`.
 
+### Mail Preview (`design-system/components/mail-preview.html`)
+
+Shows an e-mailing as a card for reviews and journey previews: `.lp-mail` with `.lp-mail__meta` (Betreff A/B, Preheader as `<p><b>Label</b><span>Text</span></p>`), `.lp-mail__brand` (Blue 0 band with the white eyond logo), `.lp-mail__body` (headline, paragraphs, exactly one primary CTA) and `.lp-mail__footer` (consent and unsubscribe note). Place it in a `.lp-section--neutral`.
+
+### Choice Card
+
+A `.lp-card.lp-choice` lists one target group with its variants as links in `.lp-actions` (one primary, one secondary). Secondary facts go in `.lp-choice__meta`. Used by the target-group selection in `pages/eyondhome-waerme/`.
+
 ### Footer (`design-system/components/footer.html`)
 
 Every page requires `data-lp-footer` with `data-lp-cookie-settings`, `data-lp-imprint`, `data-lp-privacy`, and `/_design-system/tmh-logo-white.svg`.

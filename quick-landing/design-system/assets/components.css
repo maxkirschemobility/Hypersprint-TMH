@@ -1124,3 +1124,83 @@
   display: flex;
   justify-content: center;
 }
+
+/* Mail-Vorschau: zeigt ein E-Mailing (Betreff, Preheader, Inhalt, ein CTA) als Karte. Partial: components/mail-preview.html */
+.lp-mail {
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: var(--lp-radius-lg);
+  overflow: hidden;
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-sm);
+}
+
+.lp-mail__meta {
+  display: grid;
+  gap: var(--lp-space-1);
+  padding: var(--lp-space-2) var(--lp-space-3);
+  background: var(--lp-color-tmh-neutral-10);
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+.lp-mail__meta p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--lp-space-1);
+}
+
+.lp-mail__meta b {
+  font-weight: 600;
+  color: var(--lp-color-tmh-blue-0);
+}
+
+.lp-mail__brand {
+  background: var(--lp-color-tmh-blue-0);
+  padding: var(--lp-space-2) var(--lp-space-3);
+}
+
+.lp-mail__brand img {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+}
+
+.lp-mail__body {
+  display: grid;
+  gap: var(--lp-space-2);
+  padding: var(--lp-space-3);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+.lp-mail__body h2 {
+  margin: 0;
+  color: var(--lp-color-black);
+}
+
+.lp-mail__body p {
+  margin: 0;
+}
+
+.lp-mail__footer {
+  padding: var(--lp-space-2) var(--lp-space-3) var(--lp-space-3);
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+/* Auswahlkarte: eine Zielgruppe mit mehreren Varianten als Links. */
+.lp-choice {
+  display: grid;
+  gap: var(--lp-space-2);
+  align-content: start;
+}
+
+.lp-choice h3,
+.lp-choice p {
+  margin: 0;
+}
+
+.lp-choice__meta {
+  font-size: var(--lp-font-size-xs);
+}
