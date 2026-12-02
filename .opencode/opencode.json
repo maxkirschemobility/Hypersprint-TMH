@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".opencode/references/architecture-updates.md",
+    ".opencode/references/domain-language.md",
+    ".opencode/references/test-discipline.md",
+    ".opencode/references/review-policy.md"
+  ],
+  "mcp": {
+    "servers": {
+      "hypersprint": {
+        "type": "remote",
+        "url": "https://build.hypersprint.app/api/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer 912dd6fd54c972ac233d9eb7d8b8bdb47a0abc5b1a32fb40c627b4b575d96afd"
+        }
+      }
+    }
+  }
+}
