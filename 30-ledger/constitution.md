@@ -5,6 +5,7 @@ id: constitution
 owner: business-steering
 status: entwurf
 decisions: []
+confluence: 6887243886
 ---
 
 **In einem Satz:** Unverhandelbare Prinzipien für alles, was wir bauen und sagen.

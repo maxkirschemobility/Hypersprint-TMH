@@ -12,6 +12,7 @@ vorlage: ""
 changes: ["[[design-system-tmh]]"]
 supersedes: ""
 new-gate: ""
+confluence: 6889144322
 ---
 
 **Entscheidung:** Die Asset Factory baut Landingpages und Klick-Dummies mit `quick-landing/`, also mit dem TMH-Design-System, dem Validator und dem Build. Veröffentlicht wird nichts, die Seiten laufen nur lokal bzw. auf dem Testgerät. Die bisherigen Platzhalter-Tokens entfallen.
