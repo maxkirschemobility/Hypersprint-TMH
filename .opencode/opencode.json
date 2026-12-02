@@ -15,6 +15,10 @@
         "headers": {
           "Authorization": "Bearer 912dd6fd54c972ac233d9eb7d8b8bdb47a0abc5b1a32fb40c627b4b575d96afd"
         }
+      },
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp"
       }
     }
   }

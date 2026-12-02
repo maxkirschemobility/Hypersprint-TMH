@@ -1,0 +1,18 @@
+filters:
+  or:
+    - 'type == "vorlage"'
+    - 'type == "frage"'
+views:
+  - type: table
+    name: Offen fürs Gate
+    filters:
+      and:
+        - 'status != "entschieden"'
+        - 'status != "beantwortet"'
+    order:
+      - gate
+      - file.name
+      - type
+      - owner
+      - decided-by
+      - status

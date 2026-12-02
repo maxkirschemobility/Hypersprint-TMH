@@ -1,0 +1,11 @@
+filters:
+  and:
+    - 'type == "deliverable"'
+views:
+  - type: table
+    name: Deliverables
+    order:
+      - file.name
+      - owner
+      - status
+      - due

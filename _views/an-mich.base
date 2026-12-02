@@ -1,0 +1,12 @@
+# Filter "asset-factory" durch die eigene Capability-ID ersetzen (oder View duplizieren)
+filters:
+  and:
+    - 'to.contains("asset-factory")'
+views:
+  - type: table
+    name: An mich
+    order:
+      - status
+      - file.name
+      - type
+      - from

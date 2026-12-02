@@ -1,0 +1,25 @@
+filters:
+  or:
+    - 'type == "rahmen"'
+    - 'type == "spec"'
+    - 'type == "build"'
+    - 'type == "check"'
+    - 'type == "report"'
+views:
+  - type: table
+    name: Alle Lieferungen
+    order:
+      - file.name
+      - kind
+      - from
+      - to
+      - status
+  - type: table
+    name: Offene Übergaben
+    filters:
+      and:
+        - 'status == "uebergeben"'
+    order:
+      - to
+      - file.name
+      - from

@@ -1,29 +1,26 @@
-# hyperSPRINT OpenCode setup
+# EYONDhome hyperSPRINT – gemeinsames Gedächtnis
 
-This folder is a self-contained OpenCode project for TMHE - Home Energy Solutions. It includes project instructions, all four reusable skills, slash commands, reviewer agents, and a project-scoped hyperSPRINT MCP connection.
+Git-Repo und Obsidian-Vault der zwölf Capabilities. Hier liegen Sprint Context, Knowledge Ledger, Decision Log, Lieferungen, Deliverables und die von der Asset Factory gebauten Artefakte.
 
-## Start OpenCode
+- **Wie wir kommunizieren:** [KOMMUNIKATION.md](KOMMUNIKATION.md)
+- **Regeln für Agenten:** [AGENTS.md](AGENTS.md) plus je Ordner eine `AGENTS.md`
+- **Templates:** `_templates/`
+- **Obsidian-Views:** `_views/*.base` (Gate, Lieferungen, An mich, Decision Log, Deliverables)
+- **Team-Kit für OpenCode + Confluence:** `team-kit/` (als Zip an die Teams)
+- **Prüfen:** `node scripts/lint.mjs`
 
-Open a terminal in this folder and run:
+## Ordner
 
-```sh
-cd opencode-setup
-opencode
-```
+| Ordner | Inhalt |
+|---|---|
+| `00-inbox/` | Rohmaterial |
+| `10-capabilities/<id>/` | Steckbrief, Status, Lieferungen je Capability |
+| `20-gate/` | Vorlagen, offene Fragen, Decision Log |
+| `30-ledger/` | Knowledge Ledger und Sprint Context |
+| `40-generators/` | Bau-Rezepte der Asset Factory |
+| `50-artifacts/` | gebaute Artefakte (nicht von Hand bearbeiten) |
+| `60-deliverables/` | D1–D10 |
 
-OpenCode treats this directory as the project, so its configuration, skills, commands, agents, and `AGENTS.md` are discovered automatically. No installer or copying step is needed.
+## OpenCode
 
-## Use
-
-- `/feedback` — browse and work on a hyperSPRINT feedback ticket
-- `/search <question>` — search the project's knowledge base
-- `/sprint-status`, `/next-ticket`, `/build`, `/review`, `/improve` — sprint workflows
-- `/feature` and `/ship` — use the corresponding project skills
-
-Skills are in `.opencode/skills/`; reviewer agents are in `.opencode/agents/`; architecture and review guidance is in `.opencode/references/`.
-
-For `/feedback`, set `CLI_API_TOKEN` in `.env` or `app/.env`. The MCP connection is project-scoped and already included in the setup config.
-
-## Existing project files
-
-The MCP credential is project-scoped. Keep the setup folder within the intended project team and avoid publishing it publicly. To rotate the credential, update the Authorization header in `.opencode/opencode.json`.
+Im Repo-Root `opencode` starten. Konfiguration, Skills, Befehle und Agenten liegen in `.opencode/`.
