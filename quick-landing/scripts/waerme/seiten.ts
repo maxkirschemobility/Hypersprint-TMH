@@ -1,6 +1,6 @@
 /** Vorlagen für Auswahl, E-Mailing und Landingpage der Wärme-Segmente. */
 
-import { ENTWURF, faq, link, seite } from "../eyond/layout.js";
+import { eyebrow, faq, hinweis, link, seite } from "../eyond/layout.js";
 import {
   AUSWAHL,
   CTA,
@@ -38,7 +38,7 @@ export function auswahl(): string {
     main: `      <section class="lp-hero">
         <div class="lp-container lp-hero__grid">
           <div>
-            <p class="lp-hero__eyebrow">${ENTWURF} · Schritt 1 von 3</p>
+            <p class="lp-hero__eyebrow">${eyebrow("Schritt 1 von 3")}</p>
             <h1>Zu welcher Zielgruppe gehörst du?</h1>
             <p class="lp-hero__lead">Wähle aus, was bei dir zu Hause schon installiert ist. Danach siehst du das E-Mailing für diese Zielgruppe und kommst von dort auf die passende Landingpage.</p>
           </div>
@@ -66,7 +66,7 @@ export function mail(s: Segment, sm: SmartMeter, ziel: string): string {
     main: `      <section class="lp-hero">
         <div class="lp-container lp-hero__grid">
           <div>
-            <p class="lp-hero__eyebrow">${ENTWURF} · Schritt 2 von 3</p>
+            <p class="lp-hero__eyebrow">${eyebrow("Schritt 2 von 3")}</p>
             <h1>Dein E-Mailing</h1>
             <p class="lp-hero__lead">Segment ${s.name}: ${s.infrastruktur}, ${SM_TEXT[sm]}. Klick auf den Button in der Mail, um zur Landingpage zu kommen.</p>
           </div>
@@ -112,7 +112,7 @@ function smartMeterSektion(): string {
           <div class="lp-grid lp-grid--3">
             <article class="lp-card"><p class="lp-stat__value">${SMART_METER.einbau}</p><p class="lp-stat__label">für den Einbau</p></article>
             <article class="lp-card"><p class="lp-stat__value">99 €</p><p class="lp-stat__label">Messkosten pro Jahr, ungefähr</p></article>
-            <article class="lp-card"><p class="lp-stat__value">6–8</p><p class="lp-stat__label">Wochen bis zum Einbau (Annahme)</p></article>
+            <article class="lp-card"><p class="lp-stat__value">6–8</p><p class="lp-stat__label">Wochen bis zum Einbau${hinweis(" (Annahme)")}</p></article>
           </div>
         </div>
       </section>
@@ -124,13 +124,14 @@ export function landingpage(s: Segment, sm: SmartMeter, bestellUrl: string): str
   const fragen = [
     {
       frage: "Ist das nicht viel teurer als eine normale Wallbox?",
-      antwort: `Du bekommst ein Komplettpaket aus Wallbox und HEMS für ${PREIS.paket} UVP. Dein Installateur kann dir passende Finanzierungs- oder Ratenmodelle anbieten. Annahme: Finanzierung ist verfügbar.`,
+      antwort: `Du bekommst ein Komplettpaket aus Wallbox und HEMS für ${PREIS.paket} UVP. Dein Installateur kann dir passende Finanzierungs- oder Ratenmodelle anbieten.`,
+      annahme: "Annahme: Finanzierung ist verfügbar.",
     },
     ...(sm === "ohne"
       ? [
           {
             frage: "Brauche ich einen Smart Meter?",
-            antwort: `Ja. Unser Partner Metrify baut ihn kostenfrei ein, innerhalb von ${SMART_METER.dauer} (Annahme). Die Messkosten liegen bei ${SMART_METER.messkosten}.`,
+            antwort: `Ja. Unser Partner Metrify baut ihn kostenfrei ein, innerhalb von ${SMART_METER.dauer}${hinweis(" (Annahme)")}. Die Messkosten liegen bei ${SMART_METER.messkosten}.`,
           },
         ]
       : []),
@@ -142,7 +143,8 @@ export function landingpage(s: Segment, sm: SmartMeter, bestellUrl: string): str
     {
       frage: "Was muss ich an meinem Haus ändern?",
       antwort:
-        "Dein Installateur prüft vor dem Termin Zählerschrank und Netzanschluss. Mit Fotos aus der Anfrage geht das oft ohne zusätzlichen Vor-Ort-Termin. Annahme, Installer-Journey prüfen.",
+        "Dein Installateur prüft vor dem Termin Zählerschrank und Netzanschluss. Mit Fotos aus der Anfrage geht das oft ohne zusätzlichen Vor-Ort-Termin.",
+      annahme: "Annahme, Installer-Journey prüfen.",
     },
     {
       frage: "Lohnt sich das wirklich?",
@@ -172,7 +174,7 @@ export function landingpage(s: Segment, sm: SmartMeter, bestellUrl: string): str
     main: `      <section class="lp-hero lp-hero--split">
         <div class="lp-container lp-hero__grid">
           <div>
-            <p class="lp-hero__eyebrow">${ENTWURF} · Schritt 3 von 3 · Segment ${s.name}, ${SM_TEXT[sm]}</p>
+            <p class="lp-hero__eyebrow">${eyebrow("Schritt 3 von 3", `Segment ${s.name}, ${SM_TEXT[sm]}`)}</p>
             <h1>${s.lp.headline}</h1>
             <p class="lp-hero__lead">${s.lp.lead}</p>
             <p class="lp-hero__lead">Paket aus Wallbox und HEMS: ${PREIS.paket} UVP</p>
@@ -233,8 +235,8 @@ ${sm === "ohne" ? smartMeterSektion() : ""}      <section class="lp-section lp-s
           <article class="lp-card">
             <h3>Platzhalter Tarifrechner</h3>
             <p>Eingabe: Jahresverbrauch und Standzeiten. Ausgabe: Ersparnis und Vergütung pro Jahr. Formeln kommen aus dem Offering Studio.</p>
-            <p>Annahme laut Material: 12 ct pro angesteckter Stunde im V2G-Modus, Einspeisevergütung zum Arbeitspreis plus 15 %. Voraussetzungen noch offen.</p>
-          </article>
+${hinweis(`            <p>Annahme laut Material: 12 ct pro angesteckter Stunde im V2G-Modus, Einspeisevergütung zum Arbeitspreis plus 15 %. Voraussetzungen noch offen.</p>
+`)}          </article>
         </div>
       </section>
 

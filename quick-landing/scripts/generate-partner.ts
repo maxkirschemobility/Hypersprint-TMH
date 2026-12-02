@@ -7,7 +7,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ENTWURF, faq, link, seite } from "./eyond/layout.js";
+import { eyebrow, faq, hinweis, link, seite } from "./eyond/layout.js";
 
 const APP = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const REGISTRIERUNG = `${APP}/partner/#anmeldung`;
@@ -51,7 +51,9 @@ const fragen = [
   {
     frage: "Wer hilft mir, wenn es hakt?",
     antwort:
-      "Beim ersten Bidi-Projekt begleitet dich ein Technik-Coach bis zur Inbetriebnahme. Danach erreichst du unseren Support. Annahme: Wie wir den Support mit Solar Manager aufteilen, klären wir noch.",
+      "Beim ersten Bidi-Projekt begleitet dich ein Technik-Coach bis zur Inbetriebnahme. Danach erreichst du unseren Support.",
+    annahme:
+      "Annahme: Wie wir den Support mit Solar Manager aufteilen, klären wir noch.",
   },
   {
     frage: "Wie viele Partner sind im Pilot?",
@@ -77,7 +79,7 @@ const html = seite({
   main: `      <section class="lp-hero lp-hero--split">
         <div class="lp-container lp-hero__grid">
           <div>
-            <p class="lp-hero__eyebrow">${ENTWURF} · Für Elektro- und Solarfachbetriebe</p>
+            <p class="lp-hero__eyebrow">${eyebrow("Für Elektro- und Solarfachbetriebe")}</p>
             <h1>Partnerschaft auf Augenhöhe</h1>
             <p class="lp-hero__lead">Wir machen dich Bidi-ready und stehen dir mit vollem Support zur Seite. Dein erstes Bidi-Projekt setzen wir gemeinsam um.</p>
             <div class="lp-actions">
@@ -162,11 +164,11 @@ ${schritt(4, "Leads bekommen", "Anfragen aus deiner Region kommen direkt zu dir.
               ${link(SHOP, "Zum Partner-Shop", "secondary")}
             </div>
           </div>
-          <article class="lp-card">
+${hinweis(`          <article class="lp-card">
             <h3>Hinweis zum Entwurf</h3>
             <p>Der Link führt vorerst auf die bestehende Partnerseite für das Großhandelsangebot. Den eyond-Shop für Partner gibt es noch nicht.</p>
           </article>
-        </div>
+`)}        </div>
       </section>
 
       <section class="lp-section lp-section--neutral" id="faq">

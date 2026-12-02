@@ -11,7 +11,23 @@ export interface Seite {
   uiSdk?: boolean;
 }
 
-export const ENTWURF = "Vorschau-Entwurf zur Abnahme · nicht freigegeben";
+const ENTWURF = "Vorschau-Entwurf zur Abnahme · nicht freigegeben";
+
+/** Testmodus für Nutzertests: keine internen Hinweise. Wird bei jedem Aufruf gelesen. */
+export const testmodus = (): boolean => process.env.TESTMODUS === "1";
+
+/** Entwurfshinweis, im Testmodus leer. */
+export const entwurf = (): string => (testmodus() ? "" : ENTWURF);
+
+/** Interner Hinweis (z. B. „Annahme“), im Testmodus leer. */
+export const hinweis = (text: string): string => (testmodus() ? "" : text);
+
+/** Hero-Eyebrow aus Teilen, der Entwurfshinweis steht vorn und entfällt im Testmodus. */
+export const eyebrow = (...teile: string[]): string =>
+  [entwurf(), ...teile].filter(Boolean).join(" · ");
+
+const seitentitel = (titel: string): string =>
+  testmodus() ? titel.replace(/^Entwurf: /, "") : titel;
 
 export function seite(s: Seite): string {
   return `<!DOCTYPE html>
@@ -20,7 +36,7 @@ export function seite(s: Seite): string {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>${s.titel} | eyond</title>
+    <title>${seitentitel(s.titel)} | eyond</title>
     <meta name="description" content="${s.beschreibung}">
     <link rel="stylesheet" href="/_design-system/tokens.css">
     <link rel="stylesheet" href="/_design-system/base.css">
@@ -71,7 +87,7 @@ export const link = (
 
 export function faq(
   id: string,
-  eintraege: { frage: string; antwort: string }[],
+  eintraege: { frage: string; antwort: string; annahme?: string }[],
 ): string {
   const items = eintraege
     .map(
@@ -80,7 +96,7 @@ export function faq(
                 <h3><ui-accordion-trigger><button type="button" aria-expanded="${i === 0}">${e.frage}</button></ui-accordion-trigger></h3>
               </ui-accordion-header>
               <ui-accordion-panel${i === 0 ? "" : " hidden"}>
-                <p>${e.antwort}</p>
+                <p>${e.annahme ? `${e.antwort}${hinweis(` ${e.annahme}`)}` : e.antwort}</p>
               </ui-accordion-panel>
             </ui-accordion-item>`,
     )
