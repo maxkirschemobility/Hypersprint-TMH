@@ -1,6 +1,6 @@
 /** Vorlagen für Auswahl, E-Mailing und Landingpage der Wärme-Segmente. */
 
-import { eyebrow, faq, hinweis, link, seite } from "../eyond/layout.js";
+import { eyebrow, faq, hinweis, link, seite, testmodus } from "../eyond/layout.js";
 import {
   AUSWAHL,
   CTA,
@@ -233,9 +233,15 @@ ${sm === "ohne" ? smartMeterSektion() : ""}      <section class="lp-section lp-s
             <p class="lp-lead">Hier zeigt dir bald ein Rechner deine Ersparnis und deine Vergütung pro Jahr, auf Basis deines Verbrauchs und der Zeit, in der dein Auto zu Hause steht.</p>
           </div>
           <article class="lp-card">
-            <h3>Platzhalter Tarifrechner</h3>
+${
+  testmodus()
+    ? `            <h3>Deine Ersparnis berechnen</h3>
+            <p>Bald rechnen wir hier mit deinem Verbrauch und der Zeit, in der dein Auto zu Hause steht, aus, was du im Jahr sparst.</p>
+`
+    : `            <h3>Platzhalter Tarifrechner</h3>
             <p>Eingabe: Jahresverbrauch und Standzeiten. Ausgabe: Ersparnis und Vergütung pro Jahr. Formeln kommen aus dem Offering Studio.</p>
-${hinweis(`            <p>Annahme laut Material: 12 ct pro angesteckter Stunde im V2G-Modus, Einspeisevergütung zum Arbeitspreis plus 15 %. Voraussetzungen noch offen.</p>
+`
+}${hinweis(`            <p>Annahme laut Material: 12 ct pro angesteckter Stunde im V2G-Modus, Einspeisevergütung zum Arbeitspreis plus 15 %. Voraussetzungen noch offen.</p>
 `)}          </article>
         </div>
       </section>

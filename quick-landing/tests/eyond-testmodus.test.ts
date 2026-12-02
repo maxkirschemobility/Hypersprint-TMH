@@ -22,6 +22,8 @@ describe("Testmodus", () => {
       assert.doesNotMatch(html, /Vorschau-Entwurf/);
       assert.doesNotMatch(html, /Annahme/);
       assert.doesNotMatch(html, /Entwurf:/);
+      assert.doesNotMatch(html, /Platzhalter/);
+      assert.doesNotMatch(html, /Offering Studio/);
     }
     assert.match(auswahl(), /Schritt 1 von 3/);
   });
