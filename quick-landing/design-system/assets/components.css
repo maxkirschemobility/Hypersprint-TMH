@@ -1236,3 +1236,26 @@
 .lp-choice__meta {
   font-size: var(--lp-font-size-xs);
 }
+
+/* Status-Pille bricht auf schmalen Bildschirmen als Fließtext um */
+.lp-status {
+  display: inline-block;
+  border-radius: var(--lp-radius-lg);
+}
+
+.lp-status b {
+  white-space: nowrap;
+}
+
+.lp-status__punkt {
+  display: inline-block;
+  margin-right: var(--lp-space-1);
+  vertical-align: middle;
+}
+
+/* Kopfzeile auf dem Handy: nur Logo und primärer CTA, Ankerlinks entfallen */
+@media (max-width: 720px) {
+  .lp-header__nav .lp-header__link {
+    display: none;
+  }
+}
