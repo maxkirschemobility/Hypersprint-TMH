@@ -4,7 +4,7 @@ Kuratierter Einstieg für Menschen und Agenten. Jede Ledger-Datei steht hier mit
 
 - [[sprint-context]]: Takt, Prioritäten, nächste Gates
 - [[constitution]]: unverhandelbare Prinzipien
-- `brand/tokens.json`: Design-Tokens (DTCG)
+- [[design-system-tmh]]: TMH-Design-System (Tokens, Komponenten, Guideline) in `quick-landing/`
 
 ## Angebot
 ## Personas

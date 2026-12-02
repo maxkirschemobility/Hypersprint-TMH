@@ -38,7 +38,7 @@ Start → Screen A → (Aktion) → Screen B → …
 | c01 | … | … |
 
 ## Bildwelt und UI-Spec
-- Tokens: `30-ledger/brand/tokens.json`
+- Design-System: [[design-system-tmh]] (nur vorhandene Komponenten und Assets aus `quick-landing/design-system/`, Neues bitte benennen)
 - Bilder: …
 
 ## Abnahmekriterien (Journey-Owner + Creative studio)

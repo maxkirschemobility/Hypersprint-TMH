@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const SKIP = new Set(['.git', '.obsidian', '.opencode', 'node_modules', '_templates', 'team-kit', 'landing-pages', '50-artifacts']);
+const SKIP = new Set(['.git', '.obsidian', '.opencode', 'node_modules', '_templates', 'team-kit', 'quick-landing', 'node_modules', '50-artifacts']);
 const NO_FM = new Set(['AGENTS.md', 'README.md', 'KOMMUNIKATION.md', 'CLAUDE.md', 'index.md']);
 const CAPS = ['business-steering', 'challenge-board', 'orchestration', 'offering-studio', 'customer-journey', 'installer-journey', 'creative-studio', 'asset-factory', 'validation-lab', 'service-operations', 'agentic-enablement', 'tech-foundation'];
 const LIEFERUNG = ['entwurf', 'uebergeben', 'angenommen', 'zurueck', 'ersetzt'];
@@ -15,7 +15,7 @@ const TYPES = {
   check:        { req: ['id', 'kind', 'owner', 'status', 'from', 'to'], status: LIEFERUNG, kind: ['umsetzbarkeit', 'betreibbarkeit'] },
   report:       { req: ['id', 'kind', 'owner', 'status', 'from', 'to'], status: LIEFERUNG, kind: ['insight', 'challenge', 'agent-setup'] },
   vorlage:      { req: ['id', 'owner', 'status', 'gate', 'decided-by'], status: ['entwurf', 'eingereicht', 'challenged', 'entschieden', 'vertagt'] },
-  entscheidung: { req: ['id', 'status', 'gate', 'decided-by', 'vorlage'], status: ['angenommen', 'abgelehnt', 'vertagt'] },
+  entscheidung: { req: ['id', 'status', 'gate', 'decided-by'], status: ['angenommen', 'abgelehnt', 'vertagt'] },
   frage:        { req: ['id', 'owner', 'status', 'to', 'gate'], status: ['offen', 'beantwortet', 'zur-vorlage'] },
   anfrage:      { req: ['id', 'kind', 'owner', 'status', 'to'], status: ['offen', 'zugesagt', 'abgelehnt'] },
   status:       { req: ['owner', 'updated'] },

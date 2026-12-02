@@ -25,6 +25,10 @@ Dieses Repo ist Git-Repo und Obsidian-Vault zugleich. Es ist das gemeinsame Ged�
 7. Dateinamen `YYYYMMDD-slug.md`. Links nur `[[id]]`, nie Pfade.
 8. Die nächstliegende `AGENTS.md` im Ordner gilt zusätzlich.
 
+## Bauen: `quick-landing/`
+
+Landingpages und Klick-Dummies baut die Asset Factory in `quick-landing/`. Dort liegen das TMH-Design-System, der Validator und die Skills `new-landing-page` und `edit-landing-page`. Rezepte stehen in `40-generators/`. Lokal prüfen mit `pnpm validate && pnpm build`, Vorschau mit `python3 -m http.server 4173 -d dist`. **Nie `deploy-landing-page` ausführen**, denn der Skill veröffentlicht öffentlich auf `go.mobilityhouse.com`.
+
 ## Commits
 
 Präfixe: `inbox:`, `lieferung:`, `gate:`, `ledger:`, `generator:`, `artifact:`, `sync:`, `factory:` (Struktur/Tooling).
