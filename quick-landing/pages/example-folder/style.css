@@ -1,0 +1,5 @@
+/* Page-specific styles for example-folder */
+.lp-example-badge {
+  align-items: flex-start;
+  gap: var(--lp-space-2);
+}

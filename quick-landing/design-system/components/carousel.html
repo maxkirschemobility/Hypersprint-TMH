@@ -1,0 +1,33 @@
+<!-- Requires <script type="module" src="https://ui-sdk.dev/web@0.js"></script> in <head>. -->
+<ui-carousel aria-label="Praxisbeispiele">
+  <ui-carousel-viewport>
+    <ui-carousel-content>
+      <ui-carousel-item>
+        <article class="lp-card">
+          <h3>Einfamilienhaus mit PV-Anlage</h3>
+          <p>Überschussstrom fließt direkt ins Fahrzeug und senkt die jährlichen Ladekosten spürbar.</p>
+        </article>
+      </ui-carousel-item>
+      <ui-carousel-item>
+        <article class="lp-card">
+          <h3>Pendeln ohne Reichweitenstress</h3>
+          <p>Jeden Morgen startet das Fahrzeug voll geladen zur gewünschten Abfahrtszeit.</p>
+        </article>
+      </ui-carousel-item>
+    </ui-carousel-content>
+  </ui-carousel-viewport>
+  <div class="lp-carousel__controls">
+    <div class="lp-actions">
+      <ui-carousel-previous>
+        <button type="button" class="lp-button lp-button--secondary">Zurück</button>
+      </ui-carousel-previous>
+      <ui-carousel-next>
+        <button type="button" class="lp-button lp-button--secondary">Weiter</button>
+      </ui-carousel-next>
+    </div>
+    <ui-carousel-indicator-group aria-label="Folien auswählen">
+      <ui-carousel-indicator index="0"><button type="button" aria-label="Beispiel 1"></button></ui-carousel-indicator>
+      <ui-carousel-indicator index="1"><button type="button" aria-label="Beispiel 2"></button></ui-carousel-indicator>
+    </ui-carousel-indicator-group>
+  </div>
+</ui-carousel>

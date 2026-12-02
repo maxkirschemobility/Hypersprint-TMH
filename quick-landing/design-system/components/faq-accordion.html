@@ -1,0 +1,35 @@
+<!-- Requires <script type="module" src="https://ui-sdk.dev/web@0.js"></script> in <head>. -->
+<section class="lp-section lp-section--neutral" id="faq">
+  <div class="lp-container lp-container--narrow">
+    <div class="lp-section__header">
+      <p class="lp-eyebrow">Häufige Fragen</p>
+      <h2>Antworten auf die wichtigsten Fragen</h2>
+    </div>
+    <ui-accordion default-value="frage-1">
+      <ui-accordion-item value="frage-1">
+        <ui-accordion-header>
+          <h3>
+            <ui-accordion-trigger>
+              <button type="button" aria-expanded="true">Wie funktioniert der Einstieg?</button>
+            </ui-accordion-trigger>
+          </h3>
+        </ui-accordion-header>
+        <ui-accordion-panel>
+          <p>Du wählst die passende Lösung aus und erhältst eine klare Schritt-für-Schritt-Übersicht für die Einrichtung.</p>
+        </ui-accordion-panel>
+      </ui-accordion-item>
+      <ui-accordion-item value="frage-2">
+        <ui-accordion-header>
+          <h3>
+            <ui-accordion-trigger>
+              <button type="button" aria-expanded="false">Welche Voraussetzungen brauche ich?</button>
+            </ui-accordion-trigger>
+          </h3>
+        </ui-accordion-header>
+        <ui-accordion-panel hidden>
+          <p>Ein bestehender Stromanschluss und ein kompatibles Fahrzeug oder eine Wallbox reichen in der Regel aus.</p>
+        </ui-accordion-panel>
+      </ui-accordion-item>
+    </ui-accordion>
+  </div>
+</section>

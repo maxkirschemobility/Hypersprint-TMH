@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-nginx/
+cdk.out/
+*.tsbuildinfo
+.DS_Store
+!tests/fixtures/**/.DS_Store

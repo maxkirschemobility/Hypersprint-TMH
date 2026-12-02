@@ -1,0 +1,6 @@
+/* Canonical hero styles live in /_design-system/components.css. */
+.lp-hero {
+  background: var(--lp-color-tmh-blue-0);
+  color: var(--lp-color-tmh-neutral-60);
+  padding-block: var(--lp-space-4) var(--lp-space-5);
+}

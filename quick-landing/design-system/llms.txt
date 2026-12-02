@@ -1,0 +1,317 @@
+# TMH Landing Pages Design System
+
+Single source of truth for markup, shared assets, reusable components, tokens, and interactive widgets under `go.mobilityhouse.com/<page-name>`.
+Always pair this catalog with `docs/design/tmh-design-guideline.md` (copy tone, visual principles, imagery, and WCAG 2.1 AA checklist).
+
+## Required Page Setup
+
+Include these three stylesheets in `<head>` on every page:
+
+```html
+<link rel="stylesheet" href="/_design-system/tokens.css">
+<link rel="stylesheet" href="/_design-system/base.css">
+<link rel="stylesheet" href="/_design-system/components.css">
+```
+
+Add the declarative UI SDK loader in `<head>` whenever the page includes any interactive `<ui-*>` widget:
+
+```html
+<script type="module" src="https://ui-sdk.dev/web@0.js"></script>
+```
+
+Keep all styling in `/_design-system/` (plus `style.css` only when a folder page needs page-specific layout tweaks). External stylesheets such as `https://ui-sdk.dev/web@0.css` are rejected by validation and CSP; `/_design-system/components.css` styles every `<ui-*>` widget in TMH brand tokens.
+
+Include consent before `</body>` on every page:
+
+```html
+<script src="/_design-system/consent.js" defer></script>
+```
+
+## Shared Assets Library (Reuse First)
+
+Store reusable brand graphics, photos, and PDFs in `design-system/assets/` (served at `/_design-system/`) so every page—including Single Pages—can reference them.
+
+- **Videos come from Strapi via the company CDN (`https://cdn-website.mobilityhouse.com/...`)**: keep video files out of the repository and Docker image. When a page needs a video, ask the author for its Strapi CDN URL and reference it directly (with a poster image if available).
+- **Before adding a new asset**: inspect `design-system/assets/` and `design-system/assets/media/` and reuse an existing asset whenever it fits.
+- **When adding a genuinely new asset**:
+  1. Optimize images to WebP or AVIF below 1 MB (validation warns at 1 MB, fails at 10 MB).
+  2. Save under `design-system/assets/media/<lowercase-kebab-name>.<ext>` (lowercase URL-safe filenames only; never dotfiles).
+  3. Register it in the table below with path, dimensions, and intended use so future pages reuse it.
+- Keep assets inside `pages/<name>/` only when they are strictly one-off and unusable by any other page.
+
+### Current Shared Assets
+
+| URL path | File | Use |
+| --- | --- | --- |
+| `/_design-system/tmh-logo-white.svg` | `design-system/assets/tmh-logo-white.svg` | Full white TMH logo (required in `.lp-header` and `.lp-footer`) |
+| `/_design-system/favicon.ico` | `design-system/assets/favicon.ico` | Site favicon |
+| `/_design-system/media/hero-landschaft.webp` | `design-system/assets/media/hero-landschaft.webp` | Hero landscape photo (eyond / EV charging context) |
+| `/_design-system/media/tmh-windraeder.webp` | `design-system/assets/media/tmh-windraeder.webp` | Brand photography with wind turbines |
+| `/_design-system/media/eyond-app-mockup.webp` | `design-system/assets/media/eyond-app-mockup.webp` | eyond app smartphone mockup |
+| `/_design-system/media/eyond-logo-weiss.svg` | `design-system/assets/media/eyond-logo-weiss.svg` | White eyond wordmark (product contexts only; header/footer stay TMH) |
+| `/_design-system/media/go-e-charger-pro.webp` | `design-system/assets/media/go-e-charger-pro.webp` | go-e Charger PRO product photo |
+| `/_design-system/media/go-e-charger-gemini-flex-2.webp` | `design-system/assets/media/go-e-charger-gemini-flex-2.webp` | go-e Charger Gemini flex product photo |
+| `/_design-system/media/ladefenster-grafik.svg` | `design-system/assets/media/ladefenster-grafik.svg` | Smart-charging window explanation graphic |
+| `/_design-system/media/energievision-logo.webp` | `design-system/assets/media/energievision-logo.webp` | EnergieVision Ökostromsiegel |
+| `/_design-system/media/badge-app-store.webp` | `design-system/assets/media/badge-app-store.webp` | App Store download badge |
+| `/_design-system/media/badge-google-play.webp` | `design-system/assets/media/badge-google-play.webp` | Google Play download badge |
+| `/_design-system/media/icon-pv.svg` | `design-system/assets/media/icon-pv.svg` | Benefit icon: PV / solar |
+| `/_design-system/media/icon-preisgarantie.svg` | `design-system/assets/media/icon-preisgarantie.svg` | Benefit icon: price guarantee |
+| `/_design-system/media/icon-oekostrom.svg` | `design-system/assets/media/icon-oekostrom.svg` | Benefit icon: green electricity |
+| `/_design-system/media/icon-haus.svg` | `design-system/assets/media/icon-haus.svg` | Benefit icon: home / credit |
+| `/_design-system/media/icon-wechselbonus.svg` | `design-system/assets/media/icon-wechselbonus.svg` | Benefit icon: switch bonus |
+| `/_design-system/media/icon-haken.svg` | `design-system/assets/media/icon-haken.svg` | Benefit icon: checkmark |
+| `/_design-system/media/logo-mercedesbenz.svg` | `design-system/assets/media/logo-mercedesbenz.svg` | OEM mark: Mercedes-Benz |
+| `/_design-system/media/logo-renault.svg` | `design-system/assets/media/logo-renault.svg` | OEM mark: Renault |
+| `/_design-system/media/logo-volkswagen.svg` | `design-system/assets/media/logo-volkswagen.svg` | OEM mark: Volkswagen |
+| `/_design-system/media/press-auto-motor-und-sport.svg` | `design-system/assets/media/press-auto-motor-und-sport.svg` | Press logo: auto motor und sport |
+| `/_design-system/media/press-bild.svg` | `design-system/assets/media/press-bild.svg` | Press logo: Bild |
+| `/_design-system/media/press-next-move.webp` | `design-system/assets/media/press-next-move.webp` | Press logo: next move |
+| `/_design-system/media/press-pv-magazine.webp` | `design-system/assets/media/press-pv-magazine.webp` | Press logo: pv magazine |
+| `/_design-system/media/press-electrive.webp` | `design-system/assets/media/press-electrive.webp` | Press logo: electrive |
+
+## Growing the Shared Component Library (UI SDK Principles)
+
+Build the component library incrementally as pages need new patterns:
+
+1. **Reuse first**: check `design-system/components/` and the catalog below before inventing new markup or styles.
+2. **UI SDK for everything interactive**: use declarative `ui-sdk` web components (`https://ui-sdk.dev/web@0.js`) for any interactive behavior—accordions, tabs, segmented controls, dialogs, drawers, carousels, collapsibles, popovers, tooltips, navigation menus, timelines, progress/meters, scroll areas. Full upstream reference: `https://ui-sdk.dev/web.md`. Leave out custom page JS.
+3. **Promote new reusable patterns to the shared library**: when a page needs a new section layout or a newly enabled `<ui-*>` widget:
+   - Add its TMH Light-DOM styles to `design-system/assets/components.css` using `--lp-*` tokens (never raw hex colors or non-TMH fonts; respect surface-adaptive `--lp-card-bg` / `--lp-card-heading` / `--lp-card-text` tokens and WCAG 2.1 AA `:focus-visible`).
+   - Add a clean HTML partial to `design-system/components/<name>.html`.
+   - Document the markup and usage in this file so every future page reuses it.
+
+## Surface & Card Pairing
+
+`.lp-card` and interactive surfaces adapt automatically to their parent section via CSS tokens:
+
+| Section class | Background | Card / accordion item | Text & headings |
+| --- | --- | --- | --- |
+| `.lp-header`, `.lp-hero`, `.lp-footer` | TMH Blue 0 (`#000022`) | `#212142` | White headline, `#979797` lead |
+| `.lp-section.lp-section--white` | White (`#FFFFFF`) | TMH Neutral 10 (`#F3F3F3`) | Black headline, `#5B5B5B` body |
+| `.lp-section.lp-section--neutral` | TMH Neutral 10 (`#F3F3F3`) | White (`#FFFFFF`) | Black headline, `#5B5B5B` body |
+
+Reserve TMH Blue 0 for `.lp-header`, `.lp-hero`, and `.lp-footer`. Alternate `.lp-section--white` and `.lp-section--neutral` across body sections.
+
+## Static Layout Blocks
+
+Ready-to-copy partials live in `design-system/components/`.
+
+### Header (`design-system/components/header.html`)
+
+Always render `/_design-system/tmh-logo-white.svg` top-left inside `.lp-header`:
+
+```html
+<header class="lp-header" id="top" data-lp-header>
+  <div class="lp-container lp-header__inner">
+    <a class="lp-header__brand" href="#top" aria-label="The Mobility House">
+      <img class="lp-header__logo" src="/_design-system/tmh-logo-white.svg" alt="The Mobility House" width="240" height="32">
+    </a>
+    <nav class="lp-header__nav" aria-label="Hauptnavigation">
+      <a class="lp-header__link" href="#vorteile">Vorteile</a>
+      <a class="lp-button lp-button--primary" href="#cta">Jetzt starten</a>
+    </nav>
+  </div>
+</header>
+```
+
+### Hero (`design-system/components/hero.html`)
+
+Use `.lp-hero` for single-column or `.lp-hero.lp-hero--split` for text beside a rounded `.lp-media` photo:
+
+```html
+<section class="lp-hero lp-hero--split">
+  <div class="lp-container lp-hero__grid">
+    <div>
+      <p class="lp-hero__eyebrow">The Mobility House</p>
+      <h1>Klare Headline mit konkretem Nutzen</h1>
+      <p class="lp-hero__lead">Ein bis zwei ruhige Sätze zum konkreten Mehrwert.</p>
+      <div class="lp-actions">
+        <a class="lp-button lp-button--primary" href="#cta">Jetzt entdecken</a>
+        <a class="lp-button lp-button--secondary" href="#vorteile">Mehr erfahren</a>
+      </div>
+    </div>
+    <img class="lp-media" src="/_design-system/media/hero.webp" alt="Beschreibung des Motivs" width="640" height="440">
+  </div>
+</section>
+```
+
+### Cards, KPIs, Media Split, and CTA (`cards.html`, `cta.html`)
+
+- Grids: `.lp-grid.lp-grid--2`, `.lp-grid.lp-grid--3`, `.lp-grid.lp-grid--4`.
+- Cards: `<article class="lp-card">` (add `.lp-card--interactive` for clickable cards).
+- KPI stats inside a card: `<p class="lp-stat__value">42 %</p>` (Sculpin Bold) + `<p class="lp-stat__label">weniger Ladekosten</p>`.
+- Two-column text + photo: `.lp-media-split` (add `.lp-media-split--reverse` to swap columns on desktop).
+- CTA band: `.lp-section.lp-cta` with `.lp-cta__box` (`design-system/components/cta.html`).
+
+### KM Savings Slider (`design-system/components/km-slider.html`)
+
+Draggable yearly-km → euro savings calculator built on ui-sdk `<ui-slider>` (`min`/`max`/`step`, default 0–30.000 / 1.000). Styles live in `/_design-system/components.css`. Load `/_design-system/km-slider.js` to keep the km pill, euro readout (`data-lp-km-euro`), and CTA `?km=` (`data-lp-km-cta`) in sync while dragging. Tune the formula with `data-kwh-per-km` and `data-euro-per-kwh` on `[data-lp-km-slider]`.
+
+### Footer (`design-system/components/footer.html`)
+
+Every page requires `data-lp-footer` with `data-lp-cookie-settings`, `data-lp-imprint`, `data-lp-privacy`, and `/_design-system/tmh-logo-white.svg`.
+
+## Interactive Widgets (`ui-sdk`)
+
+Load `<script type="module" src="https://ui-sdk.dev/web@0.js"></script>` in `<head>`. Each tag lazy-loads its own accessible behavior (keyboard navigation, focus, ARIA) with zero page-level JS.
+
+Use only landing-page-safe widgets (avoid `<form>` and form widgets such as `ui-input`, `ui-select`, `ui-combobox`, `ui-checkbox`, `ui-radio`, `ui-date-picker`, `ui-file-input`, because `<form>` is banned in v1).
+
+### Accordion — FAQs (`design-system/components/faq-accordion.html`)
+
+Set `hidden` on initially closed panels and `aria-expanded` on triggers so the page renders cleanly before JS upgrades.
+
+```html
+<ui-accordion default-value="frage-1">
+  <ui-accordion-item value="frage-1">
+    <ui-accordion-header>
+      <h3>
+        <ui-accordion-trigger>
+          <button type="button" aria-expanded="true">Wie funktioniert der Einstieg?</button>
+        </ui-accordion-trigger>
+      </h3>
+    </ui-accordion-header>
+    <ui-accordion-panel>
+      <p>Antwort in kurzen, verständlichen Sätzen.</p>
+    </ui-accordion-panel>
+  </ui-accordion-item>
+  <ui-accordion-item value="frage-2">
+    <ui-accordion-header>
+      <h3>
+        <ui-accordion-trigger>
+          <button type="button" aria-expanded="false">Welche Voraussetzungen gelten?</button>
+        </ui-accordion-trigger>
+      </h3>
+    </ui-accordion-header>
+    <ui-accordion-panel hidden>
+      <p>Zweite Antwort.</p>
+    </ui-accordion-panel>
+  </ui-accordion-item>
+</ui-accordion>
+```
+
+### Tabs — Use Cases & Comparisons (`design-system/components/tabs.html`)
+
+Name `<ui-tabs-list>` with `aria-label`. Wrap a native `<button type="button">` in each `<ui-tabs-tab>`. Put `hidden` on inactive panels.
+
+```html
+<ui-tabs default-value="zuhause">
+  <ui-tabs-list aria-label="Einsatzbereiche">
+    <ui-tabs-tab value="zuhause"><button type="button">Zuhause</button></ui-tabs-tab>
+    <ui-tabs-tab value="flotte"><button type="button">Flotte</button></ui-tabs-tab>
+  </ui-tabs-list>
+  <ui-tabs-panel value="zuhause">
+    <div class="lp-card"><h3>Zuhause laden</h3><p>Inhalt.</p></div>
+  </ui-tabs-panel>
+  <ui-tabs-panel value="flotte" hidden>
+    <div class="lp-card"><h3>Flotte laden</h3><p>Inhalt.</p></div>
+  </ui-tabs-panel>
+</ui-tabs>
+```
+
+### Segmented Control — Compact View Switcher
+
+```html
+<ui-segmented-control aria-label="Ansicht" default-value="privat">
+  <ui-segmented-control-indicator></ui-segmented-control-indicator>
+  <ui-segmented-control-item value="privat">Privat</ui-segmented-control-item>
+  <ui-segmented-control-item value="gewerbe">Gewerbe</ui-segmented-control-item>
+</ui-segmented-control>
+```
+
+### Dialog — Detail Overlays (`design-system/components/dialog.html`)
+
+Always put `hidden` on `<ui-dialog-backdrop>` and `<ui-dialog-content>`.
+
+```html
+<ui-dialog>
+  <ui-dialog-trigger>
+    <button type="button" class="lp-button lp-button--secondary">Details ansehen</button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-content hidden>
+    <ui-dialog-title>Technische Eckdaten</ui-dialog-title>
+    <ui-dialog-description>Kurzüberblick der wichtigsten Daten.</ui-dialog-description>
+    <p>Inhalt des Dialogs.</p>
+    <div class="lp-actions">
+      <ui-dialog-close>
+        <button type="button" class="lp-button lp-button--primary">Schließen</button>
+      </ui-dialog-close>
+    </div>
+  </ui-dialog-content>
+</ui-dialog>
+```
+
+### Drawer — Mobile Navigation or Slide-Over Sheet
+
+Use `side="right"` (or `left`, `bottom`) on `<ui-drawer>`. Inside `.lp-header`, the drawer automatically inherits TMH Blue 0 styling.
+
+```html
+<ui-drawer side="right">
+  <ui-drawer-trigger>
+    <button type="button" class="lp-button lp-button--secondary">Menü</button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-viewport>
+    <ui-drawer-content hidden>
+      <ui-drawer-title>Navigation</ui-drawer-title>
+      <nav class="lp-stack" aria-label="Mobilnavigation">
+        <a class="lp-header__link" href="#vorteile">Vorteile</a>
+        <a class="lp-header__link" href="#faq">FAQ</a>
+      </nav>
+      <ui-drawer-close>
+        <button type="button" class="lp-button lp-button--primary">Schließen</button>
+      </ui-drawer-close>
+    </ui-drawer-content>
+  </ui-drawer-viewport>
+</ui-drawer>
+```
+
+### Carousel — Stories & Testimonials (`design-system/components/carousel.html`)
+
+```html
+<ui-carousel aria-label="Praxisbeispiele">
+  <ui-carousel-viewport>
+    <ui-carousel-content>
+      <ui-carousel-item><article class="lp-card"><h3>Beispiel 1</h3><p>Text.</p></article></ui-carousel-item>
+      <ui-carousel-item><article class="lp-card"><h3>Beispiel 2</h3><p>Text.</p></article></ui-carousel-item>
+    </ui-carousel-content>
+  </ui-carousel-viewport>
+  <div class="lp-carousel__controls">
+    <div class="lp-actions">
+      <ui-carousel-previous><button type="button" class="lp-button lp-button--secondary">Zurück</button></ui-carousel-previous>
+      <ui-carousel-next><button type="button" class="lp-button lp-button--secondary">Weiter</button></ui-carousel-next>
+    </div>
+    <ui-carousel-indicator-group aria-label="Folien auswählen">
+      <ui-carousel-indicator index="0"><button type="button" aria-label="Beispiel 1"></button></ui-carousel-indicator>
+      <ui-carousel-indicator index="1"><button type="button" aria-label="Beispiel 2"></button></ui-carousel-indicator>
+    </ui-carousel-indicator-group>
+  </div>
+</ui-carousel>
+```
+
+### Collapsible, Popover, Tooltip, and Navigation Menu
+
+- **Collapsible**: `<ui-collapsible>` → `<ui-collapsible-trigger><button type="button">...</button></ui-collapsible-trigger>` + `<ui-collapsible-panel hidden>...</ui-collapsible-panel>`.
+- **Popover**: `<ui-popover>` → `<ui-popover-trigger><button type="button">...</button></ui-popover-trigger>` + `<ui-popover-content>` (`<ui-popover-title>`, `<ui-popover-description>`, `<ui-popover-close>`).
+- **Tooltip** (plain-text hints only, never interactive links/buttons): `<ui-tooltip>` → `<ui-tooltip-trigger><button type="button">...</button></ui-tooltip-trigger>` + `<ui-tooltip-content>Kurzer Hinweis</ui-tooltip-content>`.
+- **Navigation Menu** (for dropdown groups in `.lp-header`): `<ui-navigation-menu aria-label="Hauptnavigation">` → `<ui-navigation-menu-list>` → `<ui-navigation-menu-item>` → `<ui-navigation-menu-trigger>` + `<ui-navigation-menu-content>`.
+
+## Tokens Reference
+
+Use `--lp-*` variables from `/_design-system/tokens.css` for any CSS additions:
+- Brand colors: `--lp-color-tmh-blue-0`, `--lp-color-tmh-blue-50`, `--lp-color-tmh-blue-hero-card`, `--lp-color-tmh-neutral-10`, `--lp-color-tmh-neutral-60`, `--lp-color-tmh-neutral-80`, `--lp-color-white`, `--lp-color-black`.
+- Typography: `--lp-font-heading` (Sculpin Bold — headlines, buttons, KPI values only), `--lp-font-body` (Inter — prefer weight `500`).
+- Spacing & shape: `--lp-space-1` (0.5rem) through `--lp-space-5` (6rem), `--lp-radius` (12px), `--lp-radius-lg` (16px), `--lp-radius-pill` (999px).
+
+## Hard Validation & CSP Guardrails
+
+Enforced by `pnpm validate` (`scripts/lib/rules.ts`) and `docker/nginx.conf`:
+- Page name: lowercase kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), max 60 chars; never `healthz`, `robots`, `sitemap`, `errors`, `assets`, `design-system`, or `favicon`.
+- Filenames & folders: lowercase URL-safe segments (`a-z`, `0-9`, `-`, `.`, `_`), no dotfiles; allowed extensions `html`, `css`, `js`, `svg`, `png`, `jpg`, `webp`, `avif`, `gif`, `ico`, `woff2`, `mp4`, `webm`, `pdf`.
+- Elements: no inline `<script>`, `on*=` attributes, `<form>`, `<iframe>`, `<object>`, `<embed>`, `<base>`, or `<meta http-equiv="refresh">`.
+- Origins: scripts only from `/_design-system/` or `https://ui-sdk.dev`; stylesheets only from `/_design-system/` or the page folder; external media only from `https://cdn-website.mobilityhouse.com`. Never add Google Tag or `gtag` references.
+- Required on every page: `<script src="/_design-system/consent.js" defer></script>`, exactly one `<meta name="robots">` (`index` or `noindex`), and one footer with `data-lp-footer`, `data-lp-cookie-settings`, `data-lp-imprint`, `data-lp-privacy`.
+- SVGs: no `<script>`, `on*=`, `<foreignObject>`, or external references.
+- Page-level `.js` files require Business IT review; use `ui-sdk` web components instead.

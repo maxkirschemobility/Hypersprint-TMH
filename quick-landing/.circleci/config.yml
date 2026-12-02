@@ -1,0 +1,347 @@
+version: "2.1"
+
+orbs:
+  aws-cli: circleci/aws-cli@5.1.1
+
+parameters:
+  deploy_role_arn:
+    type: string
+    # Prod account 842676017187 (webpresence-apollo-prod-eu). The shared OIDC role
+    # trusts CircleCI projects by list and has no main-only restriction. A dedicated
+    # main-only role is tracked as a follow-up.
+    default: "arn:aws:iam::842676017187:role/OIDC-role-web-presence-apollo"
+  beta_deploy_role_arn:
+    type: string
+    default: "arn:aws:iam::476114120956:role/OIDC-role-web-presence-apollo"
+  fluent_bit_image_tag:
+    type: string
+    # TODO: pin to the immutable fluent-bit-datadog-<sha> tag that business-it-infrastructure
+    # publishes. This floating tag lets a platform rebuild change the log router.
+    default: "fluent-bit-datadog-1"
+  ecr_repository_name:
+    type: string
+    # Apollo prod ECR repository in account 842676017187. Created out of band.
+    default: "landing-pages-prod"
+
+executors:
+  node_executor:
+    docker:
+      - image: cimg/node:lts
+    resource_class: small
+
+commands:
+  install_pnpm:
+    steps:
+      - run:
+          name: Install pnpm
+          command: sudo npm install -g pnpm@11.8.0
+
+jobs:
+  checks:
+    executor: node_executor
+    steps:
+      - checkout
+      - install_pnpm
+      - run:
+          name: Install dependencies
+          command: pnpm install --frozen-lockfile
+      - run:
+          name: Lint
+          command: pnpm lint
+      - run:
+          name: Typecheck
+          command: pnpm typecheck
+      - run:
+          name: Unit tests
+          command: pnpm test
+      - run:
+          name: Validate pages
+          command: pnpm validate
+      - run:
+          name: Install infrastructure dependencies
+          command: pnpm install --frozen-lockfile
+          working_directory: infrastructure
+      - run:
+          name: Typecheck infrastructure
+          command: pnpm build
+          working_directory: infrastructure
+
+  # The image is built and tested once here, then pushed by push-image-beta
+  # (every branch) and push-image-prod (main only).
+  build-image:
+    executor: node_executor
+    steps:
+      - checkout
+      - install_pnpm
+      - run:
+          name: Install dependencies
+          command: pnpm install --frozen-lockfile
+      - run:
+          name: Build static site
+          command: pnpm build
+      - setup_remote_docker:
+          docker_layer_caching: true
+      - run:
+          name: Build image
+          command: docker build -f docker/Dockerfile -t landing-pages:ci .
+      - run:
+          name: Test image
+          command: docker/test.sh
+          environment:
+            IMAGE: landing-pages:ci
+      - run:
+          name: Report image size
+          command: |
+            bytes=$(docker image inspect --format '{{.Size}}' landing-pages:ci)
+            echo "Image size: $((bytes / 1024 / 1024)) MB"
+      - run:
+          name: Save image for the push job
+          command: |
+            mkdir -p /tmp/image
+            docker save landing-pages:ci -o /tmp/image/landing-pages.tar
+      - persist_to_workspace:
+          root: /tmp
+          paths:
+            - image
+      - store_artifacts:
+          path: dist
+          destination: dist
+
+  push-image:
+    parameters:
+      role_arn:
+        type: string
+      repository_name:
+        type: string
+      check_scan:
+        type: boolean
+        default: true
+    executor: node_executor
+    environment:
+      AWS_REGION: eu-west-1
+    steps:
+      - attach_workspace:
+          at: /tmp
+      - setup_remote_docker
+      - aws-cli/setup:
+          role_arn: << parameters.role_arn >>
+          region: eu-west-1
+      - run:
+          name: Push image to ECR
+          command: |
+            AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+            ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+            IMAGE_TAG="landing-pages-${CIRCLE_SHA1}"
+            ECR_URI="${ECR_REGISTRY}/<< parameters.repository_name >>:${IMAGE_TAG}"
+
+            aws ecr get-login-password --region "${AWS_REGION}" \
+              | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
+            docker load -i /tmp/image/landing-pages.tar
+            docker tag landing-pages:ci "${ECR_URI}"
+            docker push "${ECR_URI}"
+      - when:
+          condition: << parameters.check_scan >>
+          steps:
+            - run:
+                name: Check ECR scan findings
+                command: |
+                  IMAGE_TAG="landing-pages-${CIRCLE_SHA1}"
+                  # Inspector v2 (ENHANCED/CONTINUOUS_SCAN) registers scans asynchronously and
+                  # reports ACTIVE instead of COMPLETE, which breaks `aws ecr wait image-scan-complete`.
+                  for attempt in $(seq 1 30); do
+                    STATUS=$(aws ecr describe-image-scan-findings \
+                      --repository-name "<< parameters.repository_name >>" \
+                      --image-id imageTag="${IMAGE_TAG}" \
+                      --query 'imageScanStatus.status' \
+                      --output text 2>/dev/null || echo "PENDING")
+                    if [ "${STATUS}" = "COMPLETE" ] || [ "${STATUS}" = "ACTIVE" ]; then
+                      break
+                    fi
+                    sleep 5
+                  done
+                  if [ "${STATUS}" != "COMPLETE" ] && [ "${STATUS}" != "ACTIVE" ]; then
+                    echo "ECR scan did not finish in time (status: ${STATUS})."
+                    exit 1
+                  fi
+                  CRITICAL=$(aws ecr describe-image-scan-findings \
+                    --repository-name "<< parameters.repository_name >>" \
+                    --image-id imageTag="${IMAGE_TAG}" \
+                    --query 'imageScanFindings.findingSeverityCounts.CRITICAL' \
+                    --output text)
+                  if [ "${CRITICAL}" != "None" ] && [ "${CRITICAL}" -gt 0 ]; then
+                    echo "Image has ${CRITICAL} critical findings; refusing to deploy."
+                    exit 1
+                  fi
+
+  cdk-diff-beta:
+    executor: node_executor
+    environment:
+      AWS_REGION: eu-west-1
+    steps:
+      - checkout
+      - aws-cli/setup:
+          role_arn: << pipeline.parameters.beta_deploy_role_arn >>
+          region: eu-west-1
+      - install_pnpm
+      - run:
+          name: Install infrastructure dependencies
+          command: pnpm install --frozen-lockfile
+          working_directory: infrastructure
+      - run:
+          name: CDK diff for beta
+          command: |
+            CDK_ENV=beta pnpm run -- cdk diff \
+              --ci --notices --fail-on=never \
+              -c imageTag="landing-pages-${CIRCLE_SHA1}" \
+              -c fluentBitImageTag="<< pipeline.parameters.fluent_bit_image_tag >>" \
+              --exclusively landing-pages-stack
+          working_directory: infrastructure
+
+  cdk-diff-prod:
+    executor: node_executor
+    environment:
+      AWS_REGION: eu-west-1
+    steps:
+      - checkout
+      - aws-cli/setup:
+          role_arn: << pipeline.parameters.deploy_role_arn >>
+          region: eu-west-1
+      - install_pnpm
+      - run:
+          name: Install infrastructure dependencies
+          command: pnpm install --frozen-lockfile
+          working_directory: infrastructure
+      - run:
+          name: CDK diff for prod
+          command: |
+            CDK_ENV=prod pnpm run -- cdk diff \
+              --ci --notices --fail-on=never \
+              -c imageTag="landing-pages-${CIRCLE_SHA1}" \
+              -c fluentBitImageTag="<< pipeline.parameters.fluent_bit_image_tag >>" \
+              --exclusively landing-pages-stack
+          working_directory: infrastructure
+
+  beta-deploy:
+    executor: node_executor
+    environment:
+      AWS_REGION: eu-west-1
+    steps:
+      - checkout
+      - aws-cli/setup:
+          role_arn: << pipeline.parameters.beta_deploy_role_arn >>
+          region: eu-west-1
+      - install_pnpm
+      - run:
+          name: Install infrastructure dependencies
+          command: pnpm install --frozen-lockfile
+          working_directory: infrastructure
+      - run:
+          name: Deploy beta
+          command: |
+            CDK_ENV=beta pnpm run -- cdk deploy \
+              --ci --require-approval=never -m change-set \
+              -c imageTag="landing-pages-${CIRCLE_SHA1}" \
+              -c fluentBitImageTag="<< pipeline.parameters.fluent_bit_image_tag >>" \
+              --exclusively landing-pages-stack
+          working_directory: infrastructure
+
+  beta-smoke-test:
+    executor: node_executor
+    steps:
+      - checkout
+      - run:
+          name: Smoke test beta over HTTPS
+          environment:
+            TARGET_URL: https://landing-pages.beta-new.webpresence.tmh.cloud
+            EXPECT_GLOBAL_NOINDEX: "1"
+          command: |
+            # Project env BETA_BASIC_AUTH=user:password must match Secrets Manager
+            # landing-pages-beta/basic-auth (htpasswd line stored there).
+            if [ -z "${BETA_BASIC_AUTH:-}" ]; then
+              echo "Set CircleCI project env BETA_BASIC_AUTH=user:password for gated beta smoke" >&2
+              exit 1
+            fi
+            export TARGET_AUTH="$BETA_BASIC_AUTH"
+            docker/test.sh
+
+  prod-deploy:
+    executor: node_executor
+    environment:
+      AWS_REGION: eu-west-1
+    steps:
+      - checkout
+      - install_pnpm
+      - run:
+          name: Require real consent config for prod
+          command: |
+            pnpm install --frozen-lockfile
+            pnpm validate --strict-consent
+      - aws-cli/setup:
+          role_arn: << pipeline.parameters.deploy_role_arn >>
+          region: eu-west-1
+      - run:
+          name: Install infrastructure dependencies
+          command: pnpm install --frozen-lockfile
+          working_directory: infrastructure
+      - run:
+          name: Deploy prod
+          command: |
+            CDK_ENV=prod pnpm run -- cdk deploy \
+              --ci --require-approval=never -m change-set \
+              -c imageTag="landing-pages-${CIRCLE_SHA1}" \
+              -c fluentBitImageTag="<< pipeline.parameters.fluent_bit_image_tag >>" \
+              --exclusively landing-pages-stack
+          working_directory: infrastructure
+
+workflows:
+  build-and-deploy:
+    jobs:
+      - checks
+      - build-image:
+          requires:
+            - checks
+      - push-image:
+          name: push-image-beta
+          role_arn: << pipeline.parameters.beta_deploy_role_arn >>
+          repository_name: landing-pages-beta
+          check_scan: false
+          requires:
+            - build-image
+      - push-image:
+          name: push-image-prod
+          role_arn: << pipeline.parameters.deploy_role_arn >>
+          repository_name: << pipeline.parameters.ecr_repository_name >>
+          requires:
+            - build-image
+          filters:
+            branches:
+              only: main
+      - cdk-diff-beta:
+          requires:
+            - build-image
+      - cdk-diff-prod:
+          requires:
+            - build-image
+          filters:
+            branches:
+              only: main
+      - approve-beta-deploy:
+          type: approval
+          requires:
+            - cdk-diff-beta
+            - push-image-beta
+      - beta-deploy:
+          requires:
+            - approve-beta-deploy
+          serial-group: <<pipeline.project.slug>>/landing-pages-beta
+      - beta-smoke-test:
+          requires:
+            - beta-deploy
+      - prod-deploy:
+          requires:
+            - beta-smoke-test
+            - push-image-prod
+          serial-group: <<pipeline.project.slug>>/landing-pages-prod
+          filters:
+            branches:
+              only: main

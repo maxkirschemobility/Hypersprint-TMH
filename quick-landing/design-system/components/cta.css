@@ -1,0 +1,5 @@
+/* Canonical CTA styles live in /_design-system/components.css. */
+.lp-cta {
+  padding-block: var(--lp-space-4);
+  text-align: center;
+}

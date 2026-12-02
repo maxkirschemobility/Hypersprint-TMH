@@ -1,0 +1,6 @@
+/* Canonical header styles live in /_design-system/components.css. */
+.lp-header {
+  background: var(--lp-color-tmh-blue-0);
+  color: var(--lp-color-white);
+  padding-block: 1.125rem;
+}

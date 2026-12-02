@@ -1,0 +1,31 @@
+<!-- Requires <script type="module" src="https://ui-sdk.dev/web@0.js"></script> in <head>. -->
+<section class="lp-section lp-section--white" id="optionen">
+  <div class="lp-container">
+    <div class="lp-section__header">
+      <p class="lp-eyebrow">Einsatzbereiche</p>
+      <h2>Die passende Lösung für deinen Bedarf</h2>
+    </div>
+    <ui-tabs default-value="zuhause">
+      <ui-tabs-list aria-label="Einsatzbereiche">
+        <ui-tabs-tab value="zuhause">
+          <button type="button">Zuhause laden</button>
+        </ui-tabs-tab>
+        <ui-tabs-tab value="unternehmen">
+          <button type="button">Unternehmen</button>
+        </ui-tabs-tab>
+      </ui-tabs-list>
+      <ui-tabs-panel value="zuhause">
+        <div class="lp-card">
+          <h3>Zuhause laden</h3>
+          <p>Lade dein Elektroauto automatisch dann, wenn Strom günstig oder Solarstrom verfügbar ist.</p>
+        </div>
+      </ui-tabs-panel>
+      <ui-tabs-panel value="unternehmen" hidden>
+        <div class="lp-card">
+          <h3>Unternehmen &amp; Flotten</h3>
+          <p>Steuere mehrere Ladepunkte zuverlässig und halte Lastspitzen sowie Betriebskosten im Griff.</p>
+        </div>
+      </ui-tabs-panel>
+    </ui-tabs>
+  </div>
+</section>

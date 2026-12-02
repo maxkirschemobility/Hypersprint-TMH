@@ -1,0 +1,26 @@
+{
+  "name": "landing-pages-infrastructure",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.8.0",
+  "bin": {
+    "landing-pages-infrastructure": "bin/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "watch": "tsc --noEmit --watch",
+    "cdk": "cdk",
+    "deploy": "cdk deploy",
+    "diff": "cdk diff"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "aws-cdk": "^2.1136.0",
+    "tsx": "^4.23.12",
+    "typescript": "~7.0.2"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.265.0",
+    "constructs": "^10.8.1"
+  }
+}

@@ -1,0 +1,11 @@
+# Last matching pattern wins. Business IT owns everything that changes how pages
+# are built, served, or deployed. Page content goes to the reviewers team.
+
+*                      @mobilityhouse/landing-pages-reviewers
+
+/.circleci/            @mobilityhouse/business-it
+/infrastructure/       @mobilityhouse/business-it
+/docker/               @mobilityhouse/business-it
+/scripts/              @mobilityhouse/business-it
+/.github/              @mobilityhouse/business-it
+/pages/**/*.js         @mobilityhouse/business-it

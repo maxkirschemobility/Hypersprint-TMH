@@ -1,0 +1,22 @@
+{
+  "name": "landing-pages",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.8.0",
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "build": "tsx scripts/build.ts",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@types/node": "^26.2.0",
+    "html-validate": "^11.21.1",
+    "parse5": "^8.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2"
+  }
+}

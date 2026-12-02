@@ -1,0 +1,45 @@
+<!--
+  Draggable km savings slider via ui-sdk.
+  Requires:
+  - <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
+  - <script src="/_design-system/km-slider.js" defer></script>
+  Styles in /_design-system/components.css (section “KM Savings Slider”).
+  Formula: euro = km × data-kwh-per-km × data-euro-per-kwh.
+-->
+<div
+  class="lp-calc-panel"
+  data-lp-km-slider
+  data-cta-base="https://tarifabschluss-eyond.mobilityhouse.com/de"
+  data-kwh-per-km="0.15"
+  data-euro-per-kwh="0.10"
+>
+  <div class="lp-km-block">
+    <p class="lp-km-label" id="km-label">Jährliche Fahrleistung</p>
+    <ui-slider class="lp-km-slider" default-value="15000" min="0" max="30000" step="1000" aria-labelledby="km-label">
+      <div class="lp-km-pill-track" aria-hidden="true">
+        <ui-slider-value class="lp-km-pill"></ui-slider-value>
+      </div>
+      <ui-slider-control>
+        <ui-slider-track>
+          <ui-slider-indicator></ui-slider-indicator>
+          <ui-slider-thumb aria-label="Jährliche Fahrleistung in Kilometern"></ui-slider-thumb>
+        </ui-slider-track>
+      </ui-slider-control>
+    </ui-slider>
+    <div class="lp-range-ends" aria-hidden="true"><span>0 km</span><span>30.000 km</span></div>
+  </div>
+  <div class="lp-result-card">
+    <p class="lp-result-num" data-lp-km-euro aria-live="polite">225,–</p>
+    <p class="lp-result-label">Dein jährlicher Preisvorteil in €</p>
+    <p class="lp-result-assume">Annahmen: Durchschnittsverbrauch 15&nbsp;kWh/100&nbsp;km, Smart Meter installiert</p>
+  </div>
+  <div class="lp-calc-cta">
+    <a
+      class="lp-button lp-button--primary"
+      data-lp-km-cta
+      href="https://tarifabschluss-eyond.mobilityhouse.com/de?km=15000"
+      target="_blank"
+      rel="noopener"
+    >Tarif berechnen</a>
+  </div>
+</div>
