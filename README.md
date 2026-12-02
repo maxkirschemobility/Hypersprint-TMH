@@ -2,6 +2,7 @@
 
 Git-Repo und Obsidian-Vault der zwölf Capabilities. Hier liegen Sprint Context, Knowledge Ledger, Decision Log, Lieferungen, Deliverables und die von der Asset Factory gebauten Artefakte.
 
+- **Wie ein Team arbeitet:** [ARBEITSWEISE.md](ARBEITSWEISE.md)
 - **Wie wir kommunizieren:** [KOMMUNIKATION.md](KOMMUNIKATION.md)
 - **Regeln für Agenten:** [AGENTS.md](AGENTS.md) plus je Ordner eine `AGENTS.md`
 - **Templates:** `_templates/`

@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SKIP = new Set(['.git', '.obsidian', '.opencode', 'node_modules', '_templates', 'team-kit', 'quick-landing', 'node_modules', '50-artifacts']);
-const NO_FM = new Set(['AGENTS.md', 'README.md', 'KOMMUNIKATION.md', 'CLAUDE.md', 'index.md']);
+const NO_FM = new Set(['AGENTS.md', 'README.md', 'KOMMUNIKATION.md', 'ARBEITSWEISE.md', 'CLAUDE.md', 'index.md']);
 const CAPS = ['business-steering', 'challenge-board', 'orchestration', 'offering-studio', 'customer-journey', 'installer-journey', 'creative-studio', 'asset-factory', 'validation-lab', 'service-operations', 'agentic-enablement', 'tech-foundation'];
 const LIEFERUNG = ['entwurf', 'uebergeben', 'angenommen', 'zurueck', 'ersetzt'];
 const TYPES = {

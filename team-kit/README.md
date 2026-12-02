@@ -24,4 +24,4 @@ Damit arbeitet deine Capability mit OpenCode, ohne Git. Alles landet in Confluen
 | `/inbox <material>` | Rohmaterial ablegen |
 | `/suche <frage>` | hyperSPRINT-Wissensbasis durchsuchen |
 
-Wie die Capabilities miteinander reden, steht in `KOMMUNIKATION.md`.
+Wie ein Team den Tag über arbeitet, steht in `ARBEITSWEISE.md`. Wie die Capabilities miteinander reden, steht in `KOMMUNIKATION.md`.
