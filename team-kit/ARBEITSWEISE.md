@@ -57,8 +57,9 @@ Die Asset Factory baut nur aus vollständigen Paketen. Fehlt etwas, geht das Pak
 
 ## Einrichten (einmalig, ca. 10 Minuten)
 
-1. Team-Kit entpacken, `team.md` ausfüllen (Capability-ID, Lead).
+1. Team-Kit entpacken (dasselbe Zip für alle).
 2. Im Ordner `opencode` starten.
 3. `opencode mcp auth atlassian` (Browser-Login).
 4. `HYPERSPRINT_TOKEN` setzen (für `/suche`).
-5. Test: `/ledger`.
+5. `/einrichten` ausführen: Der Agent fragt, zu welcher Capability du gehörst, und prüft die Zugänge.
+6. Bei Doppelrollen wechselst du für eine Sitzung mit `/team <id>`.

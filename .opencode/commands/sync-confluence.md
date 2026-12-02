@@ -1,7 +1,7 @@
 ---
 description: Confluence ↔ Repo abgleichen (Lieferungen, Vorlagen, Fragen rein; Ledger und Decision Log raus)
 ---
-Lies zuerst `KOMMUNIKATION.md` §3–4 (Ablage und Confluence-Abbildung). Space-Key und Seiten-IDs stehen in `team-kit/team.md`.
+Lies zuerst `KOMMUNIKATION.md` §3–4 (Ablage und Confluence-Abbildung). Site, Cloud-ID, Space-Key und Seiten-IDs stehen in `team-kit/confluence.md`.
 
 **Confluence → Repo** (Atlassian-MCP):
 1. Per CQL alle Seiten im Space mit einem Label `typ-*` finden, die seit dem letzten Commit mit Präfix `sync:` geändert wurden.

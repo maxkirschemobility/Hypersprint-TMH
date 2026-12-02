@@ -68,6 +68,8 @@ Mehr dazu in [ARBEITSWEISE.md](ARBEITSWEISE.md).
 
 | Befehl | Was er tut | Wer |
 |---|---|---|
+| `/einrichten` | Einmalig: fragt, zu welcher Capability man gehört, speichert das lokal in `meine-capability.md` und prüft die Zugänge zu Confluence und hyperSPRINT | alle |
+| `/team <id>` | Capability für diese Sitzung wechseln (Doppelrollen) | alle |
 | `/ledger <thema>` | Liest den entschiedenen Stand (Ledger, Decision Log) und fasst ihn mit Links zusammen. Ohne Thema zeigt er Index und Sprint Context | alle |
 | `/an-uns` | Was an uns geht: Lieferungen, die auf Annahme warten, offene Fragen an uns, eigene Lieferungen, die zurückkamen | alle |
 | `/liefern <was>` | Lieferung (Spec, Check, Report, Build) nach Template erstellen, vom Reviewer prüfen lassen, als Entwurf anlegen. Übergabe erst nach Freigabe | Team, Lead gibt frei |
@@ -124,6 +126,8 @@ Den Agenten **im Ordner `quick-landing/`** starten. Prüfen mit `pnpm validate &
 
 ## Einrichten
 
-**Teams:** Das Team-Kit entpacken, `team.md` ausfüllen, dann `opencode`, `opencode mcp auth atlassian`, `HYPERSPRINT_TOKEN` setzen und mit `/ledger` testen.
+**Teams:** Alle bekommen dasselbe `team-kit.zip`. Entpacken, `opencode` starten, `opencode mcp auth atlassian` ausführen, `HYPERSPRINT_TOKEN` setzen. Danach `/einrichten`: Der Agent fragt nach der Capability und prüft die Zugänge. Wechseln geht mit `/team <id>`.
+
+**Vor dem Verteilen (einmalig, Asset Factory):** Site, Cloud-ID, Space-Key und Seiten-IDs in `team-kit/confluence.md` eintragen und das Zip neu packen.
 
 **Asset Factory:** Im Repo-Root `opencode` starten und `opencode mcp auth atlassian` ausführen. Für den Seitenbau einmalig `cd quick-landing && pnpm install`.

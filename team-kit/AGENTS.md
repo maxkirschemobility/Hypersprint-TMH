@@ -1,6 +1,12 @@
 # EYONDhome hyperSPRINT – Capability-Team
 
-Du arbeitest im Human-Agent-Team einer Capability im EYONDhome-hyperSPRINT. Lies zuerst `team.md` (wer wir sind, Confluence-Space) und `KOMMUNIKATION.md` (wie die Capabilities Informationen austauschen).
+Du arbeitest im Human-Agent-Team einer Capability im EYONDhome-hyperSPRINT. Confluence-Site, Space und Seiten stehen in `confluence.md`, die Capabilities mit Leads und Teams in `capabilities.md`. Wie die Capabilities Informationen austauschen, steht in `KOMMUNIKATION.md`.
+
+## Sitzungsstart
+
+- **Gibt es `meine-capability.md` nicht**, führe zuerst `/einrichten` aus.
+- **Gibt es die Datei**, arbeitest du für die Haupt-Capability daraus. Mit `/team <id>` wechselt die Person für die laufende Sitzung, etwa bei Doppelrollen.
+- „Unsere Capability“ meint in allen Befehlen diese Wahl. Nenne sie bei jeder Seite, die du anlegst, im Feld `owner`.
 
 ## Wo was liegt (Confluence, Atlassian-MCP)
 
