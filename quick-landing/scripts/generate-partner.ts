@@ -81,7 +81,7 @@ const html = seite({
           <div>
             <p class="lp-hero__eyebrow">${eyebrow("Für Elektro- und Solarfachbetriebe")}</p>
             <h1>Partnerschaft auf Augenhöhe</h1>
-            <p class="lp-hero__lead">Wir machen dich Bidi-ready und stehen dir mit vollem Support zur Seite. Dein erstes Bidi-Projekt setzen wir gemeinsam um.</p>
+            <p class="lp-hero__lead">Wir machen dich Bidi-ready, und das erste Projekt machen wir gemeinsam. Du hast ein starkes Backup im Rücken.</p>
             <p class="lp-status"><span class="lp-status__punkt" aria-hidden="true"></span><b>Kompatibilitätscheck aktiv</b> · prüft Anlagen deiner Kunden in Sekunden</p>
             <div class="lp-actions">
               ${link(REGISTRIERUNG, "Jetzt Partner werden", "primary")}
@@ -115,7 +115,7 @@ ${karte("Später Vehicle-to-Grid", "Mit einem passenden Tarif als Add-on gibt da
           </div>
           <div class="lp-grid lp-grid--2">
 ${karte("Bidi-ready in wenigen Tagen", "Kurze Erklärvideos statt Schulungstag. Du lernst, wann es dir passt.")}
-${karte("Das erste Projekt machen wir zusammen", "Ein Technik-Coach begleitet dich von der Planung bis zur Inbetriebnahme.")}
+${karte("Das erste Projekt machen wir zusammen", "Ein Technik-Coach ist als starkes Backup im Rücken dabei, von der Planung bis zur Inbetriebnahme.")}
 ${karte("Leads von beiden Seiten", "eyond bringt Anfragen aus deiner Region, du bringst deine Kunden ein. Beides zahlt auf deinen Pro Score ein.")}
 ${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf deine ersten 10 Bestellungen bekommst du 10 % Rabatt, Leads sind im Pilot kostenlos.")}
           </div>
@@ -148,7 +148,7 @@ ${karte("Dokumente und Material", "Datenblätter, Infomaterial zum Bestellen und
           </div>
           <div class="lp-grid lp-grid--4">
 ${schritt(1, "Registrieren", "Betrieb, Einsatzgebiet und Gewerke angeben. Dauert etwa 2 Minuten.")}
-${schritt(2, "Videos ansehen", "Drei kurze Erklärvideos, zusammen etwa 15 Minuten.")}
+${schritt(2, "Videos ansehen", "Drei kurze Erklärvideos, zusammen etwa 8 Minuten.")}
 ${schritt(3, "Erstes Projekt", "Gemeinsam mit deinem Technik-Coach, bis das Auto ins Haus einspeist.")}
 ${schritt(4, "Leads bekommen", "Anfragen aus deiner Region kommen direkt zu dir.")}
           </div>
