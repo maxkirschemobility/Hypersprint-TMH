@@ -43,12 +43,12 @@ Store reusable brand graphics, photos, and PDFs in `design-system/assets/` (serv
 
 | URL path | File | Use |
 | --- | --- | --- |
-| `/_design-system/tmh-logo-white.svg` | `design-system/assets/tmh-logo-white.svg` | Full white TMH logo (required in `.lp-header` and `.lp-footer`) |
+| `/_design-system/tmh-logo-white.svg` | `design-system/assets/tmh-logo-white.svg` | Full white TMH logo (required in `.lp-header` and `.lp-footer`, except on eyond pages) |
 | `/_design-system/favicon.ico` | `design-system/assets/favicon.ico` | Site favicon |
 | `/_design-system/media/hero-landschaft.webp` | `design-system/assets/media/hero-landschaft.webp` | Hero landscape photo (eyond / EV charging context) |
 | `/_design-system/media/tmh-windraeder.webp` | `design-system/assets/media/tmh-windraeder.webp` | Brand photography with wind turbines |
 | `/_design-system/media/eyond-app-mockup.webp` | `design-system/assets/media/eyond-app-mockup.webp` | eyond app smartphone mockup |
-| `/_design-system/media/eyond-logo-weiss.svg` | `design-system/assets/media/eyond-logo-weiss.svg` | White eyond wordmark (product contexts only; header/footer stay TMH) |
+| `/_design-system/media/eyond-logo-weiss.svg` | `design-system/assets/media/eyond-logo-weiss.svg` | White eyond logo (814 × 263). On eyond / EYONDhome pages it replaces the TMH logo in `.lp-header` and `.lp-footer` |
 | `/_design-system/media/go-e-charger-pro.webp` | `design-system/assets/media/go-e-charger-pro.webp` | go-e Charger PRO product photo |
 | `/_design-system/media/go-e-charger-gemini-flex-2.webp` | `design-system/assets/media/go-e-charger-gemini-flex-2.webp` | go-e Charger Gemini flex product photo |
 | `/_design-system/media/ladefenster-grafik.svg` | `design-system/assets/media/ladefenster-grafik.svg` | Smart-charging window explanation graphic |
@@ -99,7 +99,7 @@ Ready-to-copy partials live in `design-system/components/`.
 
 ### Header (`design-system/components/header.html`)
 
-Always render `/_design-system/tmh-logo-white.svg` top-left inside `.lp-header`:
+Always render the full white brand logo top-left inside `.lp-header` and in `.lp-footer`: `/_design-system/tmh-logo-white.svg` by default, `/_design-system/media/eyond-logo-weiss.svg` (`alt="eyond"`, header `width="99" height="32"`, footer `width="87" height="28"`) on eyond / EYONDhome pages:
 
 ```html
 <header class="lp-header" id="top" data-lp-header>
