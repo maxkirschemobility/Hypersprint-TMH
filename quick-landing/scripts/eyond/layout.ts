@@ -63,10 +63,11 @@ ${s.main}
       <div class="lp-container lp-footer__inner">
         <img class="lp-footer__logo" src="/_design-system/media/eyond-logo-weiss.svg" alt="eyond" width="87" height="28">
         <nav class="lp-footer__links" aria-label="Rechtliches">
-          <!-- PLACEHOLDER URLs: Legal/DPO to provide the Impressum and Datenschutz pages. -->
           <a href="#cookie-settings" data-lp-cookie-settings>Cookie-Einstellungen</a>
-          <a href="https://example.invalid/impressum" data-lp-imprint>Impressum</a>
-          <a href="https://example.invalid/datenschutz" data-lp-privacy>Datenschutz</a>
+          <a href="https://www.mobilityhouse.com/de_de/impressum" data-lp-imprint>Impressum</a>
+          <a href="https://www.mobilityhouse.com/de_de/datenschutz" data-lp-privacy>Datenschutz</a>
+          <a href="https://www.mobilityhouse.com/de_de/agb">AGB</a>
+          <a href="https://www.mobilityhouse.com/de_de/kontakt">Kontakt</a>
         </nav>
       </div>
     </footer>

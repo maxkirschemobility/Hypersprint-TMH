@@ -114,6 +114,38 @@
   color: var(--lp-color-tmh-neutral-60);
 }
 
+/* Status pill: shows an active system state, once per page, in the hero */
+.lp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lp-space-1);
+  margin: 0 0 var(--lp-space-3);
+  padding: 0.375rem var(--lp-space-2);
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-color-tmh-blue-hero-card);
+  color: var(--lp-color-white);
+  font-size: var(--lp-font-size-xs);
+  line-height: 1.4;
+}
+
+.lp-status__punkt {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #19c37d; /* semantic status color */
+  animation: lp-status-puls 2s ease-in-out infinite;
+}
+
+@keyframes lp-status-puls {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-status__punkt { animation: none; }
+}
+
 /* Dark-surface button states so primary hover stays distinct on #000022 */
 .lp-hero .lp-button--primary:hover,
 .lp-header .lp-button--primary:hover {

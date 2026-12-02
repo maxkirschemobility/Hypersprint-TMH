@@ -276,6 +276,14 @@ Use `side="right"` (or `left`, `bottom`) on `<ui-drawer>`. Inside `.lp-header`, 
 </ui-drawer>
 ```
 
+### Status Pill (`design-system/components/status-pill.html`)
+
+Shows an active system state (e.g. "Energy Manager aktiv"). Use sparingly: at most once per page, inside `.lp-hero`, directly below the lead or price line. The green dot pulses slowly and stops under `prefers-reduced-motion`. State is carried by the text, the dot is `aria-hidden`.
+
+```html
+<p class="lp-status"><span class="lp-status__punkt" aria-hidden="true"></span><b>Energy Manager aktiv</b> · plant Speicher, Auto und Haus gemeinsam</p>
+```
+
 ### Carousel — Stories & Testimonials (`design-system/components/carousel.html`)
 
 ```html

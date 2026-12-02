@@ -33,4 +33,11 @@ describe("Testmodus", () => {
     assert.match(html, /Vorschau-Entwurf/);
     assert.match(html, /Annahme/);
   });
+
+  it("zeigt die Status-Pille auch im Testmodus", () => {
+    process.env.TESTMODUS = "1";
+    const html = landingpage(seg, "mit", "https://x/bestellung/");
+    assert.match(html, /lp-status/);
+    assert.match(html, /Energy Manager aktiv/);
+  });
 });

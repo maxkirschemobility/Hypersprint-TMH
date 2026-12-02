@@ -82,6 +82,7 @@ const html = seite({
             <p class="lp-hero__eyebrow">${eyebrow("Für Elektro- und Solarfachbetriebe")}</p>
             <h1>Partnerschaft auf Augenhöhe</h1>
             <p class="lp-hero__lead">Wir machen dich Bidi-ready und stehen dir mit vollem Support zur Seite. Dein erstes Bidi-Projekt setzen wir gemeinsam um.</p>
+            <p class="lp-status"><span class="lp-status__punkt" aria-hidden="true"></span><b>Kompatibilitätscheck aktiv</b> · prüft Anlagen deiner Kunden in Sekunden</p>
             <div class="lp-actions">
               ${link(REGISTRIERUNG, "Jetzt Partner werden", "primary")}
               ${link(PORTAL, "Zum Installer-Portal", "secondary")}

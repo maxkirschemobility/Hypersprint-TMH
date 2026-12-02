@@ -178,6 +178,7 @@ export function landingpage(s: Segment, sm: SmartMeter, bestellUrl: string): str
             <h1>${s.lp.headline}</h1>
             <p class="lp-hero__lead">${s.lp.lead}</p>
             <p class="lp-hero__lead">Paket aus Wallbox und HEMS: ${PREIS.paket} UVP</p>
+            <p class="lp-status"><span class="lp-status__punkt" aria-hidden="true"></span><b>Energy Manager aktiv</b> · ${s.lp.status}</p>
             <div class="lp-actions">
               ${link(ziel, CTA, "primary")}
               ${link("#vorteile", "So funktioniert es", "secondary")}

@@ -28,6 +28,7 @@ export interface Segment {
   lp: {
     headline: string;
     lead: string;
+    status: string;
     vorteileTitel: string;
     vorteileLead: string;
     vorteile: Vorteil[];
@@ -75,6 +76,7 @@ export const SEGMENTE: Segment[] = [
     lp: {
       headline: "Dein Auto wird Teil deines Heimspeichers",
       lead: "Du hast schon PV und Speicher. Mit der bidirektionalen Wallbox ChargeLine BiDi und dem eyond HEMS nutzt du zusätzlich die Batterie deines E-Autos. Das hilft besonders im Winter und über Nacht.",
+      status: "plant Speicher, Auto und Haus gemeinsam",
       vorteileTitel: "Mehr aus deiner PV-Anlage und deinem Speicher",
       vorteileLead:
         "Wallbox, HEMS und Speicher arbeiten als ein System zusammen. Dein Auto wird dabei zum zusätzlichen Speicher für dein Haus.",
@@ -116,6 +118,7 @@ export const SEGMENTE: Segment[] = [
     lp: {
       headline: "Dein Solarstrom im Auto und zurück ins Haus",
       lead: "Du hast schon eine PV-Anlage. Mit der ChargeLine BiDi und dem eyond HEMS wird dein E-Auto zum Speicher, auch ohne Heimspeicher.",
+      status: "lenkt deinen Solarstrom ins Auto",
       vorteileTitel: "Der nächste Schritt für deine PV-Anlage",
       vorteileLead:
         "Du nutzt, was du schon hast. Dein Auto übernimmt die Rolle des Speichers.",
@@ -157,6 +160,7 @@ export const SEGMENTE: Segment[] = [
     lp: {
       headline: "Die Wallbox, die mit deinem Zuhause wächst",
       lead: "Mit der bidirektionalen ChargeLine BiDi lädst du zu Hause und bist bereit, dein Auto später als Speicher zu nutzen. PV und Speicher kannst du jederzeit ergänzen.",
+      status: "bereitet dein Zuhause auf bidirektionales Laden vor",
       vorteileTitel: "Ein guter Einstieg, der mitwächst",
       vorteileLead:
         "Du startest mit der Wallbox. Alles Weitere kommt, wenn es für dich passt.",
