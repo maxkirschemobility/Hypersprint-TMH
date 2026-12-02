@@ -50,7 +50,17 @@ Ein Team besteht aus einem Lead, ein bis zwei Leuten und deren Agenten in OpenCo
 
 **Nie:** Nebenkanäle als Übergabe nutzen, Seiten anderer Teams bearbeiten, selbst bauen oder veröffentlichen.
 
-Ausführlich mit einem Beispiel aus der Customer journey: [ARBEITSWEISE.md](ARBEITSWEISE.md).
+### Beispiel: Customer journey am Nachmittag
+
+1. **Lagebild.** Tabea startet OpenCode im Team-Kit-Ordner und gibt `/an-uns` ein. Der Agent meldet: „Angebotssteckbrief v2 vom Offering Studio ist übergeben und wartet auf eure Annahme.“
+2. **Eingang prüfen.** Mit `/annehmen angebotssteckbrief-v2` prüft der Agent das Fertig-Kriterium („Kern, Preislogik, USP, Partner auf einer Seite“) und meldet, dass die Partner fehlen. Tabea entscheidet, ihn zurückzugeben. Der Agent trägt die Lücke ein, und das Offering Studio sieht es in seinem `/an-uns`.
+3. **Selbst liefern.** Tabea arbeitet trotzdem weiter: `/liefern Touchpoint-Spec Landingpage`. Der Agent liest Steckbrief und Ledger, sucht mit `/suche` nach Einwänden aus den Interviews und füllt das Template aus. Der Reviewer-Agent findet zwei Behauptungen ohne Quelle, die als Annahme markiert werden. Tabea liest gegen und sagt „übergeben“. Die Seite geht an das Creative studio.
+4. **Pairing.** Mit Fabi (Creative studio) arbeitet Tabea an *einer* Seite, dem Umsetzungspaket Endkund:in. Fabis Agent schreibt das Copy-Deck, Tabeas Agent die Klickpfade. Am Ende sagen beide Leads „übergeben“, und das Paket geht an die Asset Factory.
+5. **Blocker melden.** Ob der Flex-Bonus pro Stunde oder pro kWh angezeigt wird, entscheidet nicht die Customer journey. Also `/frage` an das Offering Studio mit Gate G2. Bis dahin arbeitet das Team mit der Annahme weiter.
+6. **Abnehmen.** Später kommt ein `build` von der Asset Factory. Mit `/annehmen` klickt das Team den Klick-Dummy gegen das eigene Umsetzungspaket durch und nimmt ihn ab oder gibt ihn mit Lückenliste zurück.
+7. **Status.** Um 16:40 stellt der Agent mit `/status` den Stand aus Confluence zusammen, Tabea ergänzt einen Satz.
+
+Mehr dazu in [ARBEITSWEISE.md](ARBEITSWEISE.md).
 
 ## Befehle und Skills
 
