@@ -2,7 +2,7 @@
 type: status
 owner: installer-journey
 author: "Matthias"
-updated: 2026-12-02 16:43
+updated: 2026-12-02 17:19
 confluence: 6886948899
 ---
 
@@ -15,6 +15,8 @@ confluence: 6886948899
 **Nächster Schritt:** –
 
 ## Lieferungen
+
+**Update 2.12.2026, 17:19 Uhr:** Referenzseiten und Markdowns der Klickstrecken als Input ergänzt. Sie sind teils zu umfassend. Für eyond home soll es gezielter werden, und es braucht einzelne, detailliertere Abfragen. Die bisherige Datenbank ist breit angelegt und fragt auch nach Projekten und B2B-Ambitionen. Jetzt geht es primär um Privat-Installation und PV, mit Fokus auf die eyond-home-Lösung.
 
 **Update 2.12.2026, 16:43 Uhr** (zuvor 16:18 Uhr: bessere Struktur, Ergänzung Wirtschaftlichkeitsrechnung beim Kompatibilitätscheck)
 
