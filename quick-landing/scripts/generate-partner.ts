@@ -7,7 +7,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { eyebrow, faq, hinweis, link, seite } from "./eyond/layout.js";
+import { eyebrow, faq, hinweis, link, seite, testmodus } from "./eyond/layout.js";
 
 const APP = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const REGISTRIERUNG = `${APP}/partner/#anmeldung`;
@@ -131,7 +131,7 @@ ${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf de
           </div>
           <div class="lp-grid lp-grid--3">
 ${karte("Kompatibilitätscheck", "Passen Wechselrichter, HEMS und Fahrzeug deines Kunden zur Wallbox? Du siehst es, bevor du losfährst.", `\n              <div class="lp-actions">${link(KOMPATIBILITAET, "Check ausprobieren", "secondary")}</div>`)}
-${karte("Wirtschaftlichkeit je Kunde", "Investition, Einsparung und Amortisation für deinen Kunden, als Grundlage fürs Angebot.", `\n              <div class="lp-actions">${link(RECHNER, "Rechner ansehen", "secondary")}</div>`)}
+${karte("Wirtschaftlichkeit je Kunde", "Investition, Einsparung und Amortisation für deinen Kunden, als Grundlage fürs Angebot.", testmodus() ? "" : `\n              <div class="lp-actions">${link(RECHNER, "Rechner ansehen", "secondary")}</div>`)}
 ${karte("Für den Kundentermin", "Ein animierter Beispieltag zeigt deinem Kunden, wie Auto, Haus und Tarif zusammenarbeiten.", `\n              <div class="lp-actions">${link(ZEITRAFFER, "Zeitraffer zeigen", "secondary")}</div>`)}
 ${karte("Checklisten und Videos", "Kurze Anleitungen für Planung, Installation und Inbetriebnahme.")}
 ${karte("Kundenerklärungen", "Smart Meter, Anmeldung beim Netzbetreiber und deine Rolle, einfach erklärt zum Weitergeben.")}
