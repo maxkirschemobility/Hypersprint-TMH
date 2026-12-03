@@ -24,3 +24,14 @@ describe("Mail-CTA", () => {
     );
   });
 });
+
+describe("Mails ohne Preise", () => {
+  it("keine Mail nennt Preise oder Euro-Beträge", () => {
+    for (const seg of SEGMENTE as Segment[]) {
+      for (const sm of ["mit", "ohne"] as const) {
+        const html = mail(seg, sm, konfiguratorUrl("https://app.example", seg.id, sm));
+        assert.doesNotMatch(html, /€|UVP|Euro/, `${seg.id}-${sm}`);
+      }
+    }
+  });
+});

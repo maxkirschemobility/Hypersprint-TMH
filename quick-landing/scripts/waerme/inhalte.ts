@@ -48,12 +48,13 @@ export const SMART_METER = {
   messkosten: "ca. 99 € pro Jahr",
   dauer: "6 bis 8 Wochen",
   mailAbsatz:
-    "Für das System brauchst du einen Smart Meter. Unser Partner Metrify baut ihn kostenfrei ein, die Messkosten liegen bei ca. 99 € pro Jahr.",
+    "Für das System brauchst du einen Smart Meter. Unser Partner Metrify baut ihn für dich ein.",
 } as const;
 
 export const CTA = "Angebot für mein Haus prüfen";
 
-const ANGEBOT_ABSATZ = `Das Paket aus Wallbox und HEMS kostet ${PREIS.paket} UVP. Ein Installateur in deiner Nähe prüft, was zu deinem Haus passt, und macht dir ein Angebot.`;
+// Mails nennen keine Preise (Feedback 03.12.): Preise stehen erst auf der Landingpage mit Konfigurator.
+const ANGEBOT_ABSATZ = "Was das Paket aus Wallbox und Energiemanager bei dir bringt und kostet, rechnest du in zwei Minuten selbst aus. Ein Installateur in deiner Nähe prüft dann, was zu deinem Haus passt, und macht dir ein Angebot.";
 
 export const SEGMENTE: Segment[] = [
   {
