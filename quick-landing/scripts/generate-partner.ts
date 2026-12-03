@@ -123,7 +123,7 @@ ${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf de
           <div class="lp-section__header">
             <p class="lp-eyebrow">Installer-Portal</p>
             <h2>Alles für deine Projekte an einem Ort</h2>
-            <p class="lp-lead">Nach der Registrierung hast du Zugang zum Portal. Damit musst du für die meisten Fragen nicht mehr anrufen.</p>
+            <p class="lp-lead">Nach der Registrierung findest du im Portal alle Infos und Hilfen, mit denen du Fragen selbst klärst und deine Projekte direkt voranbringst.</p>
           </div>
           <div class="lp-grid lp-grid--3">
 ${karte("Kompatibilitätscheck", "Passen Wechselrichter, HEMS und Fahrzeug deines Kunden zur Wallbox? Du siehst es, bevor du losfährst.", `\n              <div class="lp-actions">${link(KOMPATIBILITAET, "Check ausprobieren", "secondary")}</div>`)}
