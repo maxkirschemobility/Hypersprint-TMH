@@ -36,9 +36,9 @@ export interface Segment {
 }
 
 export const PREIS = {
-  bidi: "2.999 €",
+  bidi: "2.990 €",
   hems: "799 €",
-  paket: "3.798 €",
+  paket: "3.789 €",
   hinweis:
     "UVP. Der Endpreis kann je Installateur abweichen. Installationskosten sind nicht enthalten.",
 } as const;
@@ -190,3 +190,11 @@ export const ORDNER = "eyondhome-waerme";
 export const AUSWAHL = "index";
 export const name = (s: SegmentId, sm: SmartMeter) => `${s}-${sm}-sm`;
 export const datei = (n: string) => `${n}.html`;
+
+/**
+ * Ziel des Mail-CTA: Endkunden-Landingpage mit Konfigurator in der React-App (APP_URL).
+ * Die 6 Landingpages dieses Ordners bleiben als Archiv erhalten.
+ * `&amp;`, weil der Link direkt in ein href-Attribut geht.
+ */
+export const konfiguratorUrl = (app: string, s: SegmentId, sm: SmartMeter) =>
+  `${app.replace(/\/+$/, "")}/eyond-home/?segment=${s}&amp;sm=${sm}`;

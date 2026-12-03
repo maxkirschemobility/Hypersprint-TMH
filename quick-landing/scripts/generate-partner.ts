@@ -100,7 +100,7 @@ const html = seite({
             <p class="lp-lead">Ein System aus Wallbox und Energiemanagement, das du installierst und in Betrieb nimmst.</p>
           </div>
           <div class="lp-grid lp-grid--3">
-${karte("ChargeLine BiDi und eyond HEMS", "Die bidirektionale Wallbox und das Energiemanagement als Paket. UVP 3.798 €, du kaufst zu Partner-Shop-Preisen.")}
+${karte("ChargeLine BiDi und eyond HEMS", "Die bidirektionale Wallbox und das Energiemanagement als Paket. UVP 3.789 €, du kaufst zu Partner-Shop-Preisen.")}
 ${karte("Vehicle-to-Home", "Das Auto versorgt das Haus mit Strom, zum Beispiel abends mit Solarstrom vom Tag.")}
 ${karte("Später Vehicle-to-Grid", "Mit einem passenden Tarif als Add-on gibt das Auto Strom ins Netz zurück. In Vorbereitung.")}
           </div>
