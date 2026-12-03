@@ -1,0 +1,39 @@
+/* „Angaben anpassen“ im Ergebnis des Konfigurators (components/konfigurator/AngabenAnpassen.tsx) und Tarif-Vergleich im Hero */
+#cfg .kf-anpassen-knopf {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: rgba(255, 255, 255, .08);
+  color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+#cfg .kf-anpassen-knopf:hover, #cfg .kf-anpassen-knopf:focus-visible { background: rgba(255, 255, 255, .16); border-color: #fff; }
+#cfg .kf-anpassen-knopf svg { width: 16px; height: 16px; }
+/* Kopf des Ergebnis-Heros mit Knopf rechts (Hero, Alternativ, Installateur-Empfehlung) */
+#cfg .r-hero-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+#cfg .r-hero-kopf .r-hero-top { flex: 1 1 420px; }
+
+#cfg .ui-dialog.kf-anpassen { width: min(680px, calc(100vw - 24px)); }
+#cfg .kf-anpassen .ui-dialog__inhalt { gap: 16px; }
+#cfg .kf-anpassen-live {
+  position: sticky; top: 0; z-index: 2; margin: 0 -24px; padding: 12px 24px; background: #000022; color: #fff;
+}
+#cfg .kf-anpassen-live dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+#cfg .kf-anpassen-live dt { font-size: 12px; color: #C8D2EA; }
+#cfg .kf-anpassen-live dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; }
+#cfg .kf-anpassen-live p { font-size: 14px; }
+#cfg .kf-anpassen-teil { display: flex; flex-direction: column; gap: 14px; padding-top: 16px; border-top: 1px solid var(--ux-border, #E3E6EF); }
+#cfg .kf-anpassen-teil h3 { margin: 0; font-size: 16px; }
+#cfg .kf-anpassen .ui-dialog__aktionen { position: sticky; bottom: -24px; margin: 0 -24px -24px; padding: 12px 24px 24px; background: var(--white, #fff); }
+
+/* Vergleich „Mit Wechsel in den eyond Stromtarif“ unter den Kennzahlen (nur Kunden-Variante ohne Wechsel) */
+#cfg .kf-wechsel-vergleich {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px;
+  padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(122, 230, 176, .5); background: rgba(122, 230, 176, .08); color: #C8D2EA; font-size: 14px;
+}
+#cfg .kf-wechsel-vergleich b { color: #fff; font-weight: 600; }
+#cfg .kf-wechsel-vergleich button {
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: #000022; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  #cfg .kf-anpassen-live dd { font-size: 16px; }
+  #cfg .kf-wechsel-vergleich button { width: 100%; }
+}

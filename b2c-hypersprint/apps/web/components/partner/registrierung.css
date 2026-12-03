@@ -1,0 +1,20 @@
+/* Zusatzfrage „Installationen letztes Jahr“ in der Registrierung (/partner/#einladung). */
+.pa-installationen { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pa-installationen legend { padding: 0; margin-bottom: 10px; }
+.pa-installationen__felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 12px; }
+.pa-feldfehler { font-style: normal; font-size: .82rem; color: #B3261E; }
+.pa-field input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px #B3261E; }
+
+/* Pflichtkarte „Gewerbeschein“: Datei-Auswahl über ein Label, das native Feld bleibt für Tastatur und Screenreader im DOM. */
+.pa-gewerbeschein { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pa-gewerbeschein legend { padding: 0; margin-bottom: 10px; }
+.pa-gewerbeschein__hinweis { margin: 0; }
+.pa-datei-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.pa-datei-input:focus-visible ~ .pa-datei__waehlen, .pa-datei-input:focus-visible ~ .pa-datei { outline: 2px solid var(--blue-50); outline-offset: 2px; }
+.pa-datei__waehlen { align-self: flex-start; cursor: pointer; }
+.pa-datei { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; padding: 6px 8px 6px 16px; border-radius: 16px; background: var(--neutral-10, #F2F4F7); min-width: 0; }
+.pa-datei__name { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.pa-datei small { flex: none; color: var(--neutral-80); font-variant-numeric: tabular-nums; }
+.pa-datei__aktionen { flex: none; display: flex; margin-left: auto; }
+.pa-datei__aktion { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--blue-50); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.pa-gewerbeschein:has([aria-invalid='true']) .pa-datei__waehlen { box-shadow: 0 0 0 2px #B3261E; }

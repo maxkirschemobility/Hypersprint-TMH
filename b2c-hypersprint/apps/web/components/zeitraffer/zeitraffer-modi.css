@@ -1,0 +1,31 @@
+/* Zeitraffer-Modi (Simulation | Schritt für Schritt). Grundstil der Bühne in globals.css unter .zr-*. */
+.zm {
+  --zr-pv: #f5b700; --zr-netz: #0066ff; --zr-bidi: #8b5cf6; --zr-laden: #19c37d; --zr-weg: #e1e1e6; --zr-ruhe: #c9c9d1;
+  display: grid; gap: 16px; min-width: 0;
+}
+.zm-umschalter { justify-self: start; max-width: 100%; }
+.zm-umschalter .ui-segmente__option { min-height: 44px; }
+.zm-einspaltig { display: grid; gap: 12px; min-width: 0; }
+.zm-zaehler { margin: 0; font-size: .95rem; color: var(--neutral-80); }
+.zm-zaehler b { color: var(--blue-0); font-variant-numeric: tabular-nums; }
+
+.zm-moment { background: var(--white); border-radius: 24px; padding: 20px; display: grid; gap: 6px; min-height: 9.5em; align-content: start; }
+.zm-moment h3 { margin: 0; font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+.zm-moment p { margin: 0; color: var(--neutral-80); }
+.zm-moment__nr { font-size: .8rem; font-weight: 600; color: var(--blue-50); }
+
+.zm-navi { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zm-navi > button { min-height: 44px; }
+.zm-navi > button:disabled { opacity: .4; cursor: default; }
+.zm-punkte { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.zm-punkt { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.zm-punkt i { width: 10px; height: 10px; border-radius: 50%; background: var(--neutral-60, #c9c9d1); transition: transform .2s, background .2s; }
+.zm-punkt[aria-current='step'] i { background: var(--blue-0); transform: scale(1.4); }
+.zm-punkt:focus-visible { outline: 2px solid var(--blue-50); outline-offset: -6px; border-radius: 50%; }
+
+/* Schmal: Punkte in eigener Zeile, Zurück/Weiter darunter nebeneinander. */
+@media (max-width: 520px) {
+  .zm-navi { flex-wrap: wrap; }
+  .zm-punkte { order: -1; flex-basis: 100%; }
+  .zm-navi > button { flex: 1 1 0; }
+}

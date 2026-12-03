@@ -1,0 +1,2 @@
+.chat__vorschlaege { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.chat__vorschlaege .chip { min-height: 44px; text-align: left; max-width: 100%; overflow-wrap: anywhere; }

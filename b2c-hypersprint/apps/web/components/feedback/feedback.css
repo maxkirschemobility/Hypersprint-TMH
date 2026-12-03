@@ -1,0 +1,46 @@
+/* Feedback-Modus: Button, Zeichenfläche, Leiste, Formular. Geladen im Layout und im Landingpage-Widget. */
+/* Ecke unten rechts: „Übersicht“ (zurück zum Test-Hub) und „Feedback geben“ */
+.fb__ecke { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; gap: 8px; align-items: center; }
+.fb__ecke .btn { box-shadow: 0 8px 24px rgba(0, 0, 34, .3); white-space: nowrap; }
+.fb__ecke .fb__uebersicht { background: var(--white); color: var(--blue-0); }
+.fb__ecke .fb__uebersicht:hover { background: var(--neutral-10); }
+.fb__overlay { position: fixed; inset: 0; z-index: 100; background: var(--blue-0); }
+.fb__overlay--plain { background: rgba(0, 0, 34, .7); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.fb__canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+.fb__canvas[data-active='true'] { cursor: crosshair; }
+.fb__bar { position: fixed; left: 16px; right: 16px; top: 16px; margin: 0 auto; width: max-content; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; background: var(--white); border-radius: 24px; padding: 12px 16px; box-shadow: 0 8px 24px rgba(0, 0, 34, .4); max-width: calc(100vw - 32px); }
+.fb__bar span { color: var(--neutral-80); font-size: .9rem; }
+.fb__bar .btn { min-height: 40px; padding: 8px 18px; }
+.fb__form { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100vw - 32px)); background: var(--white); border-radius: 24px; padding: 28px; box-shadow: 0 12px 40px rgba(0, 0, 34, .4); }
+.fb__overlay--plain .fb__form { position: static; transform: none; }
+.fb__form .input { max-width: none; }
+/* Eingabefelder wie im Offering-Design: weiß mit feinem Rahmen */
+.fb__form .input { background: var(--white); border: 1.5px solid #E6E6EC; }
+.fb__form .input:focus-visible { border-color: var(--blue-50); }
+.fb__form h3 { font-weight: 500; letter-spacing: -.01em; }
+.fb__text { border-radius: 24px; resize: vertical; }
+.fb__error { color: #b00020; margin: 0 0 12px; }
+.fb__actions { display: flex; gap: 8px; justify-content: flex-end; }
+@media (max-width: 720px) {
+  .fb__ecke { right: 12px; bottom: 12px; gap: 6px; }
+  .fb__ecke .btn { min-height: 40px; padding: 8px 14px; font-size: .8rem; }
+  }
+
+/* Feedback: Stiftwahl Rot (stört) / Grün (gefällt) */
+.fb__stifte.ui-segmente { gap: 6px; }
+.fb__stifte .fb__stift { gap: 8px; background: var(--neutral-10); color: var(--blue-0, #000022); border: 2px solid transparent; font-weight: 600; }
+.fb__stift i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.fb__stifte .fb__stift--rot[aria-checked='true'] { border-color: #e5002b; background: #FDE7EA; color: var(--blue-0); }
+.fb__stifte .fb__stift--gruen[aria-checked='true'] { border-color: #00a651; background: #E3F6EC; color: var(--blue-0); }
+.fb__bar .btn { white-space: nowrap; }
+@media (max-width: 560px) {
+  .fb__bar { top: 8px; left: 8px; right: 8px; gap: 6px; padding: 8px 10px; border-radius: 18px; }
+  .fb__bar > span { width: 100%; text-align: center; font-size: .8rem; }
+  .fb__bar .btn, .fb__bar .ui-segmente__option { padding: 6px 12px; font-size: .82rem; min-height: 36px; }
+}
+
+/* Feedback-Board: Text kopieren und Bild herunterladen je Karte */
+.fb-card__aktionen { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.fb-card__aktionen .chip { background: var(--neutral-10, #f3f3f3); min-height: 40px; font-size: .85rem; white-space: nowrap; }
+/* Toast „Neue Version“ und Feedback-Dialog (außerhalb von .of): kompakter Button */
+[data-feedback-ui] .ui-toast .btn, [data-feedback-ui] .ui-dialog__aktionen .btn { min-height: 40px; }

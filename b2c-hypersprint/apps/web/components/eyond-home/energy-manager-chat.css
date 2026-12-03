@@ -1,0 +1,25 @@
+/* „Frag den Energy Manager“: schwebender Knopf unten rechts, über den Feedback-Knöpfen (.fb__ecke, z-index 60, Höhe 48 px). */
+.of .emc-knopf { position: fixed; right: 24px; bottom: 84px; z-index: 55; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font-family: var(--head); font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 34, .35); transition: background .2s, transform .2s var(--ease); }
+.of .emc-knopf:hover { background: var(--blue-d); transform: translateY(-1px); }
+.of .emc-knopf:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.of .emc-knopf__kurz { display: none; }
+
+/* Fenster unten rechts statt mittig */
+.of .ui-dialog.emc-fenster { position: fixed; inset: auto 24px 24px auto; margin: 0; width: min(420px, calc(100vw - 48px)); height: min(640px, calc(100dvh - 48px)); max-height: none; }
+.of .ui-dialog.emc-fenster::backdrop { background: rgba(0, 0, 34, .25); }
+.of .emc-fenster .ui-dialog__inhalt { position: relative; height: 100%; box-sizing: border-box; overflow-y: auto; padding-right: 56px; }
+.of .emc-fenster .ui-dialog__titel { font-family: var(--head); font-weight: 500; }
+.of .emc-schliessen { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--grey); color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer; }
+.of .emc-schliessen:hover { background: var(--line); }
+.of .emc-fenster .chat__form { flex-wrap: wrap; }
+.of .emc-fenster .chat__form .input { flex: 1 1 180px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); font: inherit; }
+.of .emc-fenster .chat__form .btn { min-height: 44px; padding: 0 20px; }
+.of .emc-fenster .chat__bubble { max-width: 90%; }
+
+/* Handy: kurzer runder Knopf über den kleineren Feedback-Knöpfen (40 px), Fenster als Vollbild */
+@media (max-width: 720px) {
+  .of .emc-knopf { right: 12px; bottom: 62px; min-height: 52px; padding: 0 16px 0 14px; font-size: 15px; }
+  .of .emc-knopf__lang { display: none; }
+  .of .emc-knopf__kurz { display: inline; }
+  .of .ui-dialog.emc-fenster { inset: 0; width: 100vw; max-width: 100vw; height: 100dvh; border-radius: 0; }
+}

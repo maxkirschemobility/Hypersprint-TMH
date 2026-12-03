@@ -1,0 +1,16 @@
+/* Grundstil für das Feedback-Widget auf statischen Landingpages: dort fehlt globals.css. Nur innerhalb des Widgets gültig.
+   Farben, Schrift und Button wie im Offering-Design (components/offering/offering.css). */
+[data-feedback-ui] {
+  --blue-0: #000022; --blue-50: #0066ff; --blue-50-hover: #0052cc;
+  --neutral-10: #f3f3f3; --neutral-60: #979797; --neutral-80: #5b5b5b; --white: #ffffff;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--blue-0); line-height: 1.55;
+}
+[data-feedback-ui] *, [data-feedback-ui] *::before, [data-feedback-ui] *::after { box-sizing: border-box; }
+[data-feedback-ui] h3 { font-family: 'Sculpin', Inter, system-ui, sans-serif; font-weight: 500; letter-spacing: -.01em; font-size: 1.15rem; margin: 0 0 .5em; }
+[data-feedback-ui] .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 0; border-radius: 999px; padding: 10px 24px; background: var(--blue-50); color: var(--white); font-family: 'Sculpin', Inter, system-ui, sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.2; cursor: pointer; text-decoration: none; }
+[data-feedback-ui] .btn:hover { background: var(--blue-50-hover); }
+[data-feedback-ui] .btn[disabled] { background: #E3E3EA; color: #767685; cursor: not-allowed; }
+[data-feedback-ui] .field { display: block; margin-bottom: 16px; }
+[data-feedback-ui] .field span { display: block; margin-bottom: 6px; color: var(--neutral-80); font-size: .9rem; }
+[data-feedback-ui] .input { width: 100%; border: 0; border-radius: 999px; background: var(--neutral-10); padding: 14px 20px; font: inherit; color: var(--blue-0); }
+[data-feedback-ui] a { color: var(--blue-50); }

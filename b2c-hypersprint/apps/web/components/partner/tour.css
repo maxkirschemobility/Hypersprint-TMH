@@ -1,0 +1,19 @@
+/*
+ * Onboarding-Tour im Installateur-Portal. Liegt unter den Feedback-Knöpfen (z-index 60) und dem Toast,
+ * damit Testpersonen auch während der Tour Feedback geben können.
+ */
+.pa-tour { position: fixed; inset: 0; z-index: 55; }
+.pa-tour__dunkel { position: absolute; inset: 0; background: rgba(0, 0, 34, .55); }
+.pa-tour__licht { position: fixed; border-radius: 16px; box-shadow: 0 0 0 3px var(--blue-50), 0 0 0 200vmax rgba(0, 0, 34, .55); transition: top .2s, left .2s, width .2s, height .2s; pointer-events: none; }
+.pa-tour__karte { position: fixed; width: min(380px, calc(100vw - 32px)); box-sizing: border-box; background: var(--white); color: var(--blue-0); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 40px rgba(0, 0, 34, .35); }
+.pa-tour__karte--schmal { left: 12px; right: 12px; bottom: 68px; width: auto; }
+.pa-tour__kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pa-tour__stand { font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--blue-50); }
+.pa-tour__weg { font-size: .88rem; min-height: 40px; }
+.pa-tour__titel { margin: 0; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
+.pa-tour__ort { margin: 0; font-size: .85rem; font-weight: 600; color: var(--neutral-80); }
+.pa-tour__text { margin: 0; color: var(--neutral-80); }
+.pa-tour__aktionen { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.pa-tour__aktionen .pa-btn { align-self: auto; }
+.pa-tour button:focus-visible { outline: 3px solid var(--blue-50); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pa-tour__licht { transition: none; } }

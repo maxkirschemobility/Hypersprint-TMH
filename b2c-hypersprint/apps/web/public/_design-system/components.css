@@ -1,0 +1,1261 @@
+/*
+ * Mobility House Landing Pages — Component Styles
+ * Covers static TMH sections (tmh-design-guideline.md) and TMH-branded skins
+ * for the curated ui-sdk web components loaded from https://ui-sdk.dev/web@0.js.
+ */
+
+/* ==========================================================================
+   1. Header (TMH Blue 0, full white logo top-left)
+   ========================================================================== */
+
+.lp-header {
+  background: var(--lp-color-tmh-blue-0);
+  color: var(--lp-color-white);
+  padding-block: 1.125rem;
+}
+
+.lp-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lp-space-2);
+}
+
+.lp-header__brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lp-color-white);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.lp-header__brand:hover {
+  color: var(--lp-color-white);
+}
+
+.lp-header__logo {
+  width: auto;
+  height: 2rem;
+}
+
+.lp-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lp-space-2);
+}
+
+.lp-header__link {
+  color: var(--lp-color-white);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--lp-radius-pill);
+  transition: background-color var(--lp-duration-fast) var(--lp-ease);
+}
+
+.lp-header__link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--lp-color-white);
+}
+
+.lp-header :focus-visible {
+  outline-color: var(--lp-color-white);
+}
+
+/* ==========================================================================
+   2. Hero (TMH Blue 0, white Sculpin headline, Neutral 60 lead, #212142 cards)
+   ========================================================================== */
+
+.lp-hero {
+  background: var(--lp-color-tmh-blue-0);
+  color: var(--lp-color-tmh-neutral-60);
+  padding-block: var(--lp-space-4) var(--lp-space-5);
+  --lp-card-bg: var(--lp-color-tmh-blue-hero-card);
+  --lp-card-heading: var(--lp-color-white);
+  --lp-card-text: rgba(255, 255, 255, 0.84);
+}
+
+.lp-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lp-space-3);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .lp-hero--split .lp-hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--lp-space-4);
+  }
+}
+
+.lp-hero__eyebrow {
+  margin: 0 0 var(--lp-space-1);
+  color: var(--lp-color-tmh-neutral-60);
+  font-size: var(--lp-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lp-hero h1 {
+  color: var(--lp-color-white);
+  max-width: 18ch;
+  margin-bottom: var(--lp-space-2);
+}
+
+.lp-hero__lead {
+  max-width: 40rem;
+  margin: 0 0 var(--lp-space-3);
+  font-size: var(--lp-font-size-lg);
+  line-height: 1.5;
+  color: var(--lp-color-tmh-neutral-60);
+}
+
+/* Status pill: shows an active system state, once per page, in the hero */
+.lp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lp-space-1);
+  margin: 0 0 var(--lp-space-3);
+  padding: 0.375rem var(--lp-space-2);
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-color-tmh-blue-hero-card);
+  color: var(--lp-color-white);
+  font-size: var(--lp-font-size-xs);
+  line-height: 1.4;
+}
+
+.lp-status__punkt {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #19c37d; /* semantic status color */
+  animation: lp-status-puls 2s ease-in-out infinite;
+}
+
+@keyframes lp-status-puls {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-status__punkt { animation: none; }
+}
+
+/* Dark-surface button states so primary hover stays distinct on #000022 */
+.lp-hero .lp-button--primary:hover,
+.lp-header .lp-button--primary:hover {
+  background: var(--lp-color-tmh-blue-50-hover);
+  border-color: var(--lp-color-tmh-blue-50-hover);
+  color: var(--lp-color-white);
+}
+
+.lp-hero .lp-button--secondary,
+.lp-header .lp-button--secondary,
+.lp-hero .lp-button:not(.lp-button--primary),
+.lp-header .lp-button:not(.lp-button--primary) {
+  color: var(--lp-color-white);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.lp-hero .lp-button--secondary:hover,
+.lp-header .lp-button--secondary:hover,
+.lp-hero .lp-button:not(.lp-button--primary):hover,
+.lp-header .lp-button:not(.lp-button--primary):hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--lp-color-white);
+  color: var(--lp-color-white);
+}
+
+.lp-hero :focus-visible {
+  outline-color: var(--lp-color-white);
+}
+
+/* ==========================================================================
+   3. Content Sections (White & TMH Neutral 10 alternation)
+   ========================================================================== */
+
+.lp-section {
+  background: var(--lp-color-white);
+  color: var(--lp-color-tmh-neutral-80);
+  padding-block: var(--lp-space-4);
+  --lp-card-bg: var(--lp-color-tmh-neutral-10);
+  --lp-card-heading: var(--lp-color-black);
+  --lp-card-text: var(--lp-color-tmh-neutral-80);
+  --lp-track-bg: var(--lp-color-tmh-neutral-10);
+}
+
+.lp-section--white {
+  background: var(--lp-color-white);
+  --lp-card-bg: var(--lp-color-tmh-neutral-10);
+  --lp-track-bg: var(--lp-color-tmh-neutral-10);
+}
+
+.lp-section--neutral {
+  background: var(--lp-color-tmh-neutral-10);
+  --lp-card-bg: var(--lp-color-white);
+  --lp-track-bg: var(--lp-color-white);
+}
+
+@media (min-width: 48rem) {
+  .lp-section {
+    padding-block: var(--lp-space-5);
+  }
+}
+
+.lp-section__header {
+  max-width: 44rem;
+  margin-bottom: var(--lp-space-3);
+}
+
+.lp-section__header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lp-section__header--center .lp-lead {
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   4. Cards, KPI Stats, Media Split, CTA Band
+   ========================================================================== */
+
+.lp-card {
+  background: var(--lp-card-bg);
+  color: var(--lp-card-text);
+  border-radius: var(--lp-radius);
+  padding: var(--lp-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-1);
+}
+
+.lp-card h3,
+.lp-card h4 {
+  color: var(--lp-card-heading);
+  margin-bottom: 0.25rem;
+}
+
+.lp-card--interactive {
+  box-shadow: var(--lp-shadow-sm);
+  transition:
+    transform var(--lp-duration-fast) var(--lp-ease),
+    box-shadow var(--lp-duration-fast) var(--lp-ease);
+}
+
+.lp-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lp-shadow-md);
+}
+
+.lp-stat__value {
+  font-family: var(--lp-font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--lp-card-heading);
+  margin: 0;
+}
+
+.lp-stat__label {
+  font-size: var(--lp-font-size-base);
+  color: var(--lp-card-text);
+  margin: 0;
+}
+
+.lp-media-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lp-space-3);
+  align-items: center;
+}
+
+@media (min-width: 52rem) {
+  .lp-media-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lp-space-4);
+  }
+
+  .lp-media-split--reverse > :first-child {
+    order: 2;
+  }
+}
+
+.lp-cta {
+  padding-block: var(--lp-space-4);
+  text-align: center;
+}
+
+.lp-cta__box {
+  background: var(--lp-card-bg);
+  border-radius: var(--lp-radius-lg);
+  padding: var(--lp-space-4) var(--lp-space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lp-space-2);
+}
+
+.lp-cta h2 {
+  margin: 0;
+  max-width: 24ch;
+}
+
+.lp-cta .lp-lead {
+  margin-bottom: var(--lp-space-1);
+}
+
+/* ==========================================================================
+   5. Footer (TMH Blue 0, full white logo, legal links)
+   ========================================================================== */
+
+.lp-footer {
+  background: var(--lp-color-tmh-blue-0);
+  color: var(--lp-color-tmh-neutral-60);
+  padding-block: var(--lp-space-4) var(--lp-space-3);
+  font-size: var(--lp-font-size-xs);
+}
+
+.lp-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-3);
+}
+
+@media (min-width: 48rem) {
+  .lp-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.lp-footer__logo {
+  width: auto;
+  height: 1.75rem;
+}
+
+.lp-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lp-space-2) var(--lp-space-3);
+}
+
+.lp-footer__links a {
+  color: var(--lp-color-white);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lp-footer__links a:hover {
+  text-decoration: underline;
+  color: var(--lp-color-white);
+}
+
+.lp-footer :focus-visible {
+  outline-color: var(--lp-color-white);
+}
+
+/* ==========================================================================
+   6. UI SDK — Shared Structural Safeguards
+   ========================================================================== */
+
+[data-slot][hidden]:not([hidden="until-found"]),
+[data-slot="drawer-backdrop"][data-hidden] {
+  display: none;
+}
+
+[data-slot] {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   7. UI SDK — Accordion (FAQ sections)
+   ========================================================================== */
+
+[data-slot="accordion"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-2);
+  width: 100%;
+}
+
+[data-slot="accordion-item"] {
+  background: var(--lp-card-bg);
+  color: var(--lp-card-text);
+  border-radius: var(--lp-radius);
+  overflow: hidden;
+}
+
+[data-slot="accordion-header"] {
+  margin: 0;
+}
+
+[data-slot="accordion-header"] h2,
+[data-slot="accordion-header"] h3,
+[data-slot="accordion-header"] h4 {
+  margin: 0;
+  font-family: var(--lp-font-body);
+  font-size: var(--lp-font-size-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+[data-slot="accordion-trigger"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lp-space-2);
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  border-radius: var(--lp-radius);
+  background: transparent;
+  color: var(--lp-card-heading);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+[data-slot="accordion-trigger"]::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--lp-duration-base) var(--lp-ease);
+}
+
+[data-slot="accordion-trigger"][data-open]::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+[data-slot="accordion-trigger"][data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-slot="accordion-panel"] {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  padding: 0 1.5rem 1.25rem;
+  color: var(--lp-card-text);
+  transition:
+    height var(--lp-duration-base) var(--lp-ease),
+    opacity var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="accordion-panel"]:is([data-starting-style], [data-ending-style]) {
+  height: 0;
+  opacity: 0;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
+   8. UI SDK — Tabs (pill tabs, clear active state)
+   ========================================================================== */
+
+[data-slot="tabs"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-3);
+}
+
+[data-slot="tabs-list"] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  align-self: flex-start;
+  padding: 0.25rem;
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-track-bg);
+}
+
+[data-slot="tabs-tab"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--lp-radius-pill);
+  background: transparent;
+  color: var(--lp-color-tmh-neutral-80);
+  font-family: var(--lp-font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background-color var(--lp-duration-fast) var(--lp-ease),
+    color var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="tabs-tab"]:hover:not([data-disabled]):not([data-selected]) {
+  color: var(--lp-color-black);
+}
+
+[data-slot="tabs-tab"][data-selected] {
+  background: var(--lp-color-brand);
+  color: var(--lp-color-white);
+}
+
+[data-slot="tabs-tab"][data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-slot="tabs-panel"] {
+  outline: none;
+}
+
+/* ==========================================================================
+   9. UI SDK — Segmented Control (pill track with sliding Blue 50 indicator)
+   ========================================================================== */
+
+[data-slot="segmented-control"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-track-bg);
+  isolation: isolate;
+}
+
+[data-slot="segmented-control"][data-orientation="vertical"] {
+  flex-direction: column;
+  border-radius: var(--lp-radius);
+}
+
+[data-slot="segmented-control-item"] {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--lp-radius-pill);
+  background: transparent;
+  color: var(--lp-color-tmh-neutral-80);
+  font-family: var(--lp-font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="segmented-control-item"][data-checked] {
+  color: var(--lp-color-white);
+}
+
+[data-slot="segmented-control-item"][data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-slot="segmented-control-indicator"] {
+  position: absolute;
+  z-index: 0;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-color-brand);
+  transition:
+    top var(--lp-duration-base) var(--lp-ease),
+    left var(--lp-duration-base) var(--lp-ease),
+    width var(--lp-duration-base) var(--lp-ease),
+    height var(--lp-duration-base) var(--lp-ease);
+}
+
+[data-slot="segmented-control-indicator"]:not([data-visible]) {
+  opacity: 0;
+}
+
+[data-slot="segmented-control-indicator"][data-activation-direction="none"] {
+  transition: none;
+}
+
+/* ==========================================================================
+   10. UI SDK — Collapsible
+   ========================================================================== */
+
+[data-slot="collapsible"] {
+  background: var(--lp-card-bg);
+  border-radius: var(--lp-radius);
+}
+
+[data-slot="collapsible-trigger"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lp-space-2);
+  width: 100%;
+  padding: 1.125rem 1.5rem;
+  border: 0;
+  border-radius: var(--lp-radius);
+  background: transparent;
+  color: var(--lp-card-heading);
+  font-family: var(--lp-font-body);
+  font-size: var(--lp-font-size-base);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+[data-slot="collapsible-trigger"]::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--lp-duration-base) var(--lp-ease);
+}
+
+[data-slot="collapsible-trigger"][data-open]::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+[data-slot="collapsible-panel"] {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  padding: 0 1.5rem 1.25rem;
+  color: var(--lp-card-text);
+  transition:
+    height var(--lp-duration-base) var(--lp-ease),
+    opacity var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="collapsible-panel"]:is([data-starting-style], [data-ending-style]) {
+  height: 0;
+  opacity: 0;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
+   11. UI SDK — Dialog
+   ========================================================================== */
+
+[data-slot="dialog-backdrop"],
+[data-slot="drawer-backdrop"] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--lp-color-overlay);
+  transition: opacity var(--lp-duration-base) var(--lp-ease);
+}
+
+[data-slot="dialog-backdrop"]:is([data-starting-style], [data-ending-style]),
+[data-slot="drawer-backdrop"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+[data-slot="dialog-content"] {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-2);
+  width: min(34rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: var(--lp-space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--lp-radius-lg);
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-md);
+  color: var(--lp-color-tmh-neutral-80);
+  outline: none;
+  transition:
+    opacity var(--lp-duration-base) var(--lp-ease),
+    transform var(--lp-duration-base) var(--lp-ease);
+}
+
+[data-slot="dialog-content"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+[data-slot="dialog-title"],
+[data-slot="drawer-title"] {
+  margin: 0;
+  font-family: var(--lp-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: var(--lp-line-height-heading);
+  color: var(--lp-color-black);
+}
+
+[data-slot="dialog-description"],
+[data-slot="drawer-description"] {
+  margin: 0;
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+/* ==========================================================================
+   12. UI SDK — Drawer (mobile navigation or slide-over details)
+   ========================================================================== */
+
+[data-slot="drawer-viewport"] {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+[data-slot="drawer-viewport"][data-side="top"] {
+  justify-content: flex-start;
+}
+
+[data-slot="drawer-viewport"]:is([data-side="left"], [data-side="right"]) {
+  flex-direction: row;
+}
+
+[data-slot="drawer-viewport"][data-side="left"] > * {
+  margin-right: auto;
+}
+
+[data-slot="drawer-viewport"][data-side="right"] > * {
+  margin-left: auto;
+}
+
+[data-slot="drawer-viewport"] > * {
+  pointer-events: auto;
+}
+
+[data-slot="drawer-content"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-2);
+  width: 100%;
+  max-height: 85dvh;
+  padding: var(--lp-space-3);
+  overflow-y: auto;
+  border: 0;
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-md);
+  color: var(--lp-color-tmh-neutral-80);
+  outline: none;
+  transition: transform var(--lp-duration-base) var(--lp-ease);
+}
+
+[data-slot="drawer-content"][data-side="bottom"] {
+  border-radius: var(--lp-radius-lg) var(--lp-radius-lg) 0 0;
+}
+
+[data-slot="drawer-content"][data-side="bottom"]:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(100%);
+}
+
+[data-slot="drawer-content"]:is([data-side="left"], [data-side="right"]) {
+  width: min(22rem, 86vw);
+  height: 100%;
+  max-height: none;
+}
+
+[data-slot="drawer-content"][data-side="right"]:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(100%);
+}
+
+[data-slot="drawer-content"][data-side="left"]:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(-100%);
+}
+
+.lp-header [data-slot="drawer-content"] {
+  background: var(--lp-color-tmh-blue-0);
+  color: var(--lp-color-white);
+}
+
+.lp-header [data-slot="drawer-title"] {
+  color: var(--lp-color-white);
+}
+
+/* ==========================================================================
+   13. UI SDK — Carousel (testimonials, use cases, product slides)
+   ========================================================================== */
+
+[data-slot="carousel"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-2);
+  width: 100%;
+}
+
+[data-slot="carousel-viewport"] {
+  overflow: hidden;
+  scrollbar-width: none;
+  border-radius: var(--lp-radius);
+}
+
+[data-slot="carousel-content"] {
+  display: flex;
+  gap: var(--lp-space-2);
+}
+
+[data-slot="carousel-item"] {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.lp-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lp-space-2);
+}
+
+[data-slot="carousel-indicator-group"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+[data-slot="carousel-indicator"] {
+  width: 0.625rem;
+  height: 0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-color-tmh-neutral-60);
+  cursor: pointer;
+  transition:
+    background-color var(--lp-duration-fast) var(--lp-ease),
+    width var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="carousel-indicator"][data-selected] {
+  width: 1.75rem;
+  background: var(--lp-color-brand);
+}
+
+/* ==========================================================================
+   14. UI SDK — Popover & Tooltip
+   ========================================================================== */
+
+[data-slot="popover-content"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-space-1);
+  max-width: min(22rem, calc(100vw - 2rem));
+  max-height: var(--available-height);
+  margin: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--lp-radius);
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-md);
+  color: var(--lp-color-tmh-neutral-80);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--lp-duration-fast) var(--lp-ease),
+    transform var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="popover-content"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+[data-slot="popover-title"] {
+  margin: 0;
+  font-family: var(--lp-font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--lp-color-black);
+}
+
+[data-slot="popover-description"] {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+[data-slot="tooltip-content"] {
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: var(--lp-radius-sm);
+  background: var(--lp-color-tmh-blue-0);
+  box-shadow: var(--lp-shadow-sm);
+  color: var(--lp-color-white);
+  font-size: var(--lp-font-size-xs);
+  font-weight: 500;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--lp-duration-fast) var(--lp-ease),
+    transform var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="tooltip-content"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   15. UI SDK — Navigation Menu (inside TMH Blue 0 header)
+   ========================================================================== */
+
+[data-slot="navigation-menu"] {
+  position: relative;
+}
+
+[data-slot="navigation-menu-list"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-slot="navigation-menu-trigger"],
+[data-slot="navigation-menu-link"]:not([data-slot="navigation-menu-content"] *) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: var(--lp-radius-pill);
+  background: transparent;
+  color: var(--lp-color-white);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lp-duration-fast) var(--lp-ease);
+}
+
+[data-slot="navigation-menu-trigger"]:is(:hover, [data-open]),
+[data-slot="navigation-menu-link"]:not([data-slot="navigation-menu-content"] *):is(:hover, [data-current]) {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--lp-color-white);
+}
+
+[data-slot="navigation-menu-viewport"],
+[data-slot="navigation-menu-content"][popover] {
+  max-height: var(--available-height);
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--lp-radius);
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-md);
+  color: var(--lp-color-black);
+}
+
+[data-slot="navigation-menu-content"] ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--lp-radius-sm);
+  color: var(--lp-color-black);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]:is(:hover, [data-highlighted]) {
+  background: var(--lp-color-tmh-neutral-10);
+}
+
+[data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"] span {
+  color: var(--lp-color-tmh-neutral-80);
+  font-size: var(--lp-font-size-xs);
+  font-weight: 500;
+}
+
+
+/* ==========================================================================
+   16. KM Savings Slider (ui-sdk <ui-slider>, draggable)
+   Markup: design-system/components/km-slider.html
+   Behavior sync (euro + CTA): /_design-system/km-slider.js
+   ========================================================================== */
+
+.lp-calc-panel {
+  background: color-mix(in srgb, var(--lp-color-tmh-neutral-10) 70%, var(--lp-color-tmh-neutral-80) 8%);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.lp-km-block {
+  background: transparent;
+  padding: 6px 10px 10px;
+  text-align: center;
+}
+
+.lp-km-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+  text-align: center;
+  color: var(--lp-color-tmh-blue-0);
+}
+
+.lp-km-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Control is the hit area; track is the positioned box for thumb/indicator. */
+.lp-km-slider [data-slot="slider-control"] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding-inline: 10px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.lp-km-slider [data-slot="slider-track"] {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--lp-radius-pill);
+  background: color-mix(in srgb, var(--lp-color-tmh-neutral-60) 55%, var(--lp-color-white));
+}
+
+.lp-km-slider [data-slot="slider-indicator"] {
+  border-radius: inherit;
+  background: var(--lp-color-tmh-blue-0);
+}
+
+/* Size/color only — ui-sdk places the thumb on the track via inline styles. */
+.lp-km-slider [data-slot="slider-thumb"] {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lp-color-tmh-blue-0);
+  touch-action: none;
+}
+
+.lp-km-slider [data-slot="slider-thumb"]:has(:focus-visible) {
+  outline: 3px solid var(--lp-color-tmh-blue-0);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--lp-color-white);
+}
+
+.lp-range-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+  padding: 0 10px;
+}
+
+.lp-km-pill-track {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 36px;
+  margin: 0 10px;
+}
+
+.lp-km-pill,
+.lp-km-slider [data-slot="slider-value"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lp-color-black);
+  color: var(--lp-color-white);
+  border-radius: var(--lp-radius-pill);
+  padding: 6px 14px;
+  font-size: var(--lp-font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lp-result-card {
+  background: var(--lp-color-white);
+  border-radius: var(--lp-radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-result-num {
+  font-family: var(--lp-font-heading);
+  font-size: clamp(3rem, 8vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  color: var(--lp-color-tmh-blue-0);
+}
+
+.lp-result-label {
+  font-size: var(--lp-font-size-base);
+  font-weight: 500;
+  color: var(--lp-color-tmh-blue-0);
+}
+
+.lp-result-assume {
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.lp-calc-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* Mail-Vorschau: zeigt ein E-Mailing (Betreff, Preheader, Inhalt, ein CTA) als Karte. Partial: components/mail-preview.html */
+.lp-mail {
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: var(--lp-radius-lg);
+  overflow: hidden;
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-sm);
+}
+
+.lp-mail__meta {
+  display: grid;
+  gap: var(--lp-space-1);
+  padding: var(--lp-space-2) var(--lp-space-3);
+  background: var(--lp-color-tmh-neutral-10);
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+.lp-mail__meta p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--lp-space-1);
+}
+
+.lp-mail__meta b {
+  font-weight: 600;
+  color: var(--lp-color-tmh-blue-0);
+}
+
+.lp-mail__brand {
+  background: var(--lp-color-tmh-blue-0);
+  padding: var(--lp-space-2) var(--lp-space-3);
+}
+
+.lp-mail__brand img {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+}
+
+.lp-mail__body {
+  display: grid;
+  gap: var(--lp-space-2);
+  padding: var(--lp-space-3);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+.lp-mail__body h2 {
+  margin: 0;
+  color: var(--lp-color-black);
+}
+
+.lp-mail__body p {
+  margin: 0;
+}
+
+.lp-mail__footer {
+  padding: var(--lp-space-2) var(--lp-space-3) var(--lp-space-3);
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+/* Auswahlkarte: eine Zielgruppe mit mehreren Varianten als Links. */
+.lp-choice {
+  display: grid;
+  gap: var(--lp-space-2);
+  align-content: start;
+}
+
+.lp-choice h3,
+.lp-choice p {
+  margin: 0;
+}
+
+.lp-choice__meta {
+  font-size: var(--lp-font-size-xs);
+}
+
+/* Status-Pille bricht auf schmalen Bildschirmen als Fließtext um */
+.lp-status {
+  display: inline-block;
+  border-radius: var(--lp-radius-lg);
+}
+
+.lp-status b {
+  white-space: nowrap;
+}
+
+.lp-status__punkt {
+  display: inline-block;
+  margin-right: var(--lp-space-1);
+  vertical-align: middle;
+}
+
+/* Kopfzeile auf dem Handy: nur Logo und primärer CTA, Ankerlinks entfallen */
+@media (max-width: 720px) {
+  .lp-header__nav .lp-header__link {
+    display: none;
+  }
+}

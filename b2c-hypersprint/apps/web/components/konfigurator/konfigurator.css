@@ -1,0 +1,83 @@
+/* Ergänzungen zum Offering-Design für den eingebetteten Konfigurator (components/konfigurator). */
+.of {
+  /* Im Original ist #cfg eine eigene Ansicht (body.view-cfg); hier liegt er als Abschnitt in der Landingpage. */
+  #cfg.kf.kf { display: block; min-height: 0; overflow-x: clip; }
+  #cfg.kf .c-hdr { position: relative; top: auto; z-index: 1; }
+  #cfg.kf .c-hdr .wrap { min-height: 56px; flex-wrap: wrap; }
+  #cfg.kf .bs-empfehlung { margin: 0; color: var(--blue); }
+
+  /* Touch-Ziele ≥ 44 px */
+  #cfg.kf .seg button, #cfg.kf .mo, #cfg.kf .brand, #cfg.kf .srow-h, #cfg.kf .back, #cfg.kf .skip, #cfg.kf .cancel { min-height: 44px; }
+
+  /* Kennzahlen im Ergebnis-Hero: Ersparnis pro Jahr, erstes Jahr, Amortisation */
+  #cfg.kf .kf-kennzahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+  #cfg.kf .kf-kennzahlen div { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+  #cfg.kf .kf-kennzahlen dt { font-size: 12px; color: #C8D2EA; }
+  #cfg.kf .kf-kennzahlen dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: #fff; }
+
+  /* Kompatibilitätsblock: Combobox, darunter Typenschild-Foto als Alternative */
+  #cfg.kf .qb-compat .kf-oder { margin: 16px 0 8px; font-size: 12px; color: var(--ux-muted); }
+  #cfg.kf .cx-pick { min-height: 44px; }
+  /* Schmale Geräte: Tag rutscht unter den Namen, statt den Namen zu zerhacken */
+  #cfg.kf .cx-list li { min-height: 44px; flex-wrap: wrap; row-gap: 4px; }
+  #cfg.kf .cx-list li > span:first-child { flex: 1 1 auto; overflow-wrap: anywhere; }
+  #cfg.kf .cx-status:empty { display: none; }
+  #cfg.kf .cx-status { margin-top: 10px; }
+  /* Im Home-Check kein „Beispielfoto verwenden“ (Feedback 03.12.2026); der Knopf selbst gehört zu components/typenschild. */
+  #cfg.kf .qb-compat .ts__aktionen > button.ts__demo { display: none; }
+
+  /* Schrittleiste: so viele Spalten wie Schritte (Kunde 7, Installateur 6) */
+  #cfg.kf .ux-stages { grid-template-columns: repeat(var(--stufen, 6), minmax(0, 1fr)); gap: 4px; max-width: 1040px; }
+  #cfg.kf .ux-stages button { gap: 6px; padding-inline: 2px; min-width: 0; }
+
+  /* Seitenleiste: Icon statt Bild (Wärmepumpe), gleiche Größe wie die Bilder */
+  #cfg.kf .prev .as .as-ic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 7px; background: var(--grey); color: var(--navy); }
+  #cfg.kf .prev .as .as-ic svg { width: 20px; height: 20px; }
+
+  /* Auswahlkarte mit Icon statt Bild (Wärmepumpe) */
+  #cfg.kf .opt .opt-ic { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 16px; background: #F4F5F8; color: var(--navy); }
+  #cfg.kf .opt .opt-ic svg { width: 36px; height: 36px; }
+  #cfg.kf .opt .opt-ic.dim { opacity: .35; }
+
+  #cfg.kf .kf-simulation { overflow: hidden; }
+  #cfg.kf .kf-neu { justify-content: center; border: 0; }
+
+  @media (max-width: 520px) {
+    #cfg.kf .kf-kennzahlen { grid-template-columns: 1fr; }
+    #cfg.kf .opt .opt-ic { width: 46px; height: 46px; grid-column: 1; grid-row: 1 / 3; border-radius: 12px; }
+    #cfg.kf .opt .opt-ic svg { width: 28px; height: 28px; }
+    /* Sieben Schritte auf schmalen Geräten: nur der aktuelle Schritt mit Namen */
+    #cfg.kf .ux-stages button:not([aria-current]) b { display: none; }
+    #cfg.kf .ux-stages { display: flex; }
+    #cfg.kf .ux-stages button { flex: 1 1 0; min-width: 0; }
+    #cfg.kf .ux-stages button[aria-current] { flex: 3 1 0; }
+  }
+}
+
+/* Marken sind Radiobuttons (aria-checked); das Original-CSS färbt nur aria-pressed – hier gleicher Stil für die Auswahl. */
+.of #cfg .brand[aria-checked=true] { border-color: var(--blue); background: #F3F7FF; box-shadow: 0 0 0 1px var(--blue); }
+.of #cfg .brand[aria-checked=true] .brand-radio { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
+
+/* „Sag mir Bescheid“ direkt beim Fahrzeug */
+.of #cfg .kf-auto-notify { margin-top: 14px; }
+
+/* Marken-Karten: Das Status-Schild („Noch nicht unterstützt“) darf umbrechen, statt über die Karte hinauszuragen. */
+.of #cfg .brand { min-width: 0; }
+.of #cfg .brand .badge { max-width: 100%; white-space: normal; line-height: 1.25; text-align: left; align-items: flex-start; }
+.of #cfg .brand .badge:before { flex: none; margin-top: 4px; }
+.of #cfg .brand b { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Installateur-Variante (Empfehlung.tsx): Hardware-Empfehlung, Bestand, Prüfliste je Gerät, Richtwert mit Standardtarif */
+.of #cfg .kf-summe { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0; padding: 14px 18px; border-radius: 14px; background: #F3F7FF; }
+.of #cfg .kf-summe b { font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.of #cfg .kf-hinweis { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ux-muted); }
+.of #cfg .kf-bestand, .of #cfg .kf-richtwert { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; }
+.of #cfg .kf-bestand div, .of #cfg .kf-richtwert div { padding: 12px 14px; border-radius: 14px; background: #F6F7FA; min-width: 0; }
+.of #cfg .kf-bestand dt, .of #cfg .kf-richtwert dt { font-size: 12px; color: var(--ux-muted); }
+.of #cfg .kf-bestand dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
+.of #cfg .kf-richtwert dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+.of #cfg .kf-richtwert small { font-size: 12px; color: var(--ux-muted); }
+.of #cfg .kf-pruefliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.of #cfg .kf-pruefliste li { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ux-border); }
+.of #cfg .kf-pruefliste li > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.of #cfg .kf-pruefliste p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--ux-muted); }

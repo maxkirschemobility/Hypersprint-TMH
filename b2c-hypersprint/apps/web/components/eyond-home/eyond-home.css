@@ -1,0 +1,44 @@
+/* Ergänzungen zur Endkunden-Landingpage /eyond-home/ (offering.css bleibt unverändert). */
+.of.eh {
+  --mb: 0px;
+  overflow-x: clip;
+
+  & section[id] { scroll-margin-top: 76px; }
+
+  /* Schaubild „So funktioniert's“ wird als HTML eingesetzt; der Wrapper darf das Layout nicht ändern. */
+  & .eh-svg { display: contents; }
+
+  & .eh-hinweis { font-size: 17px; margin-top: 12px; }
+  & .eh-schmal { max-width: 1080px; padding: 0 24px; }
+  & .eh-abstand { margin: 0 0 28px; }
+  & .eh-navy { color: var(--navy); }
+  & .eh-klein { font-size: 14px; margin: 16px 0 0; }
+  & .d-img.eh-links { object-position: 30% center; }
+  & .eh-specs { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 15px; }
+  & .eh-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+  & .slide.press .plogo img[alt="electrive"] { max-height: 26px; }
+
+  /* Wissensbasis-FAQ im Offering-Look: eigene Überschrift kommt aus dem Abschnitt. */
+  & .eh-faq .faq { margin: 0; background: none; }
+  & .eh-faq .faq__titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  & .eh-faq .faq__quelle { margin: 0 0 16px; font-size: 14px; color: var(--text); }
+  & .eh-faq .faq__liste { display: block; }
+  & .eh-faq .faq__eintrag { background: none; border-radius: 0; }
+  & .eh-faq .faq__eintrag summary { min-height: 44px; }
+  & .eh-faq .faq__eintrag summary::after { color: var(--navy); margin-left: 0; }
+  & .eh-faq .faq__eintrag p { padding: 0 4px 24px; }
+
+  & .eh-konfigurator { background: var(--grey); }
+  & .eh-konfigurator .h2 { margin-bottom: 32px; }
+
+  & .map-dots { object-fit: contain; }
+
+  & .hero-text { min-width: 0; }
+
+  @media (max-width: 480px) {
+    & .hero h1 { font-size: clamp(32px, 10.5vw, 44px); hyphens: auto; overflow-wrap: break-word; }
+    & .eh-specs { grid-template-columns: 1fr; }
+    & .plz input { width: 100%; }
+    & .plz label { flex: 1 1 100%; }
+  }
+}

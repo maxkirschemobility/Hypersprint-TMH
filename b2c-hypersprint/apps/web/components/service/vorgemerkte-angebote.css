@@ -1,0 +1,11 @@
+/* Vorgemerkte Angebote auf /service/ (components/service/VorgemerkteAngebote.tsx) */
+.va { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.va p { margin: 0; }
+.va-intro { max-width: 70ch; }
+.va-hinweis { padding: 14px 18px; border-radius: 16px; background: #fff; color: var(--neutral-80); font-size: .95rem; }
+.va-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.va-zeile { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-radius: 20px; background: #fff; min-width: 0; overflow-wrap: anywhere; }
+.va-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.va-kopf small { margin-left: auto; color: var(--neutral-80); font-size: .8rem; }
+.va-zeile a { color: var(--blue-50); text-decoration: underline; font-weight: 600; align-self: flex-start; min-height: 32px; display: inline-flex; align-items: center; }
+@media (max-width: 480px) { .va-kopf small { margin-left: 0; width: 100%; } }

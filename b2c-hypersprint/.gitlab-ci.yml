@@ -1,0 +1,80 @@
+# Der Runner "aws" hat Deploy-Rechte (Instanzrolle). In GitLab muss er als "protected" registriert sein,
+# sonst kann jeder MR-Autor über CI-Jobs im AWS-Account deployen (siehe README, Abschnitt Sicherheit).
+default:
+  image: node:22
+  tags: [aws]
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  AWS_REGION: eu-central-1
+  AWS_DEFAULT_REGION: eu-central-1
+  ECR_API: 991544553990.dkr.ecr.eu-central-1.amazonaws.com/hypersprint-api
+
+stages: [test, build, package, deploy]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test:
+  stage: test
+  script:
+    - npm ci
+    - npm run typecheck
+    - npm run test:ts   # API-Tests laufen im eigenen Job test:api (braucht uv)
+
+test:api:
+  image: python:3.13
+  script:
+    - pip install --quiet uv
+    - cd apps/api && uv sync --frozen && uv run pytest -q
+
+build:web:
+  stage: build
+  script:
+    - npm ci
+    - npm run build:web
+  artifacts:
+    paths: [apps/web/out/]
+    expire_in: 1 day
+
+# Image mit kaniko (kein dind/privileged). ECR-Login über den Credential-Helper im Executor-Image,
+# Credentials kommen aus der Instanzrolle (IMDS). Nur auf main.
+package:api:
+  stage: package
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  needs: [test, test:api]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - mkdir -p /kaniko/.docker
+    - echo '{"credsStore":"ecr-login"}' > /kaniko/.docker/config.json
+    - >
+      /kaniko/executor
+      --context "$CI_PROJECT_DIR/apps/api"
+      --dockerfile "$CI_PROJECT_DIR/apps/api/Dockerfile"
+      --destination "$ECR_API:$CI_COMMIT_SHORT_SHA"
+
+# Nur auf main. Credentials kommen aus der Instanzrolle des Runners (IMDS), kein Key im Repo.
+# WEB_PASSWORD: CI/CD-Variable (masked) in den Projekteinstellungen.
+deploy:web:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  needs: [test, build:web, package:api]
+  environment: production
+  resource_group: deploy-web
+  script:
+    - npm ci
+    - npx -w infra cdk deploy ApiStack WebStack --require-approval never -c imageTag=$CI_COMMIT_SHORT_SHA --outputs-file "$CI_PROJECT_DIR/cdk-outputs.json"
+    - cat cdk-outputs.json
+  artifacts:
+    paths: [cdk-outputs.json]
+    expire_in: 1 week

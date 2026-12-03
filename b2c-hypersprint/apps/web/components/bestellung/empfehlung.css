@@ -1,0 +1,2 @@
+/* Hinweis in der Bestellstrecke, wenn der Kunde über den Kunden-Link des Installateurs kommt. */
+.bs-empfehlung { justify-self: start; display: inline-block; margin: 0 0 8px; border-radius: 999px; padding: 6px 14px; font-size: .9rem; font-weight: 600; background: #E5EEFF; color: var(--blue-50); }

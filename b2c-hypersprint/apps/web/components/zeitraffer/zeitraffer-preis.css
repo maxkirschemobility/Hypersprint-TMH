@@ -1,0 +1,7 @@
+/* Preisstufe statt Cent-Wert: Bühnen-Karte und Schwelle in der Zeitleiste. */
+.zr-preis--teuer { box-shadow: inset 4px 0 0 #e5484d; }
+.zr-preis--teuer b { color: #c62a2f; }
+.zr-preis--guenstig { box-shadow: inset 4px 0 0 #19c37d; }
+.zr-preis--guenstig b { color: #0f8a57; }
+.zr-schwelle line { stroke: #5b5b5b; stroke-width: 2; stroke-dasharray: 6 6; }
+.zr-schwelle text { font-size: 13px; fill: #5b5b5b; paint-order: stroke; stroke: #fff; stroke-width: 4px; }

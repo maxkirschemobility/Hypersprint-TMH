@@ -1,0 +1,123 @@
+/*
+ * Brücke: Seiten mit den alten Bausteinklassen (globals.css, Bereichs-Präfixe pa-, zr-, bs-, th-, cl-, fb-, …)
+ * im Offering-Design. Gilt nur unter `.of.os` (components/offering/OfferingSeite.tsx), der Inhalt liegt in `.ofb`.
+ *
+ * Zusammenspiel:
+ * - offering.css nimmt seine Element-Grundregeln (img, h1–h4, p, a, button) innerhalb von `.ofb` zurück,
+ *   damit die Abstände und Farben der alten Bausteine erhalten bleiben.
+ * - offering.css kennt eigene Regeln für generische Klassennamen. Was davon in `.ofb` vorkommt, ist hier
+ *   bewusst entschieden: `.btn`, `.chip`, `.faq` übernehmen den Offering-Look, `.card` und `.wrap` behalten
+ *   das Raster der Werkzeug-Seiten. `.hero` und `.seg` werden in `.ofb` nicht verwendet.
+ * - Die Landingpages und der Konfigurator tragen kein `.os` und sind von dieser Datei nicht berührt.
+ */
+.of.os {
+  --mb: 0px;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow-x: clip;
+
+  &.os--teil { display: block; min-height: 0; }
+  & > main { flex: 1 0 auto; width: 100%; min-width: 0; }
+
+  /* ---------- Rahmen: Kopf bleibt oben stehen statt über dem Inhalt zu schweben ---------- */
+  & .hdr { position: sticky; inset: auto; top: 0; background: var(--navy); }
+  & .hdr .wrap, & .footer .wrap, & .ofb .wrap { max-width: 1128px; padding: 0 24px; }
+  & .hdr .wrap { min-height: 68px; }
+
+  /* ---------- Grundton des Inhalts ---------- */
+  & .ofb {
+    font-size: 16px; color: var(--navy);
+    /* alte Farb- und Schriftnamen zeigen auf die Offering-Werte */
+    --blue-0: var(--navy); --blue-50: var(--blue); --blue-50-hover: var(--blue-d);
+    --neutral-10: var(--grey); --neutral-80: var(--text); --white: #fff;
+    --font-head: var(--head); --font-body: var(--body);
+  }
+
+  /* ---------- Abschnitte (blocks/Shell) ---------- */
+  & .ofb .section { padding: clamp(48px, 8vh, 88px) 0; background: #fff; }
+  & .ofb .section--grey { background: var(--grey); }
+  & .ofb .section > .wrap > h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 .6em; text-wrap: balance; overflow-wrap: anywhere; }
+  & .ofb .section > .wrap > :last-child { margin-bottom: 0; }
+  & .ofb .os-intro { padding: clamp(48px, 8vh, 88px) 0 0; }
+  & .ofb .os-intro h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -.025em; margin: 0 0 16px; overflow-wrap: anywhere; }
+  & .ofb .os-intro .lead { max-width: 640px; margin: 0 0 24px; }
+  & .ofb .os-intro + .section { padding-top: clamp(32px, 5vh, 56px); }
+  & .ofb .os-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+  & .ofb .notice { color: var(--text); font-size: 15px; }
+
+  /* ---------- Buttons: Offering-Button, etwas kompakter für Werkzeug-Oberflächen ---------- */
+  & .ofb .btn { min-height: 48px; padding: 10px 24px; font-size: 16px; line-height: 1.2; text-align: center; }
+  & .ofb .btn:is([disabled], .is-disabled) { background: #E3E3EA; color: #767685; transform: none; cursor: not-allowed; }
+  & .ofb .btn-ghost { box-shadow: inset 0 0 0 1.5px currentColor; }
+  /* Varianten der Bereiche (ihre Regeln in globals.css/Komponenten-CSS verlieren sonst gegen `.of .btn`) */
+  & .ofb .pa-btn--hell { background: #fff; color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  & .ofb .pa-btn--hell:hover { background: #F2F6FF; color: var(--blue-d); }
+  & .ofb .pa-aktionen .pa-btn { min-height: 44px; padding: 8px 14px; font-size: 14.5px; }
+  & .ofb .pa-hilfe .pa-aktionen .pa-hilfe__btn { min-height: 44px; padding: 8px 14px; font-size: 14.5px; }
+  & .ofb .wb-btn-zweit { background: var(--navy); }
+  & .ofb .wb-btn-zweit:hover { background: var(--navy2); }
+  & .ofb :is(.wb-form, .af, .kl-dialog) .btn { min-height: 44px; }
+  & .ofb .ui-toast .btn { min-height: 40px; padding: 8px 18px; font-size: 14.5px; white-space: nowrap; }
+  & .ofb .ts__knopf { gap: 8px; }
+
+  /* ---------- Chips: Offering-Chip (weiß, feiner Rahmen) ---------- */
+  & .ofb .chip { min-height: 44px; padding: 8px 18px; font-family: inherit; line-height: 1.25; text-decoration: none; text-align: left; }
+  & .ofb .chip:hover { background: #fff; color: var(--navy); border-color: #B8C8F0; }
+  & .ofb .chip:is([aria-pressed='true'], [aria-checked='true'], [aria-current='page']) { background: var(--navy); border-color: var(--navy); color: #fff; }
+  & .ofb .chip:disabled { opacity: .4; cursor: default; }
+  & .ofb .kl-seiten .chip { min-width: 44px; justify-content: center; padding: 0 14px; }
+
+  /* ---------- Karten: Raster der Werkzeug-Seiten, Radien wie im Offering ---------- */
+  & .ofb .card { display: block; background: var(--grey); border-radius: 24px; padding: 28px; }
+  & .ofb .section--grey .card { background: #fff; }
+  & .ofb .card :is(h2, h3) { font-size: 20px; line-height: 1.2; }
+  & .ofb .card p { color: var(--text); }
+  & .ofb .th-kachel { display: flex; flex-direction: column; gap: 16px; padding: 36px; color: inherit; transition: transform .2s var(--ease), box-shadow .2s; }
+  & .ofb .th-kachel:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 34, .08); }
+  & .ofb .th-kachel h3 { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
+  & .ofb .th-station { display: grid; gap: 12px; padding: 24px; }
+  & .ofb .th-station__kopf h2 { font-size: 22px; }
+  & .ofb :is(.pa-card, .zr-karte, .zr-leiste, .zr-regler, .bs-karte, .fb-col, .cl-eintrag, .kl-geraet) { border-radius: 24px; }
+
+  /* ---------- Eingabefelder: weiß mit feinem Rahmen wie auf /eyond-home/ ---------- */
+  & .ofb .field span { color: var(--navy); font-weight: 600; font-size: 15px; }
+  & .ofb .input,
+  & .ofb .pa-field input:not([type='range']),
+  & .ofb .fb-card__move select { background: #fff; border: 1.5px solid var(--line); color: var(--navy); }
+  & .ofb .input { min-height: 52px; }
+  & .ofb textarea.input { border-radius: 20px; }
+  & .ofb :is(.input, .pa-field input, .fb-card__move select):focus-visible { border-color: var(--blue); outline-offset: 2px; }
+  /* Schieberegler: die Offering-Spur füllt sich über --p; die alten Regler setzen das nicht, also neutrale Spur */
+  & .ofb input[type='range']::-webkit-slider-runnable-track { background: #DCDCE6; }
+  & .ofb input[type='range'] { height: 32px; }
+
+  /* ---------- Häufige Fragen (wissen/Faq) im Offering-Akkordeon, ohne grauen Block ---------- */
+  & .ofb .faq { background: none; }
+  & .ofb .faq summary { padding: 16px 4px; font-size: 17px; }
+  & .ofb .faq details p { padding: 0 4px 16px; font-size: 16px; }
+
+  /* ---------- Bereiche ---------- */
+  /* Test-Hub und Leitfaden */
+  & .ofb .th-stationen > li::marker { font-weight: 500; }
+  /* Changelog */
+  & .ofb .cl-zeit { font-weight: 500; color: var(--text); }
+  & .ofb .cl-bereich { letter-spacing: .04em; }
+  /* Installateur-Portal: Zahlen und Marken in Sculpin Medium */
+  & .ofb :is(.pa-nr, .pa-avatar, .pa-gross, .nav__partner) { font-weight: 500; }
+  & .ofb .pa-screen h1 { letter-spacing: -.02em; line-height: 1.1; }
+  /* Zeitraffer und Bestellstrecke: eigene Kopfzeile mit Logo bleibt */
+  & .ofb:is(.zr, .bs) > h1 { letter-spacing: -.025em; line-height: 1.05; }
+  & .ofb :is(.zr-uhr__zeit, .zr-zaehler, .bs-angebot__summe) { font-weight: 500; }
+  & .ofb .zr-schieber b { white-space: nowrap; }
+  /* Tarifrechner: Ergebnis-Karte hebt sich auf weißem Abschnitt ab */
+  & .ofb .section:not(.section--grey) .cart { background: var(--grey); }
+  /* Service */
+  & .ofb .sv-box { border-width: 1.5px; }
+  & .ofb .sv-stufe-nr { font-weight: 500; }
+
+  @media (max-width: 640px) {
+    & .hdr .wrap, & .footer .wrap, & .ofb .wrap { padding: 0 16px; }
+    & .ofb .btn { max-width: 100%; }
+    & .ofb .card { padding: 20px; }
+    & .ofb .th-kachel { padding: 24px; }
+    & .ofb .th-station__kopf h2 { font-size: 19px; }
+  }
+}
