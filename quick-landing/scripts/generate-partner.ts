@@ -145,7 +145,7 @@ ${karte("Dokumente und Material", "Datenblätter, Infomaterial zum Bestellen und
           <div class="lp-grid lp-grid--4">
 ${schritt(1, "Registrieren", "Betrieb, Einsatzgebiet und Gewerke angeben. Dauert etwa 2 Minuten.")}
 ${schritt(2, "Videos ansehen", "Drei kurze Erklärvideos, zusammen etwa 8 Minuten.")}
-${schritt(3, "Erstes Projekt", "Auf Wunsch gemeinsam mit deinem Technik-Coach, bis das Auto ins Haus einspeist.")}
+${schritt(3, "Erstes Projekt", "Du möchtest Unterstützung? Auf Anfrage begleitet dich ein Technik-Coach, bis das Auto ins Haus einspeist.")}
 ${schritt(4, "Leads bekommen", "Anfragen aus deiner Region kommen direkt zu dir.")}
           </div>
         </div>
