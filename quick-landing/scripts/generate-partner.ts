@@ -58,7 +58,7 @@ const fragen = [
   {
     frage: "Woher kommen die Kunden?",
     antwort:
-      "Von beiden Seiten. eyond bringt Anfragen aus deiner Region, du bringst eigene Kunden ein. Beides zahlt auf deinen Pro Score ein. Premium-Partner bekommen später vorqualifizierte Anfragen.",
+      "Von beiden Seiten. eyond bringt Anfragen aus deiner Region, du bringst eigene Kunden ein. Premium-Partner bekommen später vorqualifizierte Anfragen.",
   },
 ];
 
@@ -112,7 +112,7 @@ ${karte("Später Vehicle-to-Grid", "Mit einem passenden Tarif als Add-on gibt da
           <div class="lp-grid lp-grid--2">
 ${karte("Bidi-ready in wenigen Tagen", "Kurze Erklärvideos statt Schulungstag. Du lernst, wann es dir passt.")}
 ${karte("Das erste Projekt auf Wunsch zusammen", "Auf Wunsch ist ein Technik-Coach als starkes Backup im Rücken dabei, von der Planung bis zur Inbetriebnahme.")}
-${karte("Leads von beiden Seiten", "eyond bringt Anfragen aus deiner Region, du bringst deine Kunden ein. Beides zahlt auf deinen Pro Score ein.")}
+${karte("Leads von beiden Seiten", "eyond bringt Anfragen aus deiner Region, du bringst deine Kunden ein.")}
 ${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf deine ersten 10 Bestellungen bekommst du 10 % Rabatt, Leads sind kostenlos.")}
           </div>
         </div>
