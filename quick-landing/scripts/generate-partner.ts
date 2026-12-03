@@ -56,11 +56,7 @@ const fragen = [
       "Annahme: Wie wir den Support mit Solar Manager aufteilen, klären wir noch.",
   },
   {
-    frage: "Wie viele Partner sind im Pilot?",
-    antwort: "Wir starten mit 10 bis 15 Partnerbetrieben in zwei bis drei Regionen.",
-  },
-  {
-    frage: "Woher kommen die Leads?",
+    frage: "Woher kommen die Kunden?",
     antwort:
       "Von beiden Seiten. eyond bringt Anfragen aus deiner Region, du bringst eigene Kunden ein. Beides zahlt auf deinen Pro Score ein. Premium-Partner bekommen später vorqualifizierte Anfragen.",
   },
