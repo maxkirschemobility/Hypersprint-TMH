@@ -128,7 +128,7 @@ ${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf de
           <div class="lp-grid lp-grid--3">
 ${karte("Kompatibilitätscheck", "Passen Wechselrichter, HEMS und Fahrzeug deines Kunden zur Wallbox? Du siehst es, bevor du losfährst.", `\n              <div class="lp-actions">${link(KOMPATIBILITAET, "Check ausprobieren", "secondary")}</div>`)}
 ${karte("Wirtschaftlichkeit je Kunde", "Investition, Einsparung und Amortisation für deinen Kunden, als Grundlage fürs Angebot.", testmodus() ? "" : `\n              <div class="lp-actions">${link(RECHNER, "Rechner ansehen", "secondary")}</div>`)}
-${karte("Für den Kundentermin", "Ein animierter Beispieltag zeigt deinem Kunden, wie Auto, Haus und Tarif zusammenarbeiten.", `\n              <div class="lp-actions">${link(ZEITRAFFER, "Zeitraffer zeigen", "secondary")}</div>`)}
+${karte("Für deinen Kundentermin", "Ein animierter Beispieltag zeigt deinem Kunden, wie Auto, Haus und Tarif zusammenarbeiten.")}
 ${karte("Weiterbildung", "Mach dich fit für dein nächstes Projekt: Hier findest du Material, mit dem du dein Wissen auffrischst und erweiterst.")}
 ${karte("Checklisten für die Praxis", "Nichts vergessen, von der Planung bis zur Inbetriebnahme, mit kurzen Videos, wenn du es genauer sehen willst.")}
 ${karte("Kundenerklärungen", "Smart Meter, Anmeldung beim Netzbetreiber und deine Rolle, einfach erklärt zum Weitergeben.")}
