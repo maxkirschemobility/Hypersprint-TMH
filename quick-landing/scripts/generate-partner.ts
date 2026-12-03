@@ -41,7 +41,7 @@ const fragen = [
   {
     frage: "Was kostet mich die Partnerschaft?",
     antwort:
-      "Im Pilot nichts: keine Grundgebühr und keine Gebühr pro Lead. Die Konditionen nach dem Pilot legen wir gemeinsam mit den Pilotpartnern fest.",
+      "Keine Grundgebühr und keine Gebühr pro Lead.",
   },
   {
     frage: "Welche Voraussetzungen brauche ich?",
@@ -113,7 +113,7 @@ ${karte("Später Vehicle-to-Grid", "Mit einem passenden Tarif als Add-on gibt da
 ${karte("Bidi-ready in wenigen Tagen", "Kurze Erklärvideos statt Schulungstag. Du lernst, wann es dir passt.")}
 ${karte("Das erste Projekt auf Wunsch zusammen", "Auf Wunsch ist ein Technik-Coach als starkes Backup im Rücken dabei, von der Planung bis zur Inbetriebnahme.")}
 ${karte("Leads von beiden Seiten", "eyond bringt Anfragen aus deiner Region, du bringst deine Kunden ein. Beides zahlt auf deinen Pro Score ein.")}
-${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf deine ersten 10 Bestellungen bekommst du 10 % Rabatt, Leads sind im Pilot kostenlos.")}
+${karte("Deine Marge bleibt bei dir", "Du kaufst zu Partner-Shop-Preisen. Auf deine ersten 10 Bestellungen bekommst du 10 % Rabatt, Leads sind kostenlos.")}
           </div>
         </div>
       </section>
@@ -183,7 +183,7 @@ ${faq("partner", fragen)}
         <div class="lp-container">
           <div class="lp-cta__box">
             <h2>Werde einer der ersten Bidi-Partner</h2>
-            <p class="lp-lead">Im Pilot starten 10 bis 15 Betriebe. Die Registrierung dauert etwa 2 Minuten.</p>
+            <p class="lp-lead">Die Registrierung dauert etwa 2 Minuten.</p>
             <div class="lp-actions">
               ${link(REGISTRIERUNG, "Jetzt Partner werden", "primary")}
             </div>
