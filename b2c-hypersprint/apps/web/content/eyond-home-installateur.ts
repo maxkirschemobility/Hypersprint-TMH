@@ -1,7 +1,7 @@
 
 /**
  * Inhalte der Installateur-Landingpage /eyond-home/installateur/ im Offering-Design.
- * Behalten aus der alten Partner-Landingpage (public/eyondhome-partner/): Vorteile, Portal, vier Schritte, Partner-Shop, Partner werden.
+ * Behalten aus der alten Partner-Landingpage (public/eyondhome-partner/): Vorteile, Portal, vier Schritte, Partnershop, Partner werden.
  * Ergänzt aus der Installateur-Ansicht des Offering Studio: Hero und „Bewährte Technik von Solar Manager.“
  */
 
@@ -27,6 +27,19 @@ export const PARTNER_WERDEN_HREF = '/partner/#anmeldung';
 export const PORTAL_HREF = '/partner/';
 export const PARTNER_SHOP_HREF = 'https://www.mobilityhouse.com/de_de/partners';
 
+/** Kopfzeile der Landingpage: Logo-Lockup „eyond by The Mobility House Energy“, Sprungmarken zu den Abschnitten, Portal und CTA. */
+export const KOPF = {
+  logoLabel: 'eyond by The Mobility House Energy – zum Seitenanfang',
+  nav: [
+    ['#vorteile', 'Vorteile'],
+    ['#system', 'System'],
+    ['#portal', 'Portal'],
+    ['#schritte', 'So startest du'],
+  ] as [href: string, text: string][],
+  portal: 'Zum Portal',
+  cta: 'Partner werden',
+};
+
 export const HERO = {
   titel: 'Wir machen dich zum BiDi-Partner.',
   text: 'eyond Home verbindet PV-Anlage, Haus und E-Auto: mit ChargeLine BiDi, eyond Energiemanager und eyond Stromtarif. Du installierst, wir begleiten dich vom ersten Projekt an.',
@@ -45,7 +58,7 @@ export const VORTEILE = {
     {
       icon: 'bindung',
       titel: 'Mehrwert für deine Kunden, Bindung für dich',
-      text: 'Mit eyond Home bietest du mehr als eine Wallbox: Dein Kunde spart Jahr für Jahr mit Laden in beide Richtungen, Energiemanager und Stromtarif. Wer so einen Mehrwert bekommt, bleibt bei dir, auch für PV, Speicher und Wärmepumpe.',
+      text: 'Mit eyond Home bietest du mehr als eine Wallbox: Dein Kunde spart Jahr für Jahr mit Laden in beide Richtungen, eyond Energiemanager und Stromtarif. Wer so einen Mehrwert bekommt, bleibt bei dir, auch für PV, Speicher und Wärmepumpe.',
     },
     {
       icon: 'check',
@@ -58,7 +71,7 @@ export const VORTEILE = {
     {
       icon: 'marge',
       titel: 'Attraktive Konditionen, Vertrieb nur über Partner',
-      text: 'Du kaufst zu attraktiven Reseller-Konditionen im Partner-Shop. eyond Home gibt es nur über Installationspartner wie dich, und die Leads sind für dich kostenlos.',
+      text: 'Du kaufst zu attraktiven Reseller-Konditionen im Partnershop. eyond Home gibt es nur über Installationspartner wie dich, und die Leads sind für dich kostenlos.',
     },
   ] satisfies Karte[],
 } as const;
@@ -74,7 +87,7 @@ export const TECHNIK = {
       { stichwort: 'Kundenübersicht', text: 'Alle Anlagen und Kunden in einer Liste.' },
       { stichwort: 'Status auf einen Blick', text: 'Du siehst sofort, wo alles läuft und wo etwas Aufmerksamkeit braucht.' },
       { stichwort: 'Remote-Zugriff', text: 'Einstellungen prüfen und anpassen, ohne zum Kunden zu fahren.' },
-      { stichwort: 'Geführte Inbetriebnahme', text: 'Schritt für Schritt durch die aktuelle Installation und Inbetriebnahme von HEMS und Ladestation, inklusive Seriennummern für spätere Supportprozesse.' },
+      { stichwort: 'Geführte Inbetriebnahme', text: 'Schritt für Schritt durch die aktuelle Installation und Inbetriebnahme von eyond Energiemanager und Ladestation, inklusive Seriennummern für spätere Supportprozesse.' },
     ],
     /** Platzhalter-Mockup, bis ein Screenshot der Installer App vorliegt. */
     mockup: [
@@ -131,8 +144,8 @@ export const PORTAL = {
   karten: [
     {
       icon: 'check',
-      titel: 'Kompatibilitätscheck',
-      text: 'Passen Wechselrichter, HEMS und Fahrzeug deines Kunden zur Wallbox? Du siehst es, bevor du losfährst.',
+      titel: 'Kompatibilitäts-Check',
+      text: 'Passen Wechselrichter, Energiemanager und Fahrzeug deines Kunden zur Wallbox? Du siehst es, bevor du losfährst.',
     },
     { icon: 'rechner', titel: 'Wirtschaftlichkeit je Kunde', text: 'Investition, Einsparung und Amortisation für deinen Kunden, als Grundlage fürs Angebot.' },
     {
@@ -172,10 +185,10 @@ export const SCHRITTE = {
 } as const;
 
 export const SHOP = {
-  kicker: 'Partner-Shop',
+  kicker: 'Partnershop',
   titel: 'Hardware zu Partnerpreisen',
-  text: 'ChargeLine BiDi, eyond HEMS und Zubehör bestellst du im Partner-Shop, vorkonfiguriert auf die Baustelle oder in deinen Betrieb.',
-  cta: 'Zum Partner-Shop',
+  text: 'ChargeLine BiDi, eyond Energiemanager und Zubehör bestellst du im Partnershop, vorkonfiguriert auf die Baustelle oder in deinen Betrieb.',
+  cta: 'Zum Partnershop',
 } as const;
 
 export const ABSCHLUSS = {

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { TOUR, TOUR_SCHRITTE } from '../../content/partner/tour';
 import { hatLeiste } from '../../lib/partner';
-import { istSchmal, kartenLage, naechsterSchritt, schrittAnzeige, vereinige, vorherigerSchritt, zielNamen, zielSelektor, type Rechteck, type TourSchritt } from '../../lib/tour';
+import { istSchmal, kartenLage, naechsterSchritt, schrittAnzeige, schrittText, vereinige, vorherigerSchritt, zielNamen, zielSelektor, type Rechteck, type TourSchritt } from '../../lib/tour';
 import './tour.css';
 
 /** Karte eines Tour-Schritts (ohne Lage und Hervorhebung, die setzt `Tour`). */
@@ -25,7 +25,7 @@ export function TourKarte({ schritt, index, anzahl, schmal, ortZeigen = schmal, 
       </div>
       <h2 id={titelId} className="pa-tour__titel">{schritt.titel}</h2>
       {ortZeigen && namen.length ? <p className="pa-tour__ort">{TOUR.ort} {namen.map((n) => `„${n}“`).join(' und ')}</p> : null}
-      <p id={`${titelId}-text`} className="pa-tour__text">{schritt.text}</p>
+      <p id={`${titelId}-text`} className="pa-tour__text">{schrittText(schritt, ortZeigen)}</p>
       <div className="pa-tour__aktionen">
         {index > 0 ? <button type="button" className="btn pa-btn pa-btn--hell" onClick={zurueck}>{TOUR.zurueck}</button> : null}
         <button type="button" className="btn pa-btn" data-tour-weiter onClick={weiter}>{letzter ? TOUR.fertig : TOUR.weiter}</button>

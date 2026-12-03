@@ -2,7 +2,9 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import EyondHomePage from '../app/eyond-home/page';
 import Details from '../components/eyond-home/Details';
-import { HERO_STANDARD, heroAusUrl, heroFuer, partnerOrt, teaserErsparnis } from '../lib/eyond-home';
+import HomeCheckPage from '../app/eyond-home/home-check/page';
+import { HERO_SEGMENT, HERO_STANDARD, heroAusUrl, heroFuer, partnerOrt } from '../lib/eyond-home';
+import { homeCheckLink, landingpageLink, umleitungAufHomeCheck } from '../lib/homeCheck';
 
 describe('heroFuer', () => {
   it('ohne oder mit unbekanntem Segment: Original-Hero', () => {
@@ -11,33 +13,21 @@ describe('heroFuer', () => {
     expect(HERO_STANDARD.titel).toBe('Autarkie steigern und Stromkosten senken');
   });
 
-  it.each([
-    ['hot', 'Dein Auto wird Teil deines Heimspeichers', 'Du hast schon PV und Speicher.'],
-    ['medium', 'Dein Solarstrom im Auto und zurück ins Haus', 'Du hast schon eine PV-Anlage.'],
-    ['cold', 'Die Wallbox, die mit deinem Zuhause wächst', 'PV und Speicher kannst du jederzeit ergänzen.'],
-  ])('%s: Überschrift und Unterzeile der bisherigen Landingpage', (segment, titel, unterzeile) => {
+  it.each(['hot', 'medium', 'cold'])('%s: Hero zeigt in jedem Segment den Original-Hero', (segment) => {
     const h = heroFuer(segment, 'mit');
-    expect(h.titel).toBe(titel);
-    expect(h.unterzeile).toContain(unterzeile);
+    expect(h.titel).toBe('Autarkie steigern und Stromkosten senken');
+    expect(h.unterzeile).toBe('eyond Home verbindet dein Haus und Fahrzeug zu einem intelligenten Energiesystem. Mit bidirektionalem Laden wird dein E-Auto zum Stromspeicher für dein Zuhause.');
     expect(h.hinweis).toBeUndefined();
+  });
+
+  it('segmentspezifische Texte bleiben als Vorrat erhalten', () => {
+    expect(HERO_SEGMENT.hot.titel).toBe('Dein Auto wird Teil deines Heimspeichers');
   });
 
   it('sm=ohne ergänzt den Smart-Meter-Hinweis', () => {
     expect(heroFuer('medium', 'ohne').hinweis).toContain('Smart Meter');
-    expect(heroAusUrl('?segment=cold&sm=ohne').titel).toBe('Die Wallbox, die mit deinem Zuhause wächst');
+    expect(heroAusUrl('?segment=cold&sm=ohne').titel).toBe(HERO_STANDARD.titel);
     expect(heroAusUrl('?segment=cold&sm=ohne').hinweis).toContain('Metrify');
-  });
-});
-
-describe('teaserErsparnis', () => {
-  it('Startwerte wie im Original: rund 950 €', () => {
-    expect(teaserErsparnis({ hh: 4000, auto: true, speicher: false })).toBe(950);
-  });
-  it('ohne E-Auto keine Zahl', () => {
-    expect(teaserErsparnis({ hh: 4000, auto: false, speicher: true })).toBeNull();
-  });
-  it('auf 50 € gerundet', () => {
-    expect((teaserErsparnis({ hh: 7000, auto: true, speicher: true }) ?? 1) % 50).toBe(0);
   });
 });
 
@@ -55,7 +45,7 @@ describe('/eyond-home/', () => {
 
   it('zeigt alle Abschnitte der Kund:innen-Ansicht in Reihenfolge', () => {
     const titel = [
-      'Autarkie steigern und Stromkosten senken', 'Was ist für dich drin?', 'eyond Home – drei Komponenten',
+      'Autarkie steigern und Stromkosten senken', 'eyond Home – drei Komponenten',
       'So funktioniert&#x27;s</h2>','Überblick behalten', 'Offizieller Mercedes-Benz Partner für bidirektionales Laden',
       'Nachrüsten statt neu kaufen.', 'Dein Installateur vor Ort.', 'Das sagen andere.', 'Gut zu wissen.',
       'eyond Home von The Mobility House Energy',
@@ -65,11 +55,22 @@ describe('/eyond-home/', () => {
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
   });
 
-  it('hat den Konfigurator im Abschnitt #konfigurator', () => {
-    expect(html).toContain('id="konfigurator"');
-    expect(html).toContain('id="cfg"');
-    expect(html).not.toContain('data-slot="konfigurator"');
-    expect(html.match(/href="#konfigurator"/g)?.length).toBeGreaterThan(2);
+  it('ohne eingebetteten Konfigurator und ohne Rechner im Hero; alle „Jetzt berechnen“ führen zum Home-Check (Feedback 20261203T160803-821033, 20261203T160520-7cf18e)', () => {
+    expect(html).not.toContain('id="konfigurator"');
+    expect(html).not.toContain('id="cfg"');
+    expect(html).not.toContain('Was ist für dich drin?');
+    expect(html).not.toContain('type="range"');
+    expect(html).not.toContain('Mögliche Ersparnis pro Jahr');
+    const start = html.indexOf('class="hero"');
+    const hero = html.slice(start, html.indexOf('</section>', start));
+    expect(hero).toContain('href="/eyond-home/home-check/"');
+    expect(hero).toContain('Jetzt berechnen');
+    expect(html.match(/href="\/eyond-home\/home-check\/"/g)?.length).toBeGreaterThan(2);
+  });
+
+  it('kein schwebender Chat-Knopf (Feedback 20261203T160550-db98ae)', () => {
+    expect(html).not.toContain('emc-knopf');
+    expect(html).not.toContain('Frag den Energy Manager');
   });
 
   it('Offering-Wurzel, Wissensbasis-FAQ, Beispielstimmen, Presse-Links extern', () => {
@@ -104,26 +105,46 @@ describe('Detail-Overlays', () => {
   });
 });
 
-describe('Teaser: Stromverbrauch, PV und E-Auto', () => {
-  it('zeigt Schieberegler, PV- und E-Auto-Auswahl, aber keine Checkliste mehr', async () => {
-    const { default: Teaser } = await import('../components/eyond-home/Teaser');
-    const html = renderToString(<Teaser />);
-    expect(html).toContain('type="range"');
-    expect(html).toContain('aria-label="PV-Anlage"');
-    expect(html).toContain('aria-label="E-Auto"');
-    expect(html).not.toContain('type="checkbox"');
-    expect(html).not.toContain('Was hast du bereits bei dir Zuhause installiert?');
+describe('Home-Check-Seite /eyond-home/home-check/', () => {
+  const html = renderToString(<HomeCheckPage />);
+
+  it('zeigt den Konfigurator im Abschnitt #konfigurator im Offering-Rahmen mit Fuß', () => {
+    expect(html).toMatch(/class="of eh/);
+    expect(html).toContain('id="konfigurator"');
+    expect(html).toContain('id="cfg"');
+    expect(html).toContain('Was bringt eyond Home bei dir?');
+    expect(html).toContain('<footer class="footer"');
   });
-  it('ohne PV fällt die Ersparnis geringer aus', () => {
-    const mit = teaserErsparnis({ hh: 4000, auto: true, pv: true }) ?? 0;
-    const ohne = teaserErsparnis({ hh: 4000, auto: true, pv: false }) ?? 0;
-    expect(mit).toBe(950);
-    expect(ohne).toBeGreaterThan(0);
-    expect(ohne).toBeLessThan(mit);
+
+  it('Kopf nur mit eyond-Logo zur Landingpage, ohne Navigation und ohne Chat-Knopf', () => {
+    expect(html.match(/<a class="logo" href="([^"]*)"/)?.[1]).toBe('/eyond-home/');
+    expect(html).not.toContain('class="nl"');
+    expect(html).not.toContain('class="btn btn-sm"');
+    expect(html).not.toContain('emc-knopf');
   });
-  it('übergibt Stromverbrauch, PV und E-Auto als Vorbelegung an den Konfigurator', async () => {
-    const { vorbelegungAusTeaser } = await import('../lib/eyond-home');
-    expect(vorbelegungAusTeaser(5000, true, true)).toEqual({ haushaltKwh: 5000, pv: 'ja', auto: 'ja' });
-    expect(vorbelegungAusTeaser(4000, false, false)).toEqual({ haushaltKwh: 4000, pv: 'nein', auto: 'nein' });
+});
+
+describe('Links auf den Home-Check', () => {
+  it('reicht den Query-String weiter (Segment, Vorbelegung)', () => {
+    expect(homeCheckLink()).toBe('/eyond-home/home-check/');
+    expect(homeCheckLink('')).toBe('/eyond-home/home-check/');
+    expect(homeCheckLink('?segment=hot&sm=mit')).toBe('/eyond-home/home-check/?segment=hot&sm=mit');
+    expect(landingpageLink('?segment=cold')).toBe('/eyond-home/?segment=cold');
+  });
+
+  it('alter Anker #konfigurator leitet inkl. Query um, andere Anker nicht', () => {
+    expect(umleitungAufHomeCheck('#konfigurator', '?segment=medium&sm=ohne')).toBe('/eyond-home/home-check/?segment=medium&sm=ohne');
+    expect(umleitungAufHomeCheck('#konfigurator', '')).toBe('/eyond-home/home-check/');
+    expect(umleitungAufHomeCheck('#fragen', '?segment=hot')).toBeNull();
+    expect(umleitungAufHomeCheck('', '')).toBeNull();
+  });
+});
+
+describe('Landingpage ohne Solar Manager', () => {
+  it('nennt den Solar Manager in den Produktabschnitten nicht', async () => {
+    const { default: Produktabschnitte } = await import('../components/eyond-home/Produktabschnitte');
+    const html = renderToString(<Produktabschnitte />);
+    expect(html.length).toBeGreaterThan(200);
+    expect(html).not.toMatch(/solar\s?manager/i);
   });
 });

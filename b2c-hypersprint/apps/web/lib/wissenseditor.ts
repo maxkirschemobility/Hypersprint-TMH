@@ -2,6 +2,7 @@
  * Reine Logik für den Wissensbasis-Editor auf /service/: Formular ↔ Eintrag, Zeichenzähler, Kanäle, Texte und Orte.
  * API-Zugriffe laufen ausschließlich über lib/wissensbasis.ts.
  */
+import { CHAT_AKTIV } from './chatKontext';
 import { KANAELE, type Kanal, type WissensStatus, type Wissenseintrag } from './wissensbasis';
 
 export type Formular = Pick<Wissenseintrag, 'thema' | 'frage' | 'antwort_kunde' | 'hinweis_installateur' | 'kanaele' | 'status' | 'geaendert_von'>;
@@ -63,11 +64,12 @@ export function geaendertText(e: Pick<Wissenseintrag, 'geaendert_von' | 'geaende
 /** Wo ein Kanal sichtbar wird: Link oder (Briefing) nur Hinweis. */
 export const KANAL_ORT: Record<Kanal, { text: string; href?: string }> = {
   faq: { text: 'FAQ auf der Landingpage', href: '/eyond-home/#fragen' },
-  assistent: { text: '„Frag den Energy Manager“ unten rechts auf der Landingpage', href: '/eyond-home/' },
+  assistent: CHAT_AKTIV
+    ? { text: '„Frag den Energy Manager“ unten rechts auf der Landingpage', href: '/eyond-home/' }
+    : { text: '„Frag den Energy Manager“ (KI-Chat, im Nutzertest ausgeblendet)' },
   einwand: { text: 'Einwände im Installateur-Portal', href: '/partner/#einwaende' },
   briefing: { text: 'im Briefing an den Installateur nach der Anfrage im Konfigurator (Ausblick)' },
 };
 
-export const journeyLink = (id: string) => `/service/journey/?id=${encodeURIComponent(id)}`;
 
 export const NAME_KEY = 'wissen-name';

@@ -1,6 +1,7 @@
 import { ERSTPROJEKT } from '../../content/partner/onboarding';
+import { NEUER_TAB, NeuerTabHinweis } from '../ui/NeuerTabHinweis';
 
-/** Karte „Hilfe jetzt“ im Portal (Übersicht und „Hilfe“): Coach direkt erreichen. Im Prototyp sind nur die Telefonnummer und der Text echt gesetzt. */
+/** Karte „Hilfe jetzt“ im Portal (Übersicht und „Hilfe“): Hilfe direkt erreichen, Coach auf Wunsch. Im Prototyp sind nur die Telefonnummer und der Text echt gesetzt. */
 export function HilfeJetzt({ melde }: { melde: (text: string) => void }) {
   const nichtAktiv = () => melde('Im Prototyp nicht aktiv');
   return (
@@ -14,8 +15,8 @@ export function HilfeJetzt({ melde }: { melde: (text: string) => void }) {
         <button type="button" className="btn pa-btn pa-btn--hell pa-hilfe__btn" onClick={nichtAktiv}>Sprachnachricht</button>
         <button type="button" className="btn pa-btn pa-btn--hell pa-hilfe__btn" onClick={nichtAktiv}>Chat</button>
       </div>
-      <span className="pa-klein">0800 000 000 (Beispiel) · Mo–Fr 7–18 Uhr. Bei deinem ersten Projekt ist dein Coach direkt erreichbar.{' '}
-        <a className="pa-link" href="/support/?rolle=installateur">Support kontaktieren</a>
+      <span className="pa-klein">0800 000 000 (Beispiel) · Mo–Fr 7–18 Uhr. Auf Wunsch begleitet dich bei deinem ersten Projekt ein Technik-Coach.{' '}
+        <a className="pa-link" href="/support/?rolle=installateur" {...NEUER_TAB}>Support kontaktieren<NeuerTabHinweis /></a>
       </span>
     </section>
   );

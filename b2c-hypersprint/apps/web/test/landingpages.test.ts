@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const publicDir = resolve(import.meta.dirname, '../public');
 const waermeDir = join(publicDir, 'eyondhome-waerme');
-const APP_ROUTES = ['/eyond-home/', '/bestellung/', '/partner/', '/kompatibilitaet/', '/zeitraffer/'];
+const APP_ROUTES = ['/eyond-home/', '/partner/', '/kompatibilitaet/', '/zeitraffer/'];
 
 function landingFiles(): string[] {
   const waerme = existsSync(waermeDir) ? readdirSync(waermeDir).filter((f) => f.endsWith('.html')).map((f) => join(waermeDir, f)) : [];
@@ -27,9 +27,18 @@ describe('Landingpages in public/', () => {
     }
   });
 
-  it('13 Wärme-Seiten sind vorhanden, die alte Partner-Seite ist entfernt', () => {
-    expect(landingFiles()).toHaveLength(13);
+  it('7 Wärme-Seiten (Übersicht + 6 Mails) sind vorhanden, alte Segment-Landingpages und Partner-Seite sind entfernt', () => {
+    expect(landingFiles()).toHaveLength(7);
+    expect(existsSync(join(waermeDir, 'hot-mit-sm.html'))).toBe(false);
     expect(existsSync(join(publicDir, 'eyondhome-partner'))).toBe(false);
+  });
+
+  it('laden kein ungepinntes Skript von ui-sdk.dev und verlinken nicht auf /bestellung/', () => {
+    for (const file of landingFiles()) {
+      const html = readFileSync(file, 'utf8');
+      expect(html, file).not.toContain('ui-sdk.dev');
+      expect(html, file).not.toContain('/bestellung/');
+    }
   });
 
   it('enthalten weder localhost noch Platzhalter-Impressum (Impressum nur Warnung)', () => {

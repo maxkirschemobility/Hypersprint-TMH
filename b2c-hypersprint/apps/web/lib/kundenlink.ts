@@ -5,6 +5,7 @@
  * Format: /zeitraffer/?fuer=kunde&saison=winter&auto=weg&ab=7&zu=17&ziel=80&min=30
  * Ungültige oder fehlende Werte fallen auf START zurück bzw. werden in die Grenzen der Regler geklemmt.
  */
+import { homeCheckLink } from './homeCheck';
 import { START, type Einstellungen, type Saison } from './zeitraffer';
 
 /** Grenzen und Schrittweiten der Regler, gemeinsam für Regler und Link. */
@@ -73,7 +74,7 @@ export function kundenLink(origin: string, e: Einstellungen): string {
 type Zeiten = Pick<Einstellungen, 'abfahrt' | 'rueckkehr' | 'zielAkku' | 'minAkku'>;
 
 /**
- * Ziel des CTA in der Kundenansicht: Konfigurator der Endkunden-Landingpage, mit Hinweis auf die Empfehlung
+ * Ziel des CTA in der Kundenansicht: Home-Check (Konfigurator, /eyond-home/home-check/), mit Hinweis auf die Empfehlung
  * durch den Installateur und den Zeiten aus dem Kunden-Link (gleiche Parameternamen wie in zuParams).
  */
 export function anfrageLink(e?: Zeiten): string {
@@ -84,5 +85,5 @@ export function anfrageLink(e?: Zeiten): string {
     q.set('ziel', String(e.zielAkku));
     q.set('min', String(e.minAkku));
   }
-  return `/eyond-home/?${q.toString()}#konfigurator`;
+  return homeCheckLink(q.toString());
 }

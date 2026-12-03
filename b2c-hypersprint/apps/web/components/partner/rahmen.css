@@ -3,7 +3,7 @@
  * und der einheitliche Seitenkopf jeder Ansicht. Ruhig: Offering-Farben, keine Effekte außer dezenten Übergängen.
  * Ebenen: Nutzer-Menü 45, Seitenkopf der Seite (.hdr) 50, Schublade 56, Tour 55, Feedback-Knöpfe 60 (bleiben oben).
  */
-.pa { --pa-breite: 1360px; --pa-kopf-h: 68px; }
+.pa { --pa-breite: 1360px; --pa-kopf-h: 68px; --pa-leiste-b: 264px; --pa-leiste-zu: 76px; }
 /* Der Kompatibilitäts-Check (Konfigurator, bis ~1200 px) bekommt mehr Breite. */
 .pa:has(.pa-kompat) { --pa-breite: 1600px; }
 .pa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -11,7 +11,7 @@
 
 /* ---------- Portal-Kopf ---------- */
 .pa-kopf { position: relative; z-index: 45; background: var(--white); border-bottom: 1px solid #E3E3EA; }
-.pa-kopf__zeile { display: flex; align-items: center; gap: 12px 16px; min-height: 64px; }
+.pa-kopf__zeile { display: flex; align-items: center; gap: 12px 16px; min-height: 64px; padding: 0 24px; box-sizing: border-box; }
 .pa-kopf__marke { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; margin-right: auto; }
 .pa-kopf__marke b { font-family: var(--font-head); font-weight: 500; font-size: 1.2rem; letter-spacing: -.01em; }
 .pa-kopf__marke span { font-size: .85rem; color: var(--neutral-80); }
@@ -39,10 +39,25 @@
 .pa .pa-konto__eintrag:focus-visible { outline: 2px solid var(--blue-50); outline-offset: -2px; }
 .pa-konto__trenner { border: 0; border-top: 1px solid #E3E3EA; margin: 6px 0; }
 
-/* ---------- Rahmen: Seitenleiste + Inhalt ---------- */
-.pa-rahmen--nav { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 0 40px; align-items: start; }
+/* ---------- Rahmen: Seitenleiste (bündig am linken Fensterrand, volle Höhe) + Inhalt ---------- */
+.pa-rahmen--nav { display: grid; grid-template-columns: var(--pa-leiste-b) minmax(0, 1fr); align-items: stretch; }
+.pa-rahmen--nav.is-eingeklappt { grid-template-columns: var(--pa-leiste-zu) minmax(0, 1fr); }
+.pa-rahmen--nav.is-animiert { transition: grid-template-columns .22s ease; }
+.pa-rahmen--nav > .pa-inhalt { padding-left: 40px; padding-right: 40px; }
 .pa-rahmen--nav .pa-inhalt > .pa-screen:not(.pa-kompat) { max-width: 1040px; }
-.pa-leiste { position: sticky; top: calc(var(--pa-kopf-h) + 12px); padding: 28px 0 24px; max-height: calc(100dvh - var(--pa-kopf-h) - 12px); overflow-y: auto; box-sizing: border-box; }
+.pa-leiste { background: var(--white); border-right: 1px solid #E3E3EA; min-width: 0; overflow-x: clip; }
+.pa-leiste__innen { position: sticky; top: var(--pa-kopf-h); display: flex; flex-direction: column; gap: 16px; max-height: calc(100dvh - var(--pa-kopf-h)); padding: 24px 12px 16px; box-sizing: border-box; }
+.pa-leiste__nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.pa-leiste .pa-nav__punkt:hover, .pa-leiste .pa-nav__punkt.is-aktiv, .pa-leiste .pa-nav__unterpunkt:hover { background: var(--neutral-10); }
+.pa-leiste .pa-nav__punkt[aria-current='page'] { background: #E5EEFF; }
+.pa-leiste__knopf { flex: none; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 0; border-top: 1px solid #E3E3EA; border-radius: 0; background: none; font: inherit; font-size: .9rem; color: var(--neutral-80); cursor: pointer; text-align: left; white-space: nowrap; }
+.pa-leiste__knopf:hover { color: var(--blue-0); }
+.pa .pa-leiste__knopf:focus-visible { outline-offset: -3px; border-radius: 10px; }
+.pa-leiste__knopf svg { flex: none; }
+.pa-leiste__knopf path:last-child { transform-box: fill-box; transform-origin: center; transition: transform .22s ease; }
+.is-eingeklappt .pa-leiste__knopf { justify-content: center; padding: 8px 0; }
+.is-eingeklappt .pa-leiste__knopf path:last-child { transform: rotate(180deg); }
+.is-eingeklappt .pa-leiste__knopftext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- Navigation ---------- */
 .pa-nav { display: flex; flex-direction: column; gap: 20px; }
@@ -63,6 +78,13 @@
 .pa-nav__unterpunkt[aria-current='page'] { color: var(--blue-0); font-weight: 600; background: #E5EEFF; box-shadow: inset 2px 0 0 var(--blue-50); }
 .pa-nav__fuss { padding-top: 16px; border-top: 1px solid #D8DCE6; }
 
+/* Eingeklappt: nur Icons, Name als Tooltip (title) und für Screenreader, Lead-Zahl als Punkt. */
+.pa-nav--schmal .pa-nav__titel, .pa-nav--schmal .pa-nav__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pa-nav--schmal { gap: 12px; }
+.pa-nav--schmal .pa-nav__gruppe + .pa-nav__gruppe { padding-top: 12px; border-top: 1px solid #E3E3EA; }
+.pa-nav--schmal .pa-nav__punkt { position: relative; justify-content: center; padding: 8px 0; }
+.pa-nav--schmal .pa-nav__zahl { position: absolute; top: 8px; right: 12px; width: 10px; height: 10px; min-width: 0; padding: 0; border-radius: 50%; overflow: hidden; color: transparent; font-size: 0; background: var(--blue-50); box-shadow: 0 0 0 2px var(--white); }
+
 /* ---------- Seitenkopf jeder Ansicht ---------- */
 .pa-seitenkopf { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
 .pa-seitenkopf__pfad { margin: 0; display: flex; flex-wrap: wrap; gap: 0 2px; }
@@ -81,21 +103,22 @@
 
 @media (max-width: 1023px) {
   .pa-rahmen--nav { display: block; }
+  .pa-rahmen--nav > .pa-inhalt { padding-left: 24px; padding-right: 24px; max-width: var(--pa-breite); margin: 0 auto; box-sizing: border-box; }
   .pa-leiste { display: none; }
   .pa-menueknopf { display: inline-grid; }
 }
 @media (max-width: 640px) {
-  .pa-kopf__zeile { min-height: 60px; gap: 10px; }
+  .pa-kopf__zeile { min-height: 60px; gap: 10px; padding: 0 16px; }
+  .pa-rahmen--nav > .pa-inhalt { padding-left: 16px; padding-right: 16px; }
   .pa-kopf__marke span { display: none; }
   .pa-kopf__marke b { font-size: 1.05rem; }
   .pa-konto__wer { display: none; }
   .pa-konto__knopf { padding: 4px; }
 }
-@media (prefers-reduced-motion: reduce) { .pa-konto__pfeil { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pa-konto__pfeil, .pa-rahmen--nav.is-animiert, .pa-leiste__knopf path:last-child { transition: none; } }
 
-/* Runder Plus-Knopf im Portal-Kopf: „Neuen Kunden anlegen“ (Hinweis beim Darüberfahren und bei Tastaturfokus) */
-.pa-neu { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--blue-50, #0060FF); color: #fff; cursor: pointer; }
+/* Pille im Portal-Kopf: „Kunden einbringen“ mit Plus */
+.pa-neu { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 0; background: var(--blue-50, #0060FF); color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; white-space: nowrap; }
 .pa-neu:hover { background: #004FD6; }
 .pa-neu:focus-visible { outline: 3px solid var(--navy, #000022); outline-offset: 2px; }
-.pa-neu::after { content: attr(data-tipp); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--navy, #000022); color: #fff; font-size: .8rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 60; }
-.pa-neu:hover::after, .pa-neu:focus-visible::after { opacity: 1; }
+@media (max-width: 560px) { .pa-neu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pa-neu { padding: 0; width: 44px; justify-content: center; } }

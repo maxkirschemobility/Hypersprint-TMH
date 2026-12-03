@@ -1,7 +1,7 @@
 'use client';
 
 import { MARKEN, MERCEDES_MODELLE, STATUS_LABEL, fahrzeugStatus, markenName } from '../../lib/konfigurator';
-import { alsAutoZustand, type Fahrzeugwahl } from '../../lib/kompatibilitaets-check';
+import { alsAutoZustand, type Fahrzeugwahl } from '../../lib/kompatibilitaet/check';
 import AutoBenachrichtigung from './AutoBenachrichtigung';
 import { Block, Hinweis, Icon, Tag } from './bausteine';
 import { useTexte } from './variante';

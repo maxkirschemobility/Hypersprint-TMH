@@ -4,7 +4,7 @@ import json
 import logging
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Path
+from fastapi import Body, FastAPI, HTTPException, Path
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -14,6 +14,7 @@ from app.angebote import AngebotIn, Angebote
 from app.briefing import make_briefing
 from app.config import Settings
 from app.feedback import NotFound, make_store
+from app.groesse import BodyGrenze
 from app.leads import LeadIn, Leads
 from app.llm import LLM, make_llm
 from app.supportagent import ANFRAGE_MAX, ki_vorschlag
@@ -205,6 +206,8 @@ class UebergabeIn(BaseModel):
         return self
 
 
+BESTAETIGUNG_ZURUECKSETZEN = "ZURUECKSETZEN"  # gespiegelt in apps/web/lib/testdaten.ts
+
 UebergabeCode = Annotated[str, Path(pattern=CODE_MUSTER)]
 
 
@@ -228,6 +231,7 @@ def create_app(
     app.state.wissen_store = wissen_speicher  # für Chat/Briefing: wissen.wissen_fuer_ki(app, kanal)
     if settings.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"])
+    app.add_middleware(BodyGrenze)  # zuletzt hinzugefügt = äußerste Schicht: zu große Bodies nie parsen
 
     @app.get("/api/health")
     def health():
@@ -237,19 +241,21 @@ def create_app(
     def tariffs():
         return run_tool("get_tariffs", {})
 
-    @app.post("/api/chat")
-    def chat(req: ChatRequest):
-        def events():
-            try:
-                for name, data in run_agent(llm, [m.model_dump() for m in req.messages], settings.max_tool_rounds, req.focus, req.config, req.passport, wissen=wissen.wissen_fuer_ki(app, "assistent")):
-                    yield f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
-            except Exception:  # Fehler im Stream sichtbar machen, Details nur ins Log (keine ARNs/IDs nach außen)
-                logger.exception("chat failed")
-                yield f"event: error\ndata: {json.dumps({'message': 'Da ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal.'})}\n\n"
+    if settings.chat_aktiv:  # sonst gibt es die Route nicht (404), Chat im Web ist ebenfalls aus
 
-        return StreamingResponse(
-            events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
-        )
+        @app.post("/api/chat")
+        def chat(req: ChatRequest):
+            def events():
+                try:
+                    for name, data in run_agent(llm, [m.model_dump() for m in req.messages], settings.max_tool_rounds, req.focus, req.config, req.passport, wissen=wissen.wissen_fuer_ki(app, "assistent")):
+                        yield f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+                except Exception:  # Fehler im Stream sichtbar machen, Details nur ins Log (keine ARNs/IDs nach außen)
+                    logger.exception("chat failed")
+                    yield f"event: error\ndata: {json.dumps({'message': 'Da ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal.'})}\n\n"
+
+            return StreamingResponse(
+                events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+            )
 
     @app.post("/api/briefing")
     def briefing(req: BriefingRequest):
@@ -295,6 +301,17 @@ def create_app(
     @app.get("/api/angebote")
     def angebot_liste():
         return {"angebote": angebot_speicher.liste()}
+
+    @app.post("/api/testdaten/zuruecksetzen")
+    def testdaten_zuruecksetzen(body: Annotated[dict | None, Body()] = None):
+        # Moderation vor jedem Interview: nur was Testpersonen anlegen (In-Memory). Feedback, Wissen und Lücken bleiben.
+        # Schutz: Basic Auth (ADR 0003) plus Bestätigungswort gegen versehentliche Aufrufe.
+        if not body or body.get("bestaetigung") != BESTAETIGUNG_ZURUECKSETZEN:
+            raise HTTPException(400, f'Zum Zurücksetzen {{"bestaetigung": "{BESTAETIGUNG_ZURUECKSETZEN}"}} mitschicken.')
+        return {"geloescht": {
+            "leads": lead_speicher.leeren(), "angebote": angebot_speicher.leeren(),
+            "support_anfragen": kontakt_speicher.leeren(), "uebergaben": uebergabe_speicher.leeren(),
+        }}
 
     @app.post("/api/typenschild")
     def typenschild(body: TypenschildIn):

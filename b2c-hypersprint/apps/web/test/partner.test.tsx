@@ -137,15 +137,15 @@ describe('Installateur-Portal: Navigation und Bereiche', () => {
 
   it('Unterpunkte nur beim aktiven Bereich, aria-current auf dem genauesten Eintrag', () => {
     const leads = bereichVon('leads')!;
-    expect(unterpunkte(leads, 'leads').map((s) => s.titel)).toEqual(['Kunde einbringen']);
+    expect(unterpunkte(leads, 'leads').map((s) => s.titel)).toEqual(['Kunden einbringen']);
     expect(unterpunkte(leads, 'uebersicht')).toEqual([]);
     expect(unterpunkte(bereichVon('videos')!, 'projekt').map((s) => s.titel)).toEqual(['Prozesse', 'Erklärvideos', 'Erstprojekt']);
     expect(aktuellerEintrag('leads')).toEqual({ bereich: 'leads', unterpunkt: null });
     expect(aktuellerEintrag('kunde')).toEqual({ bereich: 'leads', unterpunkt: 'kunde' });
     expect(aktuellerEintrag('anmeldung')).toBeNull();
-    expect(ohneModeration(portal('uebersicht'))).not.toContain('Kunde einbringen</a>');
-    expect(ohneModeration(portal('leads'))).toContain('Kunde einbringen</a>');
-    expect(ohneModeration(portal('kunde'))).toMatch(/aria-current="page">Kunde einbringen</);
+    expect(ohneModeration(portal('uebersicht'))).not.toContain('Kunden einbringen</a>');
+    expect(ohneModeration(portal('leads'))).toContain('Kunden einbringen</a>');
+    expect(ohneModeration(portal('kunde'))).toMatch(/aria-current="page">Kunden einbringen</);
   });
 
   it('Brotkrumen, Seitenleiste ab 1024 px, Initialen, Zähler an „Leads“ für den neuen Lead', () => {
@@ -184,13 +184,24 @@ describe('Installateur-Portal: Navigation und Bereiche', () => {
 
   it('die Übersicht begrüßt und bietet die wichtigsten Einstiege und den Stand des Erstprojekts', () => {
     const html = portal('uebersicht');
-    for (const t of ['Hallo Markus', 'Kompatibilität prüfen', 'Zu den Leads', 'Jetzt dokumentieren', 'So läuft’s', 'Abläufe ansehen', 'Stand Erstprojekt', 'Familie Neumann', 'Hilfe jetzt']) expect(html).toContain(t);
+    for (const t of ['Hallo Markus', 'Kompatibilität prüfen', 'Jetzt reagieren', '1 neue Anfrage', 'Jetzt dokumentieren', 'So läuft’s', 'Abläufe ansehen', 'Stand Erstprojekt', 'Familie Neumann', 'Hilfe jetzt']) expect(html).toContain(t);
+  });
+
+  it('Coach nur auf Wunsch, Angebot macht der Installateur, Leads ohne Video-Sperre (Review 03.12.)', () => {
+    const uebersicht = portal('uebersicht');
+    expect(uebersicht).not.toMatch(/<b>Kennenlern-Call mit Coach<\/b>/);
+    expect(uebersicht).toContain('Optional: Kennenlern-Call mit Coach');
+    const alle = (['uebersicht', 'leads', 'kunde', 'videos', 'projekt', 'hilfe', 'prozesse'] as ScreenId[]).map((id) => portal(id)).join('');
+    expect(alle).not.toContain('eyond kümmert sich um Angebot');
+    expect(alle).toContain('Du machst das Angebot für Hardware und Installation, eyond kümmert sich um den Tarif.');
+    for (const t of ['Leads werden freigeschaltet', 'Schritt 2 von 3', 'Schritt 3 von 3', 'Gemeinsam mit Coach', 'Dein Coach plant', 'direkt deinen Coach']) expect(alle).not.toContain(t);
+    expect(portal('videos')).toContain('Leads kannst du schon jetzt annehmen');
   });
 
   it.each([
     ['kompatibilitaet', ['id="cfg"', 'Kompatibilitäts-Check</h1>']],
     ['leads', ['Deine Leads</h1>', 'Passt zu dir, weil', '>Kompatibilität prüfen</button>', 'Eigenen Kunden einbringen', 'Bidi-Zeitraffer zeigen']],
-    ['kunde', ['Kunden einbringen</h1>', 'Weiter zum Home-Check']],
+    ['kunde', ['Kunden einbringen</h1>', 'Weiter zum Kompatibilitäts-Check']],
     ['inbetriebnahme', ['Inbetriebnahme dokumentieren</h1>', 'Protokoll speichern', 'Typenschild fotografieren']],
     ['videos', ['Bidi-ready in', 'Weiter zum ersten Projekt']],
     ['projekt', ['Dein erstes Bidi-Projekt machen wir gemeinsam', 'Kennenlern-Call', 'Sabine Lorenz']],
@@ -201,6 +212,10 @@ describe('Installateur-Portal: Navigation und Bereiche', () => {
     const html = portal(id);
     for (const t of texte) expect(html).toContain(t);
     expect(html).not.toContain(ZUGANG.titel);
+  });
+
+  it('das Portal spricht einheitlich vom Kompatibilitäts-Check, nirgends vom Home-Check (Feedback 03.12.2026)', () => {
+    for (const id of NUR_ANGEMELDET) expect(portal(id), id).not.toContain('Home-Check');
   });
 
   it('jede Ansicht hat genau eine H1 im Seitenkopf mit Brotkrumen', () => {
@@ -344,9 +359,9 @@ describe('Installateur-Portal: Kundentermin (Feedback 03.12.: Zeitraffer hinter 
 });
 
 describe('Installateur-Portal: Plus-Knopf', () => {
-  it('zeigt angemeldet einen runden Plus-Knopf „Neuen Kunden anlegen“', () => {
+  it('zeigt angemeldet einen runden Plus-Knopf „Kunden einbringen“', () => {
     const html = portal('uebersicht');
     expect(html).toContain('class="pa-neu"');
-    expect(html).toContain('aria-label="Neuen Kunden anlegen"');
+    expect(html).toContain('<span>Kunden einbringen</span>');
   });
 });

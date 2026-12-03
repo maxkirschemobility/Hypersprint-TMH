@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { START_ZUSTAND, type Geraet, type GeraetFeld } from '../../lib/konfigurator';
 import {
   LEERE_FAHRZEUGWAHL, TEXTE, zusammenfassung, type Fahrzeugwahl, type Zielgruppe,
-} from '../../lib/kompatibilitaets-check';
+} from '../../lib/kompatibilitaet/check';
 import FahrzeugWahl from './FahrzeugWahl';
 import GeraetCheck from './GeraetCheck';
 import { VarianteKontext } from './variante';
@@ -32,8 +32,8 @@ export default function KompatibilitaetsCheck({ zielgruppe = 'kunde' }: { zielgr
         ))}
         <FahrzeugWahl wahl={fahrzeug} onWahl={(teil) => setFahrzeug((alt) => ({ ...alt, ...teil }))} />
       </div>
-      <div className="i-kmock" aria-live="polite" aria-label="Ergebnis des Kompatibilitätschecks">
-        <div className="km-h"><b>Kompatibilitätscheck</b><small>{TEXTE[zielgruppe].untertitel}</small></div>
+      <div className="i-kmock" aria-live="polite" aria-label="Ergebnis des Kompatibilitäts-Checks">
+        <div className="km-h"><b>Kompatibilitäts-Check</b><small>{TEXTE[zielgruppe].untertitel}</small></div>
         {zeilen.map((z) => (
           <div key={z.geraet} className="km-row"><span>{z.geraet}</span><em>{z.wahl}</em><i className={z.art}>{z.status}</i></div>
         ))}

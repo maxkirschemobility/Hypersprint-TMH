@@ -2,14 +2,15 @@
 
 import { useState } from 'react';
 import { partnerOrt } from '../../lib/eyond-home';
-import { BILD } from './bilder';
+import { standortZurPlz } from '../../lib/partnerkarte';
 import { IconOrt } from './Icons';
+import PartnerKarte from './PartnerKarte';
 
-type Ergebnis = { titel: string; text: string; tags: boolean };
+type Ergebnis = { titel: string; text: string; tags: boolean; ort?: string };
 
 const START: Ergebnis = { titel: 'Gib deine Postleitzahl ein.', text: 'Wir zeigen dir einen Partnerbetrieb in deiner Nähe.', tags: false };
 
-/** „Dein Installateur vor Ort.“: PLZ-Eingabe mit Beispiel-Partner, statische Karte. */
+/** „Dein Installateur vor Ort.“: PLZ-Eingabe mit Beispiel-Partner, Karte mit hervorgehobenem Standort. */
 export default function InstallateurVorOrt() {
   const [plz, setPlz] = useState('');
   const [ergebnis, setErgebnis] = useState<Ergebnis>(START);
@@ -17,7 +18,7 @@ export default function InstallateurVorOrt() {
   const suche = () => {
     const ort = partnerOrt(plz);
     setErgebnis(ort
-      ? { titel: `Partner in deiner Nähe: eyond Partnerbetrieb in ${ort}`, text: 'Beispiel-Eintrag. Echte Partnerdaten folgen.', tags: true }
+      ? { titel: `Partner in deiner Nähe: eyond Partnerbetrieb in ${ort}`, text: 'Beispiel-Eintrag. Echte Partnerdaten folgen.', tags: true, ort: standortZurPlz(plz)?.ort }
       : { titel: 'Bitte gib eine Postleitzahl ein.', text: 'Mindestens zwei Ziffern, zum Beispiel 10115.', tags: false });
   };
 
@@ -43,10 +44,7 @@ export default function InstallateurVorOrt() {
           </div>
         </div>
         <div>
-          <div className="map">
-            <img className="map-dots" src={BILD.partnerkarte} alt="Deutschlandkarte mit Partnerbetrieben" />
-            <span className="map-note">Kartenpunkte: Beispieldaten</span>
-          </div>
+          <PartnerKarte aktiv={ergebnis.ort} />
         </div>
       </div>
     </section>

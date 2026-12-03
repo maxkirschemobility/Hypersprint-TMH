@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 // Der Pro Score ist raus aus der Kommunikation mit Installateuren (Feedback 20261203T150423-410468).
-const PRO_SCORE = /pro[\s-]?score/i;
+// Premium-Partner/-Status hängen am Score und fliegen mit raus (Feedback 20261203T151758-b2715d).
+const PRO_SCORE = /pro[\s-]?score|score-punkte|premium[\s-]?(partner|status)|pa-premium/i;
 const WEB = fileURLToPath(new URL('..', import.meta.url));
 const API_APP = fileURLToPath(new URL('../../api/app', import.meta.url));
 const AUSGENOMMEN = new Set([join(WEB, 'content', 'changelog.ts')]);
@@ -31,7 +32,7 @@ describe('kein Pro Score in Texten für Installateure', () => {
   });
 
   it('API-Prompts und die Wissens-Startbestände erwähnen keinen Pro Score', () => {
-    const pfade = [...dateien(API_APP, /\.(py|json)$/), join(WEB, 'content', 'wissen-start.json')];
+    const pfade = [...dateien(API_APP, /\.(py|json)$/)];
     expect(pfade).toContain(join(API_APP, 'wissen_start.json'));
     expect(fundstellen(pfade)).toEqual([]);
   });
@@ -39,5 +40,7 @@ describe('kein Pro Score in Texten für Installateure', () => {
   it('erkennt alle Schreibweisen', () => {
     for (const t of ['Pro Score', 'Pro-Score-Punkte', 'ProScore', 'pro score']) expect(PRO_SCORE.test(t)).toBe(true);
     expect(PRO_SCORE.test('Protokoll-Score')).toBe(false);
+    for (const t of ['Ab Premium-Partner', 'Premium-Status', 'Premiumpartner', 'pa-premium']) expect(PRO_SCORE.test(t)).toBe(true);
+    expect(PRO_SCORE.test('HEMS-Abo Premium')).toBe(false);
   });
 });

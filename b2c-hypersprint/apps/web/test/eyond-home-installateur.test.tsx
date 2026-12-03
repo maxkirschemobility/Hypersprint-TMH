@@ -10,7 +10,7 @@ const text = html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'");
 
 describe('Installateur-Landingpage /eyond-home/installateur/', () => {
   it('liegt im Offering-Design (Wurzel .of)', () => {
-    expect(html).toMatch(/<div class="of ins">/);
+    expect(html).toMatch(/<div class="of ins"( id="top")?>/);
   });
 
   it('zeigt die fünf behaltenen Inhalte der alten Partner-Seite', () => {
@@ -23,7 +23,7 @@ describe('Installateur-Landingpage /eyond-home/installateur/', () => {
     ]) {
       expect(text).toContain(titel);
     }
-    expect(text).toContain('Partner-Shop');
+    expect(text).toContain('Partnershop');
     expect(html).toContain('href="https://www.mobilityhouse.com/de_de/partners"');
     expect(VORTEILE.karten).toHaveLength(6);
     expect(VORTEILE.karten[1].titel).toBe('Erfahrener Partner mit starker Marke');
@@ -64,7 +64,7 @@ describe('Installateur-Landingpage /eyond-home/installateur/', () => {
     expect(text).not.toContain('Anmelden und Kompatibilität prüfen');
     expect(text).toContain('Anmelden oder Partner werden');
     expect(text).toContain('Zum Partnerbereich: anmelden oder Partner werden');
-    const kompat = PORTAL.karten.find((k) => k.titel === 'Kompatibilitätscheck');
+    const kompat = PORTAL.karten.find((k) => k.titel === 'Kompatibilitäts-Check');
     expect(kompat && 'link' in kompat).toBe(false);
   });
 
@@ -76,9 +76,9 @@ describe('Installateur-Landingpage /eyond-home/installateur/', () => {
     expect(karte && 'link' in karte).toBe(false);
   });
 
-  it('Geführte Inbetriebnahme nennt HEMS, Ladestation und Seriennummern', () => {
+  it('Geführte Inbetriebnahme nennt eyond Energiemanager, Ladestation und Seriennummern', () => {
     const p = TECHNIK.installer.punkte.find((x) => x.stichwort === 'Geführte Inbetriebnahme');
-    expect(p?.text).toContain('aktuelle Installation und Inbetriebnahme von HEMS und Ladestation');
+    expect(p?.text).toContain('aktuelle Installation und Inbetriebnahme von eyond Energiemanager und Ladestation');
     expect(p?.text).toContain('Seriennummern für spätere Supportprozesse');
     expect(text).toContain('Seriennummern für spätere Supportprozesse');
   });

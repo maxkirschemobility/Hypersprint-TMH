@@ -77,7 +77,7 @@ export const STRECKEN: Record<Gruppe, Strecke> = {
   installateur: {
     titel: 'Installateur',
     einstieg:
-      'Ziel: 40 Minuten. Bitte die Testperson, wie bei einem echten Kunden zu arbeiten. Eine echte Anlage der Testperson macht den Kompatibilitätscheck aussagekräftig.',
+      'Ziel: 40 Minuten. Bitte die Testperson, wie bei einem echten Kunden zu arbeiten. Eine echte Anlage der Testperson macht den Kompatibilitäts-Check aussagekräftig.',
     stationen: [
       {
         id: 'landingpage',
@@ -97,7 +97,7 @@ export const STRECKEN: Record<Gruppe, Strecke> = {
       },
       {
         id: 'kompatibilitaet',
-        titel: 'Kompatibilitätscheck',
+        titel: 'Kompatibilitäts-Check',
         link: '/partner/#kompatibilitaet',
         aufgabe: 'Der Check liegt im Partnerbereich hinter der Anmeldung: Die Testperson meldet sich erst an (falls noch nicht geschehen), danach öffnet sich der Check. Dort prüft sie eine echte Anlage aus ihrem Alltag.',
         fragen: ['Passt das Ergebnis zu deiner Erfahrung?'],

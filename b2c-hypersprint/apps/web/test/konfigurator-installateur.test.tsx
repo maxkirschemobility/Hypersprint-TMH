@@ -5,7 +5,7 @@ import Konfigurator from '../components/konfigurator/Konfigurator';
 import { VarianteKontext } from '../components/konfigurator/variante';
 import { KONDITIONEN } from '../lib/konditionen';
 import {
-  ERGEBNIS, SCHRITTE, START_ZUSTAND, berechne, ergebnisIndex, ganz, konfigLink, mitStandardtarif, pruefeGeraet, schritteFuer,
+  ERGEBNIS, SCHRITTE, START_ZUSTAND, berechne, ergebnisIndex, ganz, installateurOptionen, konfigLink, mitStandardtarif, pruefeGeraet, schritteFuer,
   vorbelegungAusUrl, type KonfigZustand,
 } from '../lib/konfigurator';
 
@@ -103,18 +103,56 @@ describe('Installateur-Variante: Standardtarif', () => {
   });
 });
 
+describe('Installateur-Variante: Optionen gegenüber Grundversorgung', () => {
+  it('Option 1 ist die Hardware ohne Tarif, wie bisher gerechnet', () => {
+    const v = installateurOptionen(passend(), HEUTE);
+    const e = berechne(passend(), HEUTE, 'installateur');
+    expect(v.basis).toEqual({ ct: KONDITIONEN.vergleichCt, grundpreis: KONDITIONEN.vergleichGrundpreis });
+    expect(v.hardware.ersparnisJahr).toBe(e.ersparnisJahr);
+    expect(v.hardware.amortisationJahre).toBe(e.amortisationJahre);
+    expect(v.hardware.autarkie).toBe(e.nachher.autarkie);
+    expect(v.hardware.bonusJahr).toBe(0);
+  });
+
+  it('Option 2 mit eyond Stromtarif spart bei Standardannahmen mehr als Option 1', () => {
+    for (const z of [passend(), { ...START_ZUSTAND, plz: '70173', stellplatz: 'ja' as const, pv: 'ja' as const, auto: 'ja' as const, marke: 'mercedes', modell: 'glc', wallbox: 'nein' as const, hems: 'nein' as const }]) {
+      const v = installateurOptionen(z, HEUTE);
+      expect(v.mitTarif.ersparnisJahr).toBeGreaterThan(v.hardware.ersparnisJahr);
+      expect(v.mehrProJahr).toBe(Math.round(v.mitTarif.ersparnisJahr) - Math.round(v.hardware.ersparnisJahr));
+      expect(v.mitTarif.amortisationJahre!).toBeLessThan(v.hardware.amortisationJahre!);
+      expect(v.mitTarif.bonusJahr).toBeGreaterThan(0);
+    }
+  });
+
+  it('Tarifangaben des Kunden zählen in keiner Option', () => {
+    const a = installateurOptionen(passend(), HEUTE);
+    const b = installateurOptionen(passend({ wechsel: null, ctEingabe: '', grundpreisEingabe: '', smartMeter: 'metrify' }), HEUTE);
+    expect(a).toEqual(b);
+  });
+});
+
 describe('Installateur-Variante: Ergebnis', () => {
   const html = inst();
 
-  it('zeigt zuerst das Hardware-Setup, dann Prüfliste und Richtwert', () => {
+  it('zeigt zuerst das Hardware-Setup, dann Prüfliste und Richtwert mit zwei Optionen', () => {
     expect(html).toContain('Empfohlenes Setup für deinen Kunden');
     expect(html).toContain('ChargeLine BiDi');
     expect(html).toContain(`${ganz(KONDITIONEN.clPreis)} €`);
     expect(html).toContain('Beim Kunden vorhanden');
     expect(html).toContain('Das prüfst du vor Ort');
     expect(html).toContain('Laut Liste kompatibel');
-    expect(html).toContain('Richtwert mit Standardtarif');
-    expect(html.indexOf('Empfohlenes Setup')).toBeLessThan(html.indexOf('Richtwert mit Standardtarif'));
+    expect(html).toContain('Ersparnis-Richtwert gegenüber dem bisherigen Setup');
+    expect(html.indexOf('Empfohlenes Setup')).toBeLessThan(html.indexOf('Ersparnis-Richtwert'));
+    expect(html).toContain('Grundversorgung (Annahme)');
+    expect(html).toContain('Option 1: Vehicle-to-Home Lösung');
+    expect(html).toContain('Option 2: Vehicle-to-Home Lösung + eyond Home Stromtarif');
+    expect(html).toContain('Add-on');
+    expect(html).toContain('vorläufig');
+    const v = installateurOptionen(passend(), HEUTE);
+    expect(html).toContain(`${ganz(v.hardware.ersparnisJahr)} €`);
+    expect(html).toContain(`${ganz(v.mitTarif.ersparnisJahr)} €`);
+    expect(html).toContain(`+ ${ganz(v.mehrProJahr)} € pro Jahr gegenüber Option 1`);
+    expect(html.indexOf('Option 1')).toBeLessThan(html.indexOf('Option 2'));
     expect(html).toContain('Angaben zum Kunden');
     expect(html).toContain('Als PDF speichern oder drucken');
   });
@@ -143,12 +181,15 @@ describe('Installateur-Variante: Druckblatt und QR-Link', () => {
   );
 
   it('Texte in Installateur-Sicht mit Freifeld und Richtwert', () => {
-    expect(html).toContain('eyond Home – Home-Check für deinen Kunden');
+    expect(html).toContain('eyond Home – Kompatibilitäts-Check für deinen Kunden');
     expect(html).toContain('Angaben zum Kunden');
     expect(html).toContain('Empfehlung');
     expect(html).toContain('Das prüfst du vor Ort');
     expect(html).toContain('Betrieb / Stempel');
-    expect(html).toContain('Richtwert mit Standardtarif');
+    expect(html).toContain('Grundversorgung (Annahme)');
+    expect(html).toContain('Option 1: Vehicle-to-Home Lösung');
+    expect(html).toContain('Option 2: Vehicle-to-Home Lösung + eyond Home Stromtarif');
+    expect(html).toContain(`+ ${ganz(installateurOptionen(z, HEUTE).mehrProJahr)} € pro Jahr gegenüber Option 1`);
     expect(html).not.toContain('>Stromtarif<');
     expect(html).not.toContain('Dein Installateur');
     expect(html).not.toContain('deine Konfiguration');
@@ -156,8 +197,8 @@ describe('Installateur-Variante: Druckblatt und QR-Link', () => {
 
   it('QR-Link führt den Kunden in den öffentlichen Konfigurator, mit Standardtarif und ohne Portal', () => {
     const url = new URL(link);
-    expect(url.pathname).toBe('/eyond-home/');
-    expect(url.hash).toBe('#konfigurator');
+    expect(url.pathname).toBe('/eyond-home/home-check/');
+    expect(url.hash).toBe('');
     expect(link).not.toContain('partner');
     const zurueck = vorbelegungAusUrl(url.search);
     expect(zurueck.empfohlenVonInstallateur).toBe(true);
@@ -168,10 +209,10 @@ describe('Installateur-Variante: Druckblatt und QR-Link', () => {
 });
 
 describe('Installateur: Kompatibilität vor dem Weiter', () => {
-  it('vorhandene PV braucht in der Installateur-Variante einen Hersteller, beim Kunden nicht', async () => {
+  it('vorhandene PV braucht in beiden Varianten einen Hersteller', async () => {
     const { frageOk, START_ZUSTAND } = await import('../lib/konfigurator');
     const ohne = { ...START_ZUSTAND, pv: 'ja' as const };
-    expect(frageOk(ohne, 'pv', 'kunde')).toBe(true);
+    expect(frageOk(ohne, 'pv', 'kunde')).toBe(false);
     expect(frageOk(ohne, 'pv', 'installateur')).toBe(false);
     const mit = { ...ohne, geraete: { ...START_ZUSTAND.geraete, pv: { ...START_ZUSTAND.geraete.pv, name: 'SMA' } } };
     expect(frageOk(mit, 'pv', 'installateur')).toBe(true);

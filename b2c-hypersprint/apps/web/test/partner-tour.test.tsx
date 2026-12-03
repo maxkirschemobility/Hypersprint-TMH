@@ -5,7 +5,7 @@ import { TourKarte } from '../components/partner/Tour';
 import { TOUR, TOUR_SCHRITTE } from '../content/partner/tour';
 import { navigation } from '../lib/partner';
 import {
-  RAND, RAND_UNTEN, istSchmal, istTourHash, kartenLage, naechsterSchritt, schrittAnzeige, vereinige, vorherigerSchritt,
+  RAND, RAND_UNTEN, istSchmal, istTourHash, kartenLage, naechsterSchritt, schrittAnzeige, schrittText, vereinige, vorherigerSchritt,
   zielKlasse, zielNachTour, zielNamen, zielSelektor,
 } from '../lib/tour';
 
@@ -105,6 +105,13 @@ describe('Onboarding-Tour: Lage der Karte', () => {
     expect(lage.top + groesse.hoehe).toBeLessThanOrEqual(ansicht.hoehe - RAND_UNTEN);
   });
 
+  it('überdeckt das Ziel nie: ist oben und unten kein Platz, steht die Karte daneben', () => {
+    const ziel = { top: 258, left: 16, width: 264, height: 50 };
+    const lage = kartenLage(ziel, { breite: 1280, hoehe: 631 }, { breite: 380, hoehe: 260 });
+    expect(lage.left).toBeGreaterThanOrEqual(ziel.left + ziel.width);
+    expect(lage.top + 260).toBeLessThanOrEqual(631 - RAND_UNTEN);
+  });
+
   it('vereinigt mehrere Elemente zu einem Rechteck', () => {
     expect(vereinige([])).toBeNull();
     expect(vereinige([{ top: 10, left: 100, width: 50, height: 20 }, { top: 12, left: 300, width: 80, height: 30 }]))
@@ -138,6 +145,19 @@ describe('Onboarding-Tour: Karte', () => {
       <TourKarte schritt={TOUR_SCHRITTE[i]} index={i} anzahl={TOUR_SCHRITTE.length} schmal={false} ortZeigen weiter={nichts} zurueck={nichts} ueberspringen={nichts} />,
     ));
     expect(tablet).toContain(`${TOUR.ort} „Leads“`);
+  });
+
+  it('ohne Seitenleiste spricht der Navigationsschritt vom Menü statt von „links“', () => {
+    const i = TOUR_SCHRITTE.findIndex((s) => s.id === 'navigation');
+    const mitLeiste = ohneKommentare(renderToString(
+      <TourKarte schritt={TOUR_SCHRITTE[i]} index={i} anzahl={TOUR_SCHRITTE.length} schmal={false} ortZeigen={false} weiter={nichts} zurueck={nichts} ueberspringen={nichts} />,
+    ));
+    expect(mitLeiste).toContain('Links findest du alle Bereiche');
+    const handy = karte(i, true);
+    expect(handy).not.toContain('Links findest du');
+    expect(handy).toContain('Im Menü (☰) oben links findest du alle Bereiche');
+    expect(schrittText(TOUR_SCHRITTE[i], true)).toBe(TOUR_SCHRITTE[i].textOhneLeiste);
+    expect(schrittText(TOUR_SCHRITTE[0], true)).toBe(TOUR_SCHRITTE[0].text);
   });
 
   it('das Portal markiert die Navigationspunkte für die Tour und bietet „Tour erneut starten“', () => {

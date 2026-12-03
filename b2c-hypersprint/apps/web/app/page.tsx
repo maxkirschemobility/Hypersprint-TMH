@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Section, Seite } from '../components/blocks/Shell';
+import TestdatenZuruecksetzen from '../components/test/TestdatenZuruecksetzen';
 import { EINSTIEGE } from '../content/einstiege';
 import { STRECKEN, type Gruppe } from '../content/test';
 import { gesamtdauer } from '../lib/test';
@@ -42,6 +43,13 @@ export default function Home() {
         </p>
         <p><a className="btn" href="/feedback/">Feedback-Board ansehen</a></p>
         <p><a href="/service/">Vision: Support von morgen</a></p>
+      </Section>
+      <Section id="zuruecksetzen" title="Vor jedem Interview: Daten zurücksetzen" grey>
+        <p className="notice">
+          Löscht Leads, vorgemerkte Angebote, Support-Anfragen und Typenschild-Übergaben der letzten Testperson und den
+          Browser-Speicher dieses Geräts. Feedback und Notizen bleiben. Danach Portal und Home-Check in allen offenen Tabs neu laden.
+        </p>
+        <TestdatenZuruecksetzen />
       </Section>
     </Seite>
   );

@@ -3,13 +3,11 @@
  * und Abgleich des erkannten Geräts mit der Kompatibilitätsliste.
  */
 import { classifyResult, norm, searchDevices, type Category, type Device, type Klasse } from './kompatibilitaet';
-import type { Passport } from './bestellung';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? '';
 
-/** Gespiegelt aus der API: dekodierte Bildgröße und erlaubte Formate. */
+/** Gespiegelt aus der API: dekodierte Bildgröße. */
 export const MAX_BILD_BYTES = 1_500_000;
-export const BILD_FORMATE = ['jpeg', 'png', 'webp'] as const;
 
 export const TYPENSCHILD_KATEGORIEN = ['wechselrichter', 'speicher', 'wallbox', 'waermepumpe', 'smartmeter'] as const satisfies readonly Category[];
 export type TypenschildKategorie = (typeof TYPENSCHILD_KATEGORIEN)[number];
@@ -103,20 +101,4 @@ export function bestePassung(devices: Device[], e: Pick<Erkannt, 'hersteller' | 
   const suchbegriff = [bester.d.manufacturer, ...bester.passend].join(' ');
   const treffer = searchDevices(devices, { q: suchbegriff });
   return { suchbegriff, treffer, klasse: classifyResult(treffer), genau: false };
-}
-
-/** Feld im Schritt „Was ist schon da?“, das ein erkanntes Gerät mit „Ja“ belegt. Wärmepumpe hat kein Feld. */
-export type BestandFeld = 'pv' | 'speicher' | 'wallbox' | 'smartMeter';
-export const BESTAND_FELD: Record<TypenschildKategorie, BestandFeld | null> = {
-  wechselrichter: 'pv', speicher: 'speicher', wallbox: 'wallbox', smartmeter: 'smartMeter', waermepumpe: null,
-};
-
-/** Trägt das erkannte Gerät in den Passport ein (mutiert den Entwurf). Gibt das Feld zurück oder null. */
-export function uebernimmFoto(d: Passport, e: Erkannt): BestandFeld | null {
-  const feld = e.kategorie ? BESTAND_FELD[e.kategorie] : null;
-  const name = erkanntName(e);
-  if (!feld || !name) return null;
-  d.check[feld] = 'ja';
-  d.ausFoto[feld] = name;
-  return feld;
 }

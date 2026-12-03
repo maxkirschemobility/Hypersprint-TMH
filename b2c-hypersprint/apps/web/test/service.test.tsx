@@ -7,7 +7,7 @@ import WissensEditor from '../components/service/WissensEditor';
 import WissensVorschau from '../components/service/WissensVorschau';
 import { START_EINTRAEGE, pruefe, type Wissenseintrag } from '../lib/wissensbasis';
 import {
-  alsEintrag, ausEintrag, ersetze, geaendertText, gespeichertText, journeyLink, kanalUmschalten, KANAL_ORT, konfliktText, zaehler,
+  alsEintrag, ausEintrag, ersetze, geaendertText, gespeichertText, kanalUmschalten, KANAL_ORT, konfliktText, zaehler,
 } from '../lib/wissenseditor';
 
 const eintrag: Wissenseintrag = {
@@ -55,13 +55,13 @@ describe('Wissensbasis-Editor: Logik', () => {
     expect(geaendertText({ ...eintrag, geaendert_am: 'kaputt' })).toBe('zuletzt geändert von Service & Operations');
   });
 
-  it('Orte je Kanal und Journey-Link', () => {
+  it('Orte je Kanal', () => {
     expect(KANAL_ORT.faq.href).toBe('/eyond-home/#fragen');
-    expect(KANAL_ORT.assistent.href).toBe('/eyond-home/');
+    expect(KANAL_ORT.assistent.href).toBeUndefined();
+    expect(KANAL_ORT.assistent.text).not.toContain('unten rechts');
     expect(JSON.stringify(KANAL_ORT)).not.toMatch(/bestell/i);
     expect(KANAL_ORT.einwand.href).toBe('/partner/#einwaende');
     expect(KANAL_ORT.briefing.href).toBeUndefined();
-    expect(journeyLink('smart-meter')).toBe('/service/journey/?id=smart-meter');
   });
 });
 

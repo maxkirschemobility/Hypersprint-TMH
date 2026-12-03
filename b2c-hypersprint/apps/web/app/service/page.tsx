@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Section, Seite } from '../../components/blocks/Shell';
-import AnfrageBearbeiten from '../../components/service/AnfrageBearbeiten';
-import EingegangeneAnfragen from '../../components/service/EingegangeneAnfragen';
+import SupportAnfrageBearbeiten from '../../components/service/SupportAnfrageBearbeiten';
+import EingegangeneSupportAnfragen from '../../components/service/EingegangeneSupportAnfragen';
 import OffeneThemen from '../../components/service/OffeneThemen';
 import VorgemerkteAngebote from '../../components/service/VorgemerkteAngebote';
 import Wissensbasis from '../../components/service/Wissensbasis';
@@ -73,15 +73,15 @@ export default function ServicePage() {
         <p className="sv-lead">Ein Eintrag speist alle Kanäle: FAQ und Energy Manager für Kund:innen, Einwände und Briefing für Installateure. Entwürfe siehst nur du hier, erst die Freigabe macht sie sichtbar.</p>
         <Wissensbasis />
       </Section>
-      <Section id="eingegangen" title="Eingegangene Anfragen">
-        <EingegangeneAnfragen />
+      <Section id="eingegangen" title="Eingegangene Support-Anfragen">
+        <EingegangeneSupportAnfragen />
       </Section>
       <Section id="angebote" title="Vorgemerkte Angebote" grey>
         <VorgemerkteAngebote />
       </Section>
-      <Section id="anfrage" title="Anfrage bearbeiten – der Support-Agent">
+      <Section id="anfrage" title="Support-Anfrage bearbeiten – der Support-Agent">
         <p className="sv-lead">Füg eine Kundenanfrage ein: Der Agent liest sie, ordnet sie ein und schlägt Schritte und einen Antwortentwurf vor. Er nutzt nur freigegebenes Wissen, und du entscheidest, was rausgeht.</p>
-        <AnfrageBearbeiten />
+        <SupportAnfrageBearbeiten />
       </Section>
       <Section id="offene-themen" title="Offene Themen aus Anfragen" grey>
         <OffeneThemen />

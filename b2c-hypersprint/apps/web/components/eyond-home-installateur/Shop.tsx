@@ -1,7 +1,7 @@
 import { PARTNER_SHOP_HREF, SHOP } from '../../content/eyond-home-installateur';
 import Icon from './Icon';
 
-/** Partner-Shop als einzelne helle Karte mit Link nach außen. */
+/** Partnershop als einzelne helle Karte mit Link nach außen. */
 export default function Shop() {
   return (
     <section className="screen ins-shop" id="shop" aria-labelledby="ins-shop-titel">

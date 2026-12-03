@@ -11,7 +11,6 @@ import { handyOk } from './supportkontakt';
 export const GRENZEN = { vorname: 60, nachname: 60, email: 120, telefon: 30, nachricht: 1000, link: 2000, konfiguration: 8000 } as const;
 
 export const EINWILLIGUNG_TEXT = 'Ich bin einverstanden, dass meine Angaben und mein Home-Check an einen eyond Partnerbetrieb in meiner Region weitergegeben werden.';
-export const DANKE_TEXT = 'Danke! Ein Partnerbetrieb aus deiner Region meldet sich bei dir.';
 export const FEHLER_SENDEN = 'Deine Anfrage konnte gerade nicht gesendet werden. Deine Eingaben sind noch da, bitte versuch es gleich noch einmal.';
 export const PROTOTYP_HINWEIS = 'Prototyp: Anfragen liegen nur im Speicher und sind nach einem Update weg.';
 
@@ -109,7 +108,7 @@ export const autarkieText = (l: Lead) => `${prozent(l.ergebnis.autarkie_heute / 
 const NICHT_VORBELEGEN = new Set<string>(['schritt', 'weitester', 'zeitraum', 'empfohlenVonInstallateur']);
 
 /**
- * Vorbelegung des Installateur-Home-Checks aus einem Lead: nur bekannte Felder des Zustands mit passendem Typ
+ * Vorbelegung des Installateur-Kompatibilitäts-Checks aus einem Lead: nur bekannte Felder des Zustands mit passendem Typ
  * (generisch über START_ZUSTAND, neue Felder gehen also mit). Öffnet direkt die Empfehlung.
  */
 export function vorbelegungAusLead(konfiguration: Record<string, unknown>): Partial<KonfigZustand> {

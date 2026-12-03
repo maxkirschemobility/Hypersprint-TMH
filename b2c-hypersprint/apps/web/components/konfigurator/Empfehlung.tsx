@@ -3,15 +3,15 @@
 import type { ReactNode } from 'react';
 import { KONDITIONEN as K } from '../../lib/konditionen';
 import {
-  dezimal, fahrzeugName, ganz, geld, prozent, type Ergebnis, type KonfigZustand, type PruefStand,
+  dezimal, fahrzeugName, ganz, type Ergebnis, type KonfigZustand, type PruefStand,
 } from '../../lib/konfigurator';
 import { BILD, Tag } from './bausteine';
-import { hinweise, standardtarifText } from './Druckblatt';
+import { hinweise } from './Druckblatt';
 import { useTexte } from './variante';
 
 /*
- * Ergebnis der Installateur-Variante: hardwareorientierte Empfehlung, Prüfliste je Gerät und die Ersparnis nur als
- * Richtwert mit Standardtarif. Nur in der Installateur-Variante eingebunden, daher stehen die Texte hier.
+ * Ergebnis der Installateur-Variante: hardwareorientierte Empfehlung, Prüfliste je Gerät; die Ersparnis als
+ * Richtwert in zwei Optionen steht in Optionen.tsx. Nur in der Installateur-Variante eingebunden, daher stehen die Texte hier.
  */
 
 interface Props { z: KonfigZustand; e: Ergebnis }
@@ -92,21 +92,6 @@ export function Pruefliste({ e }: { e: Ergebnis }) {
           return <li key={p.label}><div><b>{p.label}</b><Tag art={art}>{text}</Tag></div><p>{p.text}</p></li>;
         })}
       </ul>
-    </section>
-  );
-}
-
-/** Ersparnis-Kennzahlen, nachrangig und als Richtwert mit Standardtarif gekennzeichnet. */
-export function Richtwert({ e }: { e: Ergebnis }) {
-  return (
-    <section className="r-sec" id="kf-richtwert">
-      <div className="r-sec-h"><h2>Richtwert mit Standardtarif</h2><p>{`Für das Kundengespräch, gerechnet mit ${standardtarifText()}. Die Tarifdaten deines Kunden fließen nicht ein.`}</p></div>
-      <dl className="kf-richtwert">
-        <div><dt>{e.ersparnisJahr >= 0 ? 'Ersparnis pro Jahr' : 'Mehrkosten pro Jahr'}</dt><dd>{`${ganz(Math.abs(e.ersparnisJahr))} €`}</dd></div>
-        <div><dt>Im ersten Jahr</dt><dd>{geld(e.ersparnisErstesJahr)}</dd></div>
-        <div><dt>Autarkie</dt><dd>{prozent(e.nachher.autarkie)}</dd><small>{`heute ${prozent(e.vorher.autarkie)}`}</small></div>
-        <div><dt>Amortisation der Hardware</dt><dd>{e.amortisationJahre != null ? `rund ${dezimal(e.amortisationJahre)} Jahre` : '–'}</dd></div>
-      </dl>
     </section>
   );
 }

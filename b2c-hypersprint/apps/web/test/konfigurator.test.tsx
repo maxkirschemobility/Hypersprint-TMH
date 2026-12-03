@@ -2,10 +2,9 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Druckblatt } from '../components/konfigurator/Druckblatt';
 import Konfigurator from '../components/konfigurator/Konfigurator';
-import { vorbelegungAusTeaser } from '../lib/eyond-home';
 import { KONDITIONEN } from '../lib/konditionen';
 import {
-  ERGEBNIS, SCHRITTE, START_ZUSTAND, alsZeitrafferAnlage, berechne, chatFokus, frageOk, ganz, gruende, konfigLink, plusMonate, pruefeGeraet,
+  ERGEBNIS, SCHRITTE, START_ZUSTAND, alsZeitrafferAnlage, berechne, chatFokus, fehlenderHersteller, frageOk, ganz, gruende, konfigLink, plusMonate, pruefeGeraet,
   tarifFenster, vorbelegungAusUrl, type KonfigZustand,
 } from '../lib/konfigurator';
 
@@ -105,6 +104,49 @@ describe('Konfigurator: Tarifwechsel relativ zum heutigen Monat', () => {
   });
 });
 
+const mitHersteller = (...felder: ('pv' | 'speicher' | 'wp')[]) => {
+  const g = { ...START_ZUSTAND.geraete };
+  for (const f of felder) g[f] = { name: 'SMA', klasse: 'kompatibel' };
+  return g;
+};
+
+describe('Konfigurator: Hersteller ist Pflicht, wenn das Gerät vorhanden ist (Kunde)', () => {
+  it('vorhandene PV, Speicher und Wärmepumpe brauchen einen Hersteller', () => {
+    for (const [schritt, teil] of [['pv', { pv: 'ja' }], ['speicher', { speicher: 'ja' }], ['wp', { wp: 'ja' }]] as const) {
+      const ohne = passend({ ...teil, geraete: START_ZUSTAND.geraete });
+      expect(frageOk(ohne, schritt, 'kunde')).toBe(false);
+      expect(fehlenderHersteller(ohne, schritt)).toBe(schritt);
+      const mit = { ...ohne, geraete: mitHersteller(schritt) };
+      expect(frageOk(mit, schritt, 'kunde')).toBe(true);
+      expect(fehlenderHersteller(mit, schritt)).toBeNull();
+    }
+  });
+
+  it('vorhandener Energiemanager braucht einen Hersteller, Leerzeichen zählen nicht', () => {
+    expect(frageOk(passend({ hems: 'ja', hemsHersteller: '  ' }), 'hems', 'kunde')).toBe(false);
+    expect(fehlenderHersteller(passend({ hems: 'ja', hemsHersteller: '' }), 'hems')).toBe('hems');
+    expect(frageOk(passend({ hems: 'ja', hemsHersteller: 'SolarManager' }), 'hems', 'kunde')).toBe(true);
+  });
+
+  it('ohne Gerät oder nur geplant bleibt der Hersteller freiwillig', () => {
+    expect(frageOk(passend({ pv: 'nein' }), 'pv', 'kunde')).toBe(true);
+    expect(frageOk(passend({ pv: 'plan' }), 'pv', 'kunde')).toBe(true);
+    expect(frageOk(passend({ speicher: 'nein' }), 'speicher', 'kunde')).toBe(true);
+    expect(frageOk(passend({ hems: 'nein' }), 'hems', 'kunde')).toBe(true);
+    expect(fehlenderHersteller(passend({ pv: 'plan' }), 'pv')).toBeNull();
+  });
+
+  it('ohne Grundantwort fehlt kein Hersteller, sondern die Antwort selbst', () => {
+    expect(fehlenderHersteller(passend({ pv: null }), 'pv')).toBeNull();
+    expect(frageOk(passend({ pv: null }), 'pv', 'kunde')).toBe(false);
+  });
+
+  it('Kunde und Installateur nutzen dieselbe Regel', () => {
+    const ohne = passend({ speicher: 'ja', hems: 'ja', hemsHersteller: '' });
+    for (const s of ['speicher', 'hems'] as const) expect(frageOk(ohne, s, 'kunde')).toBe(frageOk(ohne, s, 'installateur'));
+  });
+});
+
 describe('Konfigurator: Gründe und Fragen', () => {
   it('nennt die Gründe, warum es nicht passt', () => {
     expect(gruende(passend())).toEqual([]);
@@ -124,9 +166,10 @@ describe('Konfigurator: Gründe und Fragen', () => {
     expect(frageOk(passend({ wallbox: null }), 'auto')).toBe(false);
     expect(frageOk(passend(), 'auto')).toBe(true);
     expect(frageOk(passend({ wp: null }), 'wp')).toBe(false);
-    expect(frageOk(passend({ wp: 'ja' }), 'wp')).toBe(true);
+    expect(frageOk(passend({ wp: 'ja', geraete: mitHersteller('wp') }), 'wp')).toBe(true);
     expect(frageOk(passend({ hems: null }), 'hems')).toBe(false);
-    expect(frageOk(passend({ hems: 'ja', hemsHersteller: '' }), 'hems')).toBe(true);
+    expect(frageOk(passend({ hems: 'ja', hemsHersteller: '' }), 'hems')).toBe(false);
+    expect(frageOk(passend({ hems: 'ja', hemsHersteller: 'SolarManager' }), 'hems')).toBe(true);
     // Tarif ist optional
     expect(frageOk(passend({ wechsel: null }), 'tarif')).toBe(true);
   });
@@ -151,10 +194,12 @@ describe('Konfigurator: Vorbelegung und Schnittstellen', () => {
     expect(vorbelegungAusUrl('?segment=foo')).toEqual({});
   });
 
-  it('Angaben aus dem Teaser (Verbrauch, PV, E-Auto) beantworten den PV-Schritt und belegen das E-Auto vor', () => {
-    const z = { ...START_ZUSTAND, ...vorbelegungAusTeaser(4500, true, true) };
+  it('Vorbelegung mit Verbrauch, PV und E-Auto beantwortet den PV-Schritt und belegt das E-Auto vor', () => {
+    const z = { ...START_ZUSTAND, haushaltKwh: 4500, pv: 'ja' as const, auto: 'ja' as const };
     expect(z).toMatchObject({ haushaltKwh: 4500, pv: 'ja', auto: 'ja' });
-    expect(frageOk(z, 'pv')).toBe(true);
+    // Beantwortet ist der Schritt, nur der Hersteller des Wechselrichters fehlt noch.
+    expect(fehlenderHersteller(z, 'pv')).toBe('pv');
+    expect(frageOk({ ...z, geraete: mitHersteller('pv') }, 'pv')).toBe(true);
   });
 
   it('erkennt den Installateur und reicht Zeitraffer-Werte geklemmt durch', () => {
@@ -211,6 +256,18 @@ describe('Konfigurator: Render-Smoke', () => {
     expect(html).not.toContain('Kompatibilität deiner Wärmepumpe');
   });
 
+  it('Energiemanager-Hersteller ist Pflicht: kein „Optional“, Hinweis aufs Typenschild, Fehler nur nach Weiter', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('hems'), { hems: 'ja', hemsHersteller: '' })} />);
+    expect(html).toContain('Hersteller deines Energiemanagers');
+    expect(html).not.toContain('Optional');
+    expect(html).not.toContain('lass das');
+    expect(html).toContain('Pflichtfeld');
+    expect(html).toContain('Typenschild');
+    expect(html).not.toContain('Bitte gib den Hersteller deines Energiemanagers an.');
+    // „Weiter“ bleibt klickbar, damit die Fehlermeldung am Feld erscheinen kann.
+    expect(html).toMatch(/<button type="button" class="btn">Weiter<\/button>/);
+  });
+
   it('Tarif-Schritt: optional, nur Wechsel in sechs Monaten ja/nein, keine Monate, mit Smart Meter', () => {
     const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { wechsel: null })} />);
     expect(html).toContain('Schritt 7 von 7 · optional');
@@ -226,9 +283,9 @@ describe('Konfigurator: Render-Smoke', () => {
     const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS)} />);
     expect(html).toContain('Autarkie');
     expect(html).toContain('Deine Stromkosten im Detail');
-    expect(html).toContain('Dein Setup');
+    expect(html).not.toContain('id="kf-setup"');
     expect(html).toContain('So geht es weiter');
-    // Chat ist nicht mehr im Ergebnis eingebettet, sondern schwebt auf /eyond-home/.
+    // Chat ist nicht im Ergebnis eingebettet (schwebender Knopf, im Nutzertest abgeschaltet).
     expect(html).not.toContain('Frag den Energy Manager');
     expect(html).not.toContain('aria-label="Nachricht"');
     expect(html).not.toContain('Dein Tag mit eyond Home');
@@ -240,7 +297,7 @@ describe('Konfigurator: Render-Smoke', () => {
       <Konfigurator vorbelegung={z(ERGEBNIS, { zeitraffer: { abfahrt: 6 } })}
         simulation={(anlage, einstellungen) => { erhalten = { anlage, einstellungen }; return <p>SIMULATION</p>; }} />,
     );
-    expect(html).toContain('Dein Tag mit eyond Home');
+    expect(html).toContain('id="kf-simulation"');
     expect(html).toContain('SIMULATION');
     expect(erhalten).toMatchObject({ anlage: { pvKwp: 9, bidi: true }, einstellungen: { abfahrt: 6 } });
   });
@@ -272,7 +329,7 @@ describe('Konfigurator: Link zur Konfiguration (QR-Code)', () => {
 
   it('Round-Trip: Zustand → Link → Vorbelegung ergibt dieselben Werte', () => {
     const { url, z } = zurueck(voll);
-    expect(url.origin + url.pathname + url.hash).toBe('https://beispiel.test/eyond-home/#konfigurator');
+    expect(url.origin + url.pathname + url.hash).toBe('https://beispiel.test/eyond-home/home-check/');
     expect(z).toEqual(voll);
   });
 

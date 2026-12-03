@@ -2,9 +2,10 @@
  * Gemeinsame Wissensbasis für Support, Endkund:innen und Installateure (API: /api/wissen).
  * Ein Eintrag hat eine Kundenantwort (Du-Sprache) und einen Installateur-Hinweis (Fachsprache) und erscheint in Kanälen:
  * faq (FAQ auf der Landingpage), assistent (Antworten von „Frag den Energy Manager“), einwand (Installateur-Portal), briefing (Installateur-Briefing).
- * Nur freigegebene Einträge erreichen Kund:innen und Installateure. Fällt die API aus, gilt der Startbestand (content/wissen-start.json).
+ * Nur freigegebene Einträge erreichen Kund:innen und Installateure. Fällt die API aus, gilt der Startbestand (apps/api/app/wissen_start.json).
  */
-import START from '../content/wissen-start.json';
+// Einzige Quelle ist der Startbestand der API; der statische Export bündelt ihn beim Build mit.
+import START from '../../api/app/wissen_start.json';
 
 export const KANAELE = ['faq', 'assistent', 'einwand', 'briefing'] as const;
 export type Kanal = (typeof KANAELE)[number];

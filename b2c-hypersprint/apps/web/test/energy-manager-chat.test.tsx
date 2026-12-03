@@ -1,23 +1,25 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import HomeCheckPage from '../app/eyond-home/home-check/page';
 import EyondHomePage from '../app/eyond-home/page';
-import EnergyManagerChat from '../components/eyond-home/EnergyManagerChat';
+import EnergyManagerChat from '../components/chat/EnergyManagerChat';
 import Konfigurator from '../components/konfigurator/Konfigurator';
-import { abonniereChatFokus, chatPassport, leseChatFokus, setzeChatFokus } from '../lib/chatKontext';
+import { CHAT_AKTIV, abonniereChatFokus, chatPassport, leseChatFokus, setzeChatFokus } from '../lib/chatKontext';
 import { START_ZUSTAND, ergebnisIndex } from '../lib/konfigurator';
 
 describe('Frag den Energy Manager: schwebender Chat', () => {
-  it('/eyond-home/ hat den Chat-Knopf, geschlossen ohne Chat-Eingabe', () => {
-    const html = renderToString(<EyondHomePage />);
-    expect(html).toContain('class="emc-knopf"');
-    expect(html).toContain('aria-label="Frag den Energy Manager"');
-    expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('Fragen?');
-    expect(html).not.toContain('aria-label="Nachricht"');
+  it('für den Nutzertest abgeschaltet: kein Knopf auf /eyond-home/ und /eyond-home/home-check/ (Feedback 20261203T160550-db98ae)', () => {
+    expect(CHAT_AKTIV).toBe(false);
+    for (const Seite of [EyondHomePage, HomeCheckPage]) {
+      const html = renderToString(<Seite />);
+      expect(html).not.toContain('emc-knopf');
+      expect(html).not.toContain('Frag den Energy Manager');
+    }
+    expect(renderToString(<EnergyManagerChat anfangsOffen />)).toBe('');
   });
 
-  it('offen: Fenster mit Schließen-Knopf und Chat-Eingabe', () => {
-    const html = renderToString(<EnergyManagerChat anfangsOffen />);
+  it('eingeschaltet: Fenster mit Schließen-Knopf und Chat-Eingabe', () => {
+    const html = renderToString(<EnergyManagerChat anfangsOffen aktiv />);
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('aria-label="Chat schließen"');
     expect(html).toContain('aria-label="Nachricht"');

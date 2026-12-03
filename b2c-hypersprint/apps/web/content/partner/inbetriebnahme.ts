@@ -15,7 +15,7 @@ export const IBN_PUNKTE: readonly ProtokollPunkt[] = [
   { id: 'wallbox', titel: 'ChargeLine BiDi montiert und angeschlossen', pflicht: true },
   { id: 'backend', titel: 'ChargeLine BiDi im eyond Backend registriert', pflicht: true },
   { id: 'hems', titel: 'eyond Energiemanager ist online', pflicht: true },
-  { id: 'verbindung', titel: 'Verbindung zwischen Ladestation und Energiemanager steht', pflicht: true },
+  { id: 'verbindung', titel: 'Verbindung zwischen Ladestation und eyond Energiemanager steht', pflicht: true },
   { id: 'smartmeter', titel: 'Smart Meter wird erkannt', pflicht: true },
   { id: 'testladung', titel: 'Testladung erfolgreich', pflicht: true },
   { id: 'rueckspeisung', titel: 'Test Rückspeisung ins Haus erfolgreich', pflicht: false },

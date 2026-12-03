@@ -4,7 +4,7 @@ import {
   dezimal, ganz, haushaltSchaetzung, hatAuto, monatLabel, plzOk, type Ergebnis, type KonfigZustand, type SmartMeter,
 } from '../../lib/konfigurator';
 import { KONDITIONEN } from '../../lib/konditionen';
-import { Auswahl, BILD, Block, Hinweis, Icon, Regler, Seg, StatusZeile } from './bausteine';
+import { Auswahl, BILD, Block, FeldFehler, Hinweis, Icon, Regler, Seg, StatusZeile } from './bausteine';
 import FahrzeugWahl from './FahrzeugWahl';
 import GeraetCheck from './GeraetCheck';
 import { lupe } from './HerstellerCombobox';
@@ -14,7 +14,11 @@ export type Setze = (teil: Partial<KonfigZustand>) => void;
 /** Inhalte, die im Fragebogen und im Setup-Editor des Ergebnisses vorkommen. */
 export type Inhalt = 'house' | 'pv' | 'speicher' | 'wp' | 'auto' | 'hems' | 'tarif' | 'sm';
 
-interface Props { inhalt: Inhalt; z: KonfigZustand; e: Ergebnis; setze: Setze; kompakt?: boolean }
+interface Props {
+  inhalt: Inhalt; z: KonfigZustand; e: Ergebnis; setze: Setze; kompakt?: boolean;
+  /** Nach „Weiter“ ohne Pflicht-Hersteller: Meldung am leeren Feld zeigen. */
+  herstellerFehler?: boolean;
+}
 
 export default function SchrittInhalt(p: Props) {
   switch (p.inhalt) {
@@ -65,7 +69,7 @@ function Zuhause({ z, setze }: Props) {
   );
 }
 
-function Pv({ z, setze, kompakt }: Props) {
+function Pv({ z, setze, kompakt, herstellerFehler }: Props) {
   const t = useTexte().pv;
   return (
     <>
@@ -78,7 +82,8 @@ function Pv({ z, setze, kompakt }: Props) {
         <>
           <Regler id="kwp" label={t.leistung} wert={z.kwp} anzeige={`${dezimal(z.kwp)} kWp`} min={3} max={25} schritt={0.5}
             onWert={(n) => setze({ kwp: n })} hinweis="Schätzen reicht. Einfamilienhäuser liegen meist zwischen 7 und 12 kWp." />
-          <GeraetCheck feld="pv" geraet={z.geraete.pv} onGeraet={(g) => setze({ geraete: { ...z.geraete, pv: g } })} />
+          <GeraetCheck feld="pv" geraet={z.geraete.pv} onGeraet={(g) => setze({ geraete: { ...z.geraete, pv: g } })}
+            pflicht={z.pv === 'ja'} fehler={herstellerFehler} />
         </>
       ) : null}
       {z.pv === 'nein' ? <Hinweis>{t.ohne}</Hinweis> : null}
@@ -86,7 +91,7 @@ function Pv({ z, setze, kompakt }: Props) {
   );
 }
 
-function Speicher({ z, setze, kompakt }: Props) {
+function Speicher({ z, setze, kompakt, herstellerFehler }: Props) {
   const t = useTexte().speicher;
   return (
     <>
@@ -98,7 +103,8 @@ function Speicher({ z, setze, kompakt }: Props) {
         <>
           <Regler id="kwh" label={t.kapazitaet} wert={z.speicherKwh} anzeige={`${dezimal(z.speicherKwh)} kWh`} min={3} max={20} schritt={0.5}
             onWert={(n) => setze({ speicherKwh: n })} />
-          <GeraetCheck feld="speicher" geraet={z.geraete.speicher} onGeraet={(g) => setze({ geraete: { ...z.geraete, speicher: g } })} />
+          <GeraetCheck feld="speicher" geraet={z.geraete.speicher} onGeraet={(g) => setze({ geraete: { ...z.geraete, speicher: g } })}
+            fehler={herstellerFehler} />
         </>
       ) : null}
     </>
@@ -140,7 +146,7 @@ function Auto(p: Props) {
   );
 }
 
-function Waermepumpe({ z, setze, kompakt }: Props) {
+function Waermepumpe({ z, setze, kompakt, herstellerFehler }: Props) {
   const t = useTexte().wp;
   return (
     <>
@@ -152,16 +158,18 @@ function Waermepumpe({ z, setze, kompakt }: Props) {
         <>
           <Regler id="wpKwh" label={t.verbrauch} wert={z.wpKwh} anzeige={`${ganz(z.wpKwh)} kWh`} min={500} max={10000} schritt={100}
             onWert={(n) => setze({ wpKwh: n })} hinweis="Zusätzlich zum Haushaltsstrom. Schätzen reicht." />
-          <GeraetCheck feld="wp" geraet={z.geraete.wp} onGeraet={(g) => setze({ geraete: { ...z.geraete, wp: g } })} />
+          <GeraetCheck feld="wp" geraet={z.geraete.wp} onGeraet={(g) => setze({ geraete: { ...z.geraete, wp: g } })}
+            fehler={herstellerFehler} />
         </>
       ) : null}
     </>
   );
 }
 
-/** Vorhandener Energiemanager (HEMS) des Kunden; der Hersteller ist optional und geht an den Installateur. */
-function Energiemanager({ z, setze, kompakt }: Props) {
+/** Vorhandener Energiemanager (HEMS) des Kunden; der Hersteller ist Pflicht und geht an den Installateur. */
+function Energiemanager({ z, setze, kompakt, herstellerFehler }: Props) {
   const t = useTexte().hems;
+  const fehlerId = herstellerFehler && !z.hemsHersteller.trim() ? 'kf-hems-hersteller-fehler' : undefined;
   return (
     <>
       <Auswahl kompakt={kompakt} aktiv={z.hems} onWahl={(w) => setze({ hems: w })} optionen={[
@@ -170,13 +178,15 @@ function Energiemanager({ z, setze, kompakt }: Props) {
       ]} />
       {z.hems === 'ja' ? (
         <>
-          <Block titel={t.titel} optional cls="qb-compat" hinweis={t.hinweis}>
+          <Block titel={t.titel} pflicht cls="qb-compat" hinweis={t.hinweis}>
             <div className="cx-field">
               {lupe}
               <input id="kf-hems-hersteller" className="cx-input" type="text" autoComplete="off" spellCheck={false} maxLength={60}
-                aria-label={t.label} placeholder="Hersteller eingeben" value={z.hemsHersteller}
+                aria-label={t.label} placeholder="Hersteller eingeben" value={z.hemsHersteller} aria-required
+                aria-invalid={fehlerId ? true : undefined} aria-describedby={fehlerId}
                 onChange={(ev) => setze({ hemsHersteller: ev.target.value })} />
             </div>
+            {fehlerId ? <FeldFehler id={fehlerId}>{t.fehlt}</FeldFehler> : null}
           </Block>
           <Hinweis art="soft">{t.vorhanden}</Hinweis>
         </>

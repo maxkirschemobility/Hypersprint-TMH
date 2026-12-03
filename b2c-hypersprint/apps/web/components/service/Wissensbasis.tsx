@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { KANAL_LABEL, ladeWissen, START_EINTRAEGE, type Quelle, type Wissenseintrag } from '../../lib/wissensbasis';
-import { ersetze, geaendertText, gespeichertText, journeyLink, KANAL_ORT, NAME_KEY } from '../../lib/wissenseditor';
+import { ersetze, geaendertText, gespeichertText, KANAL_ORT, NAME_KEY } from '../../lib/wissenseditor';
 import Badge from '../ui/Badge';
 import Toast from '../ui/Toast';
 import WissensEditor from './WissensEditor';
@@ -92,7 +92,6 @@ function HierErscheintEs({ eintrag }: { eintrag: Wissenseintrag }) {
           const ort = KANAL_ORT[k];
           return <li key={k}>{ort.href ? <a href={ort.href}>{ort.text}</a> : <span>{ort.text}</span>}</li>;
         })}
-        <li><a href={journeyLink(eintrag.id)}>Ganze Journey ansehen</a></li>
       </ul>
     </div>
   );

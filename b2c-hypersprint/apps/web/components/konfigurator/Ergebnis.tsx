@@ -216,7 +216,7 @@ export function Details({ z, e, setze }: Props) {
           <Karte icon={<img src={BILD.speicher} alt="" />} titel="Dein Heimspeicher" summeL="Bonus Heimspeicher" summe={spBonus > 0 && m ? `− ${eu(spBonus)}` : '–'}>
             <Zeile l="Kapazität" v={`${dezimal(z.speicherKwh)} kWh`} />
             <Zeile l="Bonus Heimspeicher" v={spBonus > 0 ? `− ${eu(spBonus)}` : '–'} cls={bonusCls}
-              sub={e.speicherSteuerbar ? `${dezimal(K.bonusSpeicher)} € pro Monat, weil der Energiemanager deinen Speicher mitsteuert${m ? '' : '. Nur mit eyond Stromtarif'}` : `Prüf dein Gerät oben im Setup. Nach Kompatibilitätsprüfung bis zu ${dezimal(K.bonusSpeicher)} € pro Monat`} />
+              sub={e.speicherSteuerbar ? `${dezimal(K.bonusSpeicher)} € pro Monat, weil der Energiemanager deinen Speicher mitsteuert${m ? '' : '. Nur mit eyond Stromtarif'}` : `Prüf dein Gerät über „Angaben anpassen“ oben. Nach Kompatibilitätsprüfung bis zu ${dezimal(K.bonusSpeicher)} € pro Monat`} />
           </Karte>
         ) : null}
         <Karte icon={<img src={BILD.em} alt="" />} titel="Laufende Kosten und Einnahmen">

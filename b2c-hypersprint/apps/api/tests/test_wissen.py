@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 import pytest
@@ -21,10 +20,11 @@ def body_von(eintrag: dict, **aenderungen) -> dict:
     return {**{k: eintrag[k] for k in felder}, **aenderungen}
 
 
-def test_startbestand_api_und_web_sind_identisch():
-    api = json.loads((ROOT / "apps/api/app/wissen_start.json").read_text())
-    web = json.loads((ROOT / "apps/web/content/wissen-start.json").read_text())
-    assert api == web
+def test_startbestand_hat_genau_eine_quelle():
+    # Das Web importiert apps/api/app/wissen_start.json direkt (apps/web/lib/wissensbasis.ts), eine Kopie gibt es nicht.
+    assert (ROOT / "apps/api/app/wissen_start.json").is_file()
+    assert not (ROOT / "apps/web/content/wissen-start.json").exists()
+    assert "api/app/wissen_start.json" in (ROOT / "apps/web/lib/wissensbasis.ts").read_text()
 
 
 def test_get_liefert_startbestand_in_reihenfolge(client):

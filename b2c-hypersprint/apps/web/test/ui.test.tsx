@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import KlasseBadge from '../components/kompatibilitaet/KlasseBadge';
+import StatusPill from '../components/StatusPill';
 import Badge from '../components/ui/Badge';
 import Dialog from '../components/ui/Dialog';
 import Segmente from '../components/ui/Segmente';
@@ -48,5 +49,11 @@ describe('ui/Toast und ui/Dialog', () => {
     expect(id).toBeTruthy();
     expect(html).toContain(`id="${id}"`);
     expect(html).toContain('ui-dialog__aktionen');
+  });
+});
+
+describe('StatusPill', () => {
+  it('zeigt, dass der Energy Manager mitarbeitet', () => {
+    expect(renderToString(<StatusPill text="sucht" />)).toContain('eyond Energiemanager aktiv');
   });
 });

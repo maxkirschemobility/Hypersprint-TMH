@@ -17,6 +17,12 @@ describe('Test-Hub', () => {
     expect(html).toContain('/feedback/');
   });
 
+  it('hat für die Moderation den Knopf zum Zurücksetzen vor jedem Interview', () => {
+    const html = renderToString(<Home />);
+    expect(html).toContain('id="zuruecksetzen"');
+    expect(html).toContain('Daten für neues Interview zurücksetzen');
+  });
+
   it.each(GRUPPEN)('Stationen (%s) verlinken bekannte Routen und haben Fragen', (g) => {
     for (const s of STRECKEN[g].stationen) {
       expect(BEKANNTE_ROUTEN.some((r) => s.link.startsWith(r)), s.link).toBe(true);

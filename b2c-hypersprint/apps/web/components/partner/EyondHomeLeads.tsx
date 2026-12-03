@@ -1,24 +1,37 @@
 'use client';
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { ganz, geld } from '../../lib/konfigurator';
-import { PROTOTYP_HINWEIS, autarkieText, leadName, leadsLaden, type Lead } from '../../lib/leads';
+import type { LeadStatus } from '../../lib/lead-details';
+import { PROTOTYP_HINWEIS, autarkieText, leadName, type Lead } from '../../lib/leads';
+import { StatusBadge } from './LeadDetail';
+import { AntwortKnoepfe, klickbareKarte } from './NeueAnfragen';
 import './eyond-home-leads.css';
 
 const STAND_TEXT = { ok: 'Laut Liste kompatibel', pruefen: 'Vor Ort prüfen', neu: 'Kommt neu dazu', fehlt: 'Fehlt' } as const;
 
 /**
  * Karte eines Leads aus „Installateur finden“. Vor der Annahme nur Vorname, PLZ und Anlage (Datenschutz-Standard),
- * danach zusätzlich Nachname und Kontaktdaten, dazu Home-Check und Inbetriebnahme.
+ * danach zusätzlich Nachname und Kontaktdaten, Status, Details (mit Kompatibilitäts-Check) und Inbetriebnahme.
  */
-export function LeadKarte({ lead, angenommen, annehmen, homeCheck, ibn }: {
-  lead: Lead; angenommen: boolean; annehmen: () => void; homeCheck: () => void;
+export function LeadKarte({ lead, angenommen, annehmen, abgeben = () => {}, details = () => {}, anfrage, check, status, ibn }: {
+  lead: Lead; angenommen: boolean; annehmen: () => void;
+  /** Vor der Annahme: öffnet die datensparsamen Details der Anfrage (Knopf und Klick auf die Karte). */
+  anfrage?: () => void;
+  /** Öffnet die Detailansicht (nur nach der Annahme gezeigt). */
+  details?: () => void;
+  /** Öffnet direkt den Kompatibilitäts-Check (nur nach der Annahme gezeigt). */
+  check?: () => void;
+  status?: LeadStatus;
+  /** „Passt nicht“: der Lead geht an einen anderen Partner. */
+  abgeben?: () => void;
   /** Einstieg in die Inbetriebnahme (nur nach der Annahme gezeigt). */
   ibn?: ReactNode;
 }) {
   const e = lead.ergebnis;
+  const klick = !angenommen && anfrage ? klickbareKarte(anfrage) : null;
   return (
-    <li className="pa-lead-item ehl-karte">
+    <li className={`pa-lead-item ehl-karte${klick ? ' na-klickbar' : ''}`} {...klick}>
       <div className="pa-zeile">
         <div><b>{leadName(lead, angenommen)}</b><span className="pa-klein">{`PLZ ${lead.plz}`}</span></div>
         <span className={`pa-pill${angenommen ? ' pa-pill--gruen' : ''}`}>{angenommen ? 'Angenommen' : 'Neu über eyond Home'}</span>
@@ -43,51 +56,57 @@ export function LeadKarte({ lead, angenommen, annehmen, homeCheck, ibn }: {
             <div><dt>Telefon</dt><dd>{lead.telefon ? <a href={`tel:${lead.telefon.replace(/[^\d+]/g, '')}`}>{lead.telefon}</a> : 'nicht angegeben'}</dd></div>
             {lead.nachricht ? <div><dt>Nachricht</dt><dd className="ehl-nachricht">{lead.nachricht}</dd></div> : null}
           </dl>
+          {status ? <StatusBadge status={status} /> : null}
           <div className="pa-aktionen">
-            <button type="button" className="btn pa-btn" onClick={homeCheck}>Home-Check öffnen</button>
+            <button type="button" className="btn pa-btn" onClick={details}>Details ansehen</button>
+            {check ? <button type="button" className="btn pa-btn pa-btn--hell" onClick={check}>Kompatibilitäts-Check öffnen</button> : null}
             {ibn}
           </div>
         </>
       ) : (
         <>
           <p className="pa-klein">Nachname, E-Mail, Telefon und Nachricht siehst du, sobald du den Lead annimmst.</p>
-          <div className="pa-aktionen"><button type="button" className="btn pa-btn" onClick={annehmen}>Lead annehmen</button></div>
+          <AntwortKnoepfe annehmen={annehmen} abgeben={abgeben} details={anfrage} />
         </>
       )}
     </li>
   );
 }
 
-type Laden = { art: 'laedt' } | { art: 'fehler' } | { art: 'ok'; leads: Lead[] };
+/** Ladezustand der Leads aus GET /api/leads (geladen im Portal, damit Zähler und Hinweis sie kennen). */
+export type HausLaden = { art: 'laedt' } | { art: 'fehler' } | { art: 'ok'; leads: Lead[] };
 
-/** Abschnitt „Neu über eyond Home“ in „Deine Leads“: lädt die Leads aus GET /api/leads. */
-export function EyondHomeLeads({ angenommen, annehmen, homeCheck, ibn }: {
-  /** IDs der angenommenen Leads (Seitenzustand im Portal). */
-  angenommen: readonly string[];
-  annehmen: (lead: Lead) => void; homeCheck: (lead: Lead) => void; ibn: (lead: Lead) => ReactNode;
+/**
+ * Abschnitt „Über eyond Home“ in „Deine Leads“: angenommene Leads mit Kontaktdaten. Neue, noch offene Leads
+ * stehen oben im Bereich „Neue Anfragen“ (components/partner/NeueAnfragen.tsx).
+ */
+export function EyondHomeLeads({ laden, aktualisieren, angenommen, offen, status, details, check, ibn }: {
+  laden: HausLaden; aktualisieren: () => void;
+  /** Angenommene Leads (Seitenzustand im Portal). */
+  angenommen: readonly Lead[];
+  /** Anzahl der offenen Leads aus eyond Home (stehen oben). */
+  offen: number;
+  status: (lead: Lead) => LeadStatus; details: (lead: Lead) => void; ibn: (lead: Lead) => ReactNode;
+  /** Öffnet direkt den Kompatibilitäts-Check des Leads. */
+  check?: (lead: Lead) => void;
 }) {
-  const [laden, setLaden] = useState<Laden>({ art: 'laedt' });
-  const aktualisieren = useCallback(async () => {
-    setLaden({ art: 'laedt' });
-    const r = await leadsLaden();
-    setLaden(r.art === 'ok' ? { art: 'ok', leads: r.leads } : { art: 'fehler' });
-  }, []);
-  useEffect(() => { void aktualisieren(); }, [aktualisieren]);
-
   return (
     <div className="ehl">
       <div className="pa-zeile">
-        <h3>Neu über eyond Home</h3>
-        <button type="button" className="pa-ghost" onClick={() => void aktualisieren()} disabled={laden.art === 'laedt'}>Aktualisieren</button>
+        <h3>Über eyond Home</h3>
+        <button type="button" className="pa-ghost" onClick={aktualisieren} disabled={laden.art === 'laedt'}>Aktualisieren</button>
       </div>
       <p className="pa-klein ehl-hinweis">{PROTOTYP_HINWEIS}</p>
       {laden.art === 'laedt' ? <p className="pa-klein" role="status">Anfragen werden geladen …</p> : null}
       {laden.art === 'fehler' ? <p className="ehl-fehler" role="alert">Die Anfragen konnten gerade nicht geladen werden. Versuch es mit „Aktualisieren“ gleich noch einmal.</p> : null}
-      {laden.art === 'ok' && !laden.leads.length ? <p className="pa-klein">Noch keine Anfragen über eyond Home. Sobald jemand im Home-Check auf „Installateur finden“ klickt, erscheint die Anfrage hier.</p> : null}
-      {laden.art === 'ok' && laden.leads.length ? (
+      {laden.art === 'ok' && !laden.leads.length && !angenommen.length ? <p className="pa-klein">Noch keine Anfragen über eyond Home. Sobald jemand im Kompatibilitäts-Check auf „Installateur finden“ klickt, erscheint die Anfrage oben unter „Neue Anfragen“.</p> : null}
+      {laden.art === 'ok' && laden.leads.length && !angenommen.length ? (
+        <p className="pa-klein">{offen ? 'Neue Anfragen stehen oben. Sobald du eine annimmst, steht sie hier mit Kontaktdaten.' : 'Noch keine angenommene Anfrage über eyond Home.'}</p>
+      ) : null}
+      {angenommen.length ? (
         <ul className="pa-leads">
-          {laden.leads.map((l) => (
-            <LeadKarte key={l.id} lead={l} angenommen={angenommen.includes(l.id)} annehmen={() => annehmen(l)} homeCheck={() => homeCheck(l)} ibn={ibn(l)} />
+          {angenommen.map((l) => (
+            <LeadKarte key={l.id} lead={l} angenommen annehmen={() => {}} status={status(l)} details={() => details(l)} check={check ? () => check(l) : undefined} ibn={ibn(l)} />
           ))}
         </ul>
       ) : null}

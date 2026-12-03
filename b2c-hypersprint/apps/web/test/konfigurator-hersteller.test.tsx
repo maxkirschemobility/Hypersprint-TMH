@@ -82,7 +82,12 @@ describe('Konfigurator: Kompatibilitäts-Combobox', () => {
   it('zeigt leer die Combobox mit „Häufig“-Schnellauswahl', () => {
     const html = zeige('');
     expect(html).toContain('Kompatibilität deines Wechselrichters');
-    expect(html).toContain('Wir prüfen, ob dein Wechselrichter mit dem eyond Energiemanager zusammenarbeitet. Du weißt es gerade nicht oder kommst nicht ans Gerät? Dann lass das einfach leer: Das klärt dein Installateur später beim Installationscheck.');
+    expect(html).toContain('Wir prüfen, ob dein Wechselrichter mit dem eyond Energiemanager zusammenarbeitet. Den Hersteller findest du auf dem Typenschild am Gerät.');
+    expect(html).not.toContain('lass das');
+    expect(html).not.toContain('Optional');
+    expect(html).toContain('Pflichtfeld');
+    expect(html).toContain('aria-required="true"');
+    expect(html).not.toContain('kf-fehler');
     expect(html).toContain('role="combobox"');
     expect(html).toContain('aria-autocomplete="list"');
     expect(html).toContain('aria-expanded="false"');
@@ -146,5 +151,20 @@ describe('Hersteller nicht in der Liste: weitermachen und benachrichtigen lassen
     expect(unbekannt).toContain('Sag mir Bescheid, sobald');
     expect(unbekannt).toContain('kompatibel ist');
     expect(zeige('SMA')).not.toContain('Sag mir Bescheid');
+  });
+});
+
+describe('Konfigurator: Hersteller als Pflichtangabe', () => {
+  it('zeigt die Fehlermeldung am Feld, wenn nach „Weiter“ der Hersteller fehlt', () => {
+    const html = renderToString(<GeraetCheck feld="speicher" geraet={{ name: '', klasse: null }} onGeraet={() => undefined} fehler />);
+    expect(html).toContain('Bitte gib den Hersteller an oder fotografiere das Typenschild.');
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('role="alert"');
+  });
+
+  it('geplante PV: Hersteller bleibt freiwillig und optional gekennzeichnet', () => {
+    const html = renderToString(<GeraetCheck feld="pv" geraet={{ name: '', klasse: null }} onGeraet={() => undefined} pflicht={false} />);
+    expect(html).toContain('Optional');
+    expect(html).not.toContain('Pflichtfeld');
   });
 });

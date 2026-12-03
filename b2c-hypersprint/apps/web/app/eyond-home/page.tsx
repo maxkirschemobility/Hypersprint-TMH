@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import EyondHome from '../../components/eyond-home/EyondHome';
-import KonfiguratorMitSimulation from '../../components/konfigurator/KonfiguratorMitSimulation';
 
 export const metadata: Metadata = {
   title: 'eyond Home – Autarkie steigern und Stromkosten senken',
@@ -8,15 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** Endkunden-Landingpage; der Home-Check liegt auf /eyond-home/home-check/. */
 export default function EyondHomePage() {
-  return (
-    <EyondHome konfigurator={
-      <section className="screen eh-konfigurator" id="konfigurator" aria-labelledby="konfigurator-titel">
-        <div className="wrap">
-          <h2 className="h2" id="konfigurator-titel">Was bringt eyond Home bei dir?</h2>
-          <KonfiguratorMitSimulation />
-        </div>
-      </section>
-    } />
-  );
+  return <EyondHome />;
 }

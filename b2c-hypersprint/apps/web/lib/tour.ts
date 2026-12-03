@@ -14,7 +14,16 @@ export const TOUR_HASH = 'tour';
  */
 export type TourZiel = 'navigation' | 'konto' | ScreenId;
 
-export interface TourSchritt { id: string; titel: string; text: string; ziele: readonly TourZiel[] }
+export interface TourSchritt {
+  id: string; titel: string; text: string; ziele: readonly TourZiel[];
+  /** Text ohne Seitenleiste (Tablet/Handy), wenn `text` sich auf die Leiste bezieht. */
+  textOhneLeiste?: string;
+}
+
+/** Text der Karte: ohne Seitenleiste der eigene Text dafür, sonst der normale. */
+export function schrittText(schritt: TourSchritt, ohneLeiste: boolean): string {
+  return ohneLeiste && schritt.textOhneLeiste ? schritt.textOhneLeiste : schritt.text;
+}
 
 /** Öffnet der Hash die Tour? */
 export function istTourHash(hash: string): boolean {
@@ -94,6 +103,12 @@ export function kartenLage(ziel: Rechteck | null, ansicht: { breite: number; hoe
   }
   const darunter = ziel.top + ziel.height + abstand;
   const darueber = ziel.top - abstand - karte.hoehe;
-  const top = darunter <= maxTop || darueber < RAND ? darunter : darueber;
-  return { top: klemme(top, RAND, maxTop), left: klemme(ziel.left, RAND, maxLeft) };
+  const top = klemme(darunter <= maxTop || darueber < RAND ? darunter : darueber, RAND, maxTop);
+  const ueberdeckt = top < ziel.top + ziel.height && top + karte.hoehe > ziel.top;
+  if (!ueberdeckt) return { top, left: klemme(ziel.left, RAND, maxLeft) };
+  // Oben und unten kein Platz: neben das Ziel, rechts bevorzugt, sonst links.
+  const rechts = ziel.left + ziel.width + abstand;
+  const links = ziel.left - abstand - karte.breite;
+  const left = rechts + karte.breite <= ansicht.breite - RAND || links < RAND ? rechts : links;
+  return { top: klemme(ziel.top, RAND, maxTop), left: klemme(left, RAND, maxLeft) };
 }

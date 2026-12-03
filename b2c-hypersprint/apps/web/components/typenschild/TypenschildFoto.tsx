@@ -79,7 +79,7 @@ export default function TypenschildFoto({ onErkannt, hinweis, nurFoto = false }:
       </div>
       {hinweis ? <p className="ts__hinweis">{hinweis}</p> : null}
       <div role="status" aria-live="polite">
-        {laedt ? <p className="notice ts__laedt"><span className="ts__spinner" aria-hidden="true" /> Energy Manager liest das Typenschild …</p> : null}
+        {laedt ? <p className="notice ts__laedt"><span className="ts__spinner" aria-hidden="true" /> Wir lesen das Typenschild …</p> : null}
         {zustand.art === 'fehler' ? (
           <div className="compat-result compat-result--nicht-gelistet ts__fehler">
             <p>{zustand.text}</p>

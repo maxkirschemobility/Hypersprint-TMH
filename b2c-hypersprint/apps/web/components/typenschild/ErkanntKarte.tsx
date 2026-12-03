@@ -9,8 +9,8 @@ const ERKLAERUNG = {
   'nicht-kompatibel': 'Dieses Gerät lässt sich nach unserem Stand nicht einbinden.',
 } as const;
 
-/** Ergebnis der Typenschild-Erkennung im Stil des Kompatibilitätschecks. inBestellung: ohne Hinweise auf Suchfeld und Liste. */
-export default function ErkanntKarte({ erkannt, passung, inBestellung = false }: { erkannt: Erkannt; passung: Passung; inBestellung?: boolean }) {
+/** Ergebnis der Typenschild-Erkennung im Stil des Kompatibilitäts-Checks. */
+export default function ErkanntKarte({ erkannt, passung }: { erkannt: Erkannt; passung: Passung }) {
   const k = passung.klasse;
   return (
     <div className={`compat-result compat-result--${k ?? 'nicht-gelistet'} ts-karte`} role="status">
@@ -20,9 +20,9 @@ export default function ErkanntKarte({ erkannt, passung, inBestellung = false }:
       </p>
       <p>
         {k ? ERKLAERUNG[k] : 'Zu diesem Modell gibt es Einträge mit unterschiedlichem Status. Prüf dein genaues Modell, im Zweifel hilft dein Installateur.'}
-        {k && !inBestellung && !passung.genau && passung.treffer.length ? ` Wir haben die Liste nach „${passung.suchbegriff}“ gefiltert, prüf dein genaues Modell.` : ''}
+        {k && !passung.genau && passung.treffer.length ? ` Wir haben die Liste nach „${passung.suchbegriff}“ gefiltert, prüf dein genaues Modell.` : ''}
       </p>
-      {erkannt.sicherheit !== 'hoch' ? <p className="ts-karte__unsicher">Das Foto war nicht ganz eindeutig. Stimmt die Bezeichnung? {inBestellung ? 'Sonst korrigier die Angabe unten.' : 'Sonst korrigier sie im Suchfeld.'}</p> : null}
+      {erkannt.sicherheit !== 'hoch' ? <p className="ts-karte__unsicher">Das Foto war nicht ganz eindeutig. Stimmt die Bezeichnung? Sonst korrigier sie im Suchfeld.</p> : null}
     </div>
   );
 }

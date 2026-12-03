@@ -5,10 +5,11 @@ import { createPortal } from 'react-dom';
 import type { KonfiguratorTexte } from '../../content/konfigurator-texte';
 import { KONDITIONEN as K } from '../../lib/konditionen';
 import {
-  STATUS_LABEL, dezimal, fahrzeugName, ganz, geld, konfigLink, monatLabel, prozent, type Ergebnis, type KonfigZustand,
+  STATUS_LABEL, dezimal, fahrzeugName, ganz, geld, installateurOptionen, konfigLink, monatLabel, prozent, type Ergebnis, type KonfigZustand,
 } from '../../lib/konfigurator';
 import { qrPfad } from '../../lib/qr';
 import { warum } from './Alternativ';
+import { OptionenDruck } from './Optionen';
 import { zusammenfassung } from './Setup';
 import { useTexte, useVariante } from './variante';
 import './druckblatt.css';
@@ -19,10 +20,8 @@ const DATUM = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', 
 
 type DruckTexte = KonfiguratorTexte['druck'];
 
-/** Rechenbasis der Installateur-Variante in einem Satz, Werte aus lib/konditionen.ts. */
-export const standardtarifText = () => `${dezimal(K.vergleichCt)} ct/kWh und ${dezimal(K.vergleichGrundpreis)} € Grundpreis pro Monat, Smart Meter über Metrify, ohne Wechsel in den eyond Stromtarif`;
-
-function angaben(z: KonfigZustand, e: Ergebnis, mitTarif: boolean): [string, string][] {
+/** Zeilen „Deine Angaben“ (Druckblatt, Lead-Details im Portal). Ohne `mitTarif` keine Tarifzeilen. */
+export function angaben(z: KonfigZustand, e: Ergebnis, mitTarif: boolean): [string, string][] {
   const zeilen: [string, string][] = [
     ['Zuhause', `${zusammenfassung('house', z, e)} pro Jahr${z.personen ? ` · ${z.personen}${z.personen >= 5 ? '+' : ''} ${z.personen === 1 ? 'Person' : 'Personen'}` : ''}`],
     ['PV-Anlage', zusammenfassung('pv', z, e)],
@@ -119,11 +118,7 @@ export function Druckblatt({ z, e, link, datum }: Props & { link: string; datum:
       {installateur ? pruefliste : null}
 
       {installateur && !e.passtNicht ? (
-        <section>
-          <h2>Richtwert mit Standardtarif</h2>
-          <p className="db-text">Für das Kundengespräch, gerechnet mit {standardtarifText()}.</p>
-          {kennzahlen}
-        </section>
+        <OptionenDruck v={installateurOptionen(z, datum)} />
       ) : null}
 
       <p className="db-recht">{t.recht}</p>

@@ -1,0 +1,10 @@
+/* Chat „Frag den Energy Manager“: Verlauf, Blasen, Eingabe, Beispielfragen. */
+.chat__log { list-style: none; padding: 0; margin: 0 0 16px; }
+.chat__msg { margin: 12px 0; }
+.chat__msg--user { text-align: right; }
+.chat__bubble { display: inline-block; padding: 12px 18px; border-radius: 24px; white-space: pre-wrap; max-width: 85%; text-align: left; background: var(--neutral-10); }
+.chat__msg--user .chat__bubble { background: var(--blue-50); color: var(--white); }
+.chat__form { display: flex; gap: 8px; }
+.chat__form .input { max-width: none; flex: 1; }
+.chat__vorschlaege { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.chat__vorschlaege .chip { min-height: 44px; text-align: left; max-width: 100%; overflow-wrap: anywhere; }

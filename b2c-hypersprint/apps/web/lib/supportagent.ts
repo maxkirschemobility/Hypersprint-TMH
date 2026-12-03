@@ -63,7 +63,7 @@ export const DRINGLICHKEIT_LABEL: Record<Dringlichkeit, string> = { niedrig: 'Dr
 export const SICHERHEIT_LABEL: Record<Sicherheit, string> = { hoch: 'Sicherheit hoch', mittel: 'Sicherheit mittel', niedrig: 'Sicherheit niedrig' };
 
 export const THEMA_LABEL: Record<Thema, string> = {
-  energie_tarif: 'Energie & Tarif', hems: 'Energy Manager (HEMS)', bidi: 'Bidi-Wallbox', allgemein: 'Allgemein',
+  energie_tarif: 'Energie & Tarif', hems: 'eyond Energiemanager (HEMS)', bidi: 'Bidi-Wallbox', allgemein: 'Allgemein',
 };
 export const ABSENDER_LABEL: Record<Absender, string> = { endkunde: 'Endkund:in', installateur: 'Installateur', unbekannt: 'Absender unbekannt' };
 export const WEITERLEITUNG_LABEL: Record<WeiterleitungZiel, string> = {
@@ -163,7 +163,3 @@ export function anfrageZaehler(text: string): { text: string; zuLang: boolean } 
   return { text: `${n}/${ANFRAGE_MAX}`, zuLang: n > ANFRAGE_MAX };
 }
 
-/** Link auf die Journey eines Wissenseintrags. */
-export function quellenLink(id: string): string {
-  return `/service/journey/?id=${encodeURIComponent(id)}`;
-}

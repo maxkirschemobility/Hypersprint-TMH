@@ -140,3 +140,10 @@ class Leads:
         """Neueste zuerst, mit allen Angaben: Kontaktdaten zeigt das Portal erst nach „Lead annehmen“."""
         with self._sperre:
             return list(reversed(self._leads))
+
+    def leeren(self) -> int:
+        """Vor jedem Interview: alles weg, Rückgabe = Anzahl gelöschter Einträge."""
+        with self._sperre:
+            anzahl = len(self._leads)
+            self._leads.clear()
+            return anzahl

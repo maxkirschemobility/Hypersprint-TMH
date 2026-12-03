@@ -34,7 +34,7 @@ function Wert({ x, y, text, farbe }: { x: number; y: number; text: string; farbe
   );
 }
 
-/** Heimspeicher im Keller: Fluss vom/zum Energy Manager und Füllstand, im Lauf der Stunde linear. */
+/** Heimspeicher im Keller: Fluss vom/zum eyond Energiemanager und Füllstand, im Lauf der Stunde linear. */
 function Speicher({ s, kapazitaet, anteil }: { s: Stunde; kapazitaet: number; anteil: number }) {
   const start = s.speicherKwh - s.speicherLadenKw + s.speicherEntladenKw;
   const stand = start + (s.speicherKwh - start) * anteil;
@@ -67,7 +67,7 @@ export default function Buehne({ stunde, uhr: t, akku, saison, rueckkehr, speich
 
   return (
     <div className="zr-buehne">
-      <img src="/img/baukasten.jpg" alt="Querschnitt eines Hauses mit PV-Anlage, Energy Manager, Heimspeicher, Wallbox, Elektroauto und Stromnetz" />
+      <img src="/img/baukasten.jpg" alt="Querschnitt eines Hauses mit PV-Anlage, eyond Energiemanager, Heimspeicher, Wallbox, Elektroauto und Stromnetz" />
       <svg viewBox="0 0 1672 941" aria-hidden="true">
         <defs>
           <linearGradient id="zr-garage" x1="0" y1="0" x2="0" y2="1">

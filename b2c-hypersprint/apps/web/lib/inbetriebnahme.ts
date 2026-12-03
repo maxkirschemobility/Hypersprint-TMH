@@ -124,6 +124,12 @@ export interface Protokoll {
   fehlercode: string;
 }
 
+/** Projekt, für das eine Inbetriebnahme dokumentiert werden kann. */
+export interface IbnProjekt { id: string; name: string; ort: string }
+/** Zustand des Bereichs „Inbetriebnahme“: gewähltes Projekt, Entwürfe und gespeicherte Protokolle je Projekt. */
+export interface IbnZustand { projektId: string | null; entwuerfe: Record<string, Entwurf>; protokolle: Record<string, Protokoll> }
+export const IBN_START: IbnZustand = { projektId: null, entwuerfe: {}, protokolle: {} };
+
 /** Baut das gespeicherte Protokoll. null, solange noch etwas fehlt. */
 export function zusammenfassung(
   projekt: { name: string; ort: string }, e: Entwurf, punkte: readonly ProtokollPunkt[], heute: string,

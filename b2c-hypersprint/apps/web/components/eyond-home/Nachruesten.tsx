@@ -7,7 +7,7 @@ import { PfeilRechts } from './Icons';
 
 const CHIPS: [keyof typeof GERAETE, string][] = [['pv', 'PV-Anlage'], ['sp', 'Heimspeicher'], ['wp', 'Wärmepumpe']];
 
-/** „Nachrüsten statt neu kaufen.“ mit Geräte-Chips und Weg zum Kompatibilitätscheck. */
+/** „Nachrüsten statt neu kaufen.“ mit Geräte-Chips und Weg zum Kompatibilitäts-Check. */
 export default function Nachruesten({ oeffne }: { oeffne: (a: DetailArt) => void }) {
   const [geraet, setGeraet] = useState<keyof typeof GERAETE>('pv');
   return (

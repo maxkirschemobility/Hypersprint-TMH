@@ -3,11 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import KompatibilitaetPage from '../app/kompatibilitaet/page';
 import ErkanntKarte from '../components/typenschild/ErkanntKarte';
 import TypenschildFoto from '../components/typenschild/TypenschildFoto';
-import { Check } from '../components/bestellung/Erfassung';
 import { zielGroesse } from '../lib/bild';
-import { startPassport } from '../lib/bestellung';
 import { DEVICES, searchDevices, type Device } from '../lib/kompatibilitaet';
-import { MAX_BILD_BYTES, bestePassung, bildFehler, leseTypenschild, uebernimmFoto, type Erkannt } from '../lib/typenschild';
+import { MAX_BILD_BYTES, bestePassung, bildFehler, leseTypenschild, type Erkannt } from '../lib/typenschild';
 
 const dev = (p: Partial<Device> & { id: string; model: string }): Device => ({ category: 'wechselrichter', status: 'listed', ...p });
 const LISTE: Device[] = [
@@ -84,27 +82,6 @@ describe('leseTypenschild', () => {
     await expect(leseTypenschild(BILD, antwort(500, 'kaputt'))).rejects.toThrow(/noch einmal/);
     const offline = vi.fn(async () => { throw new TypeError('fetch failed'); }) as unknown as typeof fetch;
     await expect(leseTypenschild(BILD, offline)).rejects.toThrow(/Verbindung/);
-  });
-});
-
-describe('Bestellung: Übernahme aus dem Foto', () => {
-  it('trägt das Gerät ins passende Feld ein', () => {
-    const p = startPassport(null, null);
-    expect(uebernimmFoto(p, { hersteller: 'SMA', modell: 'Sunny Boy', kategorie: 'wechselrichter', sicherheit: 'hoch' })).toBe('pv');
-    expect(p.check.pv).toBe('ja');
-    expect(p.ausFoto.pv).toBe('SMA Sunny Boy');
-    expect(uebernimmFoto(p, { hersteller: 'X', modell: 'Y', kategorie: 'waermepumpe', sicherheit: 'hoch' })).toBeNull();
-    expect(uebernimmFoto(p, { hersteller: null, modell: null, kategorie: 'wallbox', sicherheit: 'niedrig' })).toBeNull();
-    expect(p.check.wallbox).toBe('');
-  });
-
-  it('zeigt die Marke „aus Foto erkannt“ im Schritt', () => {
-    const p = startPassport(null, null);
-    uebernimmFoto(p, { hersteller: 'SMA', modell: 'Sunny Boy', kategorie: 'wechselrichter', sicherheit: 'hoch' });
-    const html = renderToString(<Check p={p} aendern={() => {}} />);
-    expect(html).toContain('aus Foto erkannt');
-    expect(html).toContain('SMA Sunny Boy');
-    expect(html).toContain('Typenschild fotografieren');
   });
 });
 

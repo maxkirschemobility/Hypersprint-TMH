@@ -21,6 +21,13 @@ describe('Zeitraffer-Modi', () => {
     expect(html).toContain('Mindest-Akku');
   });
 
+  it('beim Start passen die Posten zum Zähler (beide 0,00 €, keine Tageswerte)', () => {
+    const html = renderToString(<ZeitrafferModi />).replaceAll('<!-- -->', '').replaceAll(' ', ' ');
+    const anteile = html.slice(html.indexOf('zr-anteile'), html.indexOf('</ul>', html.indexOf('zr-anteile')));
+    expect(html).toContain('<b class="zr-zaehler">0,00 €</b>');
+    expect(anteile.match(/<b>[^<]*<\/b>/g)).toEqual(['<b>0,00 €</b>', '<b>0,00 €</b>']);
+  });
+
   it('kompakt: ohne Regler und Seitenkarten, mit Anlage und Speicher auf der Bühne', () => {
     const html = renderToString(<ZeitrafferModi kompakt anlage={ANLAGE} einstellungen={{ saison: 'sommer', abfahrt: 8 }} />);
     expect(html).toContain('Tag abspielen');

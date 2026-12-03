@@ -1,6 +1,6 @@
 import type { NavIconName } from '../../lib/partner';
 
-const PFADE: Record<NavIconName | 'menue' | 'schliessen' | 'pfeil' | 'glocke', string[]> = {
+const PFADE: Record<NavIconName | 'menue' | 'schliessen' | 'pfeil' | 'glocke' | 'einklappen' | 'shop', string[]> = {
   uebersicht: ['M4 4h7v7H4Z', 'M13 4h7v4h-7Z', 'M13 10h7v10h-7Z', 'M4 13h7v7H4Z'],
   leads: ['M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z', 'M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'],
   check: ['M9 12l2 2 4-4', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z'],
@@ -13,6 +13,8 @@ const PFADE: Record<NavIconName | 'menue' | 'schliessen' | 'pfeil' | 'glocke', s
   menue: ['M4 7h16M4 12h16M4 17h16'],
   schliessen: ['M6 6l12 12M18 6L6 18'],
   pfeil: ['M7 10l5 5 5-5'],
+  einklappen: ['M4 4h16v16H4Z', 'M9 4v16', 'M15.5 10l-2 2 2 2'],
+  shop: ['M4 5h2l2 10h10l2-7H7', 'M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z', 'M17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'],
   glocke: ['M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z', 'M10 20a2 2 0 0 0 4 0'],
 };
 

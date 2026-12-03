@@ -1,10 +1,10 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import Kompatibilitaet from '../components/Kompatibilitaet';
+import Kompatibilitaet from '../components/kompatibilitaet/Kompatibilitaet';
 import { DEVICES, type Device } from '../lib/kompatibilitaet';
 import {
   BUCHSTABEN_BEREICHE, PRO_SEITE, anfangsbuchstabe, bereichZaehler, imBereich, seite, sortiereAlphabetisch,
-} from '../lib/kompatibilitaet-liste';
+} from '../lib/kompatibilitaet/liste';
 
 const g = (manufacturer: string | undefined, model: string): Device =>
   ({ id: `${manufacturer}-${model}`, category: 'wallbox', manufacturer, model, status: 'listed' });

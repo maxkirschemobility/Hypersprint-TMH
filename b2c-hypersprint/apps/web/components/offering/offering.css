@@ -12,11 +12,6 @@
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-@keyframes iPulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-@keyframes iPing{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
-
-@keyframes iSheen{0%{opacity:0;transform:translateX(-40px)}20%{opacity:.35}80%{opacity:.35}100%{opacity:0;transform:translateX(320px)}}
 
 @keyframes howIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -133,6 +128,11 @@ button:where(:not(.ofb *)){font:inherit;color:inherit}
 .logo{display:block;line-height:0;color:#fff}
 
 .logo svg{width:108px;height:auto}
+
+/* Lockup „eyond by The Mobility House Energy“ (Installateur-Seiten): breiter, damit der Zusatz lesbar bleibt; Kopfhöhe unverändert. */
+.logo svg.lock{width:150px}
+
+@media(max-width:600px){.logo svg.lock{width:136px}}
 
 .hdr nav{display:flex;align-items:center;gap:32px}
 
@@ -484,6 +484,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .footer .flogo{display:flex;align-items:center;min-height:44px;color:#fff}
 
 .footer .flogo svg{width:110px;height:auto}
+
+.footer .flogo svg.lock{width:160px}
 
 .footer ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
 
@@ -1460,90 +1462,6 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 
 @media(max-width:520px){#cfg .c-main{padding:18px 16px 40px}#cfg .c-hdr .wrap{padding:0 20px;min-height:66px;gap:12px}#cfg .c-hdr .logo svg{width:95px}#cfg .c-hdr .meta{gap:10px;font-size:11px}#cfg .c-mode{font-size:10px;padding:4px 7px}#cfg .c-q{padding:24px 20px;gap:22px;border-radius:20px}#cfg .c-q h1{font-size:28px}#cfg .qt p{font-size:13px}#cfg .opts{grid-template-columns:1fr;gap:9px}#cfg .opt{min-height:86px;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:3px;padding:15px 38px 15px 15px;align-items:center}#cfg .opt img{width:46px;height:46px;grid-column:1;grid-row:1/3}#cfg .opt strong{grid-column:2;grid-row:1;font-size:14px}#cfg .opt .d{grid-column:2;grid-row:2;font-size:11px}#cfg .opt .radio{top:calc(50% - 9px);right:13px}#cfg .opts:has(>.opt:nth-child(2):last-child){grid-template-columns:1fr}#cfg .ux-date-options{grid-template-columns:1fr 1fr}#cfg .ux-date{display:flex;min-height:104px;padding:24px 13px 13px}#cfg .ux-date strong{padding-right:14px;font-size:13px}#cfg .ux-date .radio{top:10px;right:10px;width:14px;height:14px}#cfg .ux-date .d{font-size:10px}#cfg .cchip{font-size:11px;padding:8px 10px;min-height:38px}.ux-presets{gap:5px!important}.ux-presets .cchip{padding:8px 5px}.ux-brand-grid .cchip{min-width:0}#cfg .box{padding:18px;gap:13px}#cfg .box .val{font-size:24px}#cfg .box label{font-size:12px}#cfg .c-nav{gap:8px}#cfg .c-nav .back{font-size:12px}#cfg .btn{font-size:12px;padding:0 16px;gap:9px}.ux-nav-actions{min-width:0}#cfg .ux-start>img{height:190px}#cfg .ux-start>p{font-size:13px}.ux-result-hero{padding:26px 22px;border-radius:20px}.ux-result-hero h1{font-size:32px}.ux-hero-metrics{grid-template-columns:1fr 1fr;gap:16px}.ux-hero-metrics b{font-size:29px}.ux-hero-metrics small{font-size:10px}.ux-hero-metrics span{font-size:10px}.ux-result-hero>p{font-size:12px}#cfg .card{padding:24px 20px;border-radius:20px}#cfg .card h2{font-size:21px}#cfg .ux-cost-card{padding:24px}.ux-cost-number b{font-size:34px}.ux-setup-grid{grid-template-columns:1fr}.ux-tabs{gap:20px}.ux-tabs button{font-size:12px;padding-top:18px}.ux-handoff-choice{padding:16px;gap:10px}.ux-handoff-choice b{font-size:13px}.ux-handoff-choice small{font-size:11px}.ux-form-fields{grid-template-columns:1fr}.ux-handoff-form{padding:18px}.ux-form-actions{flex-wrap:wrap}.ux-stages{margin-bottom:20px}.ux-inline-note{font-size:12px}.ux-helper{font-size:11px}.ux-disclosure summary{font-size:12px}.ux-disclosure p{font-size:11px}}
 
-.how-stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1000/820;background:linear-gradient(180deg,#F3F6FA 0%,#FAFBFC 100%);isolation:isolate}
-
-.how-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0C1233 0%,#1B2150 55%,#2E2A5E 100%);opacity:0;transition:opacity 1.4s cubic-bezier(.2,.7,.2,1)}
-
-.how-stage:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 18% 12%,rgba(255,214,140,.35),transparent 70%);opacity:0;transition:opacity 1.4s}
-
-.hw-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-
-.hw-svg .i-sun{transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
-
-.hw-svg .i-moon,.hw-svg .i-stars,.hw-svg .i-lights,.hw-svg .pv-sheen,.hw-svg .ip,.hw-svg .i-coins,.hw-svg .iw{opacity:0}
-
-.hw-svg .i-moon,.hw-svg .i-stars,.hw-svg .i-lights,.hw-svg .i-coins,.hw-svg .iw,.hw-svg .ip{transition:opacity 1s cubic-bezier(.2,.7,.2,1)}
-
-.hw-svg .iw{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#9DB7F5}
-
-.hw-svg .ip{fill:#fff}
-
-.hw-svg .i-night{opacity:0;transition:opacity 1.4s}
-
-.hw-svg .em-ring{animation:iPulse 2.4s ease-in-out infinite}
-
-.hw-svg .bl{transition:fill .6s}
-
-.hw-svg .i-spot{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s;opacity:0}
-
-.hw-svg .spot-ping{transform-box:fill-box;transform-origin:center;animation:iPing 1.9s ease-out infinite}
-
-/* 1 */
-.how-vis[data-s="1"] .iw{opacity:.7}
-.how-vis[data-s="1"] .ip-f{opacity:1;fill:#5B95FF}
-.how-vis[data-s="1"] .ip-pv.ip-f,.how-vis[data-s="1"] .ip-grid.ip-f{opacity:0}
-.how-vis[data-s="1"] .ip-pv.ip-r{opacity:1;fill:#5B95FF}
-
-.how-vis[data-s="1"] .i-spot{opacity:1}
-
-.how-vis[data-s="1"] .b1,.how-vis[data-s="1"] .b2{fill:#1FB57A}
-
-/* 2 */
-.how-vis[data-s="2"] .how-stage:after,.how-vis[data-s="2"] .how-stage:after{opacity:1}
-
-.how-vis[data-s="2"] .i-sun{transform:translate(40px,-20px) scale(1.12)}
-
-.how-vis[data-s="2"] .iw-pv,.how-vis[data-s="2"] .iw-home,.how-vis[data-s="2"] .iw-bat,.how-vis[data-s="2"] .iw-car,.how-vis[data-s="2"] .iw-cable{opacity:.55;stroke:#FFC24D}
-
-.how-vis[data-s="2"] .ip-pv.ip-f,.how-vis[data-s="2"] .ip-home.ip-f,.how-vis[data-s="2"] .ip-bat.ip-f,.how-vis[data-s="2"] .ip-car.ip-f,.how-vis[data-s="2"] .ip-cable.ip-f{opacity:1;fill:#FFB21E}
-
-.how-vis[data-s="2"] .bl{fill:#1FB57A}
-.how-vis[data-s="2"] .b3{transition-delay:.8s}
-.how-vis[data-s="2"] .b4{transition-delay:1.6s}
-
-.how-vis[data-s="2"] .pv-sheen{animation:iSheen 3.4s ease-in-out infinite}
-
-/* 3 */
-.how-vis[data-s="3"] .how-stage:before{opacity:1}
-
-.how-vis[data-s="3"] .i-sun{transform:translate(-140px,420px);opacity:0}
-
-.how-vis[data-s="3"] .i-moon,.how-vis[data-s="3"] .i-stars,.how-vis[data-s="3"] .i-lights{opacity:1}
-
-.how-vis[data-s="3"] .i-night{opacity:.62}
-
-.how-vis[data-s="3"] .iw-car,.how-vis[data-s="3"] .iw-cable,.how-vis[data-s="3"] .iw-bat,.how-vis[data-s="3"] .iw-home{opacity:.55;stroke:#4BE3A3}
-
-.how-vis[data-s="3"] .ip-car.ip-r,.how-vis[data-s="3"] .ip-cable.ip-r,.how-vis[data-s="3"] .ip-bat.ip-r,.how-vis[data-s="3"] .ip-home.ip-f{opacity:1;fill:#3BE09A}
-
-.how-vis[data-s="3"] .b1,.how-vis[data-s="3"] .b2{fill:#1FB57A}
-
-.how-vis[data-s="3"] .wb-led{fill:#3BE09A}
-
-/* 4 */
-.how-vis[data-s="4"] .iw-pv,.how-vis[data-s="4"] .iw-car,.how-vis[data-s="4"] .iw-cable{opacity:.5;stroke:#FFC24D}
-.how-vis[data-s="4"] .iw-bat{opacity:.5;stroke:#4BE3A3}
-.how-vis[data-s="4"] .iw-grid{opacity:.5;stroke:#7FA8FF}
-
-.how-vis[data-s="4"] .ip-pv.ip-f,.how-vis[data-s="4"] .ip-car.ip-f,.how-vis[data-s="4"] .ip-cable.ip-f{opacity:1;fill:#FFB21E}
-.how-vis[data-s="4"] .ip-bat.ip-f{opacity:1;fill:#3BE09A}
-.how-vis[data-s="4"] .ip-grid.ip-f{opacity:1;fill:#2F7BFF}
-
-.how-vis[data-s="4"] .i-coins{opacity:1}
-
-.how-vis[data-s="4"] .b1,.how-vis[data-s="4"] .b2,.how-vis[data-s="4"] .b3{fill:#1FB57A}
-
-
 /* ---------- So funktioniert's: Layout ---------- */
 .sys-kick{flex:none;margin:0 0 18px;font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;color:var(--blue)}
 
@@ -1608,9 +1526,6 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 
 .how-vis{min-width:0}
 
-.hw-spot{position:absolute;left:0;top:0;z-index:2;transform:translate(-50%,calc(-100% - 22px));padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;font:600 12px/1.2 var(--body);white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,34,.22);transition:left .9s var(--ease),top .9s var(--ease),opacity .4s}
-
-.how-vis[data-s="1"] .hw-spot{opacity:1}
 
 .hw-bonus{position:absolute;z-index:2;left:68%;top:6%;display:flex;gap:10px;align-items:center;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(20,30,60,.12);opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
 
@@ -1626,10 +1541,9 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 
 @media(max-width:960px){.how-grid{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:'head' 'vis' 'txt';row-gap:24px}.how-txt{max-width:none}.how .h2{margin-bottom:0}.how-panel{min-height:140px}}
 
-@media(max-width:600px){.how-stage{border-radius:20px}.hw-spot{font-size:11px;padding:5px 10px;transform:translate(-50%,calc(-100% - 14px))}.hw-bonus{left:auto;right:3%;top:4%;padding:6px 10px 6px 6px;gap:6px}.hw-coin{width:22px;height:22px;font-size:14px}.hw-bonus b{font-size:12px}.hw-bonus small{display:none}.how-cta{margin-left:auto}}
+@media(max-width:600px){.hw-bonus{left:auto;right:3%;top:4%;padding:6px 10px 6px 6px;gap:6px}.hw-coin{width:22px;height:22px;font-size:14px}.hw-bonus b{font-size:12px}.hw-bonus small{display:none}.how-cta{margin-left:auto}}
 
-@media(prefers-reduced-motion:reduce){.hw-svg *,.how-panel *{animation:none!important;transition-duration:.01s!important}}
-
+@media(prefers-reduced-motion:reduce){.how-panel *{animation:none!important;transition-duration:.01s!important}}
 
 
 #i-kompat .i-ticks li{color:var(--text)}
@@ -1776,7 +1690,7 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 #cfg .drive-sum b{color:var(--navy);font-weight:600}
 
 
-/* Kompatibilitätscheck */
+/* Kompatibilitäts-Check */
 #cfg .qb-compat{padding:18px 20px;border:1px dashed #CBD3E1;border-radius:18px;background:#FBFCFE}
 
 #cfg .cx-field{position:relative;display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;background:#fff;border:1.5px solid var(--ux-border);border-radius:12px;transition:border-color .15s,box-shadow .15s}

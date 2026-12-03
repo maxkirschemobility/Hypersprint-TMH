@@ -1,29 +1,34 @@
 'use client';
 
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useState } from 'react';
 import '../offering/offering.css';
 import './eyond-home.css';
-import { Fuss, Unternehmen, Wissen } from './Abschluss';
+import Fuss from '../rahmen/Fuss';
+import Kopf from '../rahmen/Kopf';
+import { EYOND_HOME_LINKS } from '../rahmen/links';
+import { Unternehmen, Wissen } from './Abschluss';
 import Details, { type DetailArt } from './Details';
-import EnergyManagerChat from './EnergyManagerChat';
+import EnergyManagerChat from '../chat/LazyEnergyManagerChat';
 import Hero from './Hero';
+import HomeCheckLink from './HomeCheckLink';
 import InstallateurVorOrt from './InstallateurVorOrt';
 import Komponenten from './Komponenten';
-import Kopf from './Kopf';
 import Nachruesten from './Nachruesten';
 import Produktabschnitte from './Produktabschnitte';
 import SoFunktionierts from './SoFunktionierts';
 import Stimmen from './Stimmen';
+import { useUmleitungAufHomeCheck } from './useUmleitungAufHomeCheck';
 import Vorteile from './Vorteile';
 
-/** Endkunden-Landingpage im Offering-Design; `konfigurator` ist der Abschnitt #konfigurator (Slot der Seite). */
-export default function EyondHome({ konfigurator }: { konfigurator: ReactNode }) {
+/** Endkunden-Landingpage im Offering-Design; der Home-Check (Konfigurator) liegt auf /eyond-home/home-check/. */
+export default function EyondHome() {
   const [detail, setDetail] = useState<DetailArt | null>(null);
+  useUmleitungAufHomeCheck();
   const schliessen = useCallback(() => setDetail(null), []);
 
   return (
     <div className="of eh">
-      <Kopf />
+      <Kopf scroll start="#top" startLabel="eyond Home – zum Seitenanfang" links={EYOND_HOME_LINKS} aktion={<HomeCheckLink className="btn btn-sm" />} />
       <main id="top">
         <Hero />
         <Vorteile />
@@ -33,7 +38,6 @@ export default function EyondHome({ konfigurator }: { konfigurator: ReactNode })
         <Nachruesten oeffne={setDetail} />
         <InstallateurVorOrt />
         <Stimmen />
-        {konfigurator}
         <Wissen />
       </main>
       <Unternehmen />

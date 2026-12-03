@@ -118,19 +118,19 @@ describe('Inbetriebnahme: Screen', () => {
 
 describe('Inbetriebnahme: Einstieg aus dem Lead-Fluss', () => {
   const leads = (lead: 'offen' | 'angenommen', dokumentiert: string[] = []) => renderToString(
-    <Leads lead={lead} kunden={lead === 'angenommen' ? [{ name: 'Familie Brandt', ort: '64331 Weiterstadt', tags: ['PV'] }] : []}
+    <Leads lead={lead} kunden={lead === 'angenommen' ? [{ name: 'Familie Brandt', strasse: 'Rheinstraße 12', plz: '64331', ort: 'Weiterstadt', tags: ['PV'] }] : []}
       annehmen={() => {}} abgeben={() => {}} einbringen={() => {}} pruefen={() => {}} dokumentiert={dokumentiert} dokumentieren={() => {}} />,
   );
 
-  it('bietet den Knopf erst beim angenommenen Lead und bei eigenen Kunden an', () => {
-    expect(leads('offen')).not.toContain('Inbetriebnahme dokumentieren');
-    expect(leads('angenommen').split('Inbetriebnahme dokumentieren').length - 1).toBe(2);
+  it('bietet den Knopf beim Erstprojekt, beim angenommenen Lead und bei eigenen Kunden an', () => {
+    expect(leads('offen').split('Inbetriebnahme dokumentieren').length - 1).toBe(1);
+    expect(leads('angenommen').split('Inbetriebnahme dokumentieren').length - 1).toBe(3);
   });
 
-  it('zeigt dokumentierte Projekte als erledigt', () => {
+  it('dokumentierte Projekte stehen unter „Abgeschlossene Leads“, ohne Knopf', () => {
     const html = leads('angenommen', [ibnKundeId(0)]);
-    expect(html.split('Inbetriebnahme dokumentiert ✓').length - 1).toBe(1);
-    expect(html.split('Inbetriebnahme dokumentieren').length - 1).toBe(1);
+    expect(html.split('Inbetriebnahme dokumentieren').length - 1).toBe(2);
+    expect(html.slice(html.indexOf('Abgeschlossene Leads'))).toContain('Familie Brandt');
   });
 });
 

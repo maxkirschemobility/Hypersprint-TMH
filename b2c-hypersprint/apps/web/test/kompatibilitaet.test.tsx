@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import KompatibilitaetPage from '../app/kompatibilitaet/page';
-import Kompatibilitaet from '../components/Kompatibilitaet';
+import Kompatibilitaet from '../components/kompatibilitaet/Kompatibilitaet';
 import devicesJson from '../content/compat/devices.json';
 import metaJson from '../content/compat/meta.json';
 import {
@@ -110,7 +110,7 @@ describe('Kompatibilität: Rendering', () => {
     const html = renderToString(<KompatibilitaetPage />);
     expect(html).toContain('class="of kp"');
     expect(html).toContain('role="combobox"');
-    expect(html).toContain('href="/eyond-home/#konfigurator"');
+    expect(html).toContain('href="/eyond-home/home-check/"');
     expect(html).toContain('Jetzt Potenzial berechnen');
     expect(html).toContain('Alle Geräte durchsuchen');
     expect(html).toContain('A–E');

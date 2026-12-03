@@ -5,28 +5,35 @@ import {
   GERAET_KATEGORIE, geraetAusFoto, haeufigeHersteller, pruefeGeraet, type Geraet, type GeraetFeld,
 } from '../../lib/konfigurator';
 import TypenschildFoto from '../typenschild/TypenschildFoto';
-import { Block, Icon } from './bausteine';
+import { Block, FeldFehler, Icon } from './bausteine';
 import HerstellerCombobox from './HerstellerCombobox';
 import AutoBenachrichtigung from './AutoBenachrichtigung';
 import { useTexte } from './variante';
 
-/** Kompatibilitäts-Check wie im Offering Studio: Hersteller wählen (Combobox) oder Typenschild fotografieren. */
-export default function GeraetCheck({ feld, geraet, onGeraet }: { feld: GeraetFeld; geraet: Geraet; onGeraet: (g: Geraet) => void }) {
+/**
+ * Kompatibilitäts-Check wie im Offering Studio: Hersteller wählen (Combobox) oder Typenschild fotografieren.
+ * `pflicht` (Standard): vorhandenes Gerät, Hersteller muss angegeben sein (Regel: `fehlenderHersteller`);
+ * `fehler` zeigt nach „Weiter“ die Meldung am Feld.
+ */
+export default function GeraetCheck({ feld, geraet, onGeraet, pflicht = true, fehler = false }: {
+  feld: GeraetFeld; geraet: Geraet; onGeraet: (g: Geraet) => void; pflicht?: boolean; fehler?: boolean;
+}) {
   const texte = useTexte().geraet;
   const t = texte.felder[feld];
   const id = `kf-geraet-${feld}`;
+  const fehlerId = fehler && pflicht && !geraet.name.trim() ? `${id}-fehler` : undefined;
   const haeufig = haeufigeHersteller(feld);
   // Eigener Text nur während des Tippens; nach Auswahl/Foto zeigt das Feld den übernommenen Hersteller.
   const [text, setText] = useState<string | null>(null);
   const uebernimm = (g: Geraet) => { setText(null); onGeraet(g); };
   return (
-    <Block titel={t.titel} optional cls="qb-compat"
-      hinweis={texte.hinweis(t.dein)}>
+    <Block titel={t.titel} optional={!pflicht} pflicht={pflicht} cls="qb-compat"
+      hinweis={pflicht ? texte.hinweis(t.dein) : texte.hinweisGeplant(t.dein)}>
       <div className="cx">
         <HerstellerCombobox id={id} kategorie={GERAET_KATEGORIE[feld]} wert={text ?? geraet.name}
           platzhalter={`Hersteller eingeben, etwa ${haeufig[0] ?? ''}`.trim()} label={t.label}
           onEingabe={(v) => { setText(v || null); onGeraet(pruefeGeraet(feld, v)); }}
-          onWahl={(name) => uebernimm(pruefeGeraet(feld, name))} />
+          onWahl={(name) => uebernimm(pruefeGeraet(feld, name))} pflicht={pflicht} fehlerId={fehlerId} />
         <div className="cx-status" aria-live="polite">
           {geraet.name ? <GeraetStatus geraet={geraet} dein={t.dein} /> : (
             <div className="cx-quick"><span>Häufig:</span>
@@ -37,6 +44,7 @@ export default function GeraetCheck({ feld, geraet, onGeraet }: { feld: GeraetFe
           )}
         </div>
       </div>
+      {fehlerId ? <FeldFehler id={fehlerId}>{texte.fehlt}</FeldFehler> : null}
       <p className="kf-oder">Oder Typenschild fotografieren</p>
       <TypenschildFoto onErkannt={(e) => uebernimm(geraetAusFoto(feld, e))} />
     </Block>

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import ServicePage from '../app/service/page';
 import SupportPage from '../app/support/page';
 import { HilfeJetzt } from '../components/partner/HilfeJetzt';
-import { EingegangeneAnfragenAnzeige } from '../components/service/EingegangeneAnfragen';
+import { EingegangeneSupportAnfragenAnzeige } from '../components/service/EingegangeneSupportAnfragen';
 import SupportBestaetigung from '../components/support/SupportBestaetigung';
 import SupportFormular from '../components/support/SupportFormular';
 import { ANFRAGE_MAX } from '../lib/supportagent';
@@ -193,24 +193,24 @@ describe('Seite /support/', () => {
   });
 });
 
-describe('Service: Eingegangene Anfragen', () => {
+describe('Service: Eingegangene Support-Anfragen', () => {
   it('die Service-Seite hat den Abschnitt (lädt) und verlinkt das Formular', () => {
     const html = renderToString(<ServicePage />);
-    expect(html).toContain('Eingegangene Anfragen</h2>');
+    expect(html).toContain('Eingegangene Support-Anfragen</h2>');
     expect(html).toContain('Anfragen werden geladen');
     expect(html).toContain('href="/support/"');
   });
 
   it('Liste zeigt Ticket, Rolle, Gerät, Seriennummer, Name, Zeit, Beschreibung, Dateinamen und den Knopf – ohne Kontaktdaten', () => {
-    const html = renderToString(<EingegangeneAnfragenAnzeige zustand={{ art: 'ok', anfragen: [anfrage] }} bearbeiten={() => {}} />);
+    const html = renderToString(<EingegangeneSupportAnfragenAnzeige zustand={{ art: 'ok', anfragen: [anfrage] }} bearbeiten={() => {}} />);
     for (const text of ['EY-7K2M9A', 'Installateur', 'HEMS (eyond Energiemanager)', 'EEM-2610-118204', 'Elektro Brandt', '3.12.2026, 22:15 Uhr',
       'seit der Inbetriebnahme offline', 'schrank.pdf', 'Mit dem Support-Agenten bearbeiten']) expect(html).toContain(text);
     for (const verboten of ['Geheimweg', '0171 9999999', 'brandt@example.de']) expect(html).not.toContain(verboten);
   });
 
   it('Leer- und Fehlerzustand', () => {
-    expect(renderToString(<EingegangeneAnfragenAnzeige zustand={{ art: 'ok', anfragen: [] }} bearbeiten={() => {}} />)).toContain('Noch keine Anfragen');
-    expect(renderToString(<EingegangeneAnfragenAnzeige zustand={{ art: 'fehler' }} bearbeiten={() => {}} />)).toContain('gerade nicht erreichbar');
+    expect(renderToString(<EingegangeneSupportAnfragenAnzeige zustand={{ art: 'ok', anfragen: [] }} bearbeiten={() => {}} />)).toContain('Noch keine Anfragen');
+    expect(renderToString(<EingegangeneSupportAnfragenAnzeige zustand={{ art: 'fehler' }} bearbeiten={() => {}} />)).toContain('gerade nicht erreichbar');
   });
 });
 
@@ -243,9 +243,4 @@ describe('Support-Formular: Seriennummer ohne Ausweg', () => {
   });
 });
 
-describe('Support-Formular: Tarif ohne Gerätehinweise', () => {
-  it('Platzhalter beim Tarif nennt keine LED und keinen Fehlercode', async () => {
-    const src = (await import('node:fs')).readFileSync(new URL('../components/support/SupportFormular.tsx', import.meta.url), 'utf8');
-    expect(src).toContain("f.geraet === 'tarif' ? 'Worum geht es? Zum Beispiel deine Rechnung, deinen Abschlag oder den Bonus.'");
-  });
-});
+// Platzhalter beim Tarif ohne Gerätehinweise: support-formular.dom.test.tsx.

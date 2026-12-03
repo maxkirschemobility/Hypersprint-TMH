@@ -3,6 +3,7 @@ import { PROZESSE, SO_LAEUFTS, type Prozess } from '../../content/partner/prozes
 import type { ProzessId, ScreenId } from '../../lib/partner';
 import { AKTEUR_LABEL, nachbarn, zielHref, type Akteur, type SchrittZiel } from '../../lib/prozesse';
 import Badge, { type BadgeTon } from '../ui/Badge';
+import { NEUER_TAB, NeuerTabHinweis } from '../ui/NeuerTabHinweis';
 import NavIcon from './NavIcon';
 import { Seitenkopf } from './Seitenkopf';
 import './prozesse.css';
@@ -29,9 +30,8 @@ function ZielKnopf({ ziel, zeige, hell = true }: { ziel: SchrittZiel; zeige: (id
     const klick = (e: MouseEvent<HTMLAnchorElement>) => { e.preventDefault(); zeige(ziel.screen); };
     return <a className={klasse} href={zielHref(ziel)} onClick={klick}>{ziel.label}</a>;
   }
-  return ziel.extern
-    ? <a className={klasse} href={ziel.href} target="_blank" rel="noopener noreferrer">{ziel.label}</a>
-    : <a className={klasse} href={ziel.href}>{ziel.label}</a>;
+  // Seiten außerhalb des Portals immer in neuem Tab: Anmeldung und Leads leben nur im Seitenzustand.
+  return <a className={klasse} href={ziel.href} {...NEUER_TAB}>{ziel.label}<NeuerTabHinweis /></a>;
 }
 
 /** Übersicht „So läuft’s“: je Prozess eine Karte mit Titel, einem Satz und wie du informiert wirst. */

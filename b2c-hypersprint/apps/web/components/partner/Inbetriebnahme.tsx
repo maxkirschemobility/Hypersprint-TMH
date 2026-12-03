@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { IBN_GERAETE, IBN_NUR_MIT_TARIF, IBN_PUNKTE as ALLE_PUNKTE, IBN_SUPPORT_HINWEIS } from '../../content/partner/inbetriebnahme';
 import {
   ORT_MAX, datumFehler, isoDatum, punkteFuer, leererEntwurf, offenePunkte, protokollStand, pruefeSeriennummern, zusammenfassung,
-  type Entwurf, type GeraetId, type Protokoll,
+  type Entwurf, type GeraetId, type IbnProjekt, type IbnZustand, type Protokoll,
 } from '../../lib/inbetriebnahme';
 import Badge from '../ui/Badge';
 import Segmente from '../ui/Segmente';
@@ -12,9 +12,7 @@ import '../typenschild/typenschild.css';
 import './inbetriebnahme.css';
 import { Seitenkopf } from './Seitenkopf';
 
-export interface IbnProjekt { id: string; name: string; ort: string }
-export interface IbnZustand { projektId: string | null; entwuerfe: Record<string, Entwurf>; protokolle: Record<string, Protokoll> }
-export const IBN_START: IbnZustand = { projektId: null, entwuerfe: {}, protokolle: {} };
+export { IBN_START, type IbnProjekt, type IbnZustand } from '../../lib/inbetriebnahme';
 
 /** Bereich „Inbetriebnahme“: Seriennummern und Protokoll je Projekt dokumentieren. Zustand liegt im PartnerPortal (nur im Speicher). */
 export function Inbetriebnahme({ projekte, zustand, aendere, melde, zuLeads }: {
@@ -91,7 +89,7 @@ export function Inbetriebnahme({ projekte, zustand, aendere, melde, zuLeads }: {
               </div>
               {foto ? <Badge ton="erfolg" className="ibn-beleg">Foto als Beleg vorgemerkt</Badge> : null}
               <label className="pa-field">
-                <span>Wo ist {g.id === 'wallbox' ? 'die Ladestation' : 'der Energiemanager'} montiert?</span>
+                <span>Wo ist {g.id === 'wallbox' ? 'die Ladestation' : 'der eyond Energiemanager'} montiert?</span>
                 <input id={`ibn-ort-${g.id}`} name={`ort-${g.id}`} list={`ibn-orte-${g.id}`} value={entwurf.montageorte[g.id]} placeholder={`z. B. ${g.orte[0]}`} maxLength={ORT_MAX}
                   aria-invalid={geprueft && !entwurf.montageorte[g.id].trim() ? true : undefined}
                   onChange={(e) => setze({ montageorte: { ...entwurf.montageorte, [g.id]: e.target.value } })} />
@@ -181,7 +179,7 @@ function Fertig({ projekt, protokoll, waehleProjekt, zuLeads }: { projekt: IbnPr
         </ul>
       </div>
       </div>
-      <div className="pa-premium pa-schmal">
+      <div className="pa-hinweisbox pa-schmal">
         <b>Wie es weitergeht</b>
         <span>eyond prüft das Protokoll und bestätigt das Projekt. Bei Rückfragen melden wir uns bei dir.</span>
       </div>

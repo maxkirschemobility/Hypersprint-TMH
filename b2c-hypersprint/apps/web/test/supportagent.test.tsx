@@ -1,12 +1,12 @@
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ServicePage from '../app/service/page';
-import AnfrageBearbeiten from '../components/service/AnfrageBearbeiten';
-import AnfrageErgebnis from '../components/service/AnfrageErgebnis';
+import SupportAnfrageBearbeiten from '../components/service/SupportAnfrageBearbeiten';
+import SupportAnfrageErgebnis from '../components/service/SupportAnfrageErgebnis';
 import { OffeneThemenAnzeige } from '../components/service/OffeneThemen';
 import {
   ABSENDER_LABEL, alsKopiertext, ANFRAGE_MAX, ANGABE_LABEL, anfrageZaehler, BEISPIEL_ANFRAGEN, datumKurz, label, lueckenLaden,
-  quellenLink, THEMA_LABEL, vorschlagHolen, WEITERLEITUNG_LABEL, type Luecke, type Vorschlag,
+  THEMA_LABEL, vorschlagHolen, WEITERLEITUNG_LABEL, type Luecke, type Vorschlag,
 } from '../lib/supportagent';
 
 const vorschlag: Vorschlag = {
@@ -60,9 +60,6 @@ describe('Hilfsfunktionen', () => {
     expect(anfrageZaehler(' abc ')).toEqual({ text: `3/${ANFRAGE_MAX}`, zuLang: false });
     expect(anfrageZaehler('a'.repeat(ANFRAGE_MAX + 1)).zuLang).toBe(true);
   });
-  it('quellenLink zeigt auf die Journey', () => {
-    expect(quellenLink('smart-meter')).toBe('/service/journey/?id=smart-meter');
-  });
   it('drei Beispielanfragen innerhalb der Grenze', () => {
     expect(BEISPIEL_ANFRAGEN).toHaveLength(3);
     expect(BEISPIEL_ANFRAGEN[0].text).toContain('Smart Meter');
@@ -73,19 +70,20 @@ describe('Hilfsfunktionen', () => {
 
 describe('Render', () => {
   it('Startzustand: Beispiele, Zähler, Kanal, gesperrter Knopf, noch kein Ergebnis', () => {
-    const html = renderToString(<AnfrageBearbeiten />);
+    const html = renderToString(<SupportAnfrageBearbeiten />);
     expect((html.match(/Beispiel: /g) ?? []).length).toBe(3);
     expect(html).toContain(`0/${ANFRAGE_MAX}`);
     expect(html).toMatch(/aria-checked="true"[^>]*>Mail</);
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*disabled[^>]*>Vorschlag erstellen/);
     expect(html).not.toContain('Antwortentwurf');
   });
-  it('Ergebnis: Badges, Quellen mit Journey-Link, Checkliste, Antwortentwurf, KI-Kennzeichnung', () => {
-    const html = renderToString(<AnfrageErgebnis vorschlag={vorschlag} />);
+  it('Ergebnis: Badges, Quellen als Text ohne Journey-Link, Checkliste, Antwortentwurf, KI-Kennzeichnung', () => {
+    const html = renderToString(<SupportAnfrageErgebnis vorschlag={vorschlag} />);
     expect(html).toContain('Installation');
     expect(html).toContain('ui-badge--fehler');
     expect(html).toContain('Sicherheit mittel');
-    expect(html).toContain('href="/service/journey/?id=smart-meter"');
+    expect(html).toContain('<li>Smart Meter');
+    expect(html).not.toContain('/service/journey/');
     expect((html.match(/type="checkbox"/g) ?? []).length).toBe(2);
     expect(html).toContain('Dein eyond Team');
     expect(html).toContain('Wird nicht automatisch gesendet. Bitte prüfen.');
@@ -94,7 +92,7 @@ describe('Render', () => {
     expect(html).not.toContain('Wissenslücke');
   });
   it('Ergebnis mit Wissenslücke und Regel-Ersatz', () => {
-    const html = renderToString(<AnfrageErgebnis vorschlag={{ ...vorschlag, quellen: [], wissensluecke: 'Gilt 0 % Umsatzsteuer für Wallboxen?', quelle: 'regeln', dringlichkeit: 'niedrig' }} />);
+    const html = renderToString(<SupportAnfrageErgebnis vorschlag={{ ...vorschlag, quellen: [], wissensluecke: 'Gilt 0 % Umsatzsteuer für Wallboxen?', quelle: 'regeln', dringlichkeit: 'niedrig' }} />);
     expect(html).toContain('Wissenslücke: Gilt 0 % Umsatzsteuer für Wallboxen?');
     expect(html).toContain('href="#wissensbasis"');
     expect(html).toContain('Im Team klären und als Eintrag ergänzen');
@@ -104,7 +102,7 @@ describe('Render', () => {
   it('Seite /service/ hat den Abschnitt nach der Wissensbasis', () => {
     const html = renderToString(<ServicePage />);
     expect(html).toContain('id="anfrage"');
-    expect(html.indexOf('Anfrage bearbeiten – der Support-Agent')).toBeGreaterThan(html.indexOf('Die Wissensbasis – live'));
+    expect(html.indexOf('Support-Anfrage bearbeiten – der Support-Agent')).toBeGreaterThan(html.indexOf('Die Wissensbasis – live'));
   });
 });
 
@@ -126,7 +124,7 @@ describe('Vertrag v2: Einordnung, Weiterleitung, fehlende Angaben', () => {
     fehlende_angaben: ['seriennummer', 'standort'],
   };
   it('Labels laut Vertrag', () => {
-    expect(THEMA_LABEL).toEqual({ energie_tarif: 'Energie & Tarif', hems: 'Energy Manager (HEMS)', bidi: 'Bidi-Wallbox', allgemein: 'Allgemein' });
+    expect(THEMA_LABEL).toEqual({ energie_tarif: 'Energie & Tarif', hems: 'eyond Energiemanager (HEMS)', bidi: 'Bidi-Wallbox', allgemein: 'Allgemein' });
     expect(WEITERLEITUNG_LABEL).toEqual({
       first_level: '1st Level Support', tmh_tech: 'TMH Tech Support (BiDi)', solarmanager: 'Solarmanager Support (HEMS)', tarif: 'Tarif-Team (GETEC/DAM)',
     });
@@ -135,11 +133,11 @@ describe('Vertrag v2: Einordnung, Weiterleitung, fehlende Angaben', () => {
   });
   it('label: fehlender Wert → null, unbekannter Wert bleibt lesbar', () => {
     expect(label(THEMA_LABEL, undefined)).toBeNull();
-    expect(label(THEMA_LABEL, 'hems')).toBe('Energy Manager (HEMS)');
+    expect(label(THEMA_LABEL, 'hems')).toBe('eyond Energiemanager (HEMS)');
     expect(label(THEMA_LABEL, 'neu')).toBe('neu');
   });
   it('Ergebnis mit allen neuen Feldern: Badges, Weiterleitung, fehlende Angaben', () => {
-    const html = renderToString(<AnfrageErgebnis vorschlag={v2} />);
+    const html = renderToString(<SupportAnfrageErgebnis vorschlag={v2} />);
     expect(html).toContain('Bidi-Wallbox');
     expect(html).toContain('Installateur');
     expect(html).toContain('Störung');
@@ -151,7 +149,7 @@ describe('Vertrag v2: Einordnung, Weiterleitung, fehlende Angaben', () => {
     expect(html).toContain('Der Antwortentwurf fragt danach');
   });
   it('ohne Störung und ohne fehlende Angaben: kein Störungs-Badge, keine Fehlt-Karte', () => {
-    const html = renderToString(<AnfrageErgebnis vorschlag={{
+    const html = renderToString(<SupportAnfrageErgebnis vorschlag={{
       ...v2, stoerung: false, fehlende_angaben: [], weiterleitung: { an: 'first_level', grund: 'Wissen reicht.' },
     }} />);
     expect(html).not.toContain('Störung');
@@ -159,7 +157,7 @@ describe('Vertrag v2: Einordnung, Weiterleitung, fehlende Angaben', () => {
     expect(html).toContain('Weiterleiten an: 1st Level Support');
   });
   it('Ergebnis ohne neue Felder (alte API): nichts davon, kein Absturz', () => {
-    const html = renderToString(<AnfrageErgebnis vorschlag={vorschlag} />);
+    const html = renderToString(<SupportAnfrageErgebnis vorschlag={vorschlag} />);
     expect(html).not.toContain('Weiterleiten an');
     expect(html).not.toContain('Fehlt noch');
     expect(html).not.toContain('Störung');
@@ -204,7 +202,7 @@ describe('lueckenLaden und offene Themen', () => {
       .toContain('Noch keine offenen Themen – jede Anfrage ohne passendes Wissen landet hier.');
     expect(renderToString(<OffeneThemenAnzeige zustand={{ art: 'fehler' }} />)).toContain('nicht erreichbar');
   });
-  it('Seite /service/ hat „Offene Themen“ direkt nach „Anfrage bearbeiten“', () => {
+  it('Seite /service/ hat „Offene Themen“ direkt nach „Support-Anfrage bearbeiten“', () => {
     const html = renderToString(<ServicePage />);
     const anfrage = html.indexOf('id="anfrage"');
     const themen = html.indexOf('id="offene-themen"');

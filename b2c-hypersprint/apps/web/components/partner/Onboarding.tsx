@@ -110,7 +110,7 @@ export function Videos({ gesehen, ansehen, weiter }: { gesehen: string[]; ansehe
   return (
     <section className="pa-screen pa-screen--breit">
       <Seitenkopf screen="videos" titel={`Bidi-ready in ${minuten} Minuten`}>
-        Schritt 2 von 3: Drei kurze Videos, wann und wo es dir passt. Danach bekommst du deine ersten Leads.
+        Drei kurze Videos, wann und wo es dir passt. Leads kannst du schon jetzt annehmen.
       </Seitenkopf>
       <div className="pa-schmal">
         <div className="pa-bar" aria-hidden="true"><i style={{ width: `${stand.prozent}%` }} /></div>
@@ -129,7 +129,7 @@ export function Videos({ gesehen, ansehen, weiter }: { gesehen: string[]; ansehe
           );
         })}
       </ul>
-      {stand.freigeschaltet ? null : <p className="pa-hinweis">Leads werden freigeschaltet, sobald du alle drei Videos gesehen hast.</p>}
+      {stand.freigeschaltet ? null : <p className="pa-hinweis">Deine Leads kannst du schon jetzt annehmen. Weiter zum ersten Projekt geht es, sobald du alle drei Videos gesehen hast.</p>}
       <button type="button" className="btn pa-btn" disabled={!stand.freigeschaltet} onClick={weiter}>Weiter zum ersten Projekt</button>
       <p className="pa-klein">Im Prototyp genügt ein Klick aufs Video.</p>
     </section>
@@ -141,7 +141,7 @@ export function Erstprojekt({ termin, waehle, weiter }: { termin: string | null;
   return (
     <section className="pa-screen pa-screen--breit">
       <Seitenkopf screen="projekt" titel="Dein erstes Bidi-Projekt machen wir gemeinsam">
-        Schritt 3 von 3: Dein Coach plant das Erstprojekt mit dir, wähl dafür einen Termin für den Kennenlern-Call.
+        Auf Wunsch plant ein Technik-Coach das Erstprojekt mit dir. Möchtest du das, wähl einen Termin für den Kennenlern-Call.
       </Seitenkopf>
       <div className="pa-raster pa-raster--3">
       <div className="pa-projekt">

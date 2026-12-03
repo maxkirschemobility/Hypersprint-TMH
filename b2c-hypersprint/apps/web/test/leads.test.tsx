@@ -4,7 +4,7 @@ import InstallateurFinden, { anlageZeilen } from '../components/konfigurator/Ins
 import { VarianteKontext } from '../components/konfigurator/variante';
 import Weiter from '../components/konfigurator/Weiter';
 import { LeadKarte } from '../components/partner/EyondHomeLeads';
-import { LeadHomeCheck } from '../components/partner/LeadHomeCheck';
+import { LeadKompatibilitaetsCheck } from '../components/partner/LeadKompatibilitaetsCheck';
 import { START_ZUSTAND, berechne, ergebnisIndex, type KonfigZustand } from '../lib/konfigurator';
 import {
   EINWILLIGUNG_TEXT, GRENZEN, LEERES_LEAD_FORMULAR, alsLead, ergebnisBlock, leadIbnProjekt, pruefeLead, vorbelegungAusLead,
@@ -50,7 +50,7 @@ describe('lib/leads: Validierung', () => {
   });
 });
 
-describe('lib/leads: Vorbelegung des Home-Checks', () => {
+describe('lib/leads: Vorbelegung des Kompatibilitäts-Checks', () => {
   it('übernimmt die Angaben des Kunden und öffnet die Empfehlung', () => {
     const v = vorbelegungAusLead(LEAD.konfiguration);
     expect(v).toMatchObject({ plz: '64347', pv: 'ja', kwp: 9, speicher: 'ja', auto: 'ja', marke: 'vw', wp: 'ja', wpKwh: 4000 });
@@ -61,9 +61,10 @@ describe('lib/leads: Vorbelegung des Home-Checks', () => {
     const v = vorbelegungAusLead({ plz: 64347, kwp: 'viel', unbekannt: 1, pv: 'ja', zeitraum: 'monat' });
     expect(v).toEqual({ pv: 'ja', schritt: ergebnisIndex('installateur'), weitester: ergebnisIndex('installateur') });
   });
-  it('rendert den Home-Check vorbelegt in der Installateur-Variante', () => {
-    const html = renderToString(<LeadHomeCheck lead={LEAD} zuLeads={() => {}} />);
-    expect(html).toContain('Home-Check für Jana Krüger');
+  it('rendert den Kompatibilitäts-Check vorbelegt in der Installateur-Variante', () => {
+    const html = renderToString(<LeadKompatibilitaetsCheck name="Jana Krüger" vorbelegung={vorbelegungAusLead(LEAD.konfiguration)} zuLeads={() => {}} />);
+    expect(html).toContain('Kompatibilitäts-Check für Jana Krüger');
+    expect(html).not.toContain('Home-Check');
     expect(html).toContain('Empfohlenes Setup für deinen Kunden');
   });
 });
@@ -88,16 +89,16 @@ describe('Dialog „Installateur finden“', () => {
 
 describe('Portal: Lead-Karte', () => {
   const karte = (angenommen: boolean) => renderToString(
-    <LeadKarte lead={{ ...LEAD, telefon: '0171 2345678' }} angenommen={angenommen} annehmen={() => {}} homeCheck={() => {}} ibn={<button>Inbetriebnahme dokumentieren</button>} />,
+    <LeadKarte lead={{ ...LEAD, telefon: '0171 2345678' }} angenommen={angenommen} annehmen={() => {}} ibn={<button>Inbetriebnahme dokumentieren</button>} />,
   );
   it('zeigt vor der Annahme nur Vorname, PLZ und Anlage', () => {
     const html = karte(false);
-    for (const t of ['Jana', 'PLZ 64347', 'Neu über eyond Home', 'PV-Anlage', 'Heimspeicher', 'E-Auto', 'Empfehlung', 'Ersparnis-Richtwert', 'Prüfliste', 'Lead annehmen']) expect(html).toContain(t);
-    for (const t of ['Krüger', 'jana@example.de', '0171 2345678', 'Gern nachmittags', 'Home-Check öffnen', 'Inbetriebnahme dokumentieren']) expect(html).not.toContain(t);
+    for (const t of ['Jana', 'PLZ 64347', 'Neu über eyond Home', 'PV-Anlage', 'Heimspeicher', 'E-Auto', 'Empfehlung', 'Ersparnis-Richtwert', 'Prüfliste', '>Annehmen<', 'Passt nicht']) expect(html).toContain(t);
+    for (const t of ['Krüger', 'jana@example.de', '0171 2345678', 'Gern nachmittags', 'Details ansehen', 'Inbetriebnahme dokumentieren']) expect(html).not.toContain(t);
   });
-  it('zeigt nach der Annahme Kontaktdaten, Home-Check und Inbetriebnahme', () => {
+  it('zeigt nach der Annahme Kontaktdaten, Details und Inbetriebnahme', () => {
     const html = karte(true);
-    for (const t of ['Jana Krüger', 'jana@example.de', '0171 2345678', 'Gern nachmittags', 'Home-Check öffnen', 'Inbetriebnahme dokumentieren', 'Angenommen']) expect(html).toContain(t);
-    expect(html).not.toContain('Lead annehmen');
+    for (const t of ['Jana Krüger', 'jana@example.de', '0171 2345678', 'Gern nachmittags', 'Details ansehen', 'Inbetriebnahme dokumentieren', 'Angenommen']) expect(html).toContain(t);
+    expect(html).not.toContain('>Annehmen<'); expect(html).not.toContain('Passt nicht');
   });
 });

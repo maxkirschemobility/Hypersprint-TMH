@@ -33,7 +33,27 @@
 
   & .map-dots { object-fit: contain; }
 
+  /* Partnerkarte (Feedback 20261203T162426-bedd19): Landpunkte der SVG (#2E2D63) heben sich auf Navy
+     kaum ab und verschwinden in Screenshots/Beamern; aufhellen, darauf leuchtende Standorte in Markenblau. */
+  & .eh-karte .map-dots { filter: brightness(1.5); }
+  & .eh-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--blue);
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, .35), 0 0 14px 3px rgba(0, 102, 255, .75); pointer-events: none; }
+  & .eh-pin::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--blue); opacity: 0;
+    animation: ping 3.2s var(--ease) infinite; animation-delay: var(--d, 0s); }
+  & .eh-pin.aktiv { z-index: 1; background: #fff; transform: scale(1.35); box-shadow: 0 0 0 4px var(--blue), 0 0 22px 6px rgba(0, 102, 255, .9); }
+  & .eh-pin-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 4px 10px; border-radius: 8px;
+    background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  & .eh-karte .map-note { bottom: -22px; }
+  @media (prefers-reduced-motion: reduce) { & .eh-pin::after { animation: none; } }
+
   & .hero-text { min-width: 0; }
+
+  /* Hero ohne Rechner: CTA zum Home-Check unter dem Text (Feedback 20261203T160520-7cf18e). */
+  & .eh-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 36px; }
+  & .eh-hero-cta span { color: #E6E5F0; font-size: 15px; max-width: 320px; }
+
+  /* Eigene Home-Check-Seite: fester, dunkler Kopf über hellem Inhalt. */
+  &.eh-homecheck .eh-konfigurator { padding-top: 140px; min-height: 100svh; }
 
   @media (max-width: 480px) {
     & .hero h1 { font-size: clamp(32px, 10.5vw, 44px); hyphens: auto; overflow-wrap: break-word; }

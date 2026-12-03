@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     max_tool_rounds: int = 4
     # Nur lokal nötig (Next :3000 -> API :8000); im Deployment gleiche Origin über CloudFront
     cors_origins: list[str] = []
+    # „Frag den Energy Manager“: /api/chat nur bei HS_CHAT_AKTIV=true (Web: CHAT_AKTIV in apps/web/lib/chatKontext.ts)
+    chat_aktiv: bool = False
 
     # "memory" (lokal/Tests) oder "aws" (DynamoDB + S3)
     feedback_backend: str = "memory"

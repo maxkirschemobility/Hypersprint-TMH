@@ -3,6 +3,12 @@
  * Fokus-Text (`chatFokus`), der schwebende Chat liest ihn beim Senden. Kleiner Store statt React-Context,
  * weil Konfigurator und Chat in getrennten Teilen der Seite sitzen.
  */
+/**
+ * Schalter für „Frag den Energy Manager“ (schwebender Knopf auf den Endkunden-Seiten, Komponenten in components/chat/).
+ * Für den Nutzertest aus (Feedback 20261203T160550-db98ae); auf `true` setzen, um den Chat wieder zu zeigen.
+ */
+export const CHAT_AKTIV: boolean = false;
+
 type Hoerer = () => void;
 
 let aktuell: string | null = null;

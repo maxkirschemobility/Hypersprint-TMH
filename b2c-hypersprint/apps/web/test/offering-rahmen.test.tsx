@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import type { ReactElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import BestellungPage from '../app/bestellung/page';
 import ChangelogPage from '../app/changelog/page';
 import EyondHomeInstallateurPage from '../app/eyond-home/installateur/page';
+import HomeCheckPage from '../app/eyond-home/home-check/page';
 import EyondHomePage from '../app/eyond-home/page';
 import FeedbackHeatmapPage from '../app/feedback/heatmap/page';
 import FeedbackPage from '../app/feedback/page';
@@ -12,7 +12,6 @@ import KompatibilitaetPage from '../app/kompatibilitaet/page';
 import NotFound from '../app/not-found';
 import Home from '../app/page';
 import PartnerPage from '../app/partner/page';
-import JourneyPage from '../app/service/journey/page';
 import ServicePage from '../app/service/page';
 import TarifrechnerPage from '../app/tarifrechner/page';
 import LeitfadenPage from '../app/test/[gruppe]/page';
@@ -25,18 +24,17 @@ const SEITEN: [string, () => ReactElement][] = [
   ['/feedback/', FeedbackPage],
   ['/feedback/heatmap/', FeedbackHeatmapPage],
   ['/service/', ServicePage],
-  ['/service/journey/', JourneyPage],
   ['/tarifrechner/', TarifrechnerPage],
   ['/partner/', PartnerPage],
   ['/zeitraffer/', ZeitrafferPage],
-  ['/bestellung/', BestellungPage],
   ['/kompatibilitaet/', KompatibilitaetPage],
   ['/eyond-home/', EyondHomePage],
   ['/eyond-home/installateur/', EyondHomeInstallateurPage],
+  ['/eyond-home/home-check/', HomeCheckPage],
   ['404', NotFound],
 ];
-const WERKZEUG = ['/', '/changelog/', '/feedback/', '/feedback/heatmap/', '/service/', '/service/journey/', '/tarifrechner/', '404'];
-const OHNE_RAHMEN = ['/zeitraffer/', '/bestellung/'];
+const WERKZEUG = ['/', '/changelog/', '/feedback/', '/feedback/heatmap/', '/service/', '/tarifrechner/', '404'];
+const OHNE_RAHMEN = ['/zeitraffer/'];
 
 describe('Offering-Rahmen', () => {
   it.each(SEITEN)('%s liegt im Offering-Design (.of)', (_, Seite) => {
@@ -58,7 +56,7 @@ describe('Offering-Rahmen', () => {
 
   it.each(SEITEN.filter(([pfad]) => OHNE_RAHMEN.includes(pfad)))('%s: App-Seite ohne Kopf und Fuß, Bereichsklasse am Inhalt', (pfad, Seite) => {
     const html = renderToString(<Seite />);
-    const klasse = { '/zeitraffer/': 'zr', '/bestellung/': 'bs' }[pfad];
+    const klasse = { '/zeitraffer/': 'zr' }[pfad];
     expect(html).toContain(`<div class="of os os--app"><main id="top" class="ofb ${klasse}">`);
     expect(html).not.toContain('class="hdr');
     expect(html).not.toContain('<footer');
@@ -73,9 +71,19 @@ describe('Offering-Rahmen', () => {
     expect(html).not.toContain('Jetzt berechnen');
   });
 
+  it('/partner/: Logo führt zur Portal-Übersicht, nicht zur Endkunden-Seite (Feedback 20261203T151811-57e737)', () => {
+    const html = renderToString(<PartnerPage />);
+    expect(html.match(/<a class="logo" href="([^"]*)"/)?.[1]).toBe('/partner/#uebersicht');
+  });
+
+  it('andere Seiten behalten ihr Logo-Ziel', () => {
+    const html = renderToString(<OfferingSeite><p>Inhalt</p></OfferingSeite>);
+    expect(html.match(/<a class="logo" href="([^"]*)"/)?.[1]).toBe('/eyond-home/');
+  });
+
   it('ohne „schlicht“ zeigt der Rahmen die Marketing-Navigation mit CTA', () => {
     const html = renderToString(<OfferingSeite><p>Inhalt</p></OfferingSeite>);
-    expect(html).toContain('href="/eyond-home/#konfigurator"');
+    expect(html).toContain('href="/eyond-home/home-check/"');
     expect(html).toContain('Jetzt berechnen');
   });
 

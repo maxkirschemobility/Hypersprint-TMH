@@ -5,7 +5,7 @@ import Segmente from '../ui/Segmente';
 import KlasseBadge from './KlasseBadge';
 import {
   BUCHSTABEN_BEREICHE, bereichZaehler, imBereich, seite, sortiereAlphabetisch, type BereichId,
-} from '../../lib/kompatibilitaet-liste';
+} from '../../lib/kompatibilitaet/liste';
 
 /** Seitenzahlen mit Auslassungen: 1 … 4 5 6 … 12 */
 function seitenZahlen(nr: number, seiten: number): (number | '…')[] {

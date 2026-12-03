@@ -1,0 +1,23 @@
+/* Neue Anfragen im Portal: Bereich oben in „Deine Leads“, Hinweis oben im Inhalt, Leads-Karte der Übersicht
+   (components/partner/NeueAnfragen.tsx, NeueAnfragenHinweis.tsx, Uebersicht.tsx) */
+.na { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 22px; background: #E5EFFF; box-shadow: inset 0 0 0 2px var(--blue-50); scroll-margin-top: 96px; }
+.na-kopf { display: flex; align-items: center; gap: 10px; }
+.na-kopf h2 { flex: 0 1 auto; min-width: 0; margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.na-glocke { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--blue-50); color: var(--white); }
+.na .na-zahl { font-size: .95rem; background: var(--blue-50); color: var(--white); }
+.na-frist { margin: 0; font-weight: 600; color: var(--blue-0); }
+.na-liste > .pa-lead-item { box-shadow: 0 6px 20px rgba(0, 102, 255, .14); }
+.na-knoepfe { gap: 10px; }
+.na-liste > .na-klickbar { cursor: pointer; transition: box-shadow .15s; }
+.na-liste > .na-klickbar:hover { box-shadow: 0 8px 26px rgba(0, 102, 255, .24); }
+.na-liste > .na-klickbar:focus-visible { outline: 3px solid var(--blue-50); outline-offset: 3px; }
+.na-klickbar .pa-btn, .na-klickbar summary { cursor: pointer; }
+@media (max-width: 520px) { .na { padding: 16px; } .na-knoepfe .na-knopf { flex: 1 1 100%; } }
+
+.na-hinweis { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px 12px 12px 16px; border-radius: 18px; background: #E5EFFF; box-shadow: inset 0 0 0 2px var(--blue-50); }
+.na-hinweis__text { margin: 0; color: var(--blue-0); }
+@media (max-width: 640px) { .na-hinweis { grid-template-columns: auto minmax(0, 1fr) auto; } .na-hinweis__knopf { grid-column: 1 / -1; grid-row: 2; width: 100%; } }
+.na-hinweis__zu { background: var(--white); }
+
+.pa-einstiege .na-karte { box-shadow: inset 0 0 0 2px var(--blue-50); background: #F2F7FF; }
+.na-karte__stand { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; }

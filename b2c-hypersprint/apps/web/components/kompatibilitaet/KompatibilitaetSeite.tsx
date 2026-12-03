@@ -1,10 +1,11 @@
 import '../offering/offering.css';
 import './kompatibilitaet-offering.css';
-import { Fuss } from '../eyond-home/Abschluss';
-import Kompatibilitaet from '../Kompatibilitaet';
+import Fuss from '../rahmen/Fuss';
+import Kopf from '../rahmen/Kopf';
+import { KOMPATIBILITAET_LINKS, MARKETING_CTA } from '../rahmen/links';
+import Kompatibilitaet from './Kompatibilitaet';
 import KompatibilitaetsCheck from '../konfigurator/KompatibilitaetsCheck';
 import Icon from '../eyond-home-installateur/Icon';
-import Kopf from './Kopf';
 
 const PUNKTE = [
   'Wechselrichter, Speicher und Wärmepumpe nach Hersteller und Modell',
@@ -16,19 +17,19 @@ const PUNKTE = [
 export default function KompatibilitaetSeite() {
   return (
     <div className="of kp">
-      <Kopf />
+      <Kopf links={KOMPATIBILITAET_LINKS} cta={MARKETING_CTA} />
       <main id="top">
         <section className="kp-check" aria-labelledby="kp-titel">
           <div className="wrap k-grid">
             <div className="k-txt">
-              <span className="eyebrow">Kompatibilitätscheck</span>
+              <span className="eyebrow">Kompatibilitäts-Check</span>
               <h1 id="kp-titel">Passt eyond Home zu deiner Anlage?</h1>
               <p className="lead">Wähl deine Geräte und dein Auto aus. Du siehst sofort, was schon mit eyond Home zusammenarbeitet und wo dein Installateur genauer hinschaut.</p>
               <ul className="i-ticks">
                 {PUNKTE.map((p) => <li key={p}><Icon name="haken" size={18} />{p}</li>)}
               </ul>
               <div className="kp-knoepfe">
-                <a className="btn" href="/eyond-home/#konfigurator">Jetzt Potenzial berechnen</a>
+                <a className="btn" href="/eyond-home/home-check/">Jetzt Potenzial berechnen</a>
                 <a className="link-more" href="#alle-geraete">Alle Geräte durchsuchen <Icon name="pfeil" size={18} /></a>
               </div>
             </div>

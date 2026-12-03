@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import InstallateurLandingpagePage from '../app/eyond-home/installateur/page';
 import KompatibilitaetsCheck from '../components/konfigurator/KompatibilitaetsCheck';
 import { KOMPATIBILITAET, TECHNIK } from '../content/eyond-home-installateur';
-import { LEERE_FAHRZEUGWAHL, zusammenfassung, type CheckEingaben } from '../lib/kompatibilitaets-check';
+import { LEERE_FAHRZEUGWAHL, zusammenfassung, type CheckEingaben } from '../lib/kompatibilitaet/check';
 import { START_ZUSTAND, pruefeGeraet } from '../lib/konfigurator';
 
 const leer: CheckEingaben = { geraete: START_ZUSTAND.geraete, fahrzeug: LEERE_FAHRZEUGWAHL };

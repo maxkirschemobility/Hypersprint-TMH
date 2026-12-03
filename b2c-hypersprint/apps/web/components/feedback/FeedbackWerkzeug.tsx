@@ -5,11 +5,10 @@ import { lies, schreib } from '../../lib/speicher';
 import Dialog from '../ui/Dialog';
 import Segmente from '../ui/Segmente';
 import Toast from '../ui/Toast';
-import { STIFTE, buildPayload, duenneMarkierungen, fitJpeg, validateFeedback, type Stift } from '../../lib/feedback';
+import { FEEDBACK_NAME_KEY as NAME_KEY, STIFTE, buildPayload, duenneMarkierungen, fitJpeg, uebersichtKnopfSichtbar, uebersichtNeuerTab, validateFeedback, type Stift } from '../../lib/feedback';
 import { kopieFuerScreenshot } from '../../lib/regler-screenshot';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? '';
-const NAME_KEY = 'hs-feedback-name';
 
 type Phase = 'idle' | 'capturing' | 'draw' | 'form' | 'sending' | 'done';
 type Stroke = { stift: Stift; punkte: { x: number; y: number }[] };
@@ -32,10 +31,12 @@ export default function FeedbackWerkzeug() {
   const ansicht = useRef<{ breite: number; hoehe: number; scrollY: number } | null>(null);
 
   const [aufUebersicht, setAufUebersicht] = useState(true);
+  const [neuerTab, setNeuerTab] = useState(false);
 
   useEffect(() => {
     setName(lies(NAME_KEY) ?? '');
-    setAufUebersicht(window.location.pathname === '/');
+    setAufUebersicht(!uebersichtKnopfSichtbar(window.location.pathname));
+    setNeuerTab(uebersichtNeuerTab(window.location.pathname));
   }, []);
 
   // Wenn nach dem Screenshot das Zeichenfeld erscheint, Basisbild hineinzeichnen.
@@ -125,7 +126,7 @@ export default function FeedbackWerkzeug() {
     <div data-feedback-ui>
       {phase === 'idle' || phase === 'capturing' ? (
         <div className="fb__ecke">
-          {aufUebersicht ? null : <a className="btn fb__uebersicht" href="/">Übersicht</a>}
+          {aufUebersicht ? null : <a className="btn fb__uebersicht" href="/" {...(neuerTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Übersicht</a>}
           <button className="btn fb__toggle" type="button" onClick={start} disabled={phase === 'capturing'}>
             {phase === 'capturing' ? 'Moment …' : 'Feedback geben'}
           </button>

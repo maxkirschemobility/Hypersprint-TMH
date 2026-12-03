@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KANAELE, START_EINTRAEGE, fuerKanal, ladeWissen, pruefe, speichereWissen, type Wissenseintrag } from '../lib/wissensbasis';
@@ -11,10 +11,10 @@ const eintrag = (teil: Partial<Wissenseintrag>): Wissenseintrag => ({
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Startbestand', () => {
-  it('ist in Web und API identisch', () => {
-    const web = readFileSync(join(__dirname, '../content/wissen-start.json'), 'utf8');
+  it('kommt aus der einzigen Quelle, dem Startbestand der API (keine Kopie im Web)', () => {
     const api = readFileSync(join(__dirname, '../../api/app/wissen_start.json'), 'utf8');
-    expect(JSON.parse(web)).toEqual(JSON.parse(api));
+    expect(START_EINTRAEGE).toEqual(JSON.parse(api).eintraege);
+    expect(existsSync(join(__dirname, '../content/wissen-start.json'))).toBe(false);
   });
   it('hat eindeutige IDs, gültige Kanäle und hält die Grenzen ein', () => {
     expect(new Set(START_EINTRAEGE.map((e) => e.id)).size).toBe(START_EINTRAEGE.length);

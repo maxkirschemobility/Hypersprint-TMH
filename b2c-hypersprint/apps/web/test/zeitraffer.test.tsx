@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import ZeitrafferPage from '../app/zeitraffer/page';
 import { BEISPIELTAGE } from '../content/zeitraffer';
 import { KONDITIONEN } from '../lib/konditionen';
-import { AUTO, FESTPREIS_CT, START, aufTagesmittel, autarkie, beispieltag, TAG_BEGINN, dunkelheit, ersparnisBis, simuliere, status, stundeBei, uhrBei, type Einstellungen } from '../lib/zeitraffer';
+import { AUTO, FESTPREIS_CT, START, aufTagesmittel, autarkie, anteileBis, beispieltag, TAG_BEGINN, dunkelheit, ersparnisBis, simuliere, status, stundeBei, uhrBei, type Einstellungen } from '../lib/zeitraffer';
 
 const mit = (e: Partial<Einstellungen>): Einstellungen => ({ ...START, ...e });
 
@@ -93,6 +93,21 @@ describe('Zeitraffer: Simulation eines Tages', () => {
     expect(tag.ersparnis).toBeGreaterThan(0);
   });
 
+  // Review Installateur-Portal: Beim Start stand „Gespart bis 12:00: 0,00 €“, darunter schon die Tageswerte der Posten.
+  it('die Posten wachsen mit dem Zähler: ihre Summe ist immer die Ersparnis bis dahin', () => {
+    for (const e of [START, mit({ saison: 'sommer' }), mit({ minAkku: 100, zielAkku: 100 })]) {
+      const tag = simuliere(e);
+      expect(anteileBis(tag, 0)).toEqual({ flex: 0, bidi: 0 });
+      for (const p of [0.5, 3, 7.25, 12, 18.5, 23.9]) {
+        const a = anteileBis(tag, p);
+        expect(a.flex + a.bidi).toBeCloseTo(ersparnisBis(tag, p), 6);
+      }
+      const ende = anteileBis(tag, 24);
+      expect(ende.flex).toBeCloseTo(tag.anteilFlex, 6);
+      expect(ende.bidi).toBeCloseTo(tag.anteilBidi, 6);
+    }
+  });
+
   it('ohne Bidi-Entladung gibt es keinen Bidi-Anteil', () => {
     const tag = simuliere(mit({ minAkku: 100, zielAkku: 100 }));
     expect(tag.stunden.every((s) => s.entladenKw === 0)).toBe(true);
@@ -151,7 +166,7 @@ describe('Zeitraffer: Anzeige', () => {
     expect(html).toContain('Abfahrt');
     expect(html).toContain('Mindest-Akku');
     expect(html).toMatch(/Beispiel/);
-    expect(html).toContain('Energy Manager aktiv');
+    expect(html).toContain('eyond Energiemanager aktiv');
   });
 });
 

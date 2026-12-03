@@ -23,6 +23,18 @@ HS_CORS_ORIGINS='["http://localhost:3000"]' uv run uvicorn app.main:app --port 8
 
 `npm test` führt Web-, CDK- und API-Tests aus (API braucht `uv`).
 
+### Tests im Web
+
+- `apps/web/test/*.test.ts(x)`: Logik- und Render-Tests (Vitest in Node, `renderToString`).
+- `apps/web/test/*.dom.test.tsx`: Interaktionstests mit Testing Library und `user-event` in jsdom (eigenes Vitest-Projekt `dom`, Setup in `test/dom-setup.ts`). Klickwege über öffentliche Komponenten testen, nicht Quelltext per Regex prüfen.
+- `apps/web/e2e/`: Playwright-Flows nach der Smoke-Checkliste (`docs/testtag-2026-12-04.md`): Home-Check bis „Installateur finden“, „Jetzt berechnen“ mit Query, Portal (Anmeldung, Tour überspringen, Lead annehmen, Details, Kompatibilitäts-Check, Kundentermin; Kunden einbringen; Inbetriebnahme; Seitenleiste), Support-Formular, 404. Sie laufen gegen den statischen Export (`e2e/server.mjs`, Port 3100), die API ist per Route-Mock gestubbt (`e2e/api.ts`), kein Backend nötig. Nicht Teil von `npm run check`.
+
+```bash
+npx -w apps/web playwright install chromium   # einmalig
+npm run e2e -w apps/web                       # baut den Export, dann alle Flows
+npm run e2e:ohne-build -w apps/web            # vorhandenen Export nutzen
+```
+
 ## Architektur
 
 ### Laufzeit
@@ -61,7 +73,7 @@ Der Runner hat keine Access Keys; seine Rechte kommen über die Instanzrolle.
 
 - **RegistryStack** (einmalig manuell): ECR-Repo `hypersprint-api`.
 - **ApiStack** (per Pipeline): FastAPI auf ECS Fargate (x86) hinter einem ALB ohne Domain. Der ALB nimmt nur Verkehr aus der CloudFront-Prefix-List mit Geheim-Header `x-origin-verify` an. Der Task ruft Claude über Bedrock mit der Task-Rolle auf (`eu.anthropic.claude-sonnet-5-5`). Tarife, Kompatibilität und Ersparnis sind **Mock-Daten** (`apps/api/app/tools.py`). DynamoDB-Tabellen (alle `RETAIN`, on demand): `FeedbackTable` (+ S3-Bucket für Screenshots), `WissenTable` (Wissensbasis, Env `HS_WISSEN_BACKEND=aws`, `HS_WISSEN_TABLE`) und `LueckenTable` (Wissenslücken des Support-Agenten, Env `HS_LUECKEN_BACKEND=aws`, `HS_LUECKEN_TABLE`).
-- **Wissensbasis** (`apps/api/app/wissen.py`): `GET /api/wissen` → `{"eintraege": […]}` (alle, auch Entwürfe), `PUT /api/wissen/{id}` mit `version` (optimistische Sperre: 409 mit `aktuell`, 404, 422). Lokal `HS_WISSEN_BACKEND=memory` (Startbestand `app/wissen_start.json`, identisch mit `apps/web/content/wissen-start.json`); mit `aws` sät die API eine leere Tabelle beim ersten Lesen selbst. Nur `status=freigegeben` erreicht Kund:innen und Installateure (`freigegeben(eintraege, kanal)`, für Chat/Briefing `wissen_fuer_ki(app, kanal)` mit Rückfall auf den Startbestand).
+- **Wissensbasis** (`apps/api/app/wissen.py`): `GET /api/wissen` → `{"eintraege": […]}` (alle, auch Entwürfe), `PUT /api/wissen/{id}` mit `version` (optimistische Sperre: 409 mit `aktuell`, 404, 422). Lokal `HS_WISSEN_BACKEND=memory` (Startbestand `app/wissen_start.json`, einzige Quelle: das Web importiert die Datei direkt); mit `aws` sät die API eine leere Tabelle beim ersten Lesen selbst. Nur `status=freigegeben` erreicht Kund:innen und Installateure (`freigegeben(eintraege, kanal)`, für Chat/Briefing `wissen_fuer_ki(app, kanal)` mit Rückfall auf den Startbestand).
 - **Support-Agent** (`apps/api/app/supportagent.py`): `POST /api/support/vorschlag` mit `{"anfrage": "…" (1–3000 Zeichen), "kanal": "mail"|"chat"|"telefon"}` → Vorschlag mit Zusammenfassung, Kategorie, Dringlichkeit, Handlungsschritten, Antwortentwurf, Quellen, Wissenslücke, `sicherheit` und `quelle` (`ki` = Bedrock, `regeln` = deterministischer Ersatz im Stub oder bei KI-Fehler, nie 5xx). Nutzt nur freigegebene Einträge aller Kanäle (`alle_freigegebenen(app)`); nichts wird gesendet, der Support prüft. Dazu die Einordnung nach dem Operations-Board: `thema` (`energie_tarif`/`hems`/`bidi`/`allgemein`), `absender` (`endkunde`/`installateur`/`unbekannt`), `stoerung`, `weiterleitung` (`{an: first_level|tmh_tech|solarmanager|tarif, grund}`; Störung HEMS → Solarmanager, Störung BiDi → TMH Tech, Tarif/Abschlag/Zählerwechsel → Tarif-Team) und `fehlende_angaben` (`seriennummer`/`standort`/`fehlercode` bei Störung, `kontakt` bei Telefon ohne Nummer/Mail); fehlt etwas, fragt der Antwortentwurf mit „- “-Zeilen gezielt nach. Im KI-Pfad werden ungültige Werte durch die Regel-Werte ersetzt. Vorschläge mit `wissensluecke` werden anonymisiert (E-Mail, Telefon, Seriennummer, PLZ → „[…]“) und dedupliziert gesammelt (`app/luecken.py`, Fehler nur geloggt); `GET /api/support/luecken` → `{luecken: [{id, frage, anzahl, thema, absender, zuerst, zuletzt}]}`, neueste zuerst, höchstens 50.
 - **WebStack** (per Pipeline deployt): privater S3-Bucket hinter CloudFront (OAC). `/api/*` geht ohne Cache an den ALB (Streaming per SSE). Eine CloudFront Function prüft HTTP Basic Auth (Benutzer `tmhe`, Passwort aus `WEB_PASSWORD`) und löst Next.js-Pfade auf `…/index.html` auf. Das Passwort steht base64-kodiert im Funktionscode: einfacher Schutz, nicht für sensible Daten.
 - **RunnerStack** (einmalig manuell deployt): EC2 (t3.medium, Amazon Linux 2023) mit Docker-Executor, nur ausgehender Verkehr, Zugang per SSM. Die Instanzrolle darf nur die vier CDK-Bootstrap-Rollen (deploy, file-/image-publishing, lookup) übernehmen; Pipeline-Jobs erhalten Credentials über IMDS (Hop-Limit 2), keine Access Keys.
@@ -111,4 +123,4 @@ Voraussetzung: AWS-Account mit SSO-Login (`aws sso login`), Region `eu-central-1
 
 ## Alter Stand
 
-Kanalseiten, Journey, Dashboard, Baukasten und Chat-Client sind für den Nutzertest entfernt. Der Stand davor liegt im Branch `backup/alter-prototyp` und im Tag `backup/2026-12-02-vor-testprototyp`.
+Kanalseiten, Journey, Dashboard und Baukasten sind für den Nutzertest entfernt, am 03.12. auch Bestellstrecke, Wissens-Journey und die alten Segment-Landingpages. Der Chat-Client liegt in `apps/web/components/chat/` und ist abgeschaltet (Web `CHAT_AKTIV`, API `HS_CHAT_AKTIV`). Der Stand davor liegt im Branch `backup/alter-prototyp` und im Tag `backup/2026-12-02-vor-testprototyp`.

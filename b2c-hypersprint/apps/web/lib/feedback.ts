@@ -2,10 +2,22 @@
 
 /** Das Board lädt alle 20 Sekunden nach, damit neue Karten ohne Neuladen erscheinen. */
 export const NACHLADEN_MS = 20_000;
+/** Name der Moderation im Feedback-Modus (localStorage); bleibt beim Zurücksetzen der Testdaten erhalten. */
+export const FEEDBACK_NAME_KEY = 'hs-feedback-name';
 export const MAX_NAME = 60;
 export const MAX_COMMENT = 2000;
 /** Obergrenze des Data-URL-Strings; die API erlaubt 1,5 MB JPEG (Base64 ist ~4/3 größer), wir bleiben darunter. */
 export const MAX_SCREENSHOT_CHARS = 1_800_000;
+
+/** Knopf „Übersicht“ (zum Test-Hub) im schwebenden Widget: überall außer auf dem Test-Hub selbst. */
+export function uebersichtKnopfSichtbar(pfad: string): boolean {
+  return pfad !== '/';
+}
+
+/** Im Installateur-Portal öffnet „Übersicht“ einen neuen Tab: Anmeldung und Leads leben nur im Seitenzustand. */
+export function uebersichtNeuerTab(pfad: string): boolean {
+  return /^\/partner(\/|$)/.test(pfad);
+}
 
 export type FeedbackStatus = 'new' | 'prio' | 'progress' | 'done' | 'rejected';
 

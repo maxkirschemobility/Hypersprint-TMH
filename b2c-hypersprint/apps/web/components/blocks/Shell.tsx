@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import '../offering/offering.css';
 import '../offering/offering-bruecke.css';
-import { Fuss } from '../eyond-home/Abschluss';
-import Kopf from '../offering/Kopf';
+import Fuss from '../rahmen/Fuss';
+import Kopf from '../rahmen/Kopf';
+import { WERKZEUG_LOGO } from '../rahmen/links';
 import OfferingSeite from '../offering/OfferingSeite';
 
 /** Seitenrahmen der Werkzeug-Seiten: Offering-Kopf (schlicht), Inhalt, Offering-Fuß. */
@@ -36,7 +37,7 @@ export function Section({ id, grey, title, children }: { id?: string; grey?: boo
 
 /** @deprecated Nur noch für Seiten, die Kopf und Fuß einzeln setzen. Neue Seiten nutzen `Seite`. */
 export function Nav() {
-  return <div className="of os os--teil"><Kopf start="/" startLabel="eyond Home – zum Test-Hub" /></div>;
+  return <div className="of os os--teil"><Kopf start={WERKZEUG_LOGO.href} startLabel={WERKZEUG_LOGO.label} /></div>;
 }
 
 /** @deprecated Siehe `Nav`. */

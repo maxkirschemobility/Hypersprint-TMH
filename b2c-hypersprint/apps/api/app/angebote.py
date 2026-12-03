@@ -84,3 +84,10 @@ class Angebote:
         """Neueste zuerst."""
         with self._sperre:
             return list(reversed(self._angebote))
+
+    def leeren(self) -> int:
+        """Vor jedem Interview: alles weg, Rückgabe = Anzahl gelöschter Einträge."""
+        with self._sperre:
+            anzahl = len(self._angebote)
+            self._angebote.clear()
+            return anzahl

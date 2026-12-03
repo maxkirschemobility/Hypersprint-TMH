@@ -45,11 +45,11 @@ describe('Kunden-Link: URL und Zustand', () => {
   });
 
   it('der CTA führt zum Konfigurator der Endkunden-Landingpage und reicht die Zeiten durch', () => {
-    expect(anfrageLink(BEISPIEL)).toBe('/eyond-home/?quelle=installateur&ab=6&zu=19&ziel=90&min=40#konfigurator');
+    expect(anfrageLink(BEISPIEL)).toBe('/eyond-home/home-check/?quelle=installateur&ab=6&zu=19&ziel=90&min=40');
   });
 
   it('ohne Werte führt der CTA nur mit Quelle zum Konfigurator', () => {
-    expect(anfrageLink()).toBe('/eyond-home/?quelle=installateur#konfigurator');
+    expect(anfrageLink()).toBe('/eyond-home/home-check/?quelle=installateur');
   });
 });
 
@@ -66,7 +66,7 @@ describe('Kunden-Link: Ansichten', () => {
     const html = renderToString(<ZeitrafferAnsicht kunde start={BEISPIEL} />);
     expect(html).toContain('Dein Tag mit Bidi');
     expect(html).toContain('Angebot für mein Haus anfragen');
-    expect(html).toContain('href="/eyond-home/?quelle=installateur&amp;ab=6&amp;zu=19&amp;ziel=90&amp;min=40#konfigurator"');
+    expect(html).toContain('href="/eyond-home/home-check/?quelle=installateur&amp;ab=6&amp;zu=19&amp;ziel=90&amp;min=40"');
     expect(html).toContain('Selbst versorgt');
     expect(html).not.toContain('Für den Kunden mitgeben');
     expect(html).not.toContain('Zum Installateur-Portal');
@@ -85,6 +85,6 @@ describe('Kundenansicht im Zeitraffer gibt die Zeiten an den Konfigurator weiter
     const { renderToString } = await import('react-dom/server');
     const { default: ZeitrafferModi } = await import('../components/zeitraffer/ZeitrafferModi');
     const html = renderToString(<ZeitrafferModi kunde einstellungen={{ abfahrt: 6, rueckkehr: 18 }} />);
-    expect(html).toMatch(/href="\/eyond-home\/\?quelle=installateur[^"]*ab=6[^"]*zu=18/);
+    expect(html).toMatch(/href="\/eyond-home\/home-check\/\?quelle=installateur[^"]*ab=6[^"]*zu=18/);
   });
 });

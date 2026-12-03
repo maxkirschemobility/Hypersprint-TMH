@@ -41,6 +41,7 @@
 
   #cfg.kf .kf-simulation { overflow: hidden; }
   #cfg.kf .kf-neu { justify-content: center; border: 0; }
+  #cfg.kf .kf-portal-aktionen { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
 
   @media (max-width: 520px) {
     #cfg.kf .kf-kennzahlen { grid-template-columns: 1fr; }
@@ -67,7 +68,7 @@
 .of #cfg .brand .badge:before { flex: none; margin-top: 4px; }
 .of #cfg .brand b { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 
-/* Installateur-Variante (Empfehlung.tsx): Hardware-Empfehlung, Bestand, Prüfliste je Gerät, Richtwert mit Standardtarif */
+/* Installateur-Variante (Empfehlung.tsx): Hardware-Empfehlung, Bestand, Prüfliste je Gerät, Ersparnis-Richtwert in zwei Optionen (Optionen.tsx) */
 .of #cfg .kf-summe { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0; padding: 14px 18px; border-radius: 14px; background: #F3F7FF; }
 .of #cfg .kf-summe b { font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
 .of #cfg .kf-hinweis { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ux-muted); }
@@ -77,7 +78,19 @@
 .of #cfg .kf-bestand dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
 .of #cfg .kf-richtwert dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
 .of #cfg .kf-richtwert small { font-size: 12px; color: var(--ux-muted); }
+.of #cfg .kf-richtwert small { display: block; }
+.of #cfg .kf-optionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.of #cfg .kf-option { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 18px; border: 1px solid var(--ux-border); min-width: 0; }
+.of #cfg .kf-option.is-addon { border: 2px solid #0066FF; background: #FBFCFF; }
+.of #cfg .kf-option h3 { margin: 0; font-size: 17px; color: var(--navy); }
+.of #cfg .kf-option-sub { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ux-muted); }
+.of #cfg .kf-option .kf-richtwert { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.of #cfg .kf-option-plus { margin: 0; padding: 10px 14px; border-radius: 12px; background: #E8F0FF; color: #0066FF; font-weight: 700; font-variant-numeric: tabular-nums; }
 .of #cfg .kf-pruefliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .of #cfg .kf-pruefliste li { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ux-border); }
 .of #cfg .kf-pruefliste li > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .of #cfg .kf-pruefliste p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--ux-muted); }
+/* Pflicht-Hersteller: Kennzeichnung und Meldung am Feld nach „Weiter“. */
+#cfg.kf .tag-pflicht { color: #8A1C2B; background: #FBEAEC; }
+#cfg.kf .kf-fehler { margin: 8px 0 0; color: #B00020; font-size: 13px; font-weight: 600; }
+#cfg.kf .cx-input[aria-invalid="true"] { border-color: #B00020; }

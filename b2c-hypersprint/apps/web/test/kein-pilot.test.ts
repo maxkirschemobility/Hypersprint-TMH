@@ -32,7 +32,7 @@ describe('kein Pilot in Texten für Installateure', () => {
   });
 
   it('API-Prompts und die Wissens-Startbestände erwähnen keinen Pilot', () => {
-    const pfade = [...dateien(API_APP, /\.(py|json)$/), join(WEB, 'content', 'wissen-start.json')];
+    const pfade = [...dateien(API_APP, /\.(py|json)$/)];
     expect(pfade).toContain(join(API_APP, 'wissen_start.json'));
     expect(fundstellen(pfade)).toEqual([]);
   });

@@ -127,13 +127,4 @@ describe('Feedback-Board: kopieren und herunterladen', () => {
   });
 });
 
-describe('Feedback-Board: automatisches Nachladen', () => {
-  it('lädt alle 20 Sekunden nach, pausiert beim Ziehen und im Hintergrund', async () => {
-    const { NACHLADEN_MS } = await import('../lib/feedback');
-    expect(NACHLADEN_MS).toBe(20_000);
-    const src = (await import('node:fs')).readFileSync(new URL('../components/FeedbackListe.tsx', import.meta.url), 'utf8');
-    expect(src).toContain('setInterval');
-    expect(src).toContain("document.visibilityState === 'visible'");
-    expect(src).toContain('ziehtRef.current');
-  });
-});
+// Automatisches Nachladen (20 s, Pause im Hintergrund): feedback-nachladen.dom.test.tsx.

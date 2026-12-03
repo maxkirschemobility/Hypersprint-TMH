@@ -29,14 +29,25 @@ export function Tag({ art, children }: { art: string; children: ReactNode }) {
   return <span className={`badge ${art}`}>{children}</span>;
 }
 
-export function Block({ titel, hinweis, optional, cls, children }: { titel?: string; hinweis?: ReactNode; optional?: boolean; cls?: string; children: ReactNode }) {
+export function Block({ titel, hinweis, optional, pflicht, cls, children }: {
+  titel?: string; hinweis?: ReactNode; optional?: boolean; pflicht?: boolean; cls?: string; children: ReactNode;
+}) {
   return (
     <section className={`qb${cls ? ` ${cls}` : ''}`}>
-      {titel ? <div className="qb-h"><h3>{titel}</h3>{optional ? <span className="tag-opt">Optional</span> : null}</div> : null}
+      {titel ? (
+        <div className="qb-h"><h3>{titel}</h3>
+          {optional ? <span className="tag-opt">Optional</span> : pflicht ? <span className="tag-opt tag-pflicht">Pflichtfeld</span> : null}
+        </div>
+      ) : null}
       {hinweis ? <p className="ux-helper">{hinweis}</p> : null}
       {children}
     </section>
   );
+}
+
+/** Meldung am Feld, wenn nach „Weiter“ eine Pflichtangabe fehlt. */
+export function FeldFehler({ id, children }: { id: string; children: ReactNode }) {
+  return <p className="kf-fehler" id={id} role="alert">{children}</p>;
 }
 
 export interface SegOption<T> { wert: T; text: ReactNode; icon?: ReactNode; sub?: string }

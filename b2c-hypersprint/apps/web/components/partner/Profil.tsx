@@ -24,11 +24,11 @@ export function Profil({ abmelden }: { abmelden: () => void }) {
   );
 }
 
-/** Bereich „Hilfe“: der direkte Draht zum Coach und die Tour durchs Portal. */
+/** Bereich „Hilfe“: der direkte Draht zu eyond (Coach auf Wunsch) und die Tour durchs Portal. */
 export function Hilfe({ melde, tour }: { melde: (text: string) => void; tour?: () => void }) {
   return (
     <section className="pa-screen pa-screen--breit">
-      <Seitenkopf screen="hilfe" titel="Hilfe">Hakt es? Hier erreichst du direkt deinen Coach und startest die Tour durchs Portal noch einmal.</Seitenkopf>
+      <Seitenkopf screen="hilfe" titel="Hilfe">Hakt es? Hier erreichst du unser Team, auf Wunsch auch einen Technik-Coach, und startest die Tour durchs Portal noch einmal.</Seitenkopf>
       <div className="pa-raster pa-raster--2">
         <HilfeJetzt melde={melde} />
         {tour ? (

@@ -47,7 +47,7 @@ export const BEREICHE: readonly PortalBereich[] = [
     ...PROZESS_SCREENS.map((id) => ({ id, titel: 'Prozess', unter: 'prozesse' as const })),
     { id: 'videos', titel: 'Erklärvideos', unterpunkt: true }, { id: 'projekt', titel: 'Erstprojekt', unterpunkt: true },
   ] },
-  { id: 'leads', titel: 'Leads', gruppe: 'kunden', icon: 'leads', screens: [{ id: 'leads', titel: 'Deine Leads' }, { id: 'kunde', titel: 'Kunde einbringen', unterpunkt: true }] },
+  { id: 'leads', titel: 'Leads', gruppe: 'kunden', icon: 'leads', screens: [{ id: 'leads', titel: 'Deine Leads' }, { id: 'kunde', titel: 'Kunden einbringen', unterpunkt: true }] },
   { id: 'kompatibilitaet', titel: 'Kompatibilitäts-Check', gruppe: 'kunden', icon: 'check', screens: [{ id: 'kompatibilitaet', titel: 'Kompatibilitäts-Check' }] },
   { id: 'kundentermin', titel: 'Kundentermin', gruppe: 'kunden', icon: 'termin', screens: [{ id: 'kundentermin', titel: 'Zeitraffer' , unterpunkt: true }, { id: 'einwaende', titel: 'Kommunikationshilfe', unterpunkt: true }] },
   { id: 'inbetriebnahme', titel: 'Inbetriebnahme', gruppe: 'kunden', icon: 'inbetriebnahme', screens: [{ id: 'inbetriebnahme', titel: 'Inbetriebnahme' }] },
@@ -88,6 +88,23 @@ export function hatLeiste(breite: number): boolean {
   return breite >= LEISTE_AB;
 }
 
+/** Schlüssel im Browser-Speicher: Seitenleiste eingeklappt (nur Icons) oder ausgeklappt. */
+export const LEISTE_SCHLUESSEL = 'pa-leiste-eingeklappt';
+const LEISTE_ZU = '1';
+
+/** Wert für den Browser-Speicher. */
+export function leisteWert(eingeklappt: boolean): string {
+  return eingeklappt ? LEISTE_ZU : '0';
+}
+
+/**
+ * Ist die Seitenleiste eingeklappt? Aus dem gespeicherten Wert (fehlt er, ist sie ausgeklappt).
+ * Während der Tour ist sie immer ausgeklappt, damit die hervorgehobenen Bereiche mit Namen zu sehen sind.
+ */
+export function leisteEingeklappt(gespeichert: string | null, tourLaeuft: boolean): boolean {
+  return !tourLaeuft && gespeichert === LEISTE_ZU;
+}
+
 /** Initialen für den Avatar im Nutzer-Menü, z. B. „Markus Kranz“ → „MK“. */
 export function initialen(name: string): string {
   const teile = name.trim().split(/\s+/).filter(Boolean);
@@ -125,8 +142,11 @@ export function nachAnmeldung(ziel: ScreenId): ScreenId {
 /** Nach der Registrierung geht es von der Bestätigung weiter zu den Trainingsvideos (im Prototyp gilt man dann als angemeldet). */
 export const NACH_REGISTRIERUNG: ScreenId = 'videos';
 
-/** Leads werden erst freigeschaltet, wenn alle Erklärvideos gesehen sind. */
+/** Stand der Erklärvideos; „freigeschaltet“ = alle gesehen, dann geht es weiter zum Erstprojekt. Leads sind unabhängig davon sofort annehmbar. */
 export function videoStand(gesehen: readonly string[], alle: readonly string[]) {
   const n = alle.filter((id) => gesehen.includes(id)).length;
   return { gesehen: n, gesamt: alle.length, prozent: alle.length ? Math.round((n / alle.length) * 100) : 0, freigeschaltet: n === alle.length };
 }
+
+/** Externer Partnershop von The Mobility House: dort kauft der Partner die Komponenten (öffnet im neuen Tab). */
+export const PARTNERSHOP = { titel: 'Partnershop', href: 'https://partner.mobilityhouse.com/de_de/customer/account/login/' } as const;

@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { KONDITIONEN as K } from '../../lib/konditionen';
 import { zahl } from '../../lib/eyond-home';
 import { BILD } from './bilder';
+import HomeCheckLink from './HomeCheckLink';
 import { IconSchliessen, PfeilRechts } from './Icons';
 
 export type DetailArt = 'em' | 'cl' | 'tarif' | 'kompat' | 'kontrolle';
@@ -31,7 +32,7 @@ function Liste({ items }: { items: ReactNode[] }) {
 }
 
 function Berechnen({ onSchliessen }: { onSchliessen: () => void }) {
-  return <a className="btn" href="#konfigurator" onClick={onSchliessen}>Jetzt berechnen</a>;
+  return <HomeCheckLink onClick={onSchliessen} />;
 }
 
 function Inhalt({ art, oeffne, onSchliessen }: { art: DetailArt; oeffne: (a: DetailArt) => void; onSchliessen: () => void }) {

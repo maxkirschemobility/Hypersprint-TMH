@@ -41,3 +41,12 @@ class Uebergabe:
             self._aufraeumen(jetzt)
             eintrag = self._eintraege.pop(code, None)
         return eintrag[1] if eintrag else None
+
+    def leeren(self) -> int:
+        """Vor jedem Interview: alle offenen Übergaben weg (abgelaufene zählen nicht mit)."""
+        jetzt = self._uhr()
+        with self._sperre:
+            self._aufraeumen(jetzt)
+            anzahl = len(self._eintraege)
+            self._eintraege.clear()
+            return anzahl

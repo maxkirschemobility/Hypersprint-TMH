@@ -13,6 +13,10 @@ interface Props {
   label: string;
   onEingabe: (text: string) => void;
   onWahl: (name: string) => void;
+  /** Pflichtangabe (vorhandenes Gerät). */
+  pflicht?: boolean;
+  /** Id der Fehlermeldung am Feld, wenn nach „Weiter“ der Hersteller fehlt. */
+  fehlerId?: string;
 }
 
 export const lupe = (
@@ -20,7 +24,7 @@ export const lupe = (
 );
 
 /** Hersteller-Auswahl wie im Offering Studio (`compat`/`comboOpen`): Combobox mit Listbox, Tastatur ↓/↑/Enter/Escape. */
-export default function HerstellerCombobox({ id, kategorie, wert, platzhalter, label, onEingabe, onWahl }: Props) {
+export default function HerstellerCombobox({ id, kategorie, wert, platzhalter, label, onEingabe, onWahl, pflicht, fehlerId }: Props) {
   const [offen, setOffen] = useState(false);
   const [aktiv, setAktiv] = useState(-1);
   const feld = useRef<HTMLDivElement>(null);
@@ -71,6 +75,7 @@ export default function HerstellerCombobox({ id, kategorie, wert, platzhalter, l
       <input id={id} ref={eingabe} className="cx-input" type="text" autoComplete="off" spellCheck={false}
         role="combobox" aria-autocomplete="list" aria-expanded={sichtbar} aria-controls={listeId} aria-label={label}
         aria-activedescendant={sichtbar && aktiv >= 0 ? optionId(aktiv) : undefined}
+        aria-required={pflicht || undefined} aria-invalid={fehlerId ? true : undefined} aria-describedby={fehlerId}
         placeholder={platzhalter} value={wert}
         onFocus={oeffnen} onBlur={schliessen} onKeyDown={taste}
         onChange={(e) => { onEingabe(e.target.value); oeffnen(); }} />

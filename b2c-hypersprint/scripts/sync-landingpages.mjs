@@ -36,7 +36,7 @@ const qlDir = resolve(root, process.env.QL_DIR ?? '../Hypersprint-TMH/quick-land
 if (!existsSync(qlDir)) fail(`QL_DIR nicht gefunden: ${qlDir}`);
 
 const testmodus = process.env.TESTMODUS ?? '1';
-const env = { ...process.env, TESTMODUS: testmodus, APP_URL: appUrl, BESTELL_URL: `${appUrl}/bestellung/` };
+const env = { ...process.env, TESTMODUS: testmodus, APP_URL: appUrl, BESTELL_URL: `${appUrl}/eyond-home/` };
 console.log(`sync-landingpages: TESTMODUS=${testmodus}${testmodus === '1' ? '' : ' (Entwurfsfassung, NICHT für den Testtag)'}`);
 const run = (cmd) => execSync(cmd, { cwd: qlDir, env, stdio: 'inherit' });
 
@@ -63,4 +63,10 @@ for (const { dest, tmp } of sources) {
   total += countFiles(dest);
 }
 console.log(`sync-landingpages: ${total} Dateien nach apps/web/public/ kopiert (${FOLDERS.join(', ')}).`);
+// Die alten Segment-Landingpages (*-sm.html) sind Archiv: nichts verlinkt sie, und sie laden ungepinnt ui-sdk.dev.
+// Nur Übersicht (index.html) und Newsletter-Mails (*-sm-mail.html) bleiben.
+const waermeDir = join(publicDir, 'eyondhome-waerme');
+const archiv = readdirSync(waermeDir).filter((n) => /-sm\.html$/.test(n));
+for (const n of archiv) rmSync(join(waermeDir, n));
+console.log(`sync-landingpages: ${archiv.length} alte Segment-Landingpages entfernt.`);
 console.log(`sync-landingpages: Feedback-Button in ${einbauen(publicDir)} Seiten eingebaut.`);

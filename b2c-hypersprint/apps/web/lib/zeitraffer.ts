@@ -1,5 +1,5 @@
 /**
- * Bidi-Zeitraffer: ein Tag im Haus mit Bidi-Wallbox, Energy Manager und Flex-Tarif, Stunde für Stunde.
+ * Bidi-Zeitraffer: ein Tag im Haus mit Bidi-Wallbox, eyond Energiemanager und Flex-Tarif, Stunde für Stunde.
  *
  * Vereinfachtes, erklärbares Modell für die Vorführung beim Kunden, keine Prognose:
  * - Das Auto lädt bevorzugt mit PV-Überschuss, sonst in den günstigsten Stunden vor der Abfahrt bis zum Wunschstand.
@@ -18,7 +18,7 @@
  * - bidi: false → das Auto versorgt das Haus nie (kein V2H), Laden bleibt smart.
  * - Heimspeicher (speicherKwh, bis SPEICHER_KW Leistung, verlustfrei): nimmt den PV-Überschuss, der nach dem Auto übrig
  *   bleibt, und deckt die Hauslast, bevor das Auto einspringt. Er lädt nie aus dem Netz und nie ins Auto.
- *   Die Referenz hat denselben Speicher, damit die Ersparnis nur Wallbox, Energy Manager und Flex-Tarif zeigt.
+ *   Die Referenz hat denselben Speicher, damit die Ersparnis nur Wallbox, eyond Energiemanager und Flex-Tarif zeigt.
  * - Alle Werte werden in ANLAGE_GRENZEN geklemmt. Ohne `anlage` rechnet das Modell exakt wie vorher.
  */
 import { BEISPIELTAGE, type Beispieltag, type Saison } from '../content/zeitraffer';
@@ -156,6 +156,8 @@ export interface Tag {
   anteilFlex: number;
   /** Zusätzliche Ersparnis, weil das Auto das Haus versorgt. */
   anteilBidi: number;
+  /** Kosten je Stunde (Index = Uhrzeit) in ct, wenn das Auto das Haus nicht versorgt: Grundlage der Anteile im Lauf des Tages. */
+  kostenOhneBidiCt: number[];
 }
 
 const klemme = (n: number, lo: number, hi: number) => (Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo);
@@ -328,6 +330,7 @@ export function simuliere(eingabe: Einstellungen): Tag {
     ersparnis: referenz - kosten,
     anteilFlex: referenz - kostenOhneBidi,
     anteilBidi: kostenOhneBidi - kosten,
+    kostenOhneBidiCt: ohneBidi.map((s) => s.kostenCt),
   };
 }
 
@@ -363,6 +366,18 @@ export function stundeBei(tag: Tag, p: number): Stunde {
 /** Bis zur Position p aufgelaufene Ersparnis in €, innerhalb einer Stunde gleichmäßig verteilt. */
 export function ersparnisBis(tag: Tag, p: number): number {
   return reihenfolge(tag).reduce((a, s, i) => a + ((s.referenzCt - s.kostenCt) / 100) * klemme(p - i, 0, 1), 0);
+}
+
+/**
+ * Die bis zur Position p aufgelaufene Ersparnis, aufgeteilt wie `anteilFlex`/`anteilBidi`: Ihre Summe ist immer `ersparnisBis(tag, p)`,
+ * am Ende des Tages sind es die Tageswerte.
+ */
+export function anteileBis(tag: Tag, p: number): { flex: number; bidi: number } {
+  const ohneBidi = [...tag.kostenOhneBidiCt.slice(TAG_BEGINN), ...tag.kostenOhneBidiCt.slice(0, TAG_BEGINN)];
+  return reihenfolge(tag).reduce((a, s, i) => {
+    const anteil = klemme(p - i, 0, 1) / 100;
+    return { flex: a.flex + (s.referenzCt - ohneBidi[i]) * anteil, bidi: a.bidi + (ohneBidi[i] - s.kostenCt) * anteil };
+  }, { flex: 0, bidi: 0 });
 }
 
 /** Akku in Prozent an Position p, zwischen Stundenbeginn und -ende linear. */
@@ -436,7 +451,7 @@ function rueckkehr(tag: Tag, e: Einstellungen): Moment | null {
   return {
     p: posVon(e.rueckkehr, 0.05),
     titel: 'Zurück zu Hause',
-    text: `Um ${uhr(e.rueckkehr)} kommst du mit ${Math.round(s.akkuStart)} % Akku zurück, die Fahrt hat ${zahl1(fahrt)} kWh gebraucht. Statt sofort teuer zu laden, plant der Energy Manager die günstigsten Stunden bis zu deiner Abfahrt.`,
+    text: `Um ${uhr(e.rueckkehr)} kommst du mit ${Math.round(s.akkuStart)} % Akku zurück, die Fahrt hat ${zahl1(fahrt)} kWh gebraucht. Statt sofort teuer zu laden, plant der eyond Energiemanager die günstigsten Stunden bis zu deiner Abfahrt.`,
   };
 }
 
@@ -461,7 +476,7 @@ function abend(tag: Tag, e: Einstellungen): Moment {
     return { p, titel: 'Abend: Dein Speicher versorgt dein Haus', text: `${teuer} Dein Heimspeicher liefert ${zahl1(speicher)} kWh Sonnenstrom vom Tag.${ohne}` };
   }
   const grund = mitBidi(e) ? 'Dein Auto behält seinen Akku für morgen.' : 'Ohne Bidi kann dein Auto das Haus nicht versorgen.';
-  return { p: posVon(spitze.h), titel: 'Abend: Teure Stunden abwarten', text: `${teuer} Der Energy Manager lädt jetzt nicht, sondern wartet auf günstigere Stunden. ${grund}` };
+  return { p: posVon(spitze.h), titel: 'Abend: Teure Stunden abwarten', text: `${teuer} Der eyond Energiemanager lädt jetzt nicht, sondern wartet auf günstigere Stunden. ${grund}` };
 }
 
 function nacht(tag: Tag, e: Einstellungen): Moment {

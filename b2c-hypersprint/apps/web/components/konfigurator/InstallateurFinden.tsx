@@ -26,7 +26,9 @@ type Stand = { art: 'offen' } | { art: 'sendet' } | { art: 'fehler'; meldung: st
  * Konfigurator-Zustand und dem Ergebnis an POST /api/leads. Bei Fehlern bleiben die Eingaben stehen.
  */
 export default function InstallateurFinden({ z, e, offen, onSchliessen, onGesendet, start = LEERES_LEAD_FORMULAR, versuchtStart = false }: {
-  z: KonfigZustand; e: Ergebnis; offen: boolean; onSchliessen: () => void; onGesendet: () => void;
+  z: KonfigZustand; e: Ergebnis; offen: boolean; onSchliessen: () => void;
+  /** Nach erfolgreichem Absenden, mit dem Vornamen für den Abschlussbildschirm. */
+  onGesendet: (vorname: string) => void;
   /** Für Render-Tests. */
   start?: LeadFormular; versuchtStart?: boolean;
 }) {
@@ -47,7 +49,7 @@ export default function InstallateurFinden({ z, e, offen, onSchliessen, onGesend
     }
     setStand({ art: 'sendet' });
     const r = await leadSenden(daten);
-    if (r.art === 'ok') { setF(LEERES_LEAD_FORMULAR); setVersucht(false); setStand({ art: 'offen' }); onGesendet(); } else setStand(r);
+    if (r.art === 'ok') { setF(LEERES_LEAD_FORMULAR); setVersucht(false); setStand({ art: 'offen' }); onGesendet(daten.vorname); } else setStand(r);
   }
 
   const feld = (name: Exclude<LeadFeld, 'einwilligung' | 'nachricht'>, label: string, extra: Record<string, unknown> = {}) => (

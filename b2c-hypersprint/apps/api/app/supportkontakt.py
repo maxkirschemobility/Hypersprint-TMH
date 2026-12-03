@@ -123,3 +123,10 @@ class Kontaktanfragen:
         """Neueste zuerst. Anschrift, Handynummer und E-Mail werden nicht ausgeliefert: Die Service-Seite braucht sie nicht."""
         with self._sperre:
             return [{k: v for k, v in a.items() if k not in NICHT_AUSLIEFERN} for a in reversed(self._anfragen)]
+
+    def leeren(self) -> int:
+        """Vor jedem Interview: alles weg, Rückgabe = Anzahl gelöschter Einträge."""
+        with self._sperre:
+            anzahl = len(self._anfragen)
+            self._anfragen.clear()
+            return anzahl

@@ -21,5 +21,9 @@ apps/web/public/.tmp-*
 apps/web/public/_feedback/
 apps/web/public/version.json
 
+# Playwright-Ergebnisse (apps/web/e2e)
+apps/web/test-results/
+apps/web/playwright-report/
+
 # Worktrees der Subagenten
 .claude/worktrees/

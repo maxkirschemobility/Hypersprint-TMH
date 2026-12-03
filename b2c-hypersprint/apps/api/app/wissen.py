@@ -1,7 +1,7 @@
 """Gemeinsame Wissensbasis (Support pflegt, Kund:innen und Installateure lesen freigegebene Einträge).
 
 "memory" für lokal/Tests, "aws" = DynamoDB. Beide starten mit dem Startbestand aus wissen_start.json
-(identisch mit apps/web/content/wissen-start.json). Änderungen mit optimistischer Sperre über `version`.
+(einzige Quelle, das Web importiert sie direkt in apps/web/lib/wissensbasis.ts). Änderungen mit optimistischer Sperre über `version`.
 """
 import copy
 import json
