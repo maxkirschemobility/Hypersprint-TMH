@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>TMH · Operations concept</title>
+<style>
+  :root{color-scheme:light;--ink:#15213b;--muted:#526079;--line:#dce4f0;--paper:#fff;--bg:#f5f7fb;--blue:#244bdc;--tint:#edf2ff;--green:#087659;--mint:#e5f7ef;--amber:#90520a;--sand:#fff1d8;--radius:19px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}button{color:inherit}button:disabled{opacity:.65;cursor:default}button,input,select,a{ -webkit-tap-highlight-color:transparent} :focus-visible{outline:3px solid #5074ff;outline-offset:4px}[hidden]{display:none!important}
+  .wrap{width:min(1280px,calc(100% - 72px));margin-inline:auto}.top{background:#fff;border-bottom:1px solid var(--line)}.topline{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;line-height:1.15}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:550;margin-top:4px}.logo{width:38px;height:38px;border-radius:11px;background:var(--blue);color:white;display:grid;place-items:center}.icon{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.tag{display:inline-flex;gap:7px;align-items:center;border-radius:100px;padding:5px 10px;font-size:11px;font-weight:750;white-space:nowrap;background:var(--tint);color:#2845ab}.tag.good{background:var(--mint);color:var(--green)}.tag.warn{background:var(--sand);color:var(--amber)}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.topline>.tag{background:#f3f6fc;border:1px solid var(--line);color:var(--muted)}
+  nav{display:flex;gap:21px;overflow:auto;scrollbar-width:thin}.navlink{padding:12px 6px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;font-size:13px;color:var(--muted);font-weight:650}.navlink .icon{width:16px;height:16px}.navlink:hover,.navlink[aria-current]{color:var(--blue)}.navlink[aria-current]{border-color:var(--blue)}
+  main{padding-block:30px 34px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:298px;background:#111e43;color:#fff;border-radius:24px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:36px 42px;gap:24px}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 48%,#2a4299 0%,transparent 62%),linear-gradient(115deg,#111c3c,#192d68)}.hero h1{font-size:clamp(42px,6.3vw,82px);line-height:1;letter-spacing:-.072em;margin:10px 0 16px}.hero h1 span{color:#a8bbff}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}.hero .eyebrow{color:#b4c5ff}.hero p{color:#e0e7fb;margin:0 0 22px;font-size:16px}.hero-art{width:100%;max-height:238px;overflow:visible}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 13px;border:1px solid var(--line);border-radius:9px;background:white;text-decoration:none;font-weight:700;font-size:12px}.btn:hover{border-color:#97aafa;background:var(--tint)}.btn .icon{width:16px;height:16px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#1838b3;color:white}.hero .btn{border-color:white;color:#1a348b}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:24px 0 11px}.section-head h2,.card h2{font-size:18px;letter-spacing:-.025em;margin:0}.section-head .eyebrow{color:var(--muted)}.grid{display:grid;gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}.card p{color:var(--muted);margin:7px 0 0;line-height:1.5}.goal{display:flex;align-items:flex-start;gap:14px}.tile-icon{width:38px;height:38px;border-radius:11px;background:var(--tint);color:var(--blue);display:inline-grid;place-items:center;flex:none}.tile-icon.teal{background:var(--mint);color:var(--green)}.tile-icon.violet{background:#f0eaff;color:#693dc0}.tile-icon.gold{background:var(--sand);color:var(--amber)}.principle{display:flex;align-items:center;gap:12px}.principle strong{display:block}.principle p{font-size:12px;margin-top:3px}.jump{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:750;padding:12px}.jump .icon:last-child{margin-left:auto;width:15px}.jump:hover{border-color:#94a9f9;background:#f9faff}
+  .page-head{margin-bottom:20px}.page-head h1{margin:5px 0 6px;font-size:clamp(33px,5vw,56px);letter-spacing:-.061em;line-height:1.05}.page-head p{margin:0;color:var(--muted);line-height:1.5}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.mini{font-size:12px;color:var(--muted)}.stack{display:grid;gap:14px;align-content:start}.dashboard{grid-template-columns:minmax(0,1.75fr) minmax(265px,1fr);align-items:start;margin-top:14px}.metrics .card{padding:15px 17px}.metric-value{font-size:28px;font-weight:800;letter-spacing:-.045em;display:block;margin:4px 0 2px}.metric-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:650}.metric-label .icon{color:var(--blue);width:16px;height:16px}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;background:#eef2fa;border-radius:9px}.seg button{border:0;background:transparent;border-radius:6px;padding:5px 9px;color:var(--muted);font-weight:700;font-size:12px}.seg button[aria-pressed="true"]{background:#fff;color:var(--blue);box-shadow:0 1px 4px #26395a22}.seg button:hover{color:var(--blue)}.chart{display:block;width:100%;height:auto;max-height:250px;overflow:visible}.chart text{font-family:inherit;fill:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}.key{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3459ec}.key.teal{background:#16a486}.key.warn{background:#cb7116}.key.setup{background:#7452cd}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0;padding-bottom:0}.row-id{display:flex;align-items:center;gap:9px;text-align:left}.row-id .tile-icon{width:32px;height:32px}.row-id .icon{width:17px;height:17px}.row-id small{display:block;margin-top:3px;color:var(--muted)}.agent{background:linear-gradient(155deg,#fff 37%,#f1f4ff);border-color:#d7e1ff}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.chips .btn{min-height:34px}.answer{min-height:45px;padding:10px 12px;border-radius:8px;background:#eef2ff;color:#243c76;font-size:13px;line-height:1.5;margin-top:10px}.statusline{color:var(--green);font-size:12px;font-weight:700;margin-top:10px}.statusline:empty,.answer:empty{display:none}
+  .arch{padding:20px;border:1px solid var(--line);border-radius:23px;background:#fff}.arch-roles .card{padding:14px;text-align:left;text-decoration:none;background:#f8faff}.arch-roles .card:hover{border-color:#94a9f9}.arch-roles strong{display:block;margin-top:9px}.arch-roles p{font-size:12px}.connector{width:100%;height:38px;display:block;color:#a6b7e7}.arch-base{padding:18px;border-radius:15px;background:#172852;color:white}.arch-base .eyebrow{color:#a9bcff}.arch-base h2{margin:3px 0 12px;letter-spacing:-.03em}.arch-base .btn{background:#283d72;border-color:#445a91;color:white}.arch-base .btn[aria-pressed="true"],.arch-base .btn:hover{background:#fff;color:#213f9f}.arch-detail{color:#dde6ff;margin:10px 0 0;min-height:20px}.arch-auto{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f1f4ff}.arch-auto .btn{margin-left:auto}.arch-auto p{font-size:12px}
+  .map{position:relative;isolation:isolate;aspect-ratio:640/310;min-height:225px;background:#eef3ed;border:1px solid #dce7e3;border-radius:12px;overflow:hidden}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;height:31px;width:31px;padding:0;background:#fff;border:2px solid #087659;color:#087659;font-weight:850;box-shadow:0 2px 6px #192a4c32}.pin.warn{color:#90520a;border-color:#be731c}.pin.setup{color:#623bb2;border-color:#7452cd}.pin[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:2px}.map-list .row{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 0;text-align:left}.map-list .row[aria-pressed="true"] .row-id,.table-button[aria-pressed="true"]{color:var(--blue)}.map-list .row:hover,.table-button:hover{color:var(--blue)}
+  label{font-weight:700}.field{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:7px 10px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 9px}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}tbody tr:last-child td{border:0}.table-button{border:0;background:transparent;padding:0;font-weight:750;text-align:left}.record{margin-top:8px}.record .row{font-size:12px}.record .row span:last-child{text-align:right;font-weight:650}.timeline .row{align-items:start}.timeline time{font-weight:750;font-size:12px;color:var(--muted);min-width:41px}.timeline .event{flex:1;line-height:1.4}.timeline .event small{display:block;color:var(--muted);margin-top:2px}.playbar{display:flex;gap:8px;flex-wrap:wrap}.agent-grid .card{padding:13px}.agent-grid strong{display:block;margin:8px 0 4px}.progress{height:5px;border-radius:9px;background:#dfe8fb;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:#4b6aee;border-radius:9px;transition:width .24s}.ticket-list{margin:8px 0 0;padding-left:19px;color:#243c76}.ticket-list li+li{margin-top:4px}
+  .map-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.map-options label{flex:1;min-width:120px}.map-options .field{margin-top:3px}.map-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;min-height:33px}.map-caption p{margin:0}.map-credit{margin-left:auto}.open-map{position:absolute;inset:0}.open-map:not(.ready){visibility:hidden}.open-map .pin{position:static;transform:none}.map .open-map svg{position:static;width:auto;height:auto;pointer-events:auto}.chat-log{height:185px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:9px;background:#f7f9ff;border:1px solid #dce5fc;border-radius:10px}.chat-log p{margin:0;align-self:flex-start;max-width:94%;padding:7px 9px;background:#eaf0ff;color:#243c76;border-radius:8px;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}.chat-log p.user-message{align-self:flex-end;background:#244bdc;color:#fff}.chat-form{display:flex;gap:6px;margin-top:10px}.chat-form .field{min-width:0}.chat-card .chips button{text-align:left}
+  .map .open-map{position:absolute}
+  .kpi-bars{display:grid;gap:13px}.kpi-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:5px}.kpi-track{height:9px;background:#eaf0fa;border-radius:9px;overflow:hidden}.kpi-fill{display:block;height:100%;border-radius:inherit;background:var(--blue)}.kpi-fill.good{background:#109979}.kpi-fill.warn{background:#c47723}.kpi-fill.setup{background:#7452cd}.management-links{margin-top:14px}
+  .site-journey{margin:13px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#f9faff}.site-journey .card-head{margin-bottom:9px}.site-journey h3{margin:0;font-size:14px}.journey-steps{list-style:none;padding:0;margin:0}.journey-steps li{position:relative;display:grid;grid-template-columns:23px 1fr auto;align-items:center;gap:8px;min-height:32px;font-size:12px}.journey-steps li:not(:last-child):before{content:"";position:absolute;top:24px;bottom:-9px;left:11px;width:1px;background:var(--line)}.journey-marker{z-index:0;display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--muted);font-size:11px;font-weight:750}.journey-steps .done .journey-marker{background:var(--mint);border-color:var(--mint);color:var(--green)}.journey-steps [aria-current="step"]{color:var(--blue);font-weight:750}.journey-steps [aria-current="step"] .journey-marker{background:var(--blue);border-color:var(--blue);color:#fff}
+  .journey-branches{grid-column:2 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:6px;color:var(--ink);font-weight:400}.journey-branch{min-width:0;display:grid;gap:3px;align-content:start;padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff}.journey-branch[data-status="In progress"]{border-color:#a7b8fb;background:var(--tint)}.journey-branch-status[data-done]{color:var(--green)}.journey-branch-note{grid-column:1 / -1}
+  .journey-branch[data-status="Blocked"]{border-color:#e7c895;background:var(--sand)}.journey-branch[data-status="Blocked"] .journey-branch-status{color:var(--amber);font-weight:750}.journey-blocker{grid-column:1 / -1;margin-top:0}.journey-blocker strong{display:block;margin-bottom:3px}
+  .hotline-flow{margin-top:14px}.hotline-flow .connector{height:28px}.hotline-intake{display:flex;align-items:center;gap:10px}.hotline-flow .seg{margin-top:10px}.hotline-flow .agent-contract{margin-bottom:2px}
+  .self-help details{border-top:1px solid var(--line);padding:11px 0}.self-help summary{cursor:pointer;font-weight:700}.self-help ol{padding-left:22px;margin-bottom:0;color:var(--muted);line-height:1.55}.charge-form{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.charge-form label{flex:1;min-width:145px}.charge-form .field{margin-top:4px}.customer-actions{margin-top:10px}.customer-actions:empty{display:none}
+  .contract-actions{margin:12px 0}.contract-form{display:grid;gap:8px;margin-top:10px}.contract-form .field{margin-top:4px}.contract-form .btn{justify-self:start}.contract-record .row:last-child{padding-bottom:8px}
+  .help-heading{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}.ticket-dialog{width:min(520px,calc(100% - 28px));max-height:calc(100% - 28px);border:1px solid var(--line);border-radius:var(--radius);padding:20px;color:var(--ink)}.ticket-dialog::backdrop{background:#14214585}.ticket-dialog textarea{font:inherit;min-height:116px;resize:vertical;margin-top:4px}.ticket-dialog .chips{justify-content:flex-end}.ticket-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+  .nps-scale{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.nps-scale button{padding:5px;min-width:28px;min-height:32px}.nps-scale button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}.nps-labels{display:flex;justify-content:space-between;gap:8px;margin:6px 0 12px}.nps-network .metric-value{margin:0}
+  .map-list .site-with-tip{flex-wrap:wrap}.site-row-tip{display:flex;align-items:flex-start;gap:6px;flex:0 0 100%;padding:7px 9px;border-radius:7px;background:#f1f4ff;color:#243c76;font-size:12px;line-height:1.4}.site-row-tip .icon,.site-guidance .icon{width:15px;height:15px}.site-guidance strong{display:flex;align-items:center;gap:6px}.site-guidance p{margin:5px 0;color:inherit}.site-guidance ol{margin:7px 0 0;padding-left:20px}.site-guidance li+li{margin-top:4px}
+  .tour-highlight{position:fixed;z-index:10;pointer-events:none;border:3px solid #7290ff;border-radius:13px;box-shadow:0 0 0 200vmax #142145a0}.tour-dialog{position:fixed;inset:auto 12px 12px;margin:0 auto;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);background:white;border:1px solid var(--line);border-radius:15px;padding:16px;color:var(--ink);box-shadow:0 10px 28px #17285233}.tour-dialog.tour-above{top:12px;bottom:auto}.tour-dialog::backdrop{background:transparent}.tour-dialog h2{margin:4px 0 6px}.tour-dialog p{margin:0;color:var(--muted);line-height:1.45}.tour-buttons{display:flex;gap:7px;justify-content:space-between;align-items:center;margin-top:13px}.tour-buttons div{display:flex;gap:7px}
+  .agent-architecture{background:#f1f4ff}.agent-architecture>.card-head{margin-bottom:14px}.agent-flow button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:12px 14px}.agent-flow button[aria-pressed="true"]{background:#f9faff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.agent-flow small{color:var(--blue);font-weight:750}.agent-flow strong{font-size:14px}.agent-flow span{color:var(--muted);font-size:12px}.agent-inspector{margin-top:12px}.agent-inspector .chips button[aria-pressed="true"]{background:var(--tint);border-color:#8da2f4;color:var(--blue)}.agent-contract{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 0}.agent-contract div{padding:10px;border-radius:8px;background:#f1f4ff}.agent-contract dt{font-size:11px;font-weight:750;color:var(--blue);margin-bottom:4px}.agent-contract dd{margin:0;font-size:12px;line-height:1.4}@media(max-width:455px){.agent-contract{grid-template-columns:1fr}}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:11px;padding:16px 0}footer .wrap{display:flex;gap:12px;justify-content:space-between}
+  @media(max-width:950px){.wrap{width:calc(100% - 42px)}nav{gap:14px}.hero{padding:29px}.jump{font-size:12px}.principle{align-items:flex-start}.dashboard{grid-template-columns:minmax(0,1.45fr) minmax(245px,1fr)}}
+  @media(max-width:720px){.wrap{width:calc(100% - 30px)}.topline{min-height:62px}main{padding-top:19px}.hero{grid-template-columns:1fr;padding:24px;gap:12px}.hero-art{max-height:165px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard,.three{grid-template-columns:1fr}.arch-roles,.agent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:14px}}
+  @media(max-width:455px){.two:not(.metrics),.arch-roles,.agent-grid{grid-template-columns:1fr}.arch-roles .card{display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-items:center}.arch-roles .card p{grid-column:2;margin:0}.arch-roles strong{margin:0}.arch-auto .btn{margin-left:0}.card-head{flex-wrap:wrap}.hero p{font-size:14px}.brand small{font-size:10px}.metric-value{font-size:23px}.map{min-height:175px}.pin{width:26px;height:26px}.row>.tag{font-size:10px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- Shared icon definitions; all artwork and demo data live in this file. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10z"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-5 8-8 10-3-2-8-5-8-10V6l8-4zM8 12l3 3 5-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10v4m-14-4v4m4-4v4"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H4l1.5-4A8 8 0 1 1 20 11zM8 11h8"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M21 16v3a2 2 0 0 1-2.2 2 18 18 0 0 1-15.8-15.8A2 2 0 0 1 5 3h3l2 5-2.4 1.8a13 13 0 0 0 6.6 6.6L16 14l5 2z"/></symbol>
+</svg>
+<header class="top"><div class="wrap">
+  <div class="topline"><a class="brand" href="#overview"><span class="logo" data-icon="bolt"></span><span>The Mobility House<small>Operations concept</small></span></a><span class="tag"><span class="dot"></span> Interactive prototype</span></div>
+  <nav aria-label="Showcase">
+    <a class="navlink" data-page="overview" href="#overview"><span data-icon="grid"></span>Overview</a>
+    <a class="navlink" data-page="architecture" href="#architecture"><span data-icon="layers"></span>Architecture</a>
+    <a class="navlink" data-page="customer" href="#customer"><span data-icon="home"></span>Customer</a>
+    <a class="navlink" data-page="installer" href="#installer"><span data-icon="map"></span>Installer</a>
+    <a class="navlink" data-page="cockpit" href="#cockpit"><span data-icon="grid"></span>TMH Cockpit</a>
+    <a class="navlink" data-page="management" href="#management"><span data-icon="layers"></span>Management</a>
+    <a class="navlink" data-page="autopilot" href="#autopilot"><span data-icon="pulse"></span>Autopilot</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main">
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="hero">
+      <div><div class="eyebrow">The Mobility House</div><h1 id="overview-title" tabindex="-1">Operations<span>.</span></h1><p>The right information at the right time.</p><a class="btn" href="#architecture">Explore the architecture <span data-icon="arrow"></span></a></div>
+      <svg class="hero-art" viewBox="0 0 480 238" role="img" aria-label="One knowledge layer connects customers, installers and TMH, with Autopilot monitoring it.">
+        <defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#829bf3" opacity=".35"/></pattern><linearGradient id="core"><stop stop-color="#2b50de"/><stop offset="1" stop-color="#4267ee"/></linearGradient></defs>
+        <rect x="1" y="1" width="478" height="236" rx="19" fill="url(#dots)" stroke="#5e79d1" stroke-opacity=".44"/>
+        <g fill="none" stroke="#91aaff" stroke-width="1.4"><path d="M91 66v19q0 10 10 10h128q11 0 11 10v5m0-44v44m149-44v19q0 10-10 10H251q-11 0-11 10m0 55v26"/><circle cx="240" cy="95" r="3" fill="#ccdaff"/></g>
+        <g fill="#213567" stroke="#748fe8"><rect x="31" y="28" width="120" height="38" rx="10"/><rect x="180" y="28" width="120" height="38" rx="10"/><rect x="329" y="28" width="120" height="38" rx="10"/></g>
+        <rect x="135" y="110" width="210" height="50" rx="12" fill="url(#core)" stroke="#91abff"/><rect x="163" y="186" width="154" height="33" rx="10" fill="#162652" stroke="#93aafd" stroke-dasharray="4 3"/>
+        <g fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="650"><text x="91" y="53">Customer</text><text x="240" y="53">Installer</text><text x="389" y="53">TMH</text><text x="240" y="141" font-size="18">Knowledge layer</text><text x="240" y="208" fill="#c6d3ff">Autopilot</text></g>
+      </svg>
+    </div>
+    <div class="section-head"><h2>Goals</h2><span class="eyebrow">01 / Outcomes</span></div>
+    <div class="grid two"><article class="card goal"><span class="tile-icon" data-icon="people"></span><div><h2>Enable employees</h2><p>Work as efficiently as possible with the information you need, when you need it.</p></div></article><article class="card goal"><span class="tile-icon teal" data-icon="home"></span><div><h2>Enable customers</h2><p>Get the right information or help quickly, at the moment you need it.</p></div></article></div>
+    <div class="section-head"><h2>Principles</h2><span class="eyebrow">02 / Operating model</span></div>
+    <div class="grid four"><article class="card principle"><span class="tile-icon" data-icon="bolt"></span><div><strong>Automate wherever we can</strong><p>Start with repeatable work.</p></div></article><article class="card principle"><span class="tile-icon violet" data-icon="spark"></span><div><strong>Think in skills</strong><p>Can this process become a skill? What’s blocking it?</p></div></article><article class="card principle"><span class="tile-icon teal" data-icon="shield"></span><div><strong>No support needed is the best support</strong><p>Make answers visible and prevent issues early.</p></div></article><article class="card principle"><span class="tile-icon gold" data-icon="home"></span><div><strong>Self-service first</strong><p>Anything the AI can do for a customer can also be done directly in the dashboard.</p></div></article></div>
+    <div class="section-head"><h2>Explore the demos</h2><span class="eyebrow">03 / Walkthroughs</span></div>
+    <div class="grid four"><a class="card jump" href="#customer"><span data-icon="home"></span>Customer self-service<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="card jump" href="#installer"><span data-icon="map"></span>Installer dashboard<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="card jump" href="#cockpit"><span data-icon="grid"></span>TMH Cockpit<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="card jump" href="#management"><span data-icon="layers"></span>Management KPIs<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="chips management-links"><a class="btn" href="#autopilot"><span data-icon="pulse"></span>Autopilot simulation</a></div>
+  </section>
+  <section id="architecture" aria-labelledby="architecture-title" hidden>
+    <div class="page-head"><div class="eyebrow">System architecture</div><h1 id="architecture-title" tabindex="-1">One knowledge layer</h1><p>Customer and installer dashboards, two TMH views, and Autopilot monitoring.</p></div>
+    <div class="arch">
+      <div class="grid three arch-roles">
+        <a class="card" href="#customer"><span class="tile-icon teal" data-icon="home"></span><strong>End customer →</strong><p>Own home · Self-service dashboard · Optional assistant</p></a>
+        <a class="card" href="#installer"><span class="tile-icon" data-icon="map"></span><strong>Installer →</strong><p>Own fleet · Site map · TMH support</p></a>
+        <a class="card" href="#cockpit"><span class="tile-icon violet" data-icon="grid"></span><strong>The Mobility House →</strong><p>All customers · All installers · Operations assistant</p></a>
+      </div>
+      <div class="chips"><a class="btn" href="#management"><span data-icon="layers"></span>TMH Management · Aggregated KPIs</a></div>
+      <svg class="connector" viewBox="0 0 600 38" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0v12h400V0M300 0v36m-4-5 4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <div class="arch-base"><div class="eyebrow">Shared source</div><h2>Knowledge layer</h2><div class="chips" id="knowledge-controls" aria-label="Knowledge domains"></div><p class="arch-detail" id="knowledge-detail" aria-live="polite"></p></div>
+      <svg class="connector" viewBox="0 0 600 38" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v36m-4-5 4 5 4-5m-8-24 4-5 4 5" stroke="currentColor" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <div class="card agent-architecture">
+        <div class="card-head"><div><div class="eyebrow">Agent orchestration</div><h2>Operations Autopilot</h2><p>Runs specialist sub-agents and passes their findings to the next stage.</p></div><a class="btn primary" href="#autopilot">Run the simulation <span data-icon="arrow"></span></a></div>
+        <div class="grid three agent-flow" id="architecture-agents" role="group" aria-label="Autopilot agents"></div>
+        <div class="card agent-inspector"><div class="card-head"><h2 id="architecture-agent-title">Sub-agents</h2><span class="tag" id="architecture-agent-domain"></span></div><div class="chips" id="architecture-subagents" role="group" aria-label="Specialist sub-agents"></div><dl class="agent-contract" id="architecture-agent-contract" aria-live="polite"></dl></div>
+        <div class="hotline-flow">
+          <svg class="connector" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v28m-4-20 4-5 4 5m-8 12 4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+          <div class="card"><div class="card-head"><div class="hotline-intake"><span class="tile-icon teal" data-icon="phone"></span><div><div class="eyebrow">Inbound support channel</div><h2>Autopilot hotline</h2></div></div><span class="tag">Architecture concept</span></div><p>A voice agent answers ticket questions directly using the shared knowledge layer.</p><div class="seg" id="hotline-callers" role="group" aria-label="Hotline caller"></div><dl class="agent-contract" id="hotline-flow-details" aria-live="polite"></dl></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="customer" aria-labelledby="customer-title" hidden>
+    <div class="page-head"><div class="help-heading"><div><div class="eyebrow">Demo 01 · Customer self-service</div><h1 id="customer-title" tabindex="-1">My energy home</h1><p id="customer-location"></p></div><div class="chips"><button class="btn" id="customer-open-contract"><span data-icon="layers"></span>My contract</button><button class="btn primary" id="customer-get-help"><span data-icon="chat"></span>Get help</button></div></div><div id="customer-ticket-status" class="statusline" role="status"></div></div>
+    <div id="customer-metrics" class="grid four metrics"></div>
+    <div class="grid dashboard">
+      <div class="stack">
+        <article class="card"><div class="card-head"><h2>Energy at a glance</h2><div class="seg" id="chart-controls" aria-label="Energy chart period"></div></div><div id="energy-chart"></div><div class="legend mini"><span><i class="key teal"></i> Solar production</span><span><i class="key"></i> Home consumption</span></div></article>
+        <article class="card"><div class="card-head"><h2 id="customer-hardware-title" tabindex="-1">Installed hardware</h2><span class="tag good">3 online</span></div><div id="customer-devices"></div></article>
+        <article class="card self-help"><div class="card-head"><h2 id="customer-contract-title" tabindex="-1">My contract</h2><span class="tag good">Active</span></div><div class="record contract-record" id="customer-contract-record"></div><div class="chips contract-actions"><a class="btn" id="customer-contract-download" download="TMH-demo-contract-summary.txt">Download contract summary <span data-icon="arrow"></span></a></div><details><summary>Change billing email</summary><form class="contract-form" id="customer-billing-form"><label for="customer-billing-email" class="mini">Billing email<input class="field" id="customer-billing-email" type="email" maxlength="150" required></label><button class="btn primary" type="submit">Save billing email</button><div class="statusline" id="customer-billing-status" role="status"></div></form></details><details id="customer-contract-cancellation"><summary>Request cancellation</summary><form class="contract-form" id="customer-cancellation-form"><div class="mini">TMH will confirm the end date. Your contract stays active until then.</div><button class="btn" type="submit">Submit cancellation request (demo)</button></form><div class="statusline" id="customer-cancellation-status" role="status"></div></details></article>
+        <article class="card self-help"><div class="card-head"><h2 id="customer-help-title" tabindex="-1">Troubleshoot</h2><span class="tile-icon teal" data-icon="shield"></span></div><details id="customer-wallbox-help"><summary>Wallbox isn’t charging</summary><ol><li>Check that the cable is firmly connected and the car is ready to charge.</li><li>Check the charging schedule. The wallbox may be waiting for its next window.</li><li>Check the wallbox status under Installed hardware.</li></ol></details><details><summary>Energy readings look out of date</summary><ol><li>Check whether the inverter is online under Installed hardware.</li><li>Check your home internet connection and refresh the dashboard.</li></ol></details></article>
+      </div>
+      <div class="stack">
+        <article class="card self-help"><div class="card-head"><h2 id="customer-tariff-title" tabindex="-1">Energy tariff</h2><span class="tag">Dynamic</span></div><div class="row"><span>Import price now</span><strong>29 ct/kWh</strong></div><div class="row"><span>Lowest upcoming price</span><strong>18 ct/kWh</strong></div><div class="row"><span>Next low-price window</span><strong>02:00–05:00</strong></div><details id="customer-tariff-help"><summary>How the tariff works</summary><p id="customer-tariff-explainer">The import price changes throughout the day. It’s 29 ct/kWh now and falls to 18 ct/kWh in the next low-price window.</p></details></article>
+        <article class="card"><div class="card-head"><h2 id="customer-charge-title" tabindex="-1">Charging schedule</h2><span class="tile-icon" data-icon="bolt"></span></div><form class="charge-form" id="customer-charge-form"><label class="mini" for="customer-charge-window">Next charging window<select class="field" id="customer-charge-window"><option value="early">02:00–05:00 · 18 ct/kWh</option><option value="morning">06:00–08:00 · 26 ct/kWh</option><option value="evening">18:00–21:00 · 32 ct/kWh</option></select></label><button type="submit" class="btn primary" id="customer-charge-save">Schedule</button></form><div id="customer-charge-status" class="statusline" role="status">No charging window scheduled.</div><div class="chips"><button class="btn" id="customer-charge-cancel" hidden>Cancel schedule</button></div></article>
+        <article class="card agent"><div class="card-head"><h2>Energy assistant</h2><span class="tile-icon violet" data-icon="spark"></span></div><div id="customer-questions" class="chips"></div><div id="customer-answer" class="answer" aria-live="polite"></div><div class="customer-actions" id="customer-next-action"></div></article>
+        <article class="card" id="customer-nps" aria-labelledby="customer-nps-title"></article>
+      </div>
+    </div>
+  </section>
+  <section id="installer" aria-labelledby="installer-title" hidden>
+    <div class="page-head help-heading"><div><div class="eyebrow">Demo 02 · Installer dashboard</div><h1 id="installer-title" tabindex="-1">Installation fleet</h1><p>AlpenVolt · Greater Munich</p></div><div class="chips"><a class="btn" id="installer-hotline" href="tel:+4951193678448" aria-label="Call Solar Manager support in Germany at +49 511 93 67 84 48"><span data-icon="phone"></span>Solar Manager hotline<span class="mini">+49 511 93 67 84 48</span></a><button class="btn primary" id="installer-start-tour"><span data-icon="arrow"></span>Getting started</button></div></div>
+    <div id="installer-metrics" class="grid three metrics"></div>
+    <div class="grid dashboard"><div class="stack">
+      <article class="card"><div class="card-head"><h2>Customer sites</h2><div class="seg" id="map-controls" aria-label="Map status filter"></div></div>
+        <div class="map" id="fleet-map" role="group" aria-label="Map of AlpenVolt customer sites around Munich">
+          <div id="installer-map-fallback">
+          <svg viewBox="0 0 640 310" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#e0ecdb" d="M0 0h190l40 43-44 73-85 10L0 88zm419 0h221v100l-85 21-77-40zm221 212v98H426l-19-47 65-57zm-640 7 109-33 65 32-35 92H0z"/><g fill="#f5f6f0" stroke="#e3e8e0"><path d="m216 42 217 7 49 77-28 93-122 42-139-36-33-88zM86 94l61-7 23 48-45 31-55-15zM487 132l76-36 53 27 10 55-79 25z"/></g>
+            <path d="M323 310c18-48-15-55 7-89s50-41 47-81 27-47 32-68S405 25 448 0" fill="none" stroke="#a9d7ed" stroke-width="13"/>
+            <g fill="none" stroke="#d8dfd7" stroke-width="7"><path d="M0 125q162 46 262 11t378-34M63 310Q133 174 248 141T381 0M0 229q170 11 281-52t359 62M123 0q94 96 206 168t184 142M640 60q-100 29-176 109T249 310"/></g>
+            <g fill="none" stroke="#fff" stroke-width="4"><path d="M0 125q162 46 262 11t378-34M63 310Q133 174 248 141T381 0M0 229q170 11 281-52t359 62M123 0q94 96 206 168t184 142M640 60q-100 29-176 109T249 310"/></g>
+            <g font-family="system-ui,sans-serif" font-size="13" fill="#485c52" text-anchor="middle"><text x="308" y="160" font-size="17" font-weight="750">Munich</text><text x="125" y="143">Pasing</text><text x="498" y="113">Bogenhausen</text><text x="243" y="72">Moosach</text><text x="462" y="242">Harlaching</text></g>
+          </svg>
+          <div id="map-pins"></div>
+          </div>
+          <div id="installer-open-map" class="open-map" aria-hidden="true"></div>
+        </div>
+        <div class="legend mini"><span><i class="key teal"></i> HEMS online</span><span><i class="key warn"></i> Needs attention</span><span><i class="key setup"></i> HEMS setup pending</span><span class="map-credit" id="installer-map-mode">Illustrative map</span></div>
+      </article>
+      <article class="card map-list"><div class="card-head"><h2>Site list</h2></div><div id="installer-sites"></div></article>
+    </div><div class="stack">
+      <article class="card"><div class="card-head"><h2 id="installer-site-title">Site details</h2><div id="installer-site-status"></div></div><div id="installer-site-detail" class="record" aria-live="polite"></div><section class="site-journey" id="installer-journey" aria-labelledby="installer-journey-title" hidden><div class="card-head"><h3 id="installer-journey-title">Customer journey</h3><span class="mini" id="installer-journey-progress" aria-live="polite"></span></div><ol class="journey-steps" id="installer-journey-steps"></ol></section><div id="installer-site-guidance" class="answer site-guidance" aria-live="polite"></div><div class="chips"><button class="btn primary" id="support-draft" disabled><span data-icon="chat"></span>Escalate to TMH</button></div><div id="support-status" class="statusline" role="status"></div></article>
+      <article class="card agent"><div class="card-head"><h2>Installer assistant</h2><span class="tile-icon violet" data-icon="spark"></span></div><div class="chips"><button class="btn" id="site-summary">Summarize selected site</button></div><div id="installer-answer" class="answer" aria-live="polite"></div></article>
+      <article class="card" id="installer-nps" aria-labelledby="installer-nps-title"></article>
+    </div></div>
+  </section>
+  <section id="cockpit" aria-labelledby="cockpit-title" hidden>
+    <div class="page-head"><div class="eyebrow">Demo 03 · Internal operations</div><h1 id="cockpit-title" tabindex="-1">TMH Cockpit</h1><p>Customers, installers, and system health in one view.</p></div>
+    <div id="cockpit-metrics" class="grid four metrics"></div>
+    <div class="section-head"><h2>Net Promoter Score</h2></div><div class="grid two metrics nps-network" id="cockpit-nps"></div>
+    <div class="grid dashboard">
+      <article class="card"><div class="card-head"><h2>Fleet map</h2><span class="mini" id="cockpit-map-count" role="status"></span></div>
+        <div class="map-options"><label class="mini" for="cockpit-map-installer">Installer<select id="cockpit-map-installer" class="field"><option value="all">All installers</option></select></label><label class="mini" for="cockpit-map-health">System status<select id="cockpit-map-health" class="field"><option value="all">All statuses</option><option value="online">HEMS online</option><option value="warning">Needs attention</option><option value="setup">Setup pending</option></select></label></div>
+        <div class="map" id="cockpit-map" role="group" aria-label="Map of sample TMH sites in Munich and Upper Bavaria">
+          <div id="cockpit-map-fallback">
+          <svg viewBox="0 0 640 310" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="640" height="310" fill="#edf2e9"/>
+            <path fill="#e1eadc" d="M0 0h164l64 68-43 62-82 22L0 123zm640 0v113l-85 35-91-38-20-76L475 0zM0 222l108-27 72 23-16 92H0zm640-24v112H439l14-67 78-42z"/>
+            <path fill="#f6f6f0" stroke="#e0e7e0" d="m223 55 91-27 117 40 30 77-66 61-106-14-94-64z"/>
+            <path d="M157 213c-11 26-31 52-29 73 19 2 34-28 40-52 5-21-4-35-11-21z" fill="#abd8e9"/>
+            <path d="M368 310c-29-40 21-78 8-105s-39-32-21-71 49-58 55-80 3-39 20-54" fill="none" stroke="#abd8e9" stroke-width="9"/>
+            <g fill="none" stroke="#dbe2d8" stroke-width="8"><path id="tmh-roads" d="M0 92q156 65 355 29t285-56M0 201q158-33 260-74t380 69M135 310q26-93 123-166T380 0M425 310q-39-72-117-164T189 0M640 263q-182-2-299-101"/></g>
+            <use href="#tmh-roads" fill="none" stroke="#fff" stroke-width="4"/>
+            <g font-family="system-ui,sans-serif" font-size="13" fill="#465b50" text-anchor="middle"><text x="326" y="151" font-size="17" font-weight="750">Munich</text><text x="241" y="49">Moosach</text><text x="166" y="108">Pasing</text><text x="487" y="95">Bogenhausen</text><text x="489" y="204">Harlaching</text><text x="119" y="203">Starnberg</text><text x="317" y="280">Wolfratshausen</text></g>
+          </svg>
+          <div id="cockpit-map-pins"></div>
+          </div>
+          <div id="cockpit-open-map" class="open-map" aria-hidden="true"></div>
+        </div>
+        <div class="legend mini"><span><i class="key teal"></i> Online</span><span><i class="key warn"></i> Needs attention</span><span><i class="key setup"></i> Setup pending</span><span class="map-credit" id="cockpit-map-mode">Illustrative map</span></div>
+        <div class="map-caption mini"><p id="cockpit-map-selection" aria-live="polite"></p><a class="btn" href="#cockpit" id="cockpit-view-record" hidden>View record <span data-icon="arrow"></span></a></div>
+      </article>
+      <article class="card agent chat-card"><div class="card-head"><h2>Operations chat</h2><span class="tile-icon violet" data-icon="chat"></span></div><div class="seg" id="cockpit-bot-controls" aria-label="Choose a chatbot"></div><div id="cockpit-chat-log" class="chat-log" role="log" aria-label="Fleet assistant conversation" tabindex="0"></div><div id="cockpit-chat-prompts" class="chips"></div><form id="cockpit-chat-form" class="chat-form"><input class="field" id="cockpit-chat-input" aria-label="Message to operations chatbot" placeholder="Ask about the fleet…" required maxlength="220"><button class="btn primary" type="submit">Send</button></form></article>
+    </div>
+    <div class="grid dashboard"><div class="stack">
+      <article class="card"><div class="card-head"><h2>Operations directory</h2><div class="seg" id="directory-controls" aria-label="Directory view"></div></div><label for="directory-search" class="mini">Search directory</label><input class="field" id="directory-search" type="search" placeholder="Customer, installer, or location"><div class="table-wrap" id="directory-results"></div></article>
+    </div><div class="stack">
+      <article class="card" id="cockpit-record-card"><div class="card-head"><h2 id="cockpit-record-title" tabindex="-1">Record</h2><div id="cockpit-record-status"></div></div><section class="site-journey" id="cockpit-journey" aria-labelledby="cockpit-journey-title" hidden><div class="card-head"><h3 id="cockpit-journey-title">Customer journey</h3><span class="mini" id="cockpit-journey-progress" aria-live="polite"></span></div><ol class="journey-steps" id="cockpit-journey-steps"></ol></section><div id="cockpit-record" class="record" aria-live="polite"></div></article>
+    </div></div>
+  </section>
+  <section id="management" aria-labelledby="management-title" hidden>
+    <div class="page-head help-heading"><div><div class="eyebrow">Demo 04 · TMH Management</div><h1 id="management-title" tabindex="-1">Operations KPIs</h1><p>Fleet health, customer feedback, and support workload.</p></div><span class="tag">Demo snapshot</span></div>
+    <div class="grid four metrics" id="management-metrics"></div>
+    <div class="grid dashboard"><div class="stack">
+      <article class="card"><div class="card-head"><h2>Fleet health</h2><label class="mini" for="management-installer">Installer <select class="field" id="management-installer"><option value="all">All installers</option></select></label></div><div class="kpi-bars" id="management-fleet" aria-live="polite"></div></article>
+      <article class="card"><div class="card-head"><h2>Support workload</h2><a class="btn" href="#cockpit">Open TMH Cockpit <span data-icon="arrow"></span></a></div><div class="record" id="management-support"></div></article>
+    </div><div class="stack"><article class="card"><div class="card-head"><h2>Net Promoter Score</h2><span class="tag">All respondents</span></div><div class="grid two metrics" id="management-nps"></div></article></div></div>
+  </section>
+  <section id="autopilot" aria-labelledby="autopilot-title" hidden>
+    <div class="page-head"><div class="eyebrow">Simulation · Proactive operations</div><h1 id="autopilot-title" tabindex="-1">Operations Autopilot</h1><p>Detect current issues, flag emerging faults, and enrich tickets with context.</p></div>
+    <div class="card"><div class="card-head"><div><h2>Incident simulation</h2><p>Choose a signal and watch the agents hand off their findings.</p></div><span class="tag" id="simulation-status" role="status"></span></div><div class="playbar"><label class="mini" for="scenario">Scenario <select class="field" id="scenario"><option value="drift">Emerging battery fault</option><option value="offline">Gateway offline</option></select></label><div class="playbar" style="align-items:end"><button class="btn primary" id="run-simulation">Run simulation</button><button class="btn" id="step-simulation">Next step</button><button class="btn" id="reset-simulation">Reset</button></div></div><div class="progress" id="sim-progress" role="progressbar" aria-label="Simulation progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span style="width:0"></span></div></div>
+    <div class="grid dashboard"><div class="stack">
+      <div class="grid three agent-grid" id="simulation-agents"></div>
+      <article class="card timeline"><div class="card-head"><h2>Monitoring feed</h2><span class="mini">Simulated events</span></div><div id="simulation-feed" aria-live="polite"></div></article>
+    </div><div class="stack">
+      <article class="card agent"><div class="card-head"><h2>Ticket enrichment</h2><span class="tile-icon violet" data-icon="chat"></span></div><div id="simulation-ticket" aria-live="polite"></div></article>
+    </div></div>
+  </section>
+</main>
+<div class="tour-highlight" id="tour-highlight" aria-hidden="true" hidden></div>
+<dialog class="tour-dialog" id="installer-tour" aria-labelledby="tour-title" aria-describedby="tour-description"><div aria-live="polite"><div class="eyebrow" id="tour-progress"></div><h2 id="tour-title"></h2><p id="tour-description"></p></div><div class="tour-buttons"><button class="btn" id="tour-exit">Exit tour</button><div><button class="btn" id="tour-back">Back</button><button class="btn primary" id="tour-next" autofocus>Next</button></div></div></dialog>
+<dialog class="ticket-dialog" id="ticket-dialog" aria-labelledby="ticket-title"><form id="ticket-form"><div class="card-head"><div><div class="eyebrow">AI-assisted draft · Demo</div><h2 id="ticket-title">Support ticket</h2></div><span class="tile-icon violet" data-icon="spark"></span></div><div class="record" id="ticket-context"></div><label class="mini" for="ticket-description">Description</label><textarea class="field" id="ticket-description" maxlength="800" required></textarea><p class="mini">Review the draft and add what you’re seeing before sending.</p><div class="chips"><button class="btn" id="ticket-cancel" type="button">Cancel</button><button class="btn primary" id="ticket-send" type="submit">Send ticket (demo)</button></div></form></dialog>
+<footer><div class="wrap"><span>The Mobility House · Operations concept</span><span>Sample data · Simulated actions</span></div></footer>
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+  document.querySelectorAll('[data-icon]').forEach((item) => { item.innerHTML = icon(item.dataset.icon); });
+
+  const pages = [...document.querySelectorAll('[data-page]')];
+  function showPage(moveFocus) {
+    const key = location.hash.slice(1);
+    const active = pages.find((link) => link.dataset.page === key) || pages[0];
+    pages.forEach((link) => {
+      document.getElementById(link.dataset.page).hidden = link !== active;
+      if (link === active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (moveFocus) {
+      document.getElementById(`${active.dataset.page}-title`).focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', () => showPage(true));
+  showPage(false);
+
+  function controls(container, values, initial, onSelect) {
+    values.forEach(([value, label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = container.classList.contains('chips') ? 'btn' : '';
+      button.textContent = label;
+      button.setAttribute('aria-pressed', String(value === initial));
+      button.addEventListener('click', () => {
+        [...container.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        onSelect(value);
+      });
+      container.append(button);
+    });
+    if (initial !== null) onSelect(initial);
+  }
+
+  const knowledge = {
+    Customers: 'Customer records, sites, account relationships, and support history.',
+    Installers: 'Installer organizations, service contacts, and assigned installations.',
+    Assets: 'Hardware inventory, device models, firmware, and commissioning records.',
+    Setup: 'Home energy management systems (HEMS), device connections, and energy tariffs.',
+    Telemetry: 'Live device state, measurements, and historical trends.'
+  };
+  controls($('#knowledge-controls'), Object.keys(knowledge).map((name) => [name, name]), 'Customers', (name) => {
+    $('#knowledge-detail').textContent = knowledge[name];
+  });
+
+  const installers = {
+    AlpenVolt: { region: 'Greater Munich', contact: 'Service desk · Munich' },
+    'Isar Energie': { region: 'Upper Bavaria', contact: 'Field service · Upper Bavaria' }
+  };
+  const sites = [
+    { id: 'M-101', name: 'Meyer home', area: 'Pasing', installer: 'AlpenVolt', state: 'online', journey: 'live', hardware: 'Hybrid inverter · 10 kWh battery · Wallbox', tariff: 'Dynamic', signal: 'All 3 devices are online. HEMS is optimizing charging against the tariff.', x: 19, y: 56 },
+    { id: 'M-102', name: 'Kaya home', area: 'Bogenhausen', installer: 'AlpenVolt', state: 'warning', journey: 'live', hardware: 'Gateway · Hybrid inverter · 8 kWh battery', tariff: 'Dynamic', signal: 'Gateway is online. Battery temperature has been rising over the last three charge cycles.', x: 77, y: 27 },
+    { id: 'M-103', name: 'Weber home', area: 'Moosach', installer: 'AlpenVolt', state: 'setup', journey: 'activation', journeyTasks: { hems: { status: 'Scheduled' }, portal: { status: 'In progress' } }, hardware: 'Gateway · Hybrid inverter', tariff: 'Fixed', signal: 'Hardware is registered. HEMS commissioning is still pending.', x: 38, y: 16 },
+    { id: 'M-104', name: 'Schmidt home', area: 'Harlaching', installer: 'AlpenVolt', state: 'online', journey: 'grid', journeyTasks: { meter: { status: 'Scheduled' }, vnb: { status: 'Blocked', blocker: 'The grid operator is waiting for the signed commissioning report.', next: 'Upload the signed report to the VNB portal. Keep the smart meter appointment.' } }, hardware: 'Hybrid inverter · Wallbox', tariff: 'Dynamic', signal: 'All devices are reachable. No open device alerts.', x: 70, y: 84 },
+    { id: 'I-201', name: 'Brandt home', area: 'Starnberg', installer: 'Isar Energie', state: 'warning', journey: 'live', hardware: 'Gateway · Hybrid inverter · Wallbox', tariff: 'Fixed', signal: 'No gateway heartbeat for 15 minutes. Downstream device status is unknown.', ticket: 'TMH-1051' },
+    { id: 'I-202', name: 'Roth home', area: 'Wolfratshausen', installer: 'Isar Energie', state: 'online', journey: 'live', hardware: 'Hybrid inverter · 12 kWh battery', tariff: 'Dynamic', signal: 'All devices are reachable. No open alerts.' }
+  ];
+  sites[1].ticket = 'TMH-1048';
+  const supportRequests = [];
+  const enrichedTickets = new Map();
+  // Sample positions at neighborhood centers, not customer addresses.
+  const siteLocations = {
+    'M-101': { fallback: [26, 43], lngLat: [11.461, 48.149] },
+    'M-102': { fallback: [76, 21], lngLat: [11.613, 48.156] },
+    'M-103': { fallback: [38, 24], lngLat: [11.508, 48.182] },
+    'M-104': { fallback: [76, 56], lngLat: [11.558, 48.089] },
+    'I-201': { fallback: [20, 74], lngLat: [11.341, 48.000] },
+    'I-202': { fallback: [50, 80], lngLat: [11.422, 47.913] }
+  };
+  let mapAssets;
+  const status = { online: ['good', 'HEMS online'], warning: ['warn', 'Needs attention'], setup: ['', 'Setup pending'] };
+  const badge = (kind, label) => `<span class="tag ${kind}"><span class="dot"></span>${label}</span>`;
+  const siteBadge = (site) => badge(...status[site.state]);
+  const detailRows = (entries) => entries.map(([label, value]) => `<div class="row"><span>${label}</span><span>${value}</span></div>`).join('');
+  function metrics(container, entries) {
+    container.innerHTML = entries.map(([symbol, label, value, note]) => `<article class="card"><span class="metric-label">${icon(symbol)} ${label}</span><strong class="metric-value">${value}</strong><span class="mini">${note}</span></article>`).join('');
+  }
+
+  const surveys = {
+    customer: { question: 'How likely are you to recommend TMH’s home energy service to a friend or neighbor?', sample: [10, 9, 8, 10, 6], label: 'Customer NPS' },
+    installer: { question: 'How likely are you to recommend working with TMH to another installer?', sample: [9, 10, 7, 8, 5], label: 'Installer network NPS' }
+  };
+  function renderNpsMetrics() {
+    const entries = Object.values(surveys).map(({ label, sample, response }) => {
+      const scores = response === undefined ? sample : [...sample, response];
+      const promoters = scores.filter((score) => score >= 9).length;
+      const detractors = scores.filter((score) => score <= 6).length;
+      const nps = Math.round(100 * (promoters - detractors) / scores.length);
+      return ['people', label, nps > 0 ? `+${nps}` : nps, `${scores.length} demo responses`];
+    });
+    metrics($('#cockpit-nps'), entries);
+    metrics($('#management-nps'), entries);
+  }
+
+  const managementInstaller = $('#management-installer');
+  Object.keys(installers).forEach((name) => managementInstaller.add(new Option(name, name)));
+  function renderManagement() {
+    const installer = managementInstaller.value;
+    const portfolio = installer === 'all' ? sites : sites.filter((site) => site.installer === installer);
+    const online = portfolio.filter((site) => site.state === 'online').length;
+    const attention = portfolio.filter((site) => site.state === 'warning').length;
+    const pending = portfolio.filter((site) => site.state === 'setup').length;
+    const existing = portfolio.filter((site) => site.ticket);
+    const requests = supportRequests.filter((ticket) => portfolio.some((site) => site.id === ticket.siteId));
+    const enriched = existing.filter((site) => enrichedTickets.has(site.ticket)).length;
+    metrics($('#management-metrics'), [
+      ['home', 'Customer sites', portfolio.length, installer === 'all' ? 'Across all installers' : installer],
+      ['pulse', 'HEMS commissioned', `${portfolio.length - pending}/${portfolio.length}`, 'Includes sites needing attention'],
+      ['shield', 'Sites needing attention', attention, 'Open operational issues'],
+      ['chat', 'Open support tickets', existing.length + requests.length, 'Existing and submitted demo tickets']
+    ]);
+    $('#management-fleet').innerHTML = [['HEMS online', online, 'good'], ['Needs attention', attention, 'warn'], ['Setup pending', pending, 'setup']].map(([label, count, tone]) => `<div><div class="kpi-bar-label"><span>${label}</span><strong>${count} of ${portfolio.length}</strong></div><div class="kpi-track" aria-hidden="true"><span class="kpi-fill ${tone}" style="width:${100 * count / portfolio.length}%"></span></div></div>`).join('');
+    $('#management-support').innerHTML = detailRows([['Existing site tickets', existing.length], ['Submitted by customers', requests.filter((ticket) => ticket.source === 'Customer').length], ['Escalated by installers', requests.filter((ticket) => ticket.source === 'Installer').length], ['Enriched by Autopilot', `${enriched} of ${existing.length + requests.length} open tickets`]]);
+  }
+  managementInstaller.addEventListener('change', renderManagement);
+  renderManagement();
+  Object.entries(surveys).forEach(([role, survey]) => {
+    const card = $(`#${role}-nps`);
+    card.innerHTML = `<div class="card-head"><h2 id="${role}-nps-title">Give feedback</h2><span class="tag">NPS</span></div><p id="${role}-nps-question">${survey.question}</p><form><div class="chips nps-scale" role="group" aria-labelledby="${role}-nps-question" aria-describedby="${role}-nps-labels"></div><div class="mini nps-labels" id="${role}-nps-labels"><span>0 · Not at all likely</span><span>10 · Extremely likely</span></div><button class="btn primary" type="submit" disabled>Submit score</button><div class="statusline" role="status"></div></form>`;
+    const submit = card.querySelector('button[type="submit"]');
+    let selection;
+    controls(card.querySelector('.nps-scale'), Array.from({ length: 11 }, (_, score) => [score, String(score)]), null, (score) => {
+      selection = score;
+      submit.disabled = score === survey.response;
+    });
+    card.querySelector('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (selection === undefined || selection === survey.response) return;
+      survey.response = selection;
+      card.querySelector('[role="status"]').textContent = `Thanks. Your score of ${selection}/10 was recorded for this demo.`;
+      submit.textContent = 'Update score';
+      submit.disabled = true;
+      renderNpsMetrics();
+    });
+  });
+  renderNpsMetrics();
+
+  const home = sites[0];
+  const customerContract = { number: 'TMH-C-101', plan: 'Home Energy Management', start: '1 October 2026', billingEmail: 'billing@example.com', cancellationRequested: false };
+  function renderCustomerContract() {
+    const fields = [['Contract number', customerContract.number], ['Service', customerContract.plan], ['Energy tariff', home.tariff], ['Start date', customerContract.start], ['Contract status', customerContract.cancellationRequested ? 'Active · Cancellation requested' : 'Active'], ['Billing email', customerContract.billingEmail]];
+    const rows = fields.map(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const name = document.createElement('span');
+      const entry = document.createElement('span');
+      name.textContent = label;
+      entry.textContent = value;
+      entry.style.overflowWrap = 'anywhere';
+      row.append(name, entry);
+      return row;
+    });
+    $('#customer-contract-record').replaceChildren(...rows);
+    const download = $('#customer-contract-download');
+    if (download.hasAttribute('href')) URL.revokeObjectURL(download.href);
+    const summary = ['The Mobility House · Demo contract summary', `${home.name} · ${home.id}`, '', ...fields.map(([label, value]) => `${label}: ${value}`)].join('\n');
+    download.href = URL.createObjectURL(new Blob([summary], { type: 'text/plain;charset=utf-8' }));
+  }
+  const billingEmail = $('#customer-billing-email');
+  billingEmail.value = customerContract.billingEmail;
+  $('#customer-open-contract').addEventListener('click', () => $('#customer-contract-title').focus());
+  $('#customer-billing-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    customerContract.billingEmail = billingEmail.value.trim();
+    renderCustomerContract();
+    $('#customer-billing-status').textContent = 'Billing email updated (demo).';
+  });
+  const cancellationForm = $('#customer-cancellation-form');
+  cancellationForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (customerContract.cancellationRequested) return;
+    customerContract.cancellationRequested = true;
+    renderCustomerContract();
+    cancellationForm.hidden = true;
+    $('#customer-cancellation-status').textContent = 'Cancellation requested (demo). Awaiting confirmation from TMH.';
+    $('#customer-contract-cancellation summary').focus();
+  });
+  renderCustomerContract();
+  $('#customer-location').textContent = `${home.name} · ${home.area}, Munich`;
+  metrics($('#customer-metrics'), [['pulse', 'System status', 'Online', 'HEMS active'], ['sun', 'Solar today', '16.4 kWh', 'Energy generated'], ['battery', 'Battery', '72%', 'State of charge'], ['bolt', 'Grid import now', '0.4 kW', 'Live snapshot']]);
+  $('#customer-devices').innerHTML = [['sun', 'Hybrid inverter', 'Solar · 8 kW'], ['battery', 'Home battery', 'Storage · 10 kWh'], ['bolt', 'Wallbox', 'EV charging · 11 kW']].map(([symbol, name, detail]) => `<div class="row"><span class="row-id"><span class="tile-icon" aria-hidden="true">${icon(symbol)}</span><span><strong>${name}</strong><small>${detail}</small></span></span>${badge('good', 'Online')}</div>`).join('');
+  const chartPeriods = {
+    today: { labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'], max: 6, unit: 'kW', solar: [0, 0, 1.1, 5.2, 2.9, .1, 0], use: [.45, .35, 1.7, 1.25, 1.9, 2.4, .55] },
+    week: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], max: 24, unit: 'kWh', solar: [12, 17, 14, 20, 18, 10, 16.4], use: [13, 14, 12, 16, 13, 18, 14] }
+  };
+  function drawEnergy(period) {
+    const { labels, max, unit, solar, use } = chartPeriods[period];
+    const x = (index) => 47 + index * 90;
+    const y = (value) => 170 - 142 * value / max;
+    const line = (values) => values.map((value, index) => `${x(index)},${y(value)}`).join(' ');
+    const grid = [0, 1, 2, 3].map((index) => {
+      const value = max * index / 3;
+      return `<path d="M47 ${y(value)}H587" stroke="#e0e7f2"/><text x="38" y="${y(value) + 4}" text-anchor="end">${value}</text>`;
+    }).join('');
+    $('#energy-chart').innerHTML = `<svg class="chart" viewBox="0 0 630 202" role="img" aria-label="${period === 'today' ? 'Today’s power' : 'This week’s energy'} in ${unit}. Peak solar ${Math.max(...solar)} ${unit}; peak consumption ${Math.max(...use)} ${unit}."><defs><linearGradient id="solar-fill" x2="0" y2="1"><stop stop-color="#32c2a0" stop-opacity=".29"/><stop offset="1" stop-color="#32c2a0" stop-opacity=".04"/></linearGradient></defs>${grid}<text x="13" y="14">${unit}</text><polygon points="47,170 ${line(solar)} 587,170" fill="url(#solar-fill)"/><polyline points="${line(solar)}" stroke="#128c73" stroke-width="3" fill="none" stroke-linejoin="round"/><polyline points="${line(use)}" stroke="#3459ec" stroke-width="3" fill="none" stroke-linejoin="round"/>${labels.map((label, index) => `<text x="${x(index)}" y="193" text-anchor="middle">${label}</text>`).join('')}</svg>`;
+  }
+  controls($('#chart-controls'), [['today', 'Today'], ['week', 'This week']], 'today', drawEnergy);
+  const chargeWindow = $('#customer-charge-window');
+  let scheduledWindow = '';
+  function updateChargeControls() {
+    $('#customer-charge-save').textContent = scheduledWindow ? 'Update schedule' : 'Schedule';
+    $('#customer-charge-save').disabled = scheduledWindow === chargeWindow.value;
+    $('#customer-charge-cancel').hidden = !scheduledWindow;
+  }
+  $('#customer-charge-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    scheduledWindow = chargeWindow.value;
+    $('#customer-charge-status').textContent = `Scheduled: ${chargeWindow.selectedOptions[0].textContent} (demo).`;
+    updateChargeControls();
+    $('#customer-charge-cancel').focus();
+  });
+  chargeWindow.addEventListener('change', updateChargeControls);
+  $('#customer-charge-cancel').addEventListener('click', () => {
+    scheduledWindow = '';
+    $('#customer-charge-status').textContent = 'Charging schedule canceled.';
+    updateChargeControls();
+    $('#customer-charge-save').focus();
+  });
+  const customerAnswers = {
+    charge: { text: `The cheapest upcoming window is ${chargeWindow.options[0].textContent}. You can schedule your wallbox for that window.`, action: 'Open charging schedule', target: '#customer-charge-title' },
+    hardware: { text: 'Your inverter, battery and wallbox are online. The battery is at 72% and HEMS is active.', action: 'View hardware', target: '#customer-hardware-title' },
+    tariff: { text: $('#customer-tariff-explainer').textContent, action: 'View tariff details', target: '#customer-tariff-title', details: '#customer-tariff-help' },
+    troubleshoot: { text: 'Check the cable, your car’s charging state, and whether the wallbox is waiting for its scheduled window.', action: 'Open wallbox checklist', target: '#customer-help-title', details: '#customer-wallbox-help' },
+    contract: { text: 'You can view your contract details, download a summary, update your billing email, or request cancellation under My contract.', action: 'Open My contract', target: '#customer-contract-title' }
+  };
+  controls($('#customer-questions'), [['charge', 'When should I charge?'], ['hardware', 'Is my hardware online?'], ['tariff', 'How does my tariff work?'], ['troubleshoot', 'Why isn’t my wallbox charging?'], ['contract', 'How do I manage my contract?']], null, (question) => {
+    const answer = customerAnswers[question];
+    $('#customer-answer').textContent = answer.text;
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.className = 'btn';
+    action.textContent = answer.action;
+    action.addEventListener('click', () => {
+      if (answer.details) $(answer.details).open = true;
+      $(answer.target).focus();
+    });
+    $('#customer-next-action').replaceChildren(action);
+  });
+
+  const fleet = sites.filter((site) => site.installer === 'AlpenVolt');
+  const journeySteps = [
+    ['planning', 'Site planning'],
+    ['installation', 'Hardware installation'],
+    ['activation', 'Activation', [['hems', 'HEMS commissioning'], ['portal', 'Customer portal setup']]],
+    ['grid', 'Metering & grid operator', [['meter', 'Smart meter installation'], ['vnb', 'VNB process (grid operator)']]],
+    ['handover', 'Customer handover'],
+    ['live', 'Live operation']
+  ];
+  function journeyBlockers(site) {
+    return Object.values(site?.journeyTasks || {}).filter((task) => task.status === 'Blocked');
+  }
+  const installerGuidance = {
+    'M-102': {
+      tip: 'Review battery diagnostics for the last three charge cycles.',
+      steps: [
+        'Compare the recent temperature peaks with the site’s usual readings.',
+        'Confirm with the customer whether charging patterns or room conditions changed.',
+        'If the trend continues, escalate to TMH with the readings and reference ticket TMH-1048.'
+      ]
+    },
+    'M-103': {
+      tip: 'Confirm when HEMS commissioning is scheduled.',
+      steps: [
+        'Check the commissioning appointment with the customer.',
+        'At commissioning, verify that the registered gateway and inverter appear online.',
+        'If setup is blocked, escalate to TMH and include the step that failed.'
+      ]
+    }
+  };
+  let selectedSite = null;
+  let fleetFilter = 'all';
+  const installerMap = createSiteMap({
+    page: 'installer', fallbackPins: '#map-pins', sites: fleet,
+    fallbackPosition: (site) => [site.x, site.y],
+    pinLabel: (site) => fleet.indexOf(site) + 1,
+    onReady: () => {
+      installerMap.drawPins(visibleInstallerSites());
+      syncInstallerSelection();
+    }
+  });
+  metrics($('#installer-metrics'), [['map', 'Customer sites', fleet.length, 'Assigned to AlpenVolt'], ['pulse', 'HEMS commissioned', fleet.filter(({ state }) => state !== 'setup').length, 'Includes sites needing attention'], ['shield', 'Needs attention', fleet.filter(({ state }) => state === 'warning').length, 'Battery temperature trend']]);
+
+  function syncInstallerSelection() {
+    document.querySelectorAll('#fleet-map [data-site], #installer-sites [data-site]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.site === selectedSite?.id));
+    });
+  }
+  function renderCustomerJourney(view, site) {
+    const current = journeySteps.findIndex(([key]) => key === site?.journey);
+    $(`#${view}-journey`).hidden = current === -1;
+    $(`#${view}-journey-progress`).textContent = current === -1 ? '' : `Step ${current + 1} of ${journeySteps.length}: ${journeySteps[current][1]}`;
+    $(`#${view}-journey-steps`).innerHTML = current === -1 ? '' : journeySteps.map(([, label, branches], index) => {
+      const complete = index < current;
+      const active = index === current;
+      const parallel = branches ? `<div class="journey-branches" role="group" aria-label="Parallel activation tasks">${branches.map(([key, name]) => {
+        const taskStatus = complete ? 'Done' : active ? site.journeyTasks?.[key]?.status || 'Not started' : 'Upcoming';
+        return `<div class="journey-branch" data-status="${taskStatus}"><strong>${name}</strong><span class="mini journey-branch-status"${taskStatus === 'Done' ? ' data-done' : ''}>${taskStatus}</span></div>`;
+      }).join('')}<span class="mini journey-branch-note">Runs in parallel · Both complete before handover</span>${active ? branches.map(([key, name]) => {
+        const task = site.journeyTasks?.[key];
+        return task?.status === 'Blocked' ? `<div class="answer journey-blocker"><strong>Agent tip · ${name}</strong>${task.blocker} ${task.next}</div>` : '';
+      }).join('') : ''}</div>` : '';
+      return `<li${complete ? ' class="done"' : ''}${active ? ' aria-current="step"' : ''}><span class="journey-marker" aria-hidden="true">${complete ? '✓' : index + 1}</span><span>${label}</span><span class="mini">${complete ? 'Done' : active ? 'Current' : 'Upcoming'}</span>${parallel}</li>`;
+    }).join('');
+  }
+  function selectSite(site) {
+    selectedSite = site;
+    syncInstallerSelection();
+    $('#installer-site-title').textContent = site ? site.name : 'Site details';
+    $('#installer-site-status').innerHTML = site ? siteBadge(site) : '';
+    $('#installer-site-detail').innerHTML = site ? detailRows([['Site', `${site.id} · ${site.area}`], ['Hardware', site.hardware], ['Tariff', site.tariff]]) : '<p>Select a customer on the map or in the site list.</p>';
+    renderCustomerJourney('installer', site);
+    const guidance = installerGuidance[site?.id];
+    $('#installer-site-guidance').innerHTML = guidance ? `<strong>${icon('spark')} Agent recommendation</strong><p>${site.signal}</p><ol>${guidance.steps.map((step) => `<li>${step}</li>`).join('')}</ol>` : '';
+    $('#installer-answer').textContent = '';
+    $('#site-summary').disabled = !site;
+    $('#support-draft').disabled = !site;
+    const request = supportRequests.findLast((ticket) => ticket.siteId === site?.id && ticket.source === 'Installer');
+    $('#support-status').textContent = request ? `Last escalated: ${request.id} · Submitted (demo)` : '';
+  }
+  function visibleInstallerSites() {
+    return fleet.filter((site) => fleetFilter === 'all' || site.state === fleetFilter);
+  }
+  function drawFleet(filter) {
+    fleetFilter = filter;
+    const visible = visibleInstallerSites();
+    installerMap.drawPins(visible);
+    $('#installer-sites').innerHTML = visible.map((site) => {
+      const guidance = installerGuidance[site.id];
+      const advice = [...journeyBlockers(site).map(({ blocker, next }) => `${blocker} ${next}`), guidance?.tip].filter(Boolean);
+      const tips = advice.map((tip) => `<span class="site-row-tip">${icon('spark')}<span><strong>Agent tip:</strong> ${tip}</span></span>`).join('');
+      return `<button class="row${tips ? ' site-with-tip' : ''}" data-site="${site.id}"><span class="row-id"><span class="tile-icon">${fleet.indexOf(site) + 1}</span><span><strong>${site.name}</strong><small>${site.area} · ${site.id}</small></span></span>${siteBadge(site)}${tips}</button>`;
+    }).join('');
+    selectSite(visible.includes(selectedSite) ? selectedSite : null);
+  }
+  ['#fleet-map', '#installer-sites'].forEach((selector) => $(selector).addEventListener('click', (event) => {
+    const button = event.target.closest('[data-site]');
+    if (button) selectSite(fleet.find((site) => site.id === button.dataset.site));
+  }));
+  controls($('#map-controls'), [['all', 'All'], ['online', 'Online'], ['warning', 'Attention'], ['setup', 'Pending']], 'all', drawFleet);
+  $('#site-summary').addEventListener('click', () => { $('#installer-answer').textContent = selectedSite.signal; });
+  const ticketDialog = $('#ticket-dialog');
+  const ticketDescription = $('#ticket-description');
+  let ticketDraft = null;
+  function openTicketDraft(site, source) {
+    ticketDraft = { site, source };
+    const state = status[site.state][1];
+    const charge = source === 'Customer' && scheduledWindow ? [...chargeWindow.options].find((option) => option.value === scheduledWindow).textContent : '';
+    const enrichment = enrichedTickets.get(site.ticket);
+    const context = [`System status: ${state}. ${site.signal}`, `Hardware: ${site.hardware}.`];
+    if (site.ticket) context.push(`Related ticket: ${site.ticket}.`);
+    if (enrichment) context.push(`Autopilot: ${enrichment.events[0][2]}`);
+    if (charge) context.push(`Charging schedule: ${charge} (demo).`);
+    if (source === 'Installer' && installerGuidance[site.id]) context.push(`Recommended next check: ${installerGuidance[site.id].tip}`);
+    if (source === 'Installer') journeyBlockers(site).forEach(({ blocker, next }) => context.push(`Journey blocker: ${blocker} ${next}`));
+    $('#ticket-title').textContent = source === 'Customer' ? 'Get help from TMH' : 'Escalate to TMH';
+    $('#ticket-context').innerHTML = detailRows([['Customer', `${site.name} · ${site.id}`], ['Current status', state], ['From', source === 'Customer' ? 'Customer dashboard' : site.installer]]);
+    ticketDescription.setCustomValidity('');
+    ticketDescription.value = context.join('\n');
+    ticketDialog.showModal();
+    ticketDescription.focus();
+    ticketDescription.setSelectionRange(ticketDescription.value.length, ticketDescription.value.length);
+  }
+  $('#customer-get-help').addEventListener('click', () => openTicketDraft(home, 'Customer'));
+  $('#support-draft').addEventListener('click', () => {
+    if (selectedSite) openTicketDraft(selectedSite, 'Installer');
+  });
+  $('#ticket-cancel').addEventListener('click', () => ticketDialog.close());
+  ticketDialog.addEventListener('close', () => { ticketDraft = null; });
+  ticketDescription.addEventListener('input', () => ticketDescription.setCustomValidity(''));
+  $('#ticket-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!ticketDraft || !ticketDialog.open) return;
+    const summary = ticketDescription.value.trim();
+    if (!summary) {
+      ticketDescription.setCustomValidity('Add a description before sending.');
+      ticketDescription.reportValidity();
+      return;
+    }
+    const { site, source } = ticketDraft;
+    const id = `REQ-${261 + supportRequests.length}`;
+    supportRequests.push({ id, siteId: site.id, source, summary });
+    renderManagement();
+    ticketDialog.close();
+    const confirmation = source === 'Customer' ? $('#customer-ticket-status') : $('#support-status');
+    confirmation.textContent = `Ticket ${id} submitted to TMH Support (demo).`;
+    drawDirectory();
+  });
+
+  const warnings = sites.filter((site) => site.state === 'warning');
+  metrics($('#cockpit-metrics'), [['home', 'Customers', sites.length, 'Across all installers'], ['people', 'Installers', Object.keys(installers).length, 'Partner organizations'], ['pulse', 'HEMS commissioned', sites.filter(({ state }) => state !== 'setup').length, 'Across the sample portfolio'], ['shield', 'Needs attention', warnings.length, 'Open operational issues']]);
+  let directoryView = 'customers';
+  let selectedRecord = null;
+  function syncCockpitMap() {
+    const pins = [...document.querySelectorAll('#cockpit-map [data-site]')];
+    const selectedPin = pins.find((pin) => pin.dataset.site === selectedRecord?.id);
+    pins.forEach((pin) => pin.setAttribute('aria-pressed', String(pin === selectedPin)));
+    $('#cockpit-map-selection').textContent = selectedPin ? `${selectedRecord.name} · ${selectedRecord.installer} · ${status[selectedRecord.state][1]}` : pins.length ? 'Select a site to inspect it.' : 'No sites match these filters.';
+    $('#cockpit-view-record').hidden = !selectedPin;
+  }
+  function showRecord(record) {
+    selectedRecord = record;
+    document.querySelectorAll('#directory-results [data-record]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.record === record?.key));
+    });
+    syncCockpitMap();
+    $('#cockpit-record-title').textContent = record ? record.name : 'No matching record';
+    $('#cockpit-record-status').innerHTML = record?.state ? siteBadge(record) : '';
+    renderCustomerJourney('cockpit', record);
+    if (!record) {
+      $('#cockpit-record').innerHTML = '';
+    } else if (record.state) {
+      $('#cockpit-record').innerHTML = detailRows([['Site', `${record.id} · ${record.area}`], ['Installer', record.installer], ['Hardware', record.hardware], ['Tariff', record.tariff], ['Support ticket', record.ticket || '—']]);
+      const requests = supportRequests.filter((ticket) => ticket.siteId === record.id);
+      const enrichment = enrichedTickets.get(record.ticket);
+      requests.forEach((ticket) => {
+        const card = document.createElement('div');
+        card.className = 'answer ticket-copy';
+        const title = document.createElement('strong');
+        title.textContent = `${ticket.id} · ${ticket.source} ticket`;
+        card.append(title, '\n', ticket.summary);
+        $('#cockpit-record').append(card);
+      });
+      if (enrichment) $('#cockpit-record').insertAdjacentHTML('beforeend', `<div class="answer"><strong>${record.ticket} · ${enrichment.title}</strong><br>${enrichment.events[0][2]} ${enrichment.next}</div>`);
+    } else {
+      const memberSites = sites.filter((site) => site.installer === record.name);
+      $('#cockpit-record').innerHTML = detailRows([['Region', record.region], ['Contact', record.contact], ['Customer sites', memberSites.map((site) => site.name).join(' · ')], ['Needs attention', memberSites.filter((site) => site.state === 'warning').length]]);
+    }
+  }
+  function directoryRecords() {
+    return directoryView === 'customers' ? sites.map((site) => ({ ...site, key: site.id })) : Object.entries(installers).map(([name, installer]) => ({ ...installer, name, key: name }));
+  }
+  function drawDirectory() {
+    const query = $('#directory-search').value.trim().toLowerCase();
+    const records = directoryRecords().filter((record) => [record.name, record.key, record.area, record.installer, record.region].some((value) => value?.toLowerCase().includes(query)));
+    const customers = directoryView === 'customers';
+    $('#directory-results').innerHTML = records.length ? `<table aria-label="${customers ? 'Customer sites' : 'Installer organizations'}"><thead><tr><th scope="col">${customers ? 'Customer' : 'Installer'}</th><th scope="col">${customers ? 'Installer' : 'Region'}</th><th scope="col">${customers ? 'Status' : 'Sites'}</th></tr></thead><tbody>${records.map((record) => `<tr><td><button class="table-button" data-record="${record.key}">${record.name}</button><br><span class="mini">${record.area || ''}</span></td><td>${record.installer || record.region}</td><td>${customers ? siteBadge(record) : sites.filter((site) => site.installer === record.name).length}</td></tr>`).join('')}</tbody></table>` : '<p role="status">No matching records.</p>';
+    showRecord(records.find((record) => record.key === selectedRecord?.key) || records[0]);
+  }
+  controls($('#directory-controls'), [['customers', 'Customers'], ['installers', 'Installers']], 'customers', (view) => { directoryView = view; drawDirectory(); });
+  $('#directory-search').addEventListener('input', drawDirectory);
+  $('#directory-results').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-record]');
+    if (button) showRecord(directoryRecords().find((record) => record.key === button.dataset.record));
+  });
+  const cockpitMap = createSiteMap({
+    page: 'cockpit', fallbackPins: '#cockpit-map-pins', sites,
+    fallbackPosition: (site) => siteLocations[site.id].fallback,
+    pinLabel: (site) => ({ online: '✓', warning: '!', setup: '…' })[site.state],
+    onReady: drawCockpitMap
+  });
+  const installerFilter = $('#cockpit-map-installer');
+  const healthFilter = $('#cockpit-map-health');
+  Object.keys(installers).forEach((name) => installerFilter.add(new Option(name, name)));
+
+  function visibleCockpitSites() {
+    return sites.filter((site) => (installerFilter.value === 'all' || site.installer === installerFilter.value) && (healthFilter.value === 'all' || site.state === healthFilter.value));
+  }
+  function drawCockpitMap() {
+    const visible = visibleCockpitSites();
+    $('#cockpit-map-count').textContent = `${visible.length} of ${sites.length} sites`;
+    cockpitMap.drawPins(visible);
+    syncCockpitMap();
+  }
+  function openCockpitSite(siteId) {
+    const search = $('#directory-search');
+    if (directoryView !== 'customers' || ![...document.querySelectorAll('#directory-results [data-record]')].some((button) => button.dataset.record === siteId)) {
+      search.value = '';
+      $('#directory-controls button').click();
+    }
+    showRecord(directoryRecords().find((record) => record.key === siteId));
+  }
+  installerFilter.addEventListener('change', drawCockpitMap);
+  healthFilter.addEventListener('change', drawCockpitMap);
+  $('#cockpit-map').addEventListener('click', (event) => {
+    const pin = event.target.closest('[data-site]');
+    if (pin) openCockpitSite(pin.dataset.site);
+  });
+  $('#cockpit-view-record').addEventListener('click', (event) => {
+    event.preventDefault();
+    $('#cockpit-record-title').focus();
+    $('#cockpit-record-card').scrollIntoView({ block: 'nearest' });
+  });
+  drawCockpitMap();
+
+  function loadMapAssets() {
+    if (mapAssets) return mapAssets;
+    const assetBase = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl';
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = `${assetBase}.css`;
+    const script = document.createElement('script');
+    script.src = `${assetBase}.js`;
+    const load = (element) => new Promise((resolve, reject) => {
+      element.onload = resolve;
+      element.onerror = reject;
+      document.head.append(element);
+    });
+    mapAssets = Promise.all([load(style), load(script)]).then(() => window.maplibregl);
+    return mapAssets;
+  }
+
+  function createSiteMap({ page, fallbackPins, sites, fallbackPosition, pinLabel, onReady }) {
+    const section = document.getElementById(page);
+    const container = $(`#${page}-open-map`);
+    const mode = $(`#${page}-map-mode`);
+    const pins = $(fallbackPins);
+    let map;
+    let mapReady = false;
+    let requested = false;
+    let markers = [];
+    let initialBounds;
+
+    function drawPins(visible) {
+      pins.replaceChildren();
+      markers.forEach((marker) => marker.remove());
+      markers = [];
+      visible.forEach((site) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `pin ${site.state === 'warning' ? 'warn' : site.state}`;
+        button.dataset.site = site.id;
+        button.setAttribute('aria-label', `${site.name}, ${site.area}: ${status[site.state][1]}`);
+        button.textContent = pinLabel(site);
+        if (mapReady) {
+          const wrapper = document.createElement('div');
+          wrapper.append(button);
+          markers.push(new window.maplibregl.Marker({ element: wrapper }).setLngLat(siteLocations[site.id].lngLat).addTo(map));
+        } else {
+          const [x, y] = fallbackPosition(site);
+          button.style.left = `${x}%`;
+          button.style.top = `${y}%`;
+          pins.append(button);
+        }
+      });
+    }
+
+    function resize() {
+      if (!map || section.hidden) return;
+      map.resize();
+      if (initialBounds) {
+        map.fitBounds(initialBounds, { padding: 42, maxZoom: 12, duration: 0 });
+        initialBounds = null;
+      }
+    }
+
+    async function load() {
+      mode.textContent = 'Loading OpenStreetMap…';
+      let deadline;
+      try {
+        const ready = (async () => {
+          const { Map: OpenMap, LngLatBounds, NavigationControl } = await loadMapAssets();
+          if (!deadline) return;
+          initialBounds = sites.reduce((extent, site) => extent.extend(siteLocations[site.id].lngLat), new LngLatBounds());
+          map = new OpenMap({ container, style: 'https://tiles.openfreemap.org/styles/positron', center: initialBounds.getCenter(), zoom: 9, scrollZoom: false, dragRotate: false, pitchWithRotate: false });
+          map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+          map.touchZoomRotate.disableRotation();
+          const loaded = new Promise((resolve) => map.once('load', resolve));
+          resize();
+          await loaded;
+        })();
+        await Promise.race([ready, new Promise((_, reject) => { deadline = window.setTimeout(reject, 12000); })]);
+        mapReady = true;
+        container.classList.add('ready');
+        container.removeAttribute('aria-hidden');
+        $(`#${page}-map-fallback`).hidden = true;
+        mode.textContent = 'Sample site locations';
+        onReady();
+      } catch {
+        map?.remove();
+        map = null;
+        mode.textContent = 'Illustrative map · live map unavailable';
+      } finally {
+        clearTimeout(deadline);
+        deadline = null;
+      }
+    }
+
+    function show() {
+      if (section.hidden) return;
+      resize();
+      if (requested) return;
+      requested = true;
+      load();
+    }
+    return { drawPins, show };
+  }
+  function showSiteMaps() {
+    installerMap.show();
+    cockpitMap.show();
+  }
+  window.addEventListener('hashchange', showSiteMaps);
+  showSiteMaps();
+
+  const bots = {
+    fleet: { label: 'Fleet assistant', intro: 'Ask about fleet health, alerts, or a site on the map.', prompts: ['What needs attention?', 'Summarize the map', 'Brief me on the selected site'] },
+    support: { label: 'Support assistant', intro: 'Ask about open tickets or draft a handoff for a selected site.', prompts: ['Show open tickets', 'Draft a handoff for the selected site'] }
+  };
+  const chatLog = $('#cockpit-chat-log');
+  const chatInput = $('#cockpit-chat-input');
+  let activeBot = 'fleet';
+  Object.values(bots).forEach((bot) => { bot.messages = [{ text: bot.intro, fromUser: false }]; });
+
+  function appendChatMessage({ text, fromUser }) {
+    const message = document.createElement('p');
+    message.classList.toggle('user-message', fromUser);
+    message.textContent = text;
+    message.setAttribute('aria-label', `${fromUser ? 'You' : bots[activeBot].label}: ${text}`);
+    chatLog.append(message);
+  }
+  function selectBot(key) {
+    activeBot = key;
+    const bot = bots[key];
+    chatLog.setAttribute('aria-label', `${bot.label} conversation`);
+    chatLog.replaceChildren();
+    bot.messages.forEach(appendChatMessage);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    $('#cockpit-chat-prompts').replaceChildren(...bot.prompts.map((prompt) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = prompt;
+      button.addEventListener('click', () => sendChat(prompt));
+      return button;
+    }));
+    chatInput.placeholder = key === 'fleet' ? 'Ask about the fleet…' : 'Ask about support tickets…';
+  }
+  function chatReply(message) {
+    const query = message.toLowerCase();
+    const namedSite = sites.find((site) => [site.id, site.name, site.area, site.ticket].some((value) => value && query.includes(value.toLowerCase())));
+    const currentSite = selectedRecord?.state ? selectedRecord : null;
+    const site = namedSite || currentSite;
+    const visible = visibleCockpitSites();
+    const needsAttention = visible.filter((item) => item.state === 'warning');
+    if (activeBot === 'fleet') {
+      if (namedSite || /selected|brief|hardware|device|tariff/.test(query)) {
+        return site ? `${site.name} · ${status[site.state][1]}\n${site.signal}\nHardware: ${site.hardware}. Tariff: ${site.tariff}.` : 'Select a customer site on the map or enter its site ID.';
+      }
+      if (/attention|alert|issue|offline|warning/.test(query)) return needsAttention.length ? needsAttention.map((item) => `${item.name} (${item.id}): ${item.signal}`).join('\n') : 'No sites in the current map view need attention.';
+      if (/map|fleet|summari[sz]e|status|online|how many/.test(query)) return `Current map: ${visible.length} of ${sites.length} sites. ${visible.filter((item) => item.state === 'online').length} online, ${needsAttention.length} need attention, and ${visible.filter((item) => item.state === 'setup').length} pending setup.`;
+    } else {
+      if (/handoff|draft|selected/.test(query) || namedSite) {
+        if (!site) return 'Select a customer site on the map or enter its site ID.';
+        const enrichment = enrichedTickets.get(site.ticket);
+        const requests = supportRequests.filter((ticket) => ticket.siteId === site.id);
+        return `${/handoff|draft/.test(query) ? 'Handoff draft · ' : ''}${site.name} (${site.id}) · ${site.installer}\n${site.signal}\n${site.ticket ? `Linked ticket: ${site.ticket}.` : 'No linked ticket.'}${requests.map((ticket) => `\n${ticket.source} ticket: ${ticket.id}.`).join('')}${enrichment ? `\nAutopilot: ${enrichment.events[0][2]} ${enrichment.next}` : ''}`;
+      }
+      if (/ticket|support|open|request/.test(query)) {
+        const entries = visible.flatMap((item) => {
+          const lines = [];
+          if (item.ticket) lines.push(`${item.ticket} · ${item.name}${enrichedTickets.has(item.ticket) ? ' · Enriched' : ''}`);
+          supportRequests.filter((ticket) => ticket.siteId === item.id).forEach((ticket) => lines.push(`${ticket.id} · ${item.name} · ${ticket.source} ticket`));
+          return lines;
+        });
+        return entries.length ? entries.join('\n') : 'No tickets or support requests for the sites in the current map view.';
+      }
+    }
+    return `Try “${bots[activeBot].prompts[0]}” or enter a site name or ID.`;
+  }
+  function sendChat(text) {
+    const message = text.trim();
+    if (!message) return;
+    const exchange = [{ text: message, fromUser: true }, { text: chatReply(message), fromUser: false }];
+    bots[activeBot].messages.push(...exchange);
+    exchange.forEach(appendChatMessage);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  controls($('#cockpit-bot-controls'), Object.entries(bots).map(([key, bot]) => [key, bot.label]), 'fleet', selectBot);
+  $('#cockpit-chat-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!chatInput.value.trim()) return;
+    sendChat(chatInput.value);
+    chatInput.value = '';
+    chatInput.focus();
+  });
+
+  const agents = [
+    { symbol: 'pulse', name: 'Telemetry agent', stage: 'Detect', domain: 'Telemetry', specialists: [
+      { name: 'Heartbeat monitor', input: 'Gateway check-ins and last-seen timestamps', skill: 'Flag a gateway after its check-ins stop', handoff: 'Offline signal with site, gateway and last-seen time → Hardware agent' },
+      { name: 'Trend detector', input: 'Battery temperature across comparable charge cycles', skill: 'Compare recent peaks with the site baseline', handoff: 'Early warning with measurements and deviation → Hardware agent' }
+    ] },
+    { symbol: 'layers', name: 'Hardware agent', stage: 'Diagnose', domain: 'Assets · Setup', specialists: [
+      { name: 'Asset resolver', input: 'Detected signal and hardware inventory', skill: 'Match the signal to the installed device, model and site', handoff: 'Verified asset and site context → Ticket agent' },
+      { name: 'Impact mapper', input: 'Site topology and affected device', skill: 'Trace dependencies and distinguish unavailable from unknown status', handoff: 'Affected devices and known impact → Ticket agent' }
+    ] },
+    { symbol: 'chat', name: 'Ticket agent', stage: 'Enrich', domain: 'Customers · Installers · Support', specialists: [
+      { name: 'Ticket matcher', input: 'Site ID, asset and existing support history', skill: 'Find the relevant open ticket and avoid duplicate work', handoff: 'Matching ticket and installer context → Handoff writer' },
+      { name: 'Handoff writer', input: 'Matched ticket, evidence and affected hardware', skill: 'Summarize findings and suggest the next check', handoff: 'Enriched ticket → TMH support in the Cockpit' }
+    ] }
+  ];
+  const agentControls = $('#architecture-agents');
+  function showArchitectureAgent(index) {
+    const agent = agents[index];
+    $('#architecture-agent-title').textContent = `${agent.name} · Sub-agents`;
+    $('#architecture-agent-domain').textContent = agent.domain;
+    const subagents = $('#architecture-subagents');
+    subagents.replaceChildren();
+    controls(subagents, agent.specialists.map(({ name }, specialistIndex) => [specialistIndex, name]), 0, (specialistIndex) => {
+      const { input, skill, handoff } = agent.specialists[specialistIndex];
+      $('#architecture-agent-contract').innerHTML = [['Input', input], ['Skill', skill], ['Handoff', handoff]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+    });
+  }
+  controls(agentControls, agents.map(({ name }, index) => [index, name]), 0, showArchitectureAgent);
+  [...agentControls.children].forEach((button, index) => {
+    const { stage, name, domain } = agents[index];
+    button.className = 'card';
+    button.innerHTML = `<small>0${index + 1} · ${stage}${index < agents.length - 1 ? ' →' : ''}</small><strong>${name}</strong><span>${domain}</span>`;
+  });
+
+  const hotlinePaths = {
+    customer: ['Verify the caller and match their own home or ticket.', 'Read the ticket and home status. Explain what happened and what the customer can do next.', 'Record the call summary on the ticket. Send unresolved issues to TMH Support.'],
+    installer: ['Verify the installer and match a customer site in their fleet.', 'Read the ticket, hardware and latest telemetry. Explain what to check next and reference the ticket.', 'Record the findings on the ticket. Escalate unresolved issues with the site context.']
+  };
+  controls($('#hotline-callers'), [['customer', 'End customer'], ['installer', 'Installer']], 'customer', (caller) => {
+    const labels = ['01 · Identify', '02 · Answer', '03 · Update or escalate'];
+    $('#hotline-flow-details').innerHTML = hotlinePaths[caller].map((description, index) => `<div><dt>${labels[index]}</dt><dd>${description}</dd></div>`).join('');
+  });
+  const scenarios = {
+    drift: { site: sites[1], severity: 'Early warning', title: 'Rising battery temperature', specialists: [[1], [0], [0, 1]], events: [
+      ['09:41', 'Temperature drift detected', 'Battery peaked at 43°C, up from its usual 34°C across three comparable charge cycles.'],
+      ['09:42', 'Asset and setup identified', '8 kWh battery at M-102. Gateway and inverter remain online.'],
+      ['09:43', 'Support ticket enriched', 'Added the temperature trend, asset, site, and installer to TMH-1048.']
+    ], next: 'Review battery diagnostics and confirm the operating conditions with AlpenVolt.' },
+    offline: { site: sites[4], severity: 'Active issue', title: 'Gateway heartbeat missing', specialists: [[0], [0, 1], [0, 1]], events: [
+      ['09:41', 'Missing heartbeat detected', 'Gateway hasn’t reported for 15 minutes.'],
+      ['09:42', 'Affected devices identified', 'The inverter and wallbox depend on the gateway. Their current status is unknown.'],
+      ['09:43', 'Support ticket enriched', 'Added the last heartbeat, affected devices, site, and installer to TMH-1051.']
+    ], next: 'Have Isar Energie check gateway power and network connectivity.' }
+  };
+  let simStep = 0;
+  let simTimer = null;
+  const scenario = $('#scenario');
+  function renderSimulation() {
+    const data = scenarios[scenario.value];
+    const finished = simStep === agents.length;
+    const running = simTimer !== null;
+    $('#simulation-status').textContent = finished ? 'Ticket enriched' : running ? 'Monitoring…' : simStep ? `Step ${simStep} of ${agents.length}` : 'Ready';
+    $('#run-simulation').disabled = running || finished;
+    $('#step-simulation').disabled = running || finished;
+    $('#sim-progress').setAttribute('aria-valuenow', simStep);
+    $('#sim-progress span').style.width = `${100 * simStep / agents.length}%`;
+    $('#simulation-agents').innerHTML = agents.map(({ symbol, name, specialists }, index) => `<article class="card"><span class="tile-icon ${index === 2 ? 'violet' : ''}">${icon(symbol)}</span><strong>${name}</strong><span class="mini">${data.specialists[index].map((specialistIndex) => specialists[specialistIndex].name).join(' · ')}</span><div class="chips">${badge(index < simStep ? 'good' : '', index < simStep ? 'Done' : 'Standby')}</div></article>`).join('');
+    $('#simulation-feed').innerHTML = simStep ? data.events.slice(0, simStep).map(([time, title, detail]) => `<div class="row"><time datetime="${time}">${time}</time><span class="event"><strong>${title}</strong><small>${detail}</small></span></div>`).join('') : '<p>Listening for signals in the sample fleet.</p>';
+    $('#simulation-ticket').innerHTML = finished ? `<div class="card-head"><strong>${data.site.ticket}</strong>${badge('warn', data.severity)}</div><div class="answer"><strong>${data.title}</strong><ul class="ticket-list"><li>${data.site.name} · ${data.site.id} · ${data.site.installer}</li><li>${data.site.hardware}</li><li>${data.events[0][2]}</li><li>${data.next}</li></ul></div><p class="statusline">Enriched in this simulation</p><div class="chips"><a class="btn" href="#cockpit">Open in TMH Cockpit ${icon('arrow')}</a></div>` : '<p>Context appears here after the ticket agent runs.</p>';
+  }
+  function advanceSimulation() {
+    simStep += 1;
+    if (simStep === agents.length) {
+      clearInterval(simTimer);
+      simTimer = null;
+      const data = scenarios[scenario.value];
+      enrichedTickets.set(data.site.ticket, data);
+      renderManagement();
+      drawDirectory();
+    }
+    renderSimulation();
+  }
+  function resetSimulation() {
+    clearInterval(simTimer);
+    simTimer = null;
+    simStep = 0;
+    renderSimulation();
+  }
+  $('#run-simulation').addEventListener('click', () => {
+    simTimer = setInterval(advanceSimulation, 950);
+    advanceSimulation();
+  });
+  $('#step-simulation').addEventListener('click', advanceSimulation);
+  $('#reset-simulation').addEventListener('click', resetSimulation);
+  scenario.addEventListener('change', resetSimulation);
+  $('#simulation-ticket').addEventListener('click', (event) => {
+    if (!event.target.closest('a')) return;
+    $('#directory-search').value = scenarios[scenario.value].site.id;
+    $('#directory-controls button').click();
+  });
+  renderSimulation();
+
+  const tourSteps = [
+    ['#installer-metrics', 'Check fleet health', 'See how many customer sites you manage, how many have HEMS commissioned, and which need attention.'],
+    ['#fleet-map', 'Explore the fleet map', 'Pan and zoom around Munich. Use the status filters above the map to narrow down the sites.'],
+    ['#installer-sites', 'Select a customer', 'Select a site to see its current journey step, system status, and any recommended next actions.'],
+    ['#site-summary', 'Ask for a site summary', 'Get a quick read on the selected site’s latest status from the installer assistant.'],
+    ['#support-draft', 'Escalate to TMH', 'Select a customer, then review and send a draft ticket filled with the site’s current status.'],
+    ['#installer-hotline', 'Call Solar Manager', 'For product support, use the Solar Manager hotline in the dashboard header.'],
+    ['#installer-nps .nps-scale', 'Share feedback', 'Rate how likely you are to recommend working with TMH to another installer.']
+  ];
+  const tour = $('#installer-tour');
+  const tourHighlight = $('#tour-highlight');
+  const tourTrigger = $('#installer-start-tour');
+  let tourStep = 0;
+
+  function positionTour() {
+    if (!tour.open) return;
+    const target = $(tourSteps[tourStep][0]).getBoundingClientRect();
+    const padding = 5;
+    tour.classList.toggle('tour-above', target.top + target.height / 2 > innerHeight / 2);
+    const top = Math.max(3, target.top - padding);
+    const left = Math.max(3, target.left - padding);
+    tourHighlight.style.top = `${top}px`;
+    tourHighlight.style.left = `${left}px`;
+    tourHighlight.style.width = `${Math.max(0, Math.min(innerWidth - 3, target.right + padding) - left)}px`;
+    tourHighlight.style.height = `${Math.max(0, Math.min(innerHeight - 3, target.bottom + padding) - top)}px`;
+  }
+
+  function showTourStep() {
+    const [selector, title, description] = tourSteps[tourStep];
+    $('#tour-progress').textContent = `Step ${tourStep + 1} of ${tourSteps.length}`;
+    $('#tour-title').textContent = title;
+    $('#tour-description').textContent = description;
+    const back = $('#tour-back');
+    const next = $('#tour-next');
+    if (tourStep === 0 && document.activeElement === back) next.focus();
+    back.disabled = tourStep === 0;
+    next.textContent = tourStep === tourSteps.length - 1 ? 'Finish' : 'Next';
+    const target = $(selector);
+    const availableSpace = innerHeight - tour.offsetHeight - 24;
+    const offset = Math.max(8, (availableSpace - target.getBoundingClientRect().height) / 2);
+    window.scrollBy({ top: target.getBoundingClientRect().top - offset, behavior: 'instant' });
+    positionTour();
+  }
+
+  tourTrigger.addEventListener('click', () => {
+    tourStep = 0;
+    $('#tour-back').disabled = true;
+    tour.showModal();
+    $('#tour-next').focus({ preventScroll: true });
+    tourHighlight.hidden = false;
+    showTourStep();
+  });
+  $('#tour-next').addEventListener('click', () => {
+    if (tourStep === tourSteps.length - 1) tour.close();
+    else {
+      tourStep += 1;
+      showTourStep();
+    }
+  });
+  $('#tour-back').addEventListener('click', () => {
+    tourStep -= 1;
+    showTourStep();
+  });
+  $('#tour-exit').addEventListener('click', () => tour.close());
+  tour.addEventListener('close', () => {
+    tourHighlight.hidden = true;
+    if (!$('#installer').hidden) tourTrigger.focus();
+  });
+  window.addEventListener('scroll', positionTour, { passive: true });
+  window.addEventListener('resize', positionTour);
+  window.addEventListener('hashchange', () => {
+    if (tour.open && $('#installer').hidden) tour.close();
+  });
+</script>
+</body>
+</html>

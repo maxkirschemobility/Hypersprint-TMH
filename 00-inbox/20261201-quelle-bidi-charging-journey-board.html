@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidirektionales Laden – Journey Board (Meta-Struktur)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea; --ink:#1d2430; --muted:#6b7280; --line:#9aa3b2;
+    --pain:#d9622b; --pain-bg:#fdeee5;
+    --touch:#2f6fd0; --touch-bg:#e8f0fc;
+    --lp:#0f8a7d;   --lp-bg:#e1f4f1;
+    --cta:#14532d;  --cta-bg:#dcf3e4;
+    --nurt:#7a4bc4; --nurt-bg:#f0e9fb;
+    --learn:#b7791f;--learn-bg:#fbf1dc;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.4}
+  header{padding:28px 40px 8px}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted);max-width:900px;font-size:14px}
+  .hint{display:inline-block;margin-top:10px;font-size:12px;color:var(--muted);background:#fff;border:1px solid #ddd6c8;border-radius:6px;padding:4px 10px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 40px 0;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .wrap{overflow-x:auto;padding:12px 40px 40px}
+  .board{position:relative;min-width:1700px;padding:8px 40px 8px 0}
+  svg#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  .lane{position:relative;z-index:1;margin-top:34px}
+  .lane:first-child{margin-top:8px}
+  .lane-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+  .lane-label b{background:var(--ink);color:#fff;border-radius:99px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:0}
+  .lane-label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
+  .grid10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;position:relative}
+  .card h4{margin:0 0 4px;font-size:13px;line-height:1.25}
+  .card p{margin:0;color:var(--muted);font-size:11.5px}
+  .tag{display:inline-block;font-size:10px;font-weight:600;border-radius:4px;padding:1px 6px;margin:6px 4px 0 0;border:1px solid}
+
+  .pain{border-color:var(--pain);background:var(--pain-bg);border-style:dashed;min-height:96px}
+  .pain h4{color:var(--pain);outline:none;border-radius:3px;cursor:text}
+  .pain h4:focus{background:#fff;box-shadow:0 0 0 2px var(--pain)}
+  .touch{border-color:var(--touch);background:var(--touch-bg);min-height:104px}
+  .touch h4{color:var(--touch)}
+  .touch .tag{color:var(--touch);border-color:var(--touch);background:#fff}
+  .lp{border-color:var(--lp);background:var(--lp-bg);min-height:112px}
+  .lp h4{color:var(--lp)}
+  .lp .tag{color:var(--lp);border-color:var(--lp);background:#fff}
+
+  .band{border:1.5px dashed var(--line);border-radius:10px;padding:10px 16px;background:rgba(255,255,255,.55);display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+  .band .seg{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px}
+  .band .seg b{display:block;font-size:12.5px}
+  .band .seg span{color:var(--muted);font-size:11.5px}
+  .band .x{font-weight:700;font-size:18px;color:var(--muted)}
+
+  .flow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px;row-gap:46px}
+  .cta{grid-column:3/9;background:var(--cta-bg);border:2.5px solid var(--cta);text-align:center;padding:16px 20px;border-radius:14px}
+  .cta h3{margin:0 0 4px;color:var(--cta);font-size:17px}
+  .cta p{color:#2e5a40;font-size:12.5px}
+  .cta .badge{display:inline-block;margin-top:8px;background:var(--cta);color:#fff;font-size:11px;font-weight:600;border-radius:99px;padding:3px 12px}
+  .path{border-color:var(--cta);background:#fff}
+  .path h4{color:var(--cta);font-size:14px}
+  .path.main{grid-column:2/6;border-width:2.5px}
+  .path.side{grid-column:6/10;border-style:dashed}
+  .path ul{margin:6px 0 0;padding-left:16px;font-size:12px;color:#374151}
+  .path li{margin:2px 0}
+  .decide{grid-column:4/8;text-align:center;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:10px 20px;font-weight:600}
+  .win{grid-column:2/6;border-color:var(--cta);background:var(--cta-bg)}
+  .win h4{color:var(--cta)}
+  .nurt{grid-column:6/10;border-color:var(--nurt);background:var(--nurt-bg)}
+  .nurt h4{color:var(--nurt)}
+  .nurt .tag{color:var(--nurt);border-color:var(--nurt);background:#fff}
+  :root{--pp:#b0306a;--pp-bg:#fbe9f1}
+  .ppgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px;align-items:stretch}
+  .pp-cap{grid-column:1/6;border:2.5px solid var(--pp);background:var(--pp-bg);border-radius:14px;padding:14px 16px}
+  .pp-cap h3,.pp-hub h3{margin:0 0 4px;color:var(--pp);font-size:15px}
+  .pp-cap p,.pp-hub p{margin:0;color:#6b2a48;font-size:12px}
+  .pp-cap .tag,.pp-hub .tag{color:var(--pp);border-color:var(--pp);background:#fff}
+  .pp-hub{grid-column:7/11;border:2.5px solid var(--pp);background:#fff;border-radius:14px;padding:14px 16px}
+  .pp-hub ul{margin:8px 0 0;padding-left:16px;font-size:12px;color:#374151}
+  .pp-hub li{margin:3px 0}
+  .pp-feel{display:inline-block;margin-top:8px;font-size:11.5px;font-style:italic;color:var(--pp)}
+  .phases{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;align-items:stretch}
+  .ph{border:1.5px solid var(--ink);background:#fff;border-radius:12px;padding:12px 14px;position:relative}
+  .ph h4{margin:0 0 4px;font-size:13.5px}
+  .ph p{margin:0;font-size:12px;color:#374151}
+  .ph ul{margin:6px 0 0;padding-left:16px;font-size:12px;color:#374151}
+  .ph .n{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;font-size:10.5px;font-weight:700;padding:1px 8px;margin-bottom:6px}
+  .ph.sig{border-color:var(--learn);background:var(--learn-bg)}
+  .ph.sig h4{color:var(--learn)}
+  .ph.win3{border-color:var(--cta);background:var(--cta-bg);border-width:2.5px}
+  .ph.win3 h4{color:var(--cta)}
+  .ph:not(:last-child)::after{content:"\2192";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted);background:var(--bg);line-height:1}
+  .phbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+  .phbar button{font:inherit;font-size:12px;font-weight:600;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:5px 14px;cursor:pointer}
+  .phbar button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .phbar button:focus-visible,.star:focus-visible{outline:3px solid var(--touch);outline-offset:2px}
+  .star{position:absolute;top:5px;right:6px;border:0;background:none;font-size:17px;line-height:1;cursor:pointer;color:#c9b8a8;padding:2px}
+  .star[aria-pressed=true]{color:#e0a100}
+  .pain h4{padding-right:20px}
+  .board.phase2 [data-col]:not(.winner){opacity:.2;filter:grayscale(1)}
+  .board.phase2 .pain.winner{border-style:solid}
+  .learn{border-color:var(--learn);background:var(--learn-bg);margin-top:34px;position:relative;z-index:1;padding:14px 18px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .learn h4{color:var(--learn);margin:0 0 4px;font-size:14px}
+  .learn p{color:#5b4a1e;font-size:12.5px;margin:0}
+  .learn .col{flex:1;min-width:260px}
+
+  .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;position:relative;z-index:1;max-width:1500px}
+  .note{background:#fff;border:1px solid #ddd6c8;border-radius:12px;padding:16px 18px}
+  .note h3{margin:0 0 8px;font-size:14px}
+  .note ul{margin:0;padding-left:18px;font-size:12.5px;color:#374151}
+  .note li{margin:4px 0}
+  .note small{color:var(--muted);display:block;margin-bottom:8px}
+  @media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s}.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bidirektionales Laden – Journey Board</h1>
+  <p>Meta-Struktur: Viele Pain Points als Einstieg, je eine eigene Kampagne und Landingpage, ein gemeinsamer Call to Action, danach Nurturing entlang des Pain Points. Bundle: bidirektionale Wallbox + HEMS + Energietarif. Zielgruppe: B2C.</p>
+  <span class="hint">Tipp: Die Titel der Pain Points (orange) sind per Klick editierbar und ziehen sich durch das ganze Board.</span>
+</header>
+<div class="legend">
+  <span><i style="background:var(--pain)"></i>Pain Point / Emotion</span>
+  <span><i style="background:var(--touch)"></i>Erster Touchpoint</span>
+  <span><i style="background:var(--lp)"></i>Landingpage</span>
+  <span><i style="background:var(--pp)"></i>Kundenpassport</span>
+  <span><i style="background:var(--cta)"></i>Call to Action</span>
+  <span><i style="background:var(--nurt)"></i>Nurturing</span>
+  <span><i style="background:var(--learn)"></i>Lernen</span>
+  <span>Gestrichelt = noch zu definieren</span>
+</div>
+
+<div class="wrap">
+<div class="board" id="board">
+  <svg id="links" aria-hidden="true"></svg>
+
+  <section class="lane">
+    <div class="lane-label"><span style="display:none"></span>Vorgehen <em>– Pain Points testen, Algorithmen für uns arbeiten lassen, dann auf die Gewinner konsolidieren</em></div>
+    <div class="phases">
+      <div class="ph">
+        <span class="n">Phase 1</span>
+        <h4>Testen: alle Pain Points parallel</h4>
+        <ul>
+          <li>Gleiche Budgets und Laufzeit je Pain Point</li>
+          <li>Organisch als günstiger Vortest der Hooks</li>
+          <li>Paid auf Meta, TikTok, Google, YouTube</li>
+          <li>Breites Targeting: Der Algorithmus findet, wer reagiert</li>
+        </ul>
+      </div>
+      <div class="ph sig">
+        <span class="n">Auswerten</span>
+        <h4>Signale entlang der Tiefe</h4>
+        <ul>
+          <li>Aufmerksamkeit: Hook Rate, Watch Time, Shares / Saves</li>
+          <li>Interesse: Klickrate, Verhalten auf der Landingpage</li>
+          <li>Engagement: Kundenpassport-Abschluss</li>
+          <li>Qualität: Installateur-Anfrage, Abschlussquote</li>
+        </ul>
+      </div>
+      <div class="ph win3">
+        <span class="n" style="background:var(--cta)">Phase 2</span>
+        <h4>Konsolidieren auf 3 bis 4 Gewinner</h4>
+        <p>Verlierer streichen oder neu bauen. Mehr Budget und mehr Creative-Varianten auf die Gewinner.</p>
+      </div>
+      <div class="ph">
+        <span class="n">Phase 3</span>
+        <h4>Gezielt skalieren</h4>
+        <p>Content und Zielgruppen auf die Gewinner zuschneiden, Lookalikes aus Kundenpassport-Daten, Nurturing pro Gewinner schärfen.</p>
+      </div>
+    </div>
+    <div class="phbar">
+      <span>Ansicht:</span>
+      <button type="button" id="btn-p1" aria-pressed="true">Phase 1: alle Pain Points</button>
+      <button type="button" id="btn-p2" aria-pressed="false">Phase 2: nur Gewinner</button>
+      <span id="phinfo">Markiere Gewinner mit ★ in der Pain-Point-Zeile, dann zeigt Phase 2 nur diese Spalten.</span>
+    </div>
+  </section>
+
+  <section class="lane">
+    <div class="lane-label"><b>0</b>Zweite Dimension: Ausgangslage <em>– gilt für jeden Pain Point, Zielgruppe wird erst durch die Daten sichtbar</em></div>
+    <div class="band">
+      <div class="seg"><b>Puzzlestück-Kunde</b><span>hat schon PV / Speicher / E-Auto und will Richtung Autarkie</span></div>
+      <div class="x">/</div>
+      <div class="seg"><b>Einsteiger</b><span>hat noch kaum etwas und will in die Welt einsteigen</span></div>
+      <div class="x">×</div>
+      <div class="seg" style="border-style:dashed"><b>Weitere Segmente?</b><span>ergeben sich aus den Daten</span></div>
+    </div>
+  </section>
+
+  <section class="lane">
+    <div class="lane-label"><b>1</b>Pain Point <em>– unterschiedliche Kunden haben unterschiedliche Einstiege (Anzahl flexibel, hier 10)</em></div>
+    <div class="grid10" id="row-pain"></div>
+  </section>
+
+  <section class="lane">
+    <div class="lane-label"><b>2</b>Erster Touchpoint <em>– pro Pain Point eigene Botschaft und eigene Creatives</em></div>
+    <div class="grid10" id="row-touch"></div>
+  </section>
+
+  <section class="lane">
+    <div class="lane-label"><b>3</b>Landingpage <em>– pro Pain Point eine eigene, mit Ausgangslage als Variante oder Filterfrage</em></div>
+    <div class="grid10" id="row-lp"></div>
+  </section>
+
+  <section class="lane">
+    <div class="lane-label"><b>4</b>Kundenpassport <em>– auf jeder Landingpage erfasst, danach die zentrale Kundeninfo</em></div>
+    <div class="ppgrid">
+      <div class="card pp-cap" id="pp-capture">
+        <h3>Kundenpassport erfassen (Modul auf jeder Landingpage)</h3>
+        <p>Der Kunde teilt sein aktuelles Setup und bekommt dafür eine passende Einschätzung. Das Modul ist auf allen Landingpages gleich, nur die Ansprache folgt dem Pain Point.</p>
+        <span class="tag">Ausgangslage</span><span class="tag">PV (Größe)</span><span class="tag">Speicher</span><span class="tag">E-Auto (Modell)</span><span class="tag">Wallbox vorhanden?</span><span class="tag">Stromtarif / Zähler</span><span class="tag">Wohnsituation + PLZ</span><span class="tag">Installateur vorhanden?</span><span class="tag">Einwilligung</span>
+        <p style="margin-top:8px">Umfang noch zu klären: Pflichtfelder vor dem Call to Action, der Rest später im Nurturing.</p>
+      </div>
+      <div class="card pp-hub" id="pp-hub">
+        <h3>Kundenpassport = zentrale Kundeninfo</h3>
+        <p>Speicherort offen. Muss an alle Systeme übergebbar sein.</p>
+        <ul>
+          <li><b>Installateur:</b> bekommt das Setup als Briefing und geht informiert auf den Kunden zu</li>
+          <li><b>HubSpot / CRM:</b> Nurturing passend zum Setup, z. B. „Neu für dich“</li>
+          <li><b>Ads (z. B. Meta):</b> Zielgruppen und Ausschlüsse nach Setup</li>
+          <li><b>Lernschleife:</b> Segmente aus echten Daten statt Annahmen</li>
+        </ul>
+        <span class="pp-feel">Gefühl beim Kunden: „Die kümmern sich nur um mich“</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="lane">
+    <div class="lane-label"><b>5</b>Gemeinsamer Call to Action <em>– alle Pfade laufen hier zusammen</em></div>
+    <div class="flow">
+      <div class="card cta" id="cta" style="margin-top:20px">
+        <h3>Ein gemeinsamer Call to Action</h3>
+        <p>Konkrete Formulierung offen, z. B. „Jetzt Lösung anfragen“</p>
+        <span class="badge">Erster Lead eingesammelt → HubSpot, mit Pain Point + Kundenpassport</span>
+      </div>
+
+      <div class="card path main" id="p-inst">
+        <h4>Hauptweg: Installateur kontaktieren</h4>
+        <ul>
+          <li>Installateur erhält das Kundenpassport als Briefing</li>
+          <li>Hat schon einen Installateur → direkt anfragen</li>
+          <li>Hat keinen → Installateur-Datenbank („das sind deine Installateure“)</li>
+        </ul>
+        <span class="tag" style="color:var(--cta);border-color:var(--cta)">Status Datenbank: offen</span>
+      </div>
+      <div class="card path side" id="p-online">
+        <h4>Nebenweg: Direkter Online-Kauf</h4>
+        <ul>
+          <li>Für Kunden, die ohne Beratung kaufen wollen</li>
+          <li>Wahrscheinlich eher Einsteiger oder Puzzlestück-Kunden mit klarer Vorstellung (Hypothese)</li>
+        </ul>
+      </div>
+
+      <div class="decide" id="decide">Abschluss?</div>
+
+      <div class="card win" id="win">
+        <h4>Ja → Kunde</h4>
+        <p>Installation, Inbetriebnahme, Onboarding in HEMS und Tarif</p>
+      </div>
+      <div class="card nurt" id="nurt">
+        <h4>Noch nicht → Nurturing entlang des Pain Points</h4>
+        <p>Immer wieder auf denselben Pain Point eingehen, bis der Kunde bereit ist. Dabei nutzen wir das Kundenpassport, damit jede Botschaft zum Setup des Kunden passt.</p>
+        <span class="tag">E-Mail / CRM</span><span class="tag">Retargeting</span><span class="tag">Content / Video</span><span class="tag">Installateur-Follow-up</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="card learn" id="learn">
+    <div class="col">
+      <h4>Lernschleife (Phase 1: Lernen, Phase 2: Skalieren)</h4>
+      <p>Auswertung je Pain Point × Ausgangslage × Kanal: Welche Kombination bringt Leads, welche schließt ab? Daraus ergeben sich die echte Zielgruppe, die Budgetverteilung und die schärferen Hooks. Aus zehn Pain Points werden so drei bis vier Gewinner. Diese skalieren, Verlierer umbauen oder streichen.</p>
+    </div>
+    <div class="col">
+      <h4>Datenbasis</h4>
+      <p>Kundenpassport (Setup der Kunden), Google Analytics (Verhalten je Landingpage), HubSpot (Lead-Qualität, Nurturing-Verlauf, Abschluss), Anzeigenplattformen (Kosten je Lead).</p>
+    </div>
+    <div class="col">
+      <h4>Rückkopplung</h4>
+      <p>↺ Ergebnisse fließen zurück in die Definition der Pain Points (Ebene 1) und in neue Kampagnen.</p>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3>Kanal-Rollen (Ideen)</h3>
+      <small>Nicht jeder Kanal muss jeden Pain Point spielen.</small>
+      <ul>
+        <li><b>Paid Search:</b> Kunde sucht schon aktiv, hohe Intent-Qualität</li>
+        <li><b>Paid Social (Meta, TikTok, LinkedIn):</b> Emotion wecken, Pain Point sichtbar machen</li>
+        <li><b>YouTube / Video:</b> Technik erklären, Vertrauen aufbauen</li>
+        <li><b>Partner (Installateure, Auto-Hersteller, PV-Anbieter):</b> Vertrauen und Zugang zu Kunden mit passender Ausgangslage</li>
+        <li><b>E-Mail / CRM:</b> Nurturing nach dem ersten Lead</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Beispiele für Pain Points und Hooks (nur Ideen, nicht festgelegt)</h3>
+      <small>Kommen unten bewusst nicht ins Board, bis ihr sie definiert habt.</small>
+      <ul>
+        <li><b>Strompreise:</b> „Dein Auto senkt deine Stromrechnung“</li>
+        <li><b>PV-Überschuss:</b> „Verschenke deinen Solarstrom nicht für wenige Cent“</li>
+        <li><b>Unabhängigkeit / Blackout:</b> „Dein Auto als Notstrom fürs Haus“</li>
+        <li><b>Technik-Überforderung:</b> „Alles aus einer Hand, ein Ansprechpartner“</li>
+        <li><b>Nachhaltigkeit:</b> „Mach dein E-Auto zum Teil der Energiewende“</li>
+        <li><b>Angst vor Fehlinvestition:</b> eher Barriere als Hook, passt in Nurturing und Landingpage (Garantie, Förderung, Zukunftssicherheit)</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Algorithmen als Pain-Point-Scanner nutzen</h3>
+      <small>Hinweise fürs Testdesign.</small>
+      <ul>
+        <li><b>Pain Point testen, nicht das Creative:</b> Mehrere Creatives pro Pain Point, sonst gewinnt nur das bessere Video.</li>
+        <li><b>Gleiche Bedingungen:</b> gleiches Budget je Pain Point, feste Laufzeit, gleiche Landingpage-Struktur.</li>
+        <li><b>Klickraten allein täuschen:</b> Angst-Hooks bringen oft viele Klicks, aber schwache Leads. Bis zur Lead-Qualität messen.</li>
+        <li><b>Plattform lernen lassen:</b> Lead- und Qualitätsevents mit Kundenpassport-Daten zurückmelden (z. B. über die Conversions API), damit der Algorithmus Qualität statt Klicks optimiert.</li>
+        <li><b>Budget nicht zu dünn streuen:</b> Zehn Pain Points mal mehrere Creatives brauchen genug Volumen. Alternativ als Turnier: 10 → 6 → 3 bis 4.</li>
+        <li><b>Je Plattform eigene Gewinner möglich:</b> Search zeigt vorhandenen Bedarf, Social weckt ihn.</li>
+        <li><b>Segment mitlesen:</b> Welche Ausgangslage reagiert auf welchen Pain Point?</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Offene Punkte</h3>
+      <small>Kläre sie im weiteren Sparring.</small>
+      <ul>
+        <li>Wie viele und welche Pain Points genau?</li>
+        <li>Entscheidungsregel für die Konsolidierung: Welche Kennzahl entscheidet, ab wann, mit welchem Mindestvolumen?</li>
+        <li>Testdauer und Budget je Pain Point in Phase 1?</li>
+        <li>Wie lautet der gemeinsame Call to Action?</li>
+        <li>Wie sieht die Installateur-Datenbank aus (Abdeckung, Qualität, Lead-Übergabe)?</li>
+        <li>Wer spielt den Online-Kauf, und lohnt er sich schon in Welle 1?</li>
+        <li>Kriterien für Erfolg: Kosten je Lead, Lead-zu-Abschluss-Quote, Zeit bis zum Abschluss?</li>
+        <li>Fahrzeugkompatibilität: Welche E-Autos können bidirektional laden, und wie gehen wir damit in der Ansprache um?</li>
+        <li>Nurturing-Dauer und Übergabe an Installateure (wer folgt nach?)</li>
+        <li><b>Kundenpassport:</b> Welche Felder sind Pflicht, und wie viel Abfrage verträgt die Conversion?</li>
+        <li><b>Kundenpassport:</b> Was bekommt der Kunde als Gegenleistung für seine Daten?</li>
+        <li><b>Datenschutz:</b> Einwilligung für Installateur-Weitergabe, CRM und Ads-Abgleich (DSGVO), je Zweck separat.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  const N = 10;
+  const winners = new Set();
+  const rp = document.getElementById('row-pain');
+  const rt = document.getElementById('row-touch');
+  const rl = document.getElementById('row-lp');
+
+  for(let i=1;i<=N;i++){
+    rp.insertAdjacentHTML('beforeend',
+      `<div class="card pain" id="pain-${i}" data-col="${i}">
+         <button type="button" class="star" data-i="${i}" aria-pressed="false" aria-label="Pain Point ${i} als Gewinner markieren" title="Als Gewinner markieren">&#9733;</button>
+         <h4 contenteditable="true" spellcheck="false" data-i="${i}" aria-label="Name Pain Point ${i}">Pain Point ${i}</h4>
+         <p>Emotion / Auslöser: noch offen</p>
+       </div>`);
+    rt.insertAdjacentHTML('beforeend',
+      `<div class="card touch" id="touch-${i}" data-col="${i}">
+         <h4>Kampagne <span class="nm" data-i="${i}">Pain Point ${i}</span></h4>
+         <p>Eigene Botschaft und Creatives</p>
+         <span class="tag">Social</span><span class="tag">Search</span><span class="tag">Video</span><span class="tag">Partner</span>
+       </div>`);
+    rl.insertAdjacentHTML('beforeend',
+      `<div class="card lp" id="lp-${i}" data-col="${i}">
+         <h4>Landingpage <span class="nm" data-i="${i}">Pain Point ${i}</span></h4>
+         <p>Botschaft passend zum Pain Point</p>
+         <span class="tag">Variante Puzzlestück</span><span class="tag">Variante Einsteiger</span><span class="tag" style="color:var(--pp);border-color:var(--pp)">+ Kundenpassport</span>
+       </div>`);
+  }
+
+  document.querySelectorAll('.pain h4').forEach(h=>{
+    h.addEventListener('input',()=>{
+      const i=h.dataset.i, v=h.textContent.trim()||('Pain Point '+i);
+      document.querySelectorAll('.nm[data-i="'+i+'"]').forEach(n=>n.textContent=v);
+    });
+    h.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();h.blur();} });
+  });
+
+  const svg = document.getElementById('links');
+  const board = document.getElementById('board');
+  const NS='http://www.w3.org/2000/svg';
+
+  function rect(id){
+    const el=document.getElementById(id), r=el.getBoundingClientRect(), b=board.getBoundingClientRect();
+    return {l:r.left-b.left, r:r.right-b.left, t:r.top-b.top, b:r.bottom-b.top, cx:(r.left+r.right)/2-b.left, cy:(r.top+r.bottom)/2-b.top};
+  }
+  function path(d,cls){
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d);
+    p.setAttribute('fill','none');
+    p.setAttribute('stroke',cls.color||'#9aa3b2');
+    p.setAttribute('stroke-width',cls.w||1.6);
+    if(cls.dash) p.setAttribute('stroke-dasharray',cls.dash);
+    if(cls.o!=null) p.setAttribute('stroke-opacity',cls.o);
+    p.setAttribute('marker-end','url(#arr-'+(cls.m||'g')+')');
+    svg.appendChild(p);
+  }
+  function down(a,b,cls,ax,bx){
+    const A=rect(a),B=rect(b);
+    const x1=ax??A.cx, x2=bx??B.cx, y1=A.b, y2=B.t, my=(y1+y2)/2;
+    path(`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2-1}`,cls||{});
+  }
+  function defs(){
+    const colors={g:'#9aa3b2',c:'#14532d',n:'#7a4bc4',p:'#b0306a'};
+    let h='<defs>';
+    for(const k in colors){
+      h+=`<marker id="arr-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${colors[k]}"/></marker>`;
+    }
+    svg.innerHTML=h+'</defs>';
+  }
+  function draw(){
+    defs();
+    for(let i=1;i<=N;i++){
+      const o = (board.classList.contains('phase2') && !winners.has(i)) ? 0.12 : 1;
+      down('pain-'+i,'touch-'+i,{o});
+      down('touch-'+i,'lp-'+i,{o});
+      down('lp-'+i,'pp-capture',{color:'#b0306a',w:1.4,m:'p',o});
+    }
+    {
+      const A=rect('pp-capture'),B=rect('pp-hub');
+      path(`M${A.r},${A.cy} L${B.l-2},${B.cy}`,{color:'#b0306a',w:2.2,m:'p'});
+    }
+    down('pp-capture','cta',{color:'#14532d',w:2,m:'c'});
+    const g={color:'#14532d',w:2,m:'c'};
+    down('cta','p-inst',g);
+    down('cta','p-online',{color:'#14532d',w:1.6,m:'c',dash:'5 4'});
+    down('p-inst','decide',g,undefined,rect('decide').cx-40);
+    down('p-online','decide',{color:'#14532d',w:1.6,m:'c',dash:'5 4'},undefined,rect('decide').cx+40);
+    down('decide','win',g,rect('decide').cx-60);
+    down('decide','nurt',{color:'#7a4bc4',w:2,m:'n'},rect('decide').cx+60);
+    // Loop: Nurturing zurueck zum CTA
+    const N_=rect('nurt'), C=rect('cta'), x=Math.max(N_.r,C.r)+34;
+    path(`M${N_.r},${N_.cy} L${x},${N_.cy} L${x},${C.cy} L${C.r+1},${C.cy}`,{color:'#7a4bc4',w:2,m:'n',dash:'6 4'});
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',x+8);t.setAttribute('y',(N_.cy+C.cy)/2);
+    t.setAttribute('font-size','11');t.setAttribute('fill','#7a4bc4');t.setAttribute('font-family','Inter,sans-serif');
+    t.setAttribute('transform',`rotate(90 ${x+8} ${(N_.cy+C.cy)/2})`);t.setAttribute('text-anchor','middle');
+    t.textContent='erneut zum Call to Action';
+    svg.appendChild(t);
+  }
+  const b1=document.getElementById('btn-p1'), b2=document.getElementById('btn-p2'), info=document.getElementById('phinfo');
+  let phase2=false;
+  function apply(){
+    document.querySelectorAll('[data-col]').forEach(el=>el.classList.toggle('winner',winners.has(+el.dataset.col)));
+    document.querySelectorAll('.star').forEach(b=>{
+      const on=winners.has(+b.dataset.i); b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    const active = phase2 && winners.size>0;
+    board.classList.toggle('phase2',active);
+    b1.setAttribute('aria-pressed',phase2?'false':'true');
+    b2.setAttribute('aria-pressed',phase2?'true':'false');
+    info.textContent = phase2 && winners.size===0
+      ? 'Noch keine Gewinner markiert. Setze ★ in der Pain-Point-Zeile.'
+      : winners.size+' Gewinner markiert (Ziel: 3 bis 4). Klick auf ★ markiert oder entfernt einen Gewinner.';
+    if(!phase2 && winners.size===0) info.textContent='Markiere Gewinner mit ★ in der Pain-Point-Zeile, dann zeigt Phase 2 nur diese Spalten.';
+    draw();
+  }
+  document.querySelectorAll('.star').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i; winners.has(i)?winners.delete(i):winners.add(i); apply();
+  }));
+  b1.addEventListener('click',()=>{phase2=false;apply();});
+  b2.addEventListener('click',()=>{phase2=true;apply();});
+
+  const ro=new ResizeObserver(draw); ro.observe(board);
+  window.addEventListener('load',draw);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<title>eyond Installer-Programm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; the five-step path as a numbered track; compensation as a ledger table */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --fg:#15212b; --muted:#56656f; --line:#d9e0e4;
+  --accent:#0b6a8f; --accent-soft:#e3f0f5; --volt:#b7791f; --volt-soft:#fbf1df;
+  --ok:#1f7a4d; --ok-soft:#e2f3ea;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161b; --surface:#16212a; --fg:#e6edf1; --muted:#9aabb6; --line:#2a3842;
+  --accent:#5cb8dc; --accent-soft:#16303d; --volt:#e9b45a; --volt-soft:#33281a;
+  --ok:#5fc795; --ok-soft:#173228; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161b; --surface:#16212a; --fg:#e6edf1; --muted:#9aabb6; --line:#2a3842;
+  --accent:#5cb8dc; --accent-soft:#16303d; --volt:#e9b45a; --volt-soft:#33281a;
+  --ok:#5fc795; --ok-soft:#173228; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:16px}
+.lead{font-size:17px;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:14px}
+.promise{border-left:4px solid var(--volt);background:var(--volt-soft);padding:18px 20px;border-radius:0 8px 8px 0;font-size:18px;line-height:1.5;font-weight:500}
+.promise small{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-weight:400}
+.track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:48px 1fr;gap:16px;position:relative;padding-bottom:22px}
+.step:not(:last-child)::before{content:"";position:absolute;left:23px;top:44px;bottom:0;width:2px;background:var(--line)}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px var(--display);background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent)}
+.step .body{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:4px}
+.when{font:500 12px var(--mono);color:var(--accent)}
+.meta{font-size:13px;color:var(--muted)}
+.shift{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shift>div{padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--surface)}
+.shift>div+div{border-left:1px solid var(--line)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .tmh{background:var(--accent)} .bar .own{background:var(--volt)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .l1::before{background:var(--accent)} .legend .l2::before{background:var(--volt)}
+ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+td.amt{font:500 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+th.amt{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.two>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.note{font-size:13px;color:var(--muted)}
+.pilot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pilot div{border-top:3px solid var(--accent);background:var(--surface);padding:14px 16px;border-radius:0 0 8px 8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pilot b{font:700 22px var(--display)}
+.open li b{font-weight:600}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+a{color:var(--accent)}
+@media (max-width:640px){.two,.pilot,.shift{grid-template-columns:1fr}.shift>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Sketch · Workstream Installateur · Stand 1. Dezember 2026</span>
+  <h1>Installer-Programm eyond: Vorschlag</h1>
+  <p class="lead">Zusammengeführt aus fünf Unterlagen zum Installer-Onboarding und abgeglichen mit der Integrierten Customer Journey. Alle Zahlen sind Hypothesen.</p>
+</header>
+
+<section>
+  <span class="eyebrow">Das Angebot in einem Satz</span>
+  <div class="promise">„Partnerschaft auf Augenhöhe: Wir machen dich Bidi-ready und stehen dir mit vollem Support zur Seite. Dein erstes Bidi-Projekt setzen wir gemeinsam um.“
+    <small>Du konzentrierst dich auf das, was du am besten kannst: die Installation. Vertrag, Abrechnung und Kundensupport übernimmt eyond, die Kundin schließt bequem per QR-Code ab.</small>
+  </div>
+</section>
+
+<section>
+  <h2>Der Weg des Installateurs</h2>
+  <p>Vom ersten Kontakt bis zum ersten Lead in rund 7 Tagen. Persönliche Begleitung gibt es nur für die erste Anlage, alles andere läuft in Selbstbedienung.</p>
+  <ol class="track">
+    <li class="step"><span class="num">1</span><div class="body"><span class="when">Vorher</span><h3>Einladung: „Bring uns dein nächstes Projekt“</h3><p>Persönliche Einladung an Betriebe, die schon Interesse gezeigt haben (Messe, Registrierung, TMH-Fachpartner). Der Betrieb schickt seine Geräteliste und bekommt einen Projektcheck: passt, passt mit Einschränkung oder ist noch offen.</p><span class="meta">Quellen: Tester gewinnen, Network (Kompatibilitätscheck) · Journey: gleicher Check wie Home Check, Touchpoint 2</span></div></li>
+    <li class="step"><span class="num">2</span><div class="body"><span class="when">Tag 0</span><h3>Anmelden</h3><p>Formular mit drei Feldern (Name, Telefon, PLZ), Rückruf binnen 24 Stunden. Registrierung mit Gewerbenachweis und Einsatzgebiet in etwa 10 Minuten, Partnervertrag digital.</p><span class="meta">Quellen: Installer Pass (WS 1), Network (Schritte 1–2)</span></div></li>
+    <li class="step"><span class="num">3</span><div class="body"><span class="when">Tag 1–2</span><h3>Kurze Erklärvideos</h3><p>Kompakte Videos, die sich zwischen zwei Terminen anschauen lassen: Produkt, Voraussetzungen beim Kunden, Netzcodes und TAB, App-Kopplung, danach ein Kurztest. Wer besteht, bekommt das Label „Certified“ und erste Punkte im Pro Score. Ohne Schulung keine Leads, denn ohne gesetzte Netzcodes läuft die Box nur unidirektional.</p><span class="meta">Quellen: Network (Schritt 3), Installer Pass (WS 2)</span></div></li>
+    <li class="step"><span class="num">4</span><div class="body"><span class="when">Tag 3–5</span><h3>Erste Anlage gemeinsam</h3><p>Projektcheck vorab, Checkliste mit Foto-Pflicht, vorausgefüllte Anmeldung beim Netzbetreiber, Experte per Video vor Ort. Die Kundin schließt selbst per QR-Code ab. Fehlt der Smart Meter, startet sie unidirektional und der Betrieb sieht den offenen Punkt im Portal.</p><span class="meta">Quellen: Tester gewinnen, Installer Pass (WS 3–4), Installer Journey eyond (Phase 5) · Journey: Touchpoints 7–10, Ready-Pfad</span></div></li>
+    <li class="step"><span class="num">5</span><div class="body"><span class="when">Tag 7+</span><h3>Aktiv</h3><p>Siegel in der PLZ-Suche für Endkunden, vorqualifizierte Leads mit Hausdaten und Checkergebnis, Prozesstool und Partnerkonditionen im Shop. Mit dem Pro Score steigt der Betrieb bis zum Premium-Partner auf.</p><span class="meta">Quellen: Network (Schritte 4–8), Installer Pass (WS 5) · Journey: Touchpoint 4 Installateur-Match, Touchpoint 14 Empfehlung</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Leads: gemeinsam mehr Aufträge</h2>
+  <p>Beide Seiten bringen Kunden in die Partnerschaft ein. So wächst das Geschäft für den Betrieb und für eyond zugleich, und gerade zum Start sorgen die Leads von eyond für Schwung (Bootstrapping, Anmerkung A10).</p>
+  <div class="shift">
+    <div><span class="eyebrow">eyond bringt ein</span><h3>Anfragen aus der Reichweite von eyond</h3><p class="meta">Newsletter (ca. 20.000 Abonnenten), Website, Kampagnen und OEM-Strecken. Im Pilot kostenlos.</p></div>
+    <div><span class="eyebrow">Der Partner bringt ein</span><h3>Projekte aus dem eigenen Kundenstamm</h3><p class="meta">Er empfiehlt eyond bei Wallbox, PV oder Speicher und sammelt damit Punkte im Pro Score.</p></div>
+    <div><span class="eyebrow">Mittelfristig</span><h3>Premium-Partner bekommen vorqualifizierte Leads</h3><p class="meta">Mit Hausdaten und Kompatibilitätscheck, für weniger Rückfragen und keine Fehlbesuche. Den Status erreicht man über den Pro Score.</p></div>
+  </div>
+  <h3>Damit Partner ihre Kunden ganz einfach einbringen können</h3>
+  <ul class="plain">
+    <li>QR-Code für die Übergabe: Die Kundin schließt bequem selbst ab.</li>
+    <li>Marketingkit mit Betriebslogo: Flyer, Landingpage, Social-Posts. Kandidat dafür ist der vorhandene Content Agent (A9).</li>
+    <li>Projektcheck und Verdienstrechner zum Zeigen im Kundengespräch.</li>
+    <li>„Betriebe werben Betriebe“: Prämie nach dem ersten aktiven Kunden des neuen Betriebs.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Konditionen</h2>
+  <p>Der Betrieb verdient an Hardware und Installation. eyond unterstützt mit Leads, Werkzeugen und Support.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Baustein</th><th>Bedingung</th><th class="amt">Kondition</th></tr></thead>
+    <tbody>
+      <tr><td>Hardware-Marge</td><td>Einkauf im Partnershop zu Partnerkonditionen</td><td class="amt">bleibt beim Betrieb</td></tr>
+      <tr><td>Starthilfe</td><td>Erste 10 Bestellungen im Partnershop</td><td class="amt">10 % Rabatt</td></tr>
+      <tr><td>Leads von eyond</td><td>Im Pilot</td><td class="amt">kostenlos</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Die Starthilfe heißt „10 % Rabatt“ und nicht „gratis“: Transparenz ist der Gruppe wichtig (A11).</p>
+</section>
+
+<section>
+  <h2>Begeisterung und Skalierung</h2>
+  <div class="two">
+    <div><h3>Begeisterung</h3>
+      <ul class="plain">
+        <li><b>Status:</b> First-Mover bei Bidi, Beirat, „ihr bestimmt das Programm mit“, Besuch des Social-Media-Teams als Referenz.</li>
+        <li><b>Sicherheit:</b> Bei der ersten Anlage steht niemand allein da, ein Experte ist per Knopfdruck dabei.</li>
+        <li><b>Mehr Aufträge:</b> Leads mit fertigem Check, dazu Partnerkonditionen und Starthilfe beim Einkauf.</li>
+      </ul></div>
+    <div><h3>Skalierung</h3>
+      <ul class="plain">
+        <li><b>Selbstbedienung:</b> Anmeldung, Schulung, Checkliste ohne Termin.</li>
+        <li><b>Pro Score als eine Regel</b> für Stufe und Lead-Vergabe.</li>
+        <li><b>Multiplikatoren:</b> Großhandel (Beileger, Bidi-Abend) und Hersteller-Webinare.</li>
+        <li><b>Große Installateure (A7):</b> API oder CRM-Anbindung, Rahmenvertrag.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Pilot</h2>
+  <div class="pilot">
+    <div><span class="eyebrow">1–2 Wochen</span><b>Prototyp</b><p class="meta">Klickbar: Registrierung, Vertrag, Schulung, Kundensuche, Lead, Prozesstool</p></div>
+    <div><span class="eyebrow">5–8 Installateure</span><b>Test</b><p class="meta">Prototyp mit Installateuren testen, erste Anlage gemeinsam</p></div>
+    <div><span class="eyebrow">10–15 Partner</span><b>Pilot</b><p class="meta">In 2–3 Regionen, jeder Partner startet mit einer begleiteten Anlage</p></div>
+  </div>
+</section>
+
+<section class="open">
+  <h2>Noch zu klären</h2>
+  <ul class="plain">
+    <li><b>Rechtliche Prüfung:</b> Prämien und Werbeprämie, Telefon- und E-Mail-Ansprache, Vertragsform des Partnervertrags.</li>
+    <li><b>Konditionen nach dem Pilot:</b> Kosten der Leads für Partner, Höhe der Partnerkonditionen im Shop, gerechnet gegen den Deckungsbeitrag.</li>
+    <li><b>Lead-Menge zum Start:</b> Reicht die Nachfrage aus Newsletter, Website und OEM-Strecken für 10–15 Partner?</li>
+    <li><b>Priorität große Installateure:</b> In „Installer Journey eyond“ Priorität 3, laut Gruppe (A7) die Zielgruppe.</li>
+    <li><b>Prozesstool</b> selbst bauen oder an ein CRM anbinden.</li>
+    <li><b>Pro Score und Premium-Partner:</b> Kriterien und Schwellen für Stufen, Premium-Status und Lead-Vergabe.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Grundlage: Installer Journey eyond (Diskussionsentwurf, 1.12.2026) · Installer-Journey „Out of the box“ · Installer Pass · The Mobility House Installer Network · eyond – Tester gewinnen (Big Bet) · Integrierte Customer Journey (EYONDhome) mit den Anmerkungen der Gruppe A1–A13.</span>
+  <span>Alle Zahlen sind Platzhalter oder Hypothesen aus diesen Unterlagen.</span>
+</footer>
+</div>

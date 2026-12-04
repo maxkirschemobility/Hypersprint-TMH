@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eyond Operations & Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   eyond · Operations & Service – The Mobility House × iteratec
+   Design wie "EYONDhome Integrierte Journey" (TMH-Farben), Dokumentations-Layout
+   Legende Prozessschritte: TMH manuell = Blau · systemseitig = Petrol · KI-Agent = Violett
+   · externer Partner = Navy · Kunde/Installateur = Grau · offener Punkt = Rot
+   ========================================================================== */
+:root{
+  --ink:#000022; --ink-2:#1d2140; --navy:#002254; --blue:#0066FF; --blue-d:#0049B6; --blue-dd:#00327C;
+  --blue-l:#E6F0FF; --bg:#F3F3F3; --paper:#FFFFFF; --line:#E3E5EC; --gray:#646880; --gray-l:#9A9DB0;
+  --c-cust:#FF6B2C; --c-cust-l:#FFF0E8;
+  --c-inst:#0E9F6E; --c-inst-l:#E6F6EF;
+  --c-ai:#7C4DFF;   --c-ai-l:#F0EAFF;
+  --c-auto:#00A3B4; --c-auto-l:#E3F6F8;
+  --c-ext:#002254;  --c-ext-l:#EEF0F5;
+  --c-act:#646880;
+  --c-red:#E5484D;  --c-red-l:#FDECEC;
+  --c-amb:#B7791F;  --c-amb-l:#FFF6E0;
+  --side-w:300px;
+  --f:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{background:#F5F6F8; background-image:linear-gradient(135deg,#FFFFFF 0%,#F5F6F8 50%,#EAF1FF 100%); background-attachment:fixed;
+  color:var(--ink); font-family:var(--f); font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow:hidden;}
+h1,h2,h3,h4{color:var(--ink); line-height:1.12; font-weight:800; letter-spacing:-.015em;}
+button{font:inherit; cursor:pointer; color:inherit;}
+a{color:var(--blue);}
+:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+
+/* ---------- Shell ---------- */
+#app{position:fixed; inset:0; display:flex;}
+#side{width:var(--side-w); flex:none; height:100%; padding:24px 18px 16px; background:rgba(255,255,255,.96);
+  border-right:1px solid var(--line); box-shadow:10px 0 28px rgba(0,0,34,.05); position:relative; z-index:30; display:flex; flex-direction:column;}
+#side:before{content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--c-cust),var(--c-inst),var(--blue),var(--c-ai));}
+.brand{margin:4px 0 20px;}
+.brand .wm{font-size:30px; font-weight:800; letter-spacing:-.04em; line-height:1; color:var(--ink);}
+.brand .wm i{font-style:normal; color:var(--blue);}
+.brand .by{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--gray); font-weight:600; margin-top:6px;}
+.brand .by svg{height:10px; width:auto; color:var(--ink);}
+.brand .t{margin-top:14px; font-size:12px; color:var(--gray); font-weight:600; line-height:1.4;}
+.brand .t b{display:block; color:var(--ink); font-size:15px; font-weight:800;}
+#nav{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:1px; margin:0 -6px; padding:0 6px;}
+#nav a.ch{display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:10px; color:var(--ink); font-weight:600; font-size:14px; text-decoration:none; cursor:pointer;}
+#nav a.ch .num{width:26px; height:26px; flex:none; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:800; color:var(--gray); background:var(--bg);}
+#nav a.ch:hover{background:var(--bg);}
+#nav a.ch.active{background:#fff; box-shadow:0 6px 18px rgba(0,0,34,.08);}
+#nav a.ch.active .num{background:var(--blue); color:#fff;}
+#nav a.ch[data-c="E"].active .num{background:var(--c-ai);}
+#nav .sub{display:none; flex-direction:column; gap:1px; margin:2px 0 8px 37px;}
+#nav a.ch.active + .sub{display:flex;}
+#nav .sub a{display:block; padding:4px 9px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--gray); text-decoration:none; cursor:pointer; line-height:1.35;}
+#nav .sub a:hover{background:var(--bg); color:var(--ink);}
+#nav .sub a.active{color:var(--blue); background:var(--blue-l);}
+.side-foot{border-top:1px solid var(--line); padding-top:12px; margin-top:10px; font-size:11px; color:var(--gray); line-height:1.45;}
+.side-foot b{color:var(--ink-2);}
+#menuBtn{display:none;}
+
+#stage{flex:1; min-width:0; overflow-y:auto; overflow-x:hidden;}
+.chapter{display:none; padding:56px clamp(16px,4.5vw,72px) 120px; max-width:1480px;}
+.chapter.on{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+section.sec{scroll-margin-top:24px; padding:8px 0 56px; border-bottom:1px solid var(--line); margin-bottom:48px;}
+section.sec:last-child{border-bottom:0;}
+.kick{font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--theme,var(--blue)); margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+.kick:before{content:""; width:28px; height:3px; border-radius:2px; background:var(--theme,var(--blue));}
+.theme-ai{--theme:var(--c-ai);} .theme-red{--theme:var(--c-red);} .theme-gr{--theme:var(--c-inst);} .theme-auto{--theme:var(--c-auto);}
+.h-xl{font-size:clamp(34px,4.4vw,64px); letter-spacing:-.025em; max-width:18ch;}
+.h-l{font-size:clamp(26px,2.6vw,38px); letter-spacing:-.02em; max-width:28ch;}
+.h-m{font-size:clamp(19px,1.6vw,23px);}
+.lead{font-size:clamp(16px,1.25vw,19px); color:var(--ink-2); max-width:72ch; margin-top:14px;}
+p.txt{color:var(--ink-2); max-width:78ch; margin-top:10px;}
+.muted{color:var(--gray);}
+.small{font-size:13px;}
+.grid{display:grid; gap:16px; margin-top:24px;}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));} .g3{grid-template-columns:repeat(3,minmax(0,1fr));} .g4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; box-shadow:0 8px 24px rgba(0,0,34,.05); min-width:0;}
+.card h4{font-size:16px; margin-bottom:6px;}
+.card p, .card li{font-size:14px; color:var(--ink-2); line-height:1.5;}
+.card ul{padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-top:6px;}
+.card.top{border-top:5px solid var(--cc,var(--blue));}
+.card .tag{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--cc,var(--blue)); margin-bottom:6px; display:block;}
+.quote{border-left:4px solid var(--blue); padding:6px 0 6px 18px; font-size:clamp(18px,1.6vw,24px); line-height:1.4; color:var(--ink); font-weight:700; max-width:44ch; margin-top:28px;}
+.quote small{display:block; font-size:12.5px; color:var(--gray); margin-top:8px; font-weight:600;}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-weight:700; font-size:12px; background:#fff; border:1px solid var(--line); white-space:nowrap;}
+.pill i{width:9px; height:9px; border-radius:50%; display:inline-block;}
+.pill.day1{background:var(--blue-l); color:var(--blue-d); border-color:transparent;}
+.pill.exist{background:var(--c-inst-l); color:#08724F; border-color:transparent;}
+.pill.target{background:var(--c-ai-l); color:#5A2FD6; border-color:transparent;}
+.pill.tbd{background:var(--c-red-l); color:#B4232A; border-color:transparent;}
+.pill.hyp{background:var(--c-amb-l); color:#8A5A0B; border-color:transparent;}
+.flag{display:inline-flex; width:18px; height:18px; border-radius:50%; background:var(--c-red); color:#fff; font-size:11px; font-weight:800; align-items:center; justify-content:center; flex:none;}
+.btn{border:1px solid var(--line); background:#fff; border-radius:9px; padding:7px 12px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:var(--ink);}
+.btn:hover{border-color:#c7cbe0;}
+.btn.pri{background:var(--ink); color:#fff; border-color:var(--ink);}
+.btn[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink);}
+table.tb{width:100%; border-collapse:collapse; font-size:13.5px; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+.tbwrap{overflow-x:auto; margin-top:20px; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,34,.05);}
+.tb th{text-align:left; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); font-weight:800; padding:10px 14px; background:#FAFBFD; border-bottom:1px solid var(--line);}
+.tb td{padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2);}
+.tb tr:last-child td{border-bottom:0;}
+.tb td b{color:var(--ink);}
+code, .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; background:var(--bg); padding:1px 5px; border-radius:5px;}
+
+/* ---------- Cover ---------- */
+.cover{padding-top:4vh;}
+.cover .bar{width:140px; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c-cust),var(--c-inst),var(--blue),var(--c-ai)); margin:30px 0 0;}
+.cover .meta{margin-top:22px; font-size:13px; color:var(--gray); display:flex; gap:16px; flex-wrap:wrap;}
+.principles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:34px;}
+.principles .n{width:30px; height:30px; border-radius:9px; background:var(--blue); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; margin-bottom:10px;}
+
+/* ---------- SLA ---------- */
+.sla{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:26px;}
+.sla .card b.big{display:block; font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--blue); font-variant-numeric:tabular-nums;}
+.sla .card .u{font-size:13px; color:var(--gray); font-weight:700; margin:4px 0 10px; display:block;}
+.slaflow{margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; overflow-x:auto;}
+.slaflow svg{display:block; min-width:720px; width:100%; height:auto;}
+
+/* ---------- Prozesslandkarte ---------- */
+.lmap{margin-top:26px; overflow-x:auto;}
+.lgrid{display:grid; grid-template-columns:150px repeat(5,minmax(170px,1fr)); gap:10px; min-width:1080px;}
+.lgrid .stage{background:var(--ink); color:#fff; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:9px 12px; border-radius:10px; text-align:center; position:relative;}
+.lgrid .rowh{display:flex; flex-direction:column; justify-content:center; padding:12px; border-radius:12px; font-weight:800; font-size:14px; line-height:1.25;}
+.lgrid .rowh small{font-weight:600; font-size:12px; color:var(--gray); margin-top:4px;}
+.lgrid .rowh.day1{background:var(--blue-l); color:var(--blue-dd);}
+.lgrid .rowh.target{background:var(--c-ai-l); color:#4B23C0;}
+.lcell{display:flex; flex-direction:column; gap:8px;}
+.pcard{background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; text-align:left; display:flex; flex-direction:column; gap:6px; border-left:4px solid var(--pc,var(--blue)); transition:transform .15s, box-shadow .15s;}
+.pcard:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,34,.1);}
+.pcard b{font-size:13.5px; line-height:1.3;}
+.pcard span.d{font-size:12px; color:var(--gray); line-height:1.35;}
+.pcard .pill{align-self:flex-start; font-size:11px;}
+.lband{grid-column:2 / -1; background:linear-gradient(90deg,var(--c-ai-l),#fff); border:1px dashed var(--c-ai); border-radius:12px; padding:11px 14px; display:flex; gap:12px; align-items:center; font-size:13.5px; color:var(--ink-2); text-align:left;}
+.lband b{color:#5A2FD6;}
+
+/* ---------- Legende ---------- */
+.legend{display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:13px; color:var(--ink-2);}
+.legend span{display:inline-flex; align-items:center; gap:8px;}
+.lg-box{width:30px; height:18px; border-radius:5px; border:2px solid; display:inline-block; flex:none;}
+.lg-sub{width:30px; height:18px; border-radius:5px; border:3px double var(--c-act); display:inline-block;}
+.lg-gw{width:16px; height:16px; transform:rotate(45deg); border:2px solid var(--ink); background:#fff; display:inline-block; margin:0 4px;}
+.lg-ev{width:16px; height:16px; border-radius:50%; border:2px solid var(--ink); display:inline-block;}
+.lg-ev.end{border-width:4px;}
+.legend-big{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px;}
+.legend-big .card{padding:12px 14px;}
+.legend-big .card{display:flex; gap:14px; align-items:flex-start;}
+.legend-big .sw{width:34px; height:22px; border-radius:6px; border:2px solid; flex:none; margin-top:2px;}
+.legend-big h4{font-size:13.5px; margin-bottom:2px;}
+.legend-big p{font-size:12.5px; line-height:1.4;}
+
+/* ---------- Prozessdiagramm ---------- */
+.proc{margin-top:22px;}
+.phead{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-bottom:12px;}
+.phead .sp{flex:1;}
+.pwrap{background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 24px rgba(0,0,34,.05); overflow:hidden;}
+.pbar{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line); background:#FAFBFD;}
+.pscroll{overflow:auto; max-height:78vh;}
+.pscroll svg{display:block;}
+.pscroll.fit svg{width:100%; height:auto;}
+svg .node{cursor:pointer;}
+svg .node:hover .shape{filter:drop-shadow(0 4px 10px rgba(0,0,34,.18));}
+svg .node.sel .shape{stroke-width:3.5;}
+svg text{font-family:var(--f);}
+.pfoot{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px;}
+.pfoot .card h4{display:flex; align-items:center; gap:8px;}
+.olist{list-style:none; padding:0 !important;}
+.olist li{display:flex; gap:9px; align-items:flex-start; padding:6px 0; border-bottom:1px solid var(--line);}
+.olist li:last-child{border-bottom:0;}
+.olist li .where{font-size:11.5px; color:var(--gray); font-weight:600; display:block;}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.chips span{font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--bg); color:var(--ink-2);}
+
+/* ---------- Drawer ---------- */
+#drawer{position:fixed; top:0; right:0; bottom:0; width:min(460px,92vw); background:#fff; z-index:60; box-shadow:-20px 0 50px rgba(0,0,34,.16);
+  transform:translateX(105%); transition:transform .3s ease; padding:28px 26px; overflow-y:auto; border-left:6px solid var(--dc,var(--blue));}
+#drawer.on{transform:none;}
+#drawer .x{position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:9px; border:1px solid var(--line); background:#fff; font-size:18px;}
+#drawer .k{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); font-weight:800; margin:18px 0 6px;}
+#drawer h3{font-size:22px; padding-right:40px; margin-top:8px;}
+#drawer p{font-size:14.5px; color:var(--ink-2);}
+#drawer .olist li{font-size:14px;}
+
+/* ---------- Roadmap ---------- */
+.road{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:28px; position:relative;}
+.stagec{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(0,0,34,.05); border-top:6px solid var(--sc); display:flex; flex-direction:column; gap:10px;}
+.stagec .when{font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--sc);}
+.stagec h4{font-size:18px;}
+.stagec ul{padding-left:18px; font-size:13.5px; color:var(--ink-2); display:flex; flex-direction:column; gap:4px;}
+.stagec .anchor{margin-top:auto; font-size:12px; background:var(--bg); border-radius:10px; padding:8px 10px; color:var(--ink-2);}
+.stagec .anchor b{display:block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gray);}
+.arrowline{height:8px; border-radius:4px; background:linear-gradient(90deg,var(--blue),var(--c-auto),var(--c-ai),#4B23C0); margin-top:22px;}
+
+/* ---------- Agent ---------- */
+.stairs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px; align-items:end;}
+.stairs .card:nth-child(1){min-height:200px;} .stairs .card:nth-child(2){min-height:240px;} .stairs .card:nth-child(3){min-height:280px;}
+.stairs .card{border-top:6px solid var(--c-ai);}
+.stairs .card:nth-child(1){border-top-color:#A78BFF;} .stairs .card:nth-child(3){border-top-color:#4B23C0;}
+.cap{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:24px;}
+.cap .card{border-left:5px solid var(--c-ai);}
+.cap .card.s2{border-left-color:#C9B8FF; background:#FCFBFF;}
+.cap .card .hd{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+.cap .card .id{font-size:12px; font-weight:800; color:#fff; background:var(--c-ai); border-radius:7px; padding:2px 8px;}
+.cap .card.s2 .id{background:#A78BFF;}
+.cap dl{display:grid; grid-template-columns:96px 1fr; gap:4px 10px; font-size:13px; margin-top:8px;}
+.cap dt{color:var(--gray); font-weight:700;}
+.cap dd{color:var(--ink-2);}
+.arch{margin-top:24px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; overflow-x:auto;}
+.arch svg{display:block; min-width:980px; width:100%; height:auto;}
+.dodont{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:24px;}
+.dodont .card{border-top:5px solid var(--cc);}
+.dodont li{list-style:none; display:flex; gap:9px; padding:5px 0;}
+.dodont ul{padding-left:0;}
+.dodont li:before{content:"✓"; font-weight:800; color:var(--c-inst); flex:none;}
+.dodont .no li:before{content:"✕"; color:var(--c-red);}
+pre.prompt{background:#0B1030; color:#E6E8F5; border-radius:14px; padding:18px 20px; font-size:12.5px; line-height:1.55; white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:10px; max-height:460px; overflow:auto;}
+details.pr{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-top:12px;}
+details.pr summary{cursor:pointer; font-weight:800; font-size:15px; display:flex; gap:10px; align-items:center;}
+details.pr summary::marker{color:var(--c-ai);}
+
+/* ---------- Briefing ---------- */
+.mail{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 40px rgba(0,0,34,.08); margin-top:24px; overflow:hidden;}
+.mail .mh{padding:14px 20px; border-bottom:1px solid var(--line); background:#FAFBFD; font-size:13px; color:var(--gray); display:grid; gap:2px;}
+.mail .mh b{color:var(--ink);}
+.mail .mb{padding:22px 24px 28px;}
+.synth{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#8A5A0B; background:var(--c-amb-l); padding:3px 9px; border-radius:6px;}
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px;}
+.kpi{border:1px solid var(--line); border-radius:14px; padding:14px 16px;}
+.kpi .v{font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1.05; font-variant-numeric:tabular-nums;}
+.kpi .l{font-size:12.5px; color:var(--gray); font-weight:600;}
+.kpi .dlt{font-size:12px; font-weight:700; color:var(--ink-2); margin-top:4px;}
+.charts{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; margin-top:16px;}
+.chart{border:1px solid var(--line); border-radius:14px; padding:14px 16px; position:relative; min-width:0;}
+.chart h5{font-size:13.5px; font-weight:800; margin-bottom:2px;}
+.chart .sub{font-size:12px; color:var(--gray); margin-bottom:8px;}
+.chart svg{display:block; width:100%; height:auto; overflow:visible;}
+.chart .bar{fill:var(--blue);}
+.chart .bar.hl{fill:var(--blue-dd);}
+.chart .hit{fill:transparent; cursor:default;}
+.chart .hit:hover + .bar, .chart .bar.hov{fill:var(--blue-d);}
+#tip{position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12.5px; padding:7px 10px; border-radius:8px; z-index:80; opacity:0; transition:opacity .1s; max-width:260px; line-height:1.4;}
+#tip.on{opacity:1;}
+#tip b{display:block;}
+.themes{margin-top:16px;}
+.themes table td:nth-child(2), .themes table td:nth-child(3){font-variant-numeric:tabular-nums; white-space:nowrap;}
+.trend{font-weight:800;}
+.trend.up{color:#B4232A;} .trend.new{color:#5A2FD6;} .trend.flat{color:var(--gray);} .trend.down{color:#08724F;}
+.mailsec{margin-top:22px;}
+.mailsec h5{font-size:14px; font-weight:800; margin-bottom:6px; display:flex; gap:8px; align-items:center;}
+.mailsec ul{padding-left:18px; font-size:14px; color:var(--ink-2); display:flex; flex-direction:column; gap:5px;}
+
+/* ---------- Offene Punkte ---------- */
+.mgmt{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:24px;}
+.mgmt .card{border-left:5px solid var(--c-red);}
+.mgmt .card .q{font-size:12px; font-weight:800; color:var(--c-red); letter-spacing:.08em; text-transform:uppercase;}
+.mgmt .card .rec{margin-top:8px; font-size:13px; background:var(--bg); border-radius:9px; padding:8px 10px; color:var(--ink-2);}
+.ogroup{margin-top:26px;}
+.ogroup h4{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px;}
+.ogroup .olist{background:#fff; border:1px solid var(--line); border-radius:14px; padding:6px 16px !important;}
+.ogroup .olist li{font-size:14px;}
+.ogroup .olist a{font-size:12px; font-weight:700; text-decoration:none; margin-left:auto; white-space:nowrap;}
+
+.foot{margin-top:24px; font-size:12px; color:var(--gray-l);}
+
+/* ---------- Management Summary ---------- */
+.ms-keys{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:32px;}
+.ms-keys .n{width:34px; height:34px; border-radius:10px; background:var(--blue); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:10px;}
+.ms-keys .card:nth-child(2) .n{background:var(--c-ai);}
+.ms-keys h4{font-size:18px;}
+.ms-agents{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:22px;}
+.ms-agents .card{border-top:6px solid var(--c-ai);}
+.ms-agents .id{display:inline-block; font-size:13px; font-weight:800; color:#fff; background:var(--c-ai); border-radius:8px; padding:3px 10px; margin-bottom:10px;}
+.ms-agents h4{font-size:18px;}
+.ms-flow{display:flex; align-items:stretch; gap:10px; margin-top:20px;}
+.ms-flow div{flex:1; background:var(--c-ai-l); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:4px;}
+.ms-flow div:nth-of-type(3){background:#4B23C0;} .ms-flow div:nth-of-type(3) b, .ms-flow div:nth-of-type(3) span{color:#fff;}
+.ms-flow b{font-size:14px; color:#4B23C0;} .ms-flow span{font-size:13px; color:var(--ink-2);}
+.ms-flow i{font-style:normal; font-size:24px; font-weight:800; color:var(--c-ai); align-self:center;}
+@media (max-width:1100px){ .ms-keys,.ms-agents{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:860px){ .ms-keys,.ms-agents{grid-template-columns:1fr;} .ms-flow{flex-direction:column;} .ms-flow i{transform:rotate(90deg);} }
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .g4,.legend-big,.kpis,.road{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .principles,.sla,.g3,.stairs{grid-template-columns:1fr;}
+  .stairs .card{min-height:0 !important;}
+  .charts{grid-template-columns:1fr;}
+}
+@media (max-width:860px){
+  body{overflow:auto;}
+  #app{position:static; display:block;}
+  #side{position:sticky; top:0; width:100%; height:auto; padding:12px 16px; flex-direction:row; align-items:center; gap:12px; z-index:40;}
+  .brand{margin:0; flex:1;} .brand .wm{font-size:22px;} .brand .t, .brand .by{display:none;}
+  #menuBtn{display:inline-flex;}
+  #nav{display:none; position:absolute; top:100%; left:0; right:0; background:#fff; max-height:75vh; padding:10px 16px 16px; margin:0; border-bottom:1px solid var(--line); box-shadow:0 20px 30px rgba(0,0,34,.12);}
+  #app.navopen #nav{display:flex;}
+  .side-foot{display:none;}
+  #stage{overflow:visible;}
+  .chapter{padding:28px 16px 80px;}
+  .g2,.g3,.g4,.legend-big,.kpis,.road,.cap,.dodont,.mgmt,.pfoot{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="tmhLogo" viewBox="0 0 180 18"><path fill="currentColor" d="M15.963 13.265h-1.67V9.631h-3.83v3.634H8.755V4.44h1.696v3.415h3.803V4.44h1.696v8.825h.014zm2.913-7.035V4.44h5.882v1.79h-5.882zm0 3.524V7.951h3.775v1.803h-3.775zm5.882 3.511h-5.882v-1.803h5.882v1.803zM51.02 8.866c0 .615-.11 1.202-.329 1.722-.218.532-.52.997-.889 1.393a4.13 4.13 0 0 1-1.313.943 3.864 3.864 0 0 1-1.627.341c-.575 0-1.122-.11-1.628-.341a3.832 3.832 0 0 1-1.313-.957 4.215 4.215 0 0 1-.903-1.393 4.586 4.586 0 0 1-.328-1.722c0-.6.11-1.174.328-1.707.205-.52.506-.997.903-1.42.37-.397.807-.725 1.313-.957a3.865 3.865 0 0 1 1.628-.342 3.83 3.83 0 0 1 1.627.355c.506.233.944.56 1.327.957.37.396.657.86.89 1.42.204.52.314 1.093.314 1.708zm-1.696 0c0-.205-.028-.45-.096-.71a2.424 2.424 0 0 0-.287-.71 2.395 2.395 0 0 0-.52-.615c-.547-.492-1.409-.71-2.12-.533a3.64 3.64 0 0 0-.561.218c-.192.11-.37.246-.533.397a3.22 3.22 0 0 0-.452.573c-.164.287-.26.56-.3.82 0 .041-.014.082-.028.137 0 .04-.014.082-.014.136-.013.082-.013.164-.013.273 0 .356.068.697.191.998.123.314.301.6.533.833.22.246.48.437.78.574.301.136.616.218.958.218.342 0 .642-.068.943-.204.288-.123.548-.315.78-.56.219-.233.397-.506.533-.82.124-.314.192-.656.206-1.025zM61.839 4.44h1.696v8.839H61.84v-8.84zm10.3 8.825h-5.882V4.44h1.697v7.035h4.185v1.79zM74.56 4.44h1.696v8.839H74.56v-8.84zm10.915 1.79h-2.694v7.035h-1.696V6.23h-2.709V4.44h7.113l-.014 1.79zm9.247-1.79l-3.146 5.628v3.197H89.88v-3.183L86.72 4.44h1.97l2.01 3.606 2.038-3.606h1.984zm13.911 8.825h-1.683V9.631h-3.83v3.634h-1.696V4.426h1.696v3.416h3.803V4.426h1.696l.014 8.84zm28.108-7.035V4.44h5.882v1.79h-5.882zm0 3.524V7.951h3.776v1.803h-3.776zm5.882 3.511h-5.882v-1.803h5.882v1.803zM40.98 4.44v8.839h-1.641v-7.09h-1.437v7.076h-1.641V6.19h-1.436v7.076h-1.642V4.44h7.797zM7.113 6.23H4.418v7.035h-1.71V6.23H0V4.44h7.113v1.79zm119.999-1.804V9.59c0 2.036-1.559 3.675-3.488 3.675s-3.488-1.64-3.488-3.675V4.426h1.71V9.59c.013 1.025.807 1.845 1.778 1.845s1.751-.82 1.778-1.845V4.426h1.71zm5.02.041c.779.123 1.532.533 1.997 1.175.123.164.246.355.314.56l-1.45.765c-.232-.56-.889-.874-1.477-.82-.67.055-1.067.697-.656 1.285.273.41.793.546 1.203.765.698.396 1.409.67 1.82 1.407.519.929.369 2.09-.356 2.869-1.081 1.147-3.146 1.01-4.227-.082a3.626 3.626 0 0 1-.615-.902l1.422-.765c.288.656 1.272 1.08 1.929.697a.808.808 0 0 0 .342-.97c-.151-.396-.602-.56-.944-.752-.875-.491-1.942-.915-2.325-1.912-.41-1.066-.027-2.432 1.026-2.992.629-.328 1.327-.437 1.997-.328zM58.748 8.852c.424.465.684 1.093.684 1.763 0 1.461-1.19 2.65-2.654 2.65h-4.13V11.49h4.226a.837.837 0 0 0 .834-.833.846.846 0 0 0-.834-.834h-4.227V7.91h4.227a.837.837 0 0 0 .834-.833.846.846 0 0 0-.834-.834h-4.227V4.44h4.186a2.652 2.652 0 0 1 2.599 2.65c0 .67-.26 1.298-.684 1.762zm55.739-4.426c-2.298 0-4.158 1.981-4.158 4.426 0 2.446 1.86 4.427 4.158 4.427s4.158-1.981 4.158-4.427c0-2.445-1.86-4.426-4.158-4.426zm0 7.05c-1.368 0-2.462-1.175-2.462-2.624 0-1.448 1.108-2.622 2.462-2.622s2.462 1.174 2.462 2.622c0 1.449-1.094 2.623-2.462 2.623z"/><path fill="var(--blue)" d="M162.504 10.344a1.64 1.64 0 0 0 0-2.306L154.483 0l-1.857 1.86a1.64 1.64 0 0 0 0 2.307l5.052 4.985-6.203 6.216 1.858 1.862a1.63 1.63 0 0 0 2.301 0l6.87-6.886zM171.015 10.344a1.638 1.638 0 0 0 0-2.306L162.994 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885h.001zM179.525 8.038L171.505 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885a1.636 1.636 0 0 0 0-2.306v-.001z"/></symbol>
+    <symbol id="chev" viewBox="150 0 30 18"><path fill="currentColor" d="M162.504 10.344a1.64 1.64 0 0 0 0-2.306L154.483 0l-1.857 1.86a1.64 1.64 0 0 0 0 2.307l5.052 4.985-6.203 6.216 1.858 1.862a1.63 1.63 0 0 0 2.301 0l6.87-6.886zM171.015 10.344a1.638 1.638 0 0 0 0-2.306L162.994 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885h.001zM179.525 8.038L171.505 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885a1.636 1.636 0 0 0 0-2.306v-.001z"/></symbol>
+</defs></svg>
+
+<div id="app">
+  <aside id="side">
+    <div class="brand">
+      <div class="wm">eyond<i>.</i></div>
+      <div class="by">by <svg viewBox="0 0 180 18" aria-label="The Mobility House"><use href="#tmhLogo"/></svg></div>
+      <div class="t"><b>Operations & Service</b>Prozesse ab Kommunikationsstart · Zielbild · KI-Agent</div>
+    </div>
+    <button id="menuBtn" class="btn" aria-expanded="false">Menü</button>
+    <nav id="nav" aria-label="Kapitel"></nav>
+    <div class="side-foot"><b>Stand 03.12.2026</b> · hyperSPRINT Tag 4<br>Capability Service & Operations<br>Entwurf zur Abstimmung im Team</div>
+  </aside>
+
+  <main id="stage">
+
+<!-- ======================= M · MANAGEMENT SUMMARY ======================= -->
+<div class="chapter" data-num="M" data-title="Management Summary">
+  <section class="sec cover" id="m-key" data-title="Key Messages">
+    <div class="kick">Management Summary · Operations & Service</div>
+    <h1 class="h-xl">Voll auf KI, nah am Kunden, Wissen ab Tag 1.</h1>
+    <p class="lead">Operations & Service für eyond setzt von Anfang an auf KI-Agenten. In der Pilotphase bleiben wir ganz nah an Endkund:innen und Installateuren. Alles Wissen, das wir dabei als Menschen sammeln, erfassen und verarbeiten unsere Agenten im Hintergrund.</p>
+    <div class="ms-keys">
+      <div class="card"><div class="n">1</div><h4>Wir gehen voll auf KI</h4><p>Automatisierung überall, wo es möglich ist. Kund:innen und Installateure helfen sich zuerst selbst (Self-Service). Für den Start halten wir es bewusst einfach.</p></div>
+      <div class="card"><div class="n">2</div><h4>Wir bauen Wissen von Anfang an auf</h4><p>Schon in der frühesten Phase befüllen vier KI-Agenten unsere Wissensbasis, aus jedem Ticket und jeder Installation.</p></div>
+      <div class="card"><div class="n">3</div><h4>Kundennähe jetzt, Automatisierung danach</h4><p>Zielbild: so wenig menschliche Interaktion wie möglich und gleichzeitig so viel Wissen wie möglich aus jedem Kontakt.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="m-claim" data-title="Leitgedanke & Anspruch">
+    <div class="kick">Leitgedanke & Anspruch</div>
+    <h2 class="h-l">Der beste Support ist der, den man nicht braucht.</h2>
+    <div class="grid g4">
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">KI first</span><p>KI und Automatisierung überall, wo es möglich ist.</p></div>
+      <div class="card top" style="--cc:var(--c-cust)"><span class="tag">Self-Service</span><p>Gute FAQs, gut erklärte Produkte, KI-Chatbot in den Apps.</p></div>
+      <div class="card top" style="--cc:var(--blue)"><span class="tag">≤ 8 h</span><p>Qualifizierte Rückmeldung an den Kunden; die meisten Anliegen sind damit bearbeitet.</p></div>
+      <div class="card top" style="--cc:var(--navy)"><span class="tag">2–3 Werktage</span><p>Zielkorridor für die wenigen Fälle, die Partner, 3rd Level oder Hersteller brauchen.</p></div>
+    </div>
+    <p class="txt small">Servicezeiten Mo–Fr (Werktage) 9–17 Uhr. Details: <a href="#a-sla">Servicelevel</a>.</p>
+  </section>
+
+  <section class="sec" id="m-proc" data-title="Prozesse & Go-Live">
+    <div class="kick">Prozesse & Go-Live</div>
+    <h2 class="h-l">Wir haben alle Prozesse durchdacht und auf unsere Situation angepasst.</h2>
+    <div class="grid g2">
+      <a class="pcard" href="#a-map" style="--pc:var(--blue); text-decoration:none; color:inherit; padding:18px 20px"><span class="pill day1">Prozesslandkarte →</span><b style="font-size:17px">9 Prozesse, getrennt nach Start und Zielbild</b><span class="d" style="font-size:13.5px">2 neu ab Kommunikationsstart (Support, Installations-Pilotsupport) · 2 bestehend (Bestellung, Tarif) · 5 im Zielbild mit Odoo und KI · alle als BPMN</span></a>
+      <a class="pcard" href="#b-must" style="--pc:var(--c-red); text-decoration:none; color:inherit; padding:18px 20px"><span class="pill tbd">Anforderungen an die Organisation →</span><b style="font-size:17px">Must-haves für den Go-Live sind bedacht</b><span class="d" style="font-size:13.5px">Schulung & Doku · Solar-Manager-Zugang · Kontaktformular · Salesforce-Tracking · Wallbox-Backend · Kontaktweg Solar Manager</span></a>
+    </div>
+  </section>
+
+  <section class="sec" id="m-agents" data-title="Agentic Setup">
+    <div class="kick theme-ai">Agentic Setup · die entscheidende Neuerung</div>
+    <h2 class="h-l">Vier KI-Agenten lernen von Anfang an mit.</h2>
+    <p class="txt">Continuous Agentic Learning: Bei jedem Ticket, jeder Pilot-Installation und jedem Kundenkontakt hört ein Agent mit, dokumentiert das Wissen und macht es nutzbar, zuerst für uns, später für Chatbot, Sprachbot und die automatische Lösung von Tickets.</p>
+    <div class="ms-agents">
+      <div class="card"><span class="id">A1</span><h4>Service-Analyst</h4><p>Screent und klassifiziert jedes Ticket und schreibt gelöste Fälle als FAQ in Confluence.</p></div>
+      <div class="card"><span class="id">A2</span><h4>Challenger</h4><p>Prüft jeden Eintrag auf Widersprüche und kritische Aussagen, bevor ein Mensch freigibt.</p></div>
+      <div class="card"><span class="id">A3</span><h4>Briefing</h4><p>Liefert jeden Freitag das Reporting: Volumen, Themen, Trends, Vorschläge.</p></div>
+      <div class="card"><span class="id">A4</span><h4>Installation-Analyst</h4><p>Baut aus den Pilot-Installationen eine eigene Installations-Wissensbasis auf.</p></div>
+    </div>
+    <div class="ms-flow">
+      <div><b>Heute · Pilotphase</b><span>Enger Kontakt zu Kund:innen und Installateuren; Menschen lösen, Agenten erfassen im Hintergrund</span></div>
+      <i>→</i>
+      <div><b>Mit Odoo</b><span>Agenten unterstützen mit Antwortvorschlägen und erweitertem Reporting</span></div>
+      <i>→</i>
+      <div><b>Zielbild</b><span>So wenig menschliche Interaktion wie möglich, Agenten lösen Tickets selbst</span></div>
+    </div>
+    <p class="txt small"><a href="#e-capabilities">Zur Spezifikation der Agenten →</a></p>
+  </section>
+
+  <section class="sec" id="m-report" data-title="Reporting">
+    <div class="kick theme-ai">Wöchentliches Reporting</div>
+    <h2 class="h-l">Jeden Freitag ein Briefing für unsere Prozesse und die Produktentwicklung</h2>
+    <div class="grid g2" style="align-items:center">
+      <div class="kpis" style="margin-top:0; grid-template-columns:repeat(2,minmax(0,1fr))" id="msKpis"></div>
+      <div class="card"><ul><li>Wie viele Tickets kommen rein, zu welchen Themen, mit welchem Trend?</li><li>Wo müssen wir Kommunikation, Doku oder Produkt nachschärfen?</li><li>Was ist neu in der Wissensbasis?</li></ul><p class="small muted" style="margin-top:10px">Beispiel mit synthetischen Daten. <a href="#e-briefing">Zum Beispiel-Briefing →</a></p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= A · ÜBERBLICK ======================= -->
+<div class="chapter" data-num="A" data-title="Überblick">
+  <section class="sec cover" id="a-start" data-title="Leitgedanke & Ziel">
+    <div class="kick">eyond · Operations & Service</div>
+    <h1 class="h-xl">Der beste Support ist der, den man nicht braucht.</h1>
+    <p class="lead">Operations soll das eyond-Business mit allen nötigen Informationen und Werkzeugen unterstützen. Diese Seite dokumentiert, welche Prozesse <b>ab dem Start der Produktkommunikation</b> (laut Roadmap voraussichtlich 31.01.2027) verbindlich gelten, wie das <b>Zielbild</b> mit KI-Agenten aussieht und wie wir dorthin kommen.</p>
+    <div class="bar"></div>
+    <div class="meta"><span>Produkte: eyond Wallbox · eyond HEMS · eyond Tarif</span><span>Kanäle: Endkunden & Installateure</span></div>
+    <div class="principles">
+      <div class="card"><div class="n">1</div><h4>Self-Service zuerst</h4><p>Gute FAQs und gut erklärte Produkte. Endkund:innen und Installateure helfen sich in ihrer App mit einem KI-Assistenten selbst, auf Basis einer gemeinsamen Wissensbasis.</p></div>
+      <div class="card"><div class="n">2</div><h4>So viel KI und Automatisierung wie möglich</h4><p>Ein Ticket soll möglichst kein To-do mehr sein. Wir werten trotzdem jede Anfrage aus, um daraus zu lernen.</p></div>
+      <div class="card"><div class="n">3</div><h4>Für den Start einfach halten</h4><p>Die Prozesse zum Kommunikationsstart sind bewusst schlank und bei den ersten Kund:innen manuell gut umsetzbar. Vieles hängt an der Odoo-Einführung ab Januar.</p></div>
+    </div>
+    <h3 class="h-m" style="margin-top:44px">Annahmen</h3>
+    <div class="grid g2">
+      <div class="card"><ul>
+        <li>Wir starten nach Auftragseingang.</li>
+        <li>Endkunde, Installateur und TMH-Support haben im Zielbild ein KI-gestütztes Portal bzw. eine App.</li>
+        <li>Ein Asset-Management erfasst alle Daten zu Kunde, Vertrag, verbauten Geräten und verknüpften Tickets. Das ist Teil des Zielbilds und basiert auf Odoo.</li>
+        <li>Alle hier gezeichneten Prozesse sind Zielprozesse. Was ab Kommunikationsstart gilt, steht in Kapitel B.</li>
+      </ul></div>
+      <div class="card"><ul>
+        <li><b>Servicelevel sind festgelegt</b> (8 h qualifizierte Rückmeldung, siehe nächster Abschnitt).</li>
+        <li>Noch festzulegen: was die KI darf und was nicht (Vorschlag in Kapitel E).</li>
+        <li>Retouren- und Gewährleistungsprozess sind getrennt und werden später für eyond definiert. Bis dahin gelten die bestehenden Hardware-Prozesse.</li>
+        <li><b>Must-have für den Go-Live:</b> Produktschulung und Produktdoku für HEMS, eyond Wallbox und Tarif, der Solar-Manager-Zugang im TMH-Branding und die Salesforce-Anbindung: HEMS-Anfragen müssen in Salesforce erfasst und als eyond-Anfrage getrackt werden können (siehe Kapitel B).</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="a-sla" data-title="Servicelevel (SLA)">
+    <div class="kick">Servicelevel · beschlossen am 03.12.</div>
+    <h2 class="h-l">Innerhalb von 8 Stunden gibt es eine qualifizierte Rückmeldung an den Kunden.</h2>
+    <div class="chips" style="margin-top:14px"><span class="pill day1">Servicezeiten: Mo–Fr (Werktage) 9–17 Uhr · nicht an Wochenenden und Feiertagen</span></div>
+    <div class="sla">
+      <div class="card"><b class="big">≤ 8 h</b><span class="u">Erstrückmeldung an Kunde / Installateur</span><p>Stellt ein Kunde oder Installateur im laufenden Betrieb eine Anfrage, bekommt er innerhalb von 8 Stunden (in unseren Servicezeiten) eine <b>qualifizierte</b> Rückmeldung. Ist die Lösung direkt klar, ist das schon die Lösung.</p></div>
+      <div class="card"><b class="big">≤ 8 h</b><span class="u">Rückmeldung von Partner / Tech an TMH</span><p>Leiten wir an Solar Manager oder an unser Tech-Team (3rd Level) weiter, geben die innerhalb von 8 Stunden nach Eingang bei ihnen eine qualifizierte Rückmeldung an uns. Danach melden wir das Ergebnis an den Kunden.</p></div>
+      <div class="card"><b class="big" style="color:var(--gray)">2–3 WT</b><span class="u">Zielkorridor für die Lösung</span><p>Eine Time to Repair bzw. Time to Solve definieren wir aktuell noch nicht verbindlich. Die Lösung sollte aber innerhalb von zwei bis drei Werktagen erfolgen.</p></div>
+    </div>
+    <div class="slaflow"><svg id="slaSvg" viewBox="0 0 1100 160" role="img" aria-label="Zeitstrahl der Servicelevel"></svg></div>
+  </section>
+
+  <section class="sec" id="a-map" data-title="Prozesslandkarte">
+    <div class="kick">Prozesslandkarte</div>
+    <h2 class="h-l">Alle Prozesse auf einen Blick, getrennt nach „ab Kommunikationsstart“ und „Zielbild“</h2>
+    <p class="txt">Zum Prozess klicken: Jede Karte springt in die Detailansicht mit BPMN-Diagramm, Schrittbeschreibungen und offenen Punkten.</p>
+    <div class="lmap"><div class="lgrid" id="lgrid"></div></div>
+  </section>
+
+  <section class="sec" id="a-legend" data-title="Legende">
+    <div class="kick">Legende</div>
+    <h2 class="h-m">Eine Farbsprache für alle Prozesse, auf Basis von BPMN 2.0</h2>
+    <p class="txt">Die Notation folgt BPMN 2.0: Start- und End-Ereignisse, Aufgaben, Gateways (Entscheidungen), Verweise auf Teilprozesse und Bahnen (Lanes). Die Farben ergänzen BPMN um die Information, wer bzw. was einen Schritt erledigt. Gilt für alle Diagramme auf dieser Seite und für die BPMN-Dateien (Farben sind dort hinterlegt). Die Bahnen (Lanes) zeigen, wer handelt; die Farbe des Schritts zeigt, wie er erledigt wird.</p>
+    <div class="legend-big">
+      <div class="card"><span class="sw" style="background:var(--blue-l); border-color:var(--blue)"></span><div><h4>Manueller Schritt TMH</h4><p>Erledigen Mitarbeitende von The Mobility House selbst.</p></div></div>
+      <div class="card"><span class="sw" style="background:var(--c-auto-l); border-color:var(--c-auto)"></span><div><h4>Systemseitig automatisiert</h4><p>Läuft ohne Zutun in Salesforce, Sage/Odoo, Partnershop oder Ticketsystem.</p></div></div>
+      <div class="card"><span class="sw" style="background:var(--c-ai-l); border-color:var(--c-ai)"></span><div><h4>KI-Agent</h4><p>Übernimmt ein KI-Agent oder KI-Assistent (Langdock, später in Odoo bzw. den Apps).</p></div></div>
+      <div class="card"><span class="sw" style="background:var(--c-ext-l); border-color:var(--c-ext)"></span><div><h4>Externer Partner</h4><p>Erledigen Partner für uns, z. B. Solar Manager, DSV, GETEC/DAM, Metrify, EVTec.</p></div></div>
+      <div class="card"><span class="sw" style="background:#fff; border-color:var(--c-act)"></span><div><h4>Kunde / Installateur</h4><p>Handlung von Endkund:in oder Installateur.</p></div></div>
+      <div class="card"><span class="flag" style="width:28px;height:28px;font-size:14px;margin:2px 9px 0">!</span><div><h4>Offener Punkt</h4><p>Muss noch geklärt werden. Alle offenen Punkte sammelt Kapitel F.</p></div></div>
+      <div class="card"><span class="sw" style="border:3px double var(--c-act); background:#fff"></span><div><h4>Verweis auf Teilprozess</h4><p>Springt in einen anderen Prozess (z. B. Retoure, Zielbild-Support).</p></div></div>
+      <div class="card"><svg width="46" height="30" viewBox="0 0 46 30" style="flex:none"><rect x="6" y="3" width="34" height="24" rx="4" fill="#fff" stroke="#9A9DB0" stroke-width="1.5"/><path d="M12 9h12M12 14h18M12 19h14" stroke="#9A9DB0" stroke-width="1.5"/></svg><div><h4>Benötigte Daten</h4><p>Der Schritt braucht definierte Pflichtangaben (im Detail sichtbar).</p></div></div>
+    </div>
+    <div class="legend" style="margin-top:20px"><span><i class="lg-ev"></i>Start</span><span><i class="lg-ev end"></i>Ende</span><span><i class="lg-gw"></i>Entscheidung (XOR)</span><span><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1 21 11 11 21 1 11Z" fill="#fff" stroke="#000022" stroke-width="2"/><path d="M11 6v10M6 11h10" stroke="#000022" stroke-width="2"/></svg>Parallel (UND)</span></div>
+  </section>
+
+  <section class="sec" id="a-sys" data-title="Produkte, Kanäle & Systeme">
+    <div class="kick">Produkte · Eingangskanäle · Systemlandschaft</div>
+    <h2 class="h-l">Drei Produkte, wenige Kanäle, ein künftiges Leading System: Odoo</h2>
+    <div class="grid g3">
+      <div class="card top" style="--cc:var(--blue)"><span class="tag">Produkte</span><ul><li><b>eyond Wallbox</b> (Hardware: ChargeLine BiDi): bidirektionale Wallbox (Expert:innen: Claudio, Michael; Hersteller EVTec)</li><li><b>eyond HEMS</b>: Energiemanagement auf Basis von Solar Manager (Partner-Support: Solar Manager)</li><li><b>eyond Tarif</b>: Abwicklung über GETEC/DAM; Smart Meter über Metrify</li><li style="color:var(--gray-l)"><b style="color:var(--gray)">Stele</b> <i>(Zusatzprodukt, kein Leading-Produkt im Offer; ein bis zwei Varianten)</i>: muss mitgedacht werden, weil sie bestellt wird und fehlerhaft sein kann, aber keine Seriennummer hat. Betrifft vor allem den Installateur bei der Montage. <span class="pill tbd">Hinweis an Produktteam</span></li></ul></div>
+      <div class="card top" style="--cc:var(--c-cust)"><span class="tag">Eingangskanäle ab Kommunikationsstart</span><ul><li><b>E-Mail an support@mobilityhouse.com</b>: auch perspektivisch die einzige Support-Adresse, keine neue Adresse</li><li><b>Kontaktformular</b> auf der Support-Webseite (Max): Auswahl Tarif / eyond Wallbox / eyond HEMS und Endkunde / Installateur</li><li><b>eyond-Hotline</b> (Homepage, Stromrechnungen): Ist-Stand, wird direkt an Mitarbeitende weitergeleitet, ohne Sprachbot</li><li><b>Installationstermine</b> der Pilot-Installateur:innen per Mail an Katharina</li></ul></div>
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Eingangskanäle Zielbild</span><ul><li>Endkunden-App mit KI-Assistent und Rückruf-Funktion</li><li>Installer-App / Installer-Portal mit KI-Assistent und Asset-Übersicht</li><li>Kontaktformulare B2C und Installateur</li><li>Hotline mit Sprachbot und Rückruf-Option</li><li>Alles mündet in ein <b>zentrales Ticketsystem in Odoo</b></li></ul></div>
+    </div>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>System</th><th>Heute (aus Operations-Sicht)</th><th>Künftig</th><th>Hinweis</th></tr></thead>
+      <tbody>
+        <tr><td><b>Salesforce</b></td><td>Nur Ticketbearbeitung (Queues, u. a. BDQ für BiDi-Themen)</td><td>Abgelöst durch Odoo</td><td>Keine Auftragsabwicklung in Salesforce</td></tr>
+        <tr><td><b>Magento</b> (Partnershop)</td><td>Bestelleingang ausschließlich von Installateur:innen, landet in Sage</td><td>Anbindung an Odoo</td><td>Endkund:innen bestellen bei uns keine Hardware</td></tr>
+        <tr><td><b>Sage</b></td><td>Auftragsabwicklung (Bestellung, Lager, Lieferschein, Rechnung), Retourenbuchung, ggf. Gutschrift und neuer Auftrag zur Nachlieferung</td><td>Abgelöst durch Odoo</td><td></td></tr>
+        <tr><td><b>Odoo</b></td><td>–</td><td>Leading System: CRM, ERP, Ticketsystem, Kunden-Assets</td><td>Implementierung ab Januar 2027</td></tr>
+        <tr><td><b>SDK (GETEC/DAM)</b></td><td>Tarifabschluss und gesamte energietarifliche Abrechnung, vollautomatisiert</td><td>bleibt; liefert Daten, die in Odoo gepflegt werden müssen</td><td><span class="pill tbd">Klären: wie das SDK Daten an Odoo übermittelt</span></td></tr>
+        <tr><td><b>Metrify</b></td><td>Smart-Meter-Prozess, über den Tarifabschluss getriggert</td><td>bleibt</td><td>Verantwortung: Customer-Journey-Team</td></tr>
+        <tr><td><b>Solar Manager Portal</b></td><td>Analyse eyond HEMS</td><td>Integration ins TMH-Portal prüfen</td><td><span class="pill day1">Must-have: Zugang im TMH-Branding</span></td></tr>
+        <tr><td><b>TMH Wallbox-Backend</b></td><td>Gerätedaten eyond Wallbox</td><td>Zugriff für den 2nd Level, später für KI-Agent und Apps</td><td><span class="pill day1">Must-have: Zugang für den 2nd Level</span></td></tr>
+        <tr><td><b>Langdock</b></td><td>KI-Plattform (Rollout läuft)</td><td>MVP des KI-Agenten, später Anbindung an Odoo</td><td>Admin: Max</td></tr>
+        <tr><td><b>Confluence</b></td><td>Wissensbasis: hyperSPRINT › Capability Service & Operations</td><td>Gemeinsame Wissensbasis (Support und Installation) für Agenten, Apps und Mitarbeitende</td><td>KB-Owner: Katharina (vorerst)</td></tr>
+        <tr><td><b>DSV</b></td><td>Logistikpartner, Versand der Hardware</td><td>bleibt</td><td></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+
+<!-- ======================= B · AB KOMMUNIKATIONSSTART ======================= -->
+<div class="chapter" data-num="B" data-title="Ab Kommunikationsstart">
+  <section class="sec" id="b-day1" data-title="Was ab Kommunikationsstart gilt">
+    <div class="kick">Ab Start der Produktkommunikation · voraussichtlich 31.01.2027</div>
+    <h1 class="h-xl">Das gilt ab Start der Produktkommunikation.</h1>
+    <p class="lead">Zwei neue, verbindliche Prozesse: den <b>Supportprozess</b> für alle Fragen und Störungen und den <b>Installations-Pilotsupport</b> für die ersten Installateur:innen. Bestellung und Tarifabschluss existieren bereits und laufen weitgehend automatisch. Der KI-Agent läuft nicht ab Tag 1 mit: Max baut ihn ab Dezember auf, in den Regelbetrieb geht er ab Januar 2027, spätestens zum Kommunikationsstart, denn echte Tickets erwarten wir erst ab den ersten Bestellungen (31.01.).</p>
+    <div class="grid g4">
+      <a class="pcard" style="--pc:var(--blue); text-decoration:none; color:inherit" href="#b-support"><span class="pill day1">neu · verbindlich</span><b>Supportprozess</b><span class="d">support@mobilityhouse.com → Salesforce → 1st Level → BDQ → Expert:innen</span></a>
+      <a class="pcard" style="--pc:var(--c-inst); text-decoration:none; color:inherit" href="#b-install"><span class="pill day1">neu · verbindlich</span><b>Installations-Pilotsupport</b><span class="d">Termin an Katharina, Expert:innen als Backup</span></a>
+      <a class="pcard" style="--pc:var(--c-auto); text-decoration:none; color:inherit" href="#b-exist"><span class="pill exist">existiert</span><b>Bestellung & Tarif</b><span class="d">Partnershop → Sage → DSV · eyond-Bestellstrecke → SDK/DAM</span></a>
+      <a class="pcard" style="--pc:var(--c-ai); text-decoration:none; color:inherit" href="#e-overview"><span class="pill target">Aufbau ab Dezember</span><b>KI-Agent MVP</b><span class="d">Screening, FAQ-Aufbau mit Challenger, Installations-Wissen, Freitags-Briefing</span></a>
+    </div>
+    <p class="txt small" style="margin-top:20px">Ziel: Die Prozesse werden zusätzlich als BPMN in der Confluence-Wissensbasis abgelegt. So sieht jede:r den Prozess, und wir verpflichten uns darauf, dass er so gelebt wird.</p>
+  </section>
+
+  <section class="sec" id="b-support" data-title="Supportprozess ab Kommunikationsstart">
+    <div class="kick">Prozess 01 · ab Kommunikationsstart</div>
+    <div class="proc" data-proc="p_day1_support"></div>
+  </section>
+
+  <section class="sec" id="b-install" data-title="Installations-Pilotsupport">
+    <div class="kick theme-gr">Prozess 02 · ab Kommunikationsstart</div>
+    <div class="proc" data-proc="p_install_pilot"></div>
+  </section>
+
+  <section class="sec" id="b-exist" data-title="Bestehende Prozesse">
+    <div class="kick theme-auto">Prozesse 03 & 04 · existieren bereits</div>
+    <div class="proc" data-proc="p_hw_order"></div>
+    <div style="height:40px"></div>
+    <div class="proc" data-proc="p_tariff"></div>
+  </section>
+
+  <section class="sec" id="b-roles" data-title="Rollen & Ansprechpartner">
+    <div class="kick">Rollen & Ansprechpartner ab Kommunikationsstart</div>
+    <h2 class="h-l">Wer macht was? Mit Namen, damit es ein Commitment ist.</h2>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>Rolle</th><th>Wer</th><th>Aufgabe</th><th>SLA / Hinweis</th></tr></thead>
+      <tbody>
+        <tr><td><b>1st Level Support</b></td><td>Ricardo Anzano</td><td>Sichtet alle Tickets aus support@mobilityhouse.com und dem Kontaktformular und verschiebt Themen zu eyond Wallbox, HEMS und Tarif in die BDQ. Kommuniziert Ergebnisse an Kund:innen.</td><td>Zeitnah im Tagesgeschäft</td></tr>
+        <tr><td><b>BDQ · Owner</b></td><td>Marco Jelic</td><td>Sichtet die BDQ (alle BiDi-Themen, auch Mercedes / Renault), bearbeitet selbst oder weist zu, z. B. an Emma oder andere Kolleg:innen; Energiethemen ans Energy-Team</td><td>Qualifizierte Erstrückmeldung ≤ 8 h</td></tr>
+        <tr><td><b>3rd Level eyond Wallbox</b></td><td>Claudio, Michael (TMH Tech)</td><td>Weiterführende Fragen zur eyond Wallbox, Backup bei Pilot-Installationen</td><td>Rückmeldung an TMH ≤ 8 h</td></tr>
+        <tr><td><b>Partner-Support eyond HEMS</b></td><td>Solar Manager</td><td>Weiterführende Fragen zum HEMS, Backup bei Pilot-Installationen</td><td>Rückmeldung an TMH ≤ 8 h · <span class="pill tbd">Kontaktdaten liefert Katharina</span></td></tr>
+        <tr><td><b>Hersteller eyond Wallbox</b></td><td>EVTec</td><td>Letzte Eskalationsstufe, wenn TMH Tech nicht weiterkommt</td><td>Zwischenstand an Kunde über TMH</td></tr>
+        <tr><td><b>Installations-Pilotsupport</b></td><td>Katharina</td><td>Nimmt Installationstermine entgegen, organisiert das Expert:innen-Backup, beantwortet Grundfragen</td><td>Nur im Installateur-Prozess</td></tr>
+        <tr><td><b>Kontaktformular</b></td><td>Max</td><td>Formular auf der Support-Webseite mit Produkt- und Rollen-Auswahl</td><td>Muss zum Kommunikationsstart stehen</td></tr>
+        <tr><td><b>KI-Agent (MVP)</b></td><td>Max (Agentic Enablement), ggf. mit Ferby</td><td>Aufbau in Langdock, Export-Routine, Briefing</td><td>Aufbau ab Dezember, Regelbetrieb ab Januar 2027</td></tr>
+        <tr><td><b>KB-Owner</b></td><td>Katharina (vorerst; perspektivisch klären)</td><td>Prüft und gibt Einträge der Support- und der Installations-Wissensbasis frei</td><td>Damit „kein Quatsch dokumentiert wird“</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="b-must" data-title="Must-haves für den Go-Live">
+    <div class="kick theme-red">Must-haves für den Go-Live</div>
+    <h2 class="h-l">Ohne diese Punkte starten wir nicht.</h2>
+    <div class="grid g3" id="mustGrid"></div>
+  </section>
+
+  <section class="sec" id="b-data" data-title="Pflichtangaben pro Ticket">
+    <div class="kick">Pflichtangaben pro Ticket</div>
+    <h2 class="h-l">Diese Angaben brauchen wir immer, ob vom Endkunden oder vom Installateur.</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))" id="pflicht"></div>
+    <p class="txt">Zusätzlich hilfreich, falls vorhanden: Fehlercodes, Fehlerlogs, Fotos der Installation, Produkt (Tarif / Wallbox / HEMS) und Rolle (Endkunde / Installateur). Das Kontaktformular sollte die Pflichtfelder direkt abfragen. Im Zielbild fragen App, Chatbot und Sprachbot sie automatisch ab.</p>
+  </section>
+</div>
+
+<!-- ======================= C · ZIELBILD ======================= -->
+<div class="chapter" data-num="C" data-title="Zielbild & Ausblick">
+  <section class="sec" id="c-vision" data-title="Zielbild im Überblick">
+    <div class="kick theme-ai">Zielbild</div>
+    <h1 class="h-xl">Der beste Support ist kein Support.</h1>
+    <p class="lead">Das heißt: Wir bekommen keine Tickets mehr, bei denen wir noch etwas tun müssen. Endkund:innen und Installateure lösen ihre Anliegen selbst, in ihrer App mit einem KI-Chatbot auf Basis einer gemeinsamen Wissensbasis. Kommt doch ein Ticket, ist es vollständig, und perspektivisch löst der KI-Agent es sogar ganz automatisiert, z. B. indem er sich Rechnungen selbst zieht oder auf Basis der Wissensbasis antwortet. Support-Mitarbeitende haben dann nichts mehr zu tun; wir erfassen die Tickets nur noch, damit wir weiterhin ein Reporting bekommen. Leading System ist Odoo.</p>
+    <div class="grid g3">
+      <div class="card top" style="--cc:var(--c-cust)"><span class="tag">Endkund:innen</span><p>Endkunden-App mit allen gekauften und installierten Produkten, KI-Chatbot, Gerätestatus und geführten Lösungen. Rückruf auf Wunsch. Keine besetzte Hotline, sondern Sprachbot mit Rückruf-Funktion (Entscheidung offen).</p></div>
+      <div class="card top" style="--cc:var(--c-inst)"><span class="tag">Installateure</span><p>Installer-App für Inbetriebnahme, Verwaltung der Bestandsobjekte und Support. Alle Support-Infos werden dort abgefragt und direkt an uns übermittelt. Installer-Hotline: offen.</p></div>
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">TMH Operations</span><p>Ticketsystem in Odoo mit KI-Agent: Klassifizierung, Analyse, Antwortvorschläge, automatische Statusinfos und <b>eigenständige Bearbeitung von Tickets durch den KI-Agenten</b>. Wöchentliches Briefing und Reporting für Product und Ops-Management. Dazu ein <b>Management-Backend</b> als Übersicht, in dem Solar Manager (HEMS) und eyond Wallbox zusammenlaufen, ggf. auch Abrechnungs- und Flexdaten.</p></div>
+    </div>
+  </section>
+  <section class="sec" id="c-support" data-title="Allgemeiner Supportprozess"><div class="kick theme-ai">Prozess 05 · Zielbild</div><div class="proc" data-proc="p_target_support"></div></section>
+  <section class="sec" id="c-app" data-title="KI-Support in den Apps"><div class="kick theme-ai">Prozess 06 · Zielbild</div><div class="proc" data-proc="p_app_support"></div></section>
+  <section class="sec" id="c-inst-op" data-title="Installer-Support im Betrieb"><div class="kick theme-ai">Prozess 07 · Zielbild</div><div class="proc" data-proc="p_inst_operation"></div></section>
+  <section class="sec" id="c-install" data-title="Installationsprozess"><div class="kick theme-ai">Prozess 08 · Zielbild</div><div class="proc" data-proc="p_install_target"></div></section>
+  <section class="sec" id="c-hotline" data-title="Hotline mit Sprachbot"><div class="kick theme-ai">Prozess 09 · Zielbild</div><div class="proc" data-proc="p_hotline"></div></section>
+  <section class="sec" id="c-retoure" data-title="Retoure & Gewährleistung">
+    <div class="kick theme-red">Retoure & Gewährleistung · folgt</div>
+    <h2 class="h-l">Zwei getrennte Prozesse. Wir starten mit den bestehenden.</h2>
+    <p class="txt">Für andere Hardwareprodukte gibt es bei TMH bereits funktionierende Retouren- und Gewährleistungsprozesse. Fälle zu eyond-Produkten (eyond Wallbox / eyond Wallbox, eyond HEMS) betten wir zunächst dort ein. Sie starten nur, wenn es im Supportprozess keine Lösung gibt. Retourenbuchung, ggf. Gutschrift und Nachlieferung laufen in Sage. Emma beschreibt die Prozesse; wir bauen sie hier ein, sobald sie stehen.</p>
+    <div class="grid g2">
+      <div class="card top" style="--cc:var(--c-red)"><span class="tag">Retourenprozess</span><ul><li>Ab Kommunikationsstart: bestehender Hardware-Retourenprozess</li><li>Auslöser: Supportfall mit Rücksendung (z. B. Fehllieferung, Widerruf, Defekt bei Lieferung)</li><li><span class="pill hyp">Hypothese</span> Umgang mit Retouren an Hersteller (z. B. China) ist noch ungeklärt</li><li>Prozessbeschreibung für eyond-Produkte: <span class="pill tbd">offen</span></li></ul></div>
+      <div class="card top" style="--cc:var(--c-red)"><span class="tag">Gewährleistungsprozess</span><ul><li>Ab Kommunikationsstart: bestehender Hardware-Gewährleistungsprozess</li><li>Auslöser: Defekt im Betrieb, durch TMH Tech oder Hersteller bestätigt</li><li>Voraussetzung: Asset-Daten (Seriennummer, Installationsdatum, Installateur) im Asset-Management</li><li>Prozessbeschreibung für eyond-Produkte: <span class="pill tbd">offen</span></li></ul></div>
+    </div>
+  </section>
+  <section class="sec" id="c-learning" data-title="Continuous Agentic Learning">
+    <div class="kick theme-ai">Querschnittsthema</div>
+    <h2 class="h-l">Continuous Agentic Learning: Jede Kundenkommunikation macht uns besser.</h2>
+    <p class="txt">Über den gesamten Prozess läuft ein Agent mit, bei jedem Anruf, jedem Chat und jedem Ticket. Er erkennt, welche Themen unsere Kund:innen bewegen, wo wir unsere Kommunikation nachschärfen müssen, und baut die Wissensbasis mit dokumentierten Lösungen auf. Die Ergebnisse fließen in das Briefing für Product und das Reporting für das Operations-Management.</p>
+    <div class="grid g4">
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Zuhören</span><p>Chat, Sprachbot, Mail und Ticket werden anonymisiert ausgewertet.</p></div>
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Wissen aufbauen</span><p>Lösungen werden als FAQ dokumentiert, vom Challenger geprüft und von Menschen freigegeben.</p></div>
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Berichten</span><p>Jeden Freitag ein Briefing: Volumen, Themen, Trends, Vorschläge.</p></div>
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Zurückspielen</span><p>Erkenntnisse gehen an Offering, Customer- und Installer-Journey. <span class="pill tbd">Schnittstelle definieren</span></p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= D · ROADMAP ======================= -->
+<div class="chapter" data-num="D" data-title="Roadmap">
+  <section class="sec" id="d-stages" data-title="Stufen bis zum Zielbild">
+    <div class="kick">Roadmap Operations & Service</div>
+    <h1 class="h-xl">Erst dokumentieren und berichten, dann selbst handeln.</h1>
+    <p class="lead">Vier Stufen, verankert an der eyond-Produkt-Roadmap: Ab 31.01. bestellen Installateure die eyond Wallbox im Partnershop, ab 15.02. ist der erste Kunde installiert. Spätestens dann steigt das Support-Volumen. Vorher gibt es kaum Tickets, deshalb geht der KI-Agent erst ab Januar in den Regelbetrieb.</p>
+    <div class="arrowline"></div>
+    <div class="road">
+      <div class="stagec" style="--sc:var(--blue)"><span class="when">Stufe 0 · ab Kommunikationsstart (ca. 31.01.2027)</span><h4>Prozess live, manuell</h4><ul><li>Supportprozess über support@mobilityhouse.com → Salesforce → BDQ</li><li>Installations-Pilotsupport</li><li>Kontaktformular, Produktschulung, Doku, Solar-Manager-Zugang</li><li>Zugang zum Wallbox-Backend (TMH) für den 2nd Level</li><li>SLA 8 h aktiv</li></ul><div class="anchor"><b>Produkt</b>~2.000 Mercedes-Wartelisten-Leads, Landingpage</div></div>
+      <div class="stagec" style="--sc:var(--c-auto)"><span class="when">Stufe 1 · Aufbau Dez. · Betrieb ab Jan. 2027</span><h4>KI-Agent MVP: beobachten & berichten</h4><ul><li>Langdock-Agent auf anonymisierten Salesforce-Exporten</li><li>Wissensbasis in Confluence: der Agent befüllt automatisch, Challenger prüft, Katharina gibt frei</li><li>Installation-Analyst baut die Installations-Wissensbasis auf</li><li>Briefing jeden Freitag ab Januar; aussagekräftig erst, wenn ab 31.01. Bestellungen und Tickets kommen</li></ul><div class="anchor"><b>Aufwand</b>~3 halbe Tage Konzept + ~3 halbe Tage Bau</div></div>
+      <div class="stagec" style="--sc:var(--c-ai)"><span class="when">Stufe 2 · Q1 2027 · mit Odoo</span><h4>Unterstützen</h4><ul><li>Ticketsystem in Odoo (ersetzt Salesforce), Auftragsabwicklung in Odoo (ersetzt Sage)</li><li>API statt Export</li><li>Antwortvorschläge für Mitarbeitende (nie automatisch versendet)</li><li>KPIs: Bearbeitungsdauer, Auslastung, SLA-Erfüllung</li><li>Retoure & Gewährleistung für eyond definiert</li><li>Support-Sektion im Installer-Portal</li></ul><div class="anchor"><b>Produkt</b>31.01. Partnershop für Installateure · 15.02. erster Kunde installiert</div></div>
+      <div class="stagec" style="--sc:#4B23C0"><span class="when">Stufe 3 · ab Q2 2027</span><h4>Zielbild: selbst handeln</h4><ul><li>KI-Assistent in Endkunden- und Installer-App</li><li>Sprachbot-Hotline mit Rückruf (oder ausgelagerte Hotline)</li><li>Agent bearbeitet Tickets eigenständig (z. B. Rechnungen ziehen, Antworten aus der Wissensbasis), Statusinfos automatisch</li><li>Zufriedenheits- / NPS-Umfrage nach jedem Ticket</li><li>Reporting TMH-weit über alle Produkte</li></ul><div class="anchor"><b>Produkt</b>Q2: eyond HEMS auf eyond Wallbox, automatische Bonus-Auszahlung</div></div>
+    </div>
+    <p class="txt small" style="margin-top:18px">Die Kapazität für den Agentenbau (Max bzw. Ferby) muss in die Gesamt-Roadmap eingetragen werden, damit die Aufmerksamkeit gesichert ist und der Agent wirklich in die Systeme integriert wird.</p>
+  </section>
+</div>
+
+<!-- ======================= E · KI-AGENT ======================= -->
+<div class="chapter" data-num="E" data-title="KI-Agent · Spezifikation">
+  <section class="sec" id="e-overview" data-title="Zielbild & Ausbaustufen">
+    <div class="kick theme-ai">Spezifikation · eyond Service-Agent · v0.1</div>
+    <h1 class="h-xl">Ein Agent, der zuhört, dokumentiert und berichtet und später selbst handelt.</h1>
+    <p class="lead">Diese Spezifikation soll ein gemeinsames Verständnis schaffen: Das Ops-Team prüft, ob es passt; das Bauteam (Max, Ferby) prüft, ob es verständlich und baubar ist. Grundlage sind die Wishlist aus dem Miro und die Review-Runden vom 03.12.</p>
+    <div class="stairs">
+      <div class="card"><span class="pill day1">Stufe 1 · MVP · ab Januar 2027</span><h4 style="margin-top:10px">Dokumentieren & berichten</h4><p>Screent alle Tickets und baut daraus FAQ und Lösungen in Confluence auf (mit Challenger-Agent und menschlicher Freigabe). Parallel macht ein Installation-Analyst dasselbe für das Wissen aus den Installationen. Der Agent befüllt Confluence automatisch; Katharina gibt frei. Jeden Freitag ein Briefing per Mail. Basis: anonymisierte Exporte aus Salesforce, Plattform Langdock.</p></div>
+      <div class="card"><span class="pill target">Stufe 2 · mit Odoo</span><h4 style="margin-top:10px">Unterstützen</h4><p>Läuft im Ticketsystem in Odoo mit. Schlägt Antworten und Lösungen vor, die nie automatisch versendet werden, sondern Mitarbeitenden helfen. Erweitertes Reporting: Bearbeitungsdauer, Auslastung, SLA.</p></div>
+      <div class="card"><span class="pill target" style="background:#E5DCFF">Stufe 3 · Zielbild</span><h4 style="margin-top:10px">Selbst handeln</h4><p>Bearbeitet Tickets eigenständig, z. B. indem er sich Rechnungen selbst zieht oder auf Basis der Wissensbasis antwortet. Informiert Kund:innen automatisch über den Status und ist Wissensquelle für Chatbot und Sprachbot in den Apps. Supportmitarbeitende werden massiv entlastet: Anfragen sollen nicht mehr 80 % der Zeit beanspruchen.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-scope" data-title="Umfang des MVP">
+    <div class="kick theme-ai">Umfang des MVP (Stufe 1)</div>
+    <h2 class="h-l">Was der MVP leistet und was bewusst nicht</h2>
+    <div class="dodont">
+      <div class="card" style="--cc:var(--c-inst)"><h4>Im Umfang</h4><ul>
+        <li>Ticket-Screening & Klassifizierung aller eyond-Tickets aus dem Salesforce-Export (BDQ)</li>
+        <li>FAQ- und Lösungsentwürfe für die Confluence-Wissensbasis</li>
+        <li>Challenger-Agent prüft jeden Entwurf, bevor ein Mensch ihn freigibt</li>
+        <li>Installation-Analyst: Wissensextraktion aus den Installationen, analog zum Service-Analysten; baut eine eigene Installations-Wissensbasis auf</li>
+        <li>Automatisches Befüllen von Confluence (Entwürfe); Freigabe durch Katharina</li>
+        <li>Wöchentliches Briefing jeden Freitag per Mail an Katharina</li>
+        <li>Frage-Modus: Mitarbeitende können den Agenten fragen („Haben wir dazu schon etwas?“)</li>
+        <li>Einfache Kennzahlen aus dem Export: Eingang, Themen, Status, Liegezeit</li>
+      </ul></div>
+      <div class="card no" style="--cc:var(--c-red)"><h4>Nicht im Umfang (später)</h4><ul class="no">
+        <li>Antwortvorschläge für Tickets (Stufe 2)</li>
+        <li>Direkte API-Anbindung an Salesforce oder Odoo (Stufe 2)</li>
+        <li>Jede Form von Kundenkontakt oder automatischem Versand an Kund:innen</li>
+        <li>Verarbeitung personenbezogener Daten</li>
+        <li>Zufriedenheits- / NPS-Umfrage (Zielbild)</li>
+        <li>Chatbot / Sprachbot in den Apps (Stufe 3)</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-capabilities" data-title="Fähigkeiten">
+    <div class="kick theme-ai">Fähigkeiten</div>
+    <h2 class="h-l">Vier Agenten im MVP, zwei Erweiterungen danach</h2>
+    <div class="cap" id="capGrid"></div>
+  </section>
+
+  <section class="sec" id="e-arch" data-title="Architektur & Datenfluss">
+    <div class="kick theme-ai">Architektur & Datenfluss (MVP)</div>
+    <h2 class="h-l">Export rein, Wissen und Briefing raus, ein Mensch dazwischen.</h2>
+    <div class="arch"><svg id="archSvg" viewBox="0 0 1100 420" role="img" aria-label="Architektur des KI-Agenten"></svg></div>
+    <div class="grid g3">
+      <div class="card"><h4>Trigger</h4><ul><li><b>Export:</b> pro geschlossenem Ticket (Ticket exportieren und dem Agenten übergeben) oder als regelmäßiger Salesforce-Report der BDQ mit Feldfilter. Welcher Weg einfacher ist, klären wir mit Max <span class="pill tbd">offen</span></li><li><b>Wer macht was?</b> Export und Übergabe an den Agenten macht bis zur API ein Mensch (BDQ-Team). Screening, Klassifizierung und FAQ-Entwurf macht danach automatisch die KI, inkl. Ablage in Confluence.</li><li><b>Installation-Analyst:</b> nach jeder Pilot-Installation (Notizen, Mails, Fragen von Katharina)</li><li><b>Briefing:</b> freitags, zeitgesteuert (Langdock-Workflow, falls verfügbar), sonst manuell angestoßen</li></ul></div>
+      <div class="card"><h4>Plattform & Ablage</h4><ul><li>Langdock (Assistants / Workflows), Admin Max</li><li>Wissensbasis: Confluence, Space hyperSPRINT › Capability Service & Operations, Unterseite „FAQ & Lösungen“</li><li>Zweite Unterseite „Installations-Wissen“ für den Installation-Analysten</li><li>Entwürfe jeweils in „Entwürfe“, freigegebene Einträge in „Freigegeben“</li></ul></div>
+      <div class="card"><h4>Einstellungen im Agenten</h4><p class="small muted" style="margin-bottom:6px">Diese Werte hinterlegt Max beim Bau in Langdock. Ihr müsst darauf nicht zugreifen; sie stehen hier nur, damit klar ist, was eingestellt wird.</p><ul><li><b>Briefing geht an:</b> katharina.wagner@mobilityhouse.com</li><li><b>Versand:</b> freitags bis 12:00</li><li><b>Ablage Support-Wissen:</b> Confluence › hyperSPRINT › Service & Operations › FAQ & Lösungen</li><li><b>Ablage Installations-Wissen:</b> … › Installations-Wissen</li><li><b>Freigabe durch:</b> Katharina (KB-Owner)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-data" data-title="Datenmodell & Datenschutz">
+    <div class="kick theme-ai">Datenmodell & Datenschutz</div>
+    <h2 class="h-l">Wir brauchen den Inhalt, das Datum, die Liegezeit und den Status, nicht die Person.</h2>
+    <p class="txt">Kundentickets enthalten personenbezogene Daten. Die werden <b>nicht</b> exportiert und erreichen den Agenten nicht. Der Export wird schon in Salesforce auf erlaubte Felder beschränkt; Freitexte werden vor dem Upload bereinigt.</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>Feld im Export</th><th>Inhalt</th><th>Zweck</th><th>Erlaubt</th></tr></thead>
+      <tbody id="exportRows"></tbody>
+    </table></div>
+    <div class="grid g2">
+      <div class="card top" style="--cc:var(--c-red)"><span class="tag">Bereinigung vor dem Upload</span><ul><li>Feldfilter im Salesforce-Report: nur die erlaubten Felder</li><li>Freitext-Bereinigung (Betreff, Beschreibung): Namen, E-Mail-Adressen, Telefonnummern, Adressen, Kunden-, Vertrags- und Seriennummern werden durch Platzhalter ersetzt, z. B. <code>[NAME]</code>, <code>[EMAIL]</code></li><li>Stichprobenprüfung der ersten Exporte durch Ops (z. B. 20 Tickets)</li></ul></div>
+      <div class="card top" style="--cc:var(--c-amb)"><span class="tag">Offen: Datenschutz & Compliance</span><ul><li>Wer verantwortet Datenschutz und Compliance des Agenten? Das KI-Team ist dazu im Gespräch; Input voraussichtlich über Max</li><li>Langdock-Konfiguration (Modell, Region, Speicherdauer) prüfen</li><li>Freigabe der Feldliste durch den Datenschutz vor dem ersten Export</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-taxonomy" data-title="Klassifizierung">
+    <div class="kick theme-ai">Klassifizierung (Vorschlag)</div>
+    <h2 class="h-l">Jedes Ticket bekommt Produkt, Thema, Anfragende:n, Dringlichkeit und Lösungsebene.</h2>
+    <p class="txt">Die Themen orientieren sich an der Customer Journey, damit Erkenntnisse direkt an die Teams gehen können. Jedes Ticket bekommt genau ein Hauptthema und optional ein Nebenthema. Zusätzlich bekommt jedes Produkt <b>Unterkategorien</b>, damit sichtbar wird, welche Probleme uns z. B. bei der eyond Wallbox oder dem HEMS umtreiben.</p>
+    <div class="grid g2">
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Unterkategorien je Produkt</span><p>Nicht fest vorgegeben: Der Agent leitet sie aus den tatsächlichen Anfragen ab und schlägt sie vor; Katharina bestätigt. Startpunkte:</p><ul><li><b>eyond Wallbox:</b> Laden startet nicht, Verbindung / Konnektivität, Fahrzeug-Kompatibilität, Fehlercode, Firmware / Update, Stele / Montage</li><li><b>eyond HEMS:</b> offline / Router, Anzeige PV / Verbrauch, Steuerung der Wallbox, Einrichtung</li><li><b>eyond Tarif:</b> Wechsel, Abschlag / Rechnung, Bonus, Smart Meter</li></ul></div>
+      <div class="card top" style="--cc:var(--c-red)"><span class="tag">To-do Katharina</span><ul><li>Fehlerkategorien für die eyond Wallbox mit Michael Göttlicher abstimmen (bereits angefragt)</li><li>Fehlerkategorien für eyond HEMS mit Solar Manager abstimmen</li><li>Ergebnis fließt als Startliste in die Unterkategorien des Agenten</li></ul></div>
+    </div>
+    <div class="grid g2">
+      <div class="tbwrap" style="margin-top:0"><table class="tb"><thead><tr><th>#</th><th>Thema</th><th>Beispiele</th></tr></thead><tbody id="taxRows"></tbody></table></div>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card"><h4>Produkt</h4><div class="chips"><span>eyond Wallbox</span><span>eyond HEMS</span><span>eyond Tarif</span><span>App / Portal</span><span>Übergreifend / Bundle</span></div></div>
+        <div class="card"><h4>Anfragende:r</h4><div class="chips"><span>Endkunde</span><span>Installateur</span><span>Partner</span><span>Interessent (vor Kauf)</span></div></div>
+        <div class="card"><h4>Dringlichkeit</h4><div class="chips"><span>Hoch: Anlage / Laden ausgefallen, Sicherheit</span><span>Mittel: Funktion eingeschränkt</span><span>Niedrig: Frage, Information</span></div><p class="small muted" style="margin-top:8px">Vorschlag, bis die verbindliche Dringlichkeitsdefinition steht.</p></div>
+        <div class="card"><h4>Lösungsebene</h4><div class="chips"><span>1st Level</span><span>BDQ / 2nd Level</span><span>3rd Level TMH Tech</span><span>Solar Manager</span><span>Hersteller</span><span>Self-Service möglich</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-kb" data-title="Wissensbasis & Freigabe">
+    <div class="kick theme-ai">Wissensbasis & Freigabe</div>
+    <h2 class="h-l">Der Agent schlägt vor, der Challenger prüft, ein Mensch gibt frei.</h2>
+    <div class="chips" style="margin-top:12px"><span class="pill target">Support-Wissensbasis (A1)</span><span class="pill target">Installations-Wissensbasis (A4 Installation-Analyst)</span><span class="pill day1">KB-Owner: Katharina (vorerst)</span></div>
+    <p class="txt">Ziel ist eine gut gepflegte Wissensbasis, denn sie ist die Grundlage für alles Weitere: Antwortvorschläge, Chatbot, Sprachbot. Ändert der Agent einen bestehenden Eintrag, schlägt er die Änderung vor („Ich würde Folgendes aktualisieren …“). Liegt er über längere Zeit verlässlich richtig, kann die Freigabe für definierte Kategorien gelockert werden.</p>
+    <div class="grid g2">
+      <div class="card"><h4>Vorlage: FAQ- / Lösungseintrag</h4>
+        <div class="tbwrap" style="box-shadow:none"><table class="tb"><tbody>
+          <tr><td><b>Frage / Symptom</b></td><td>In Worten des Kunden, z. B. „HEMS zeigt seit Router-Tausch offline“</td></tr>
+          <tr><td><b>Produkt · Thema</b></td><td>laut Taxonomie</td></tr>
+          <tr><td><b>Gilt für</b></td><td>Endkunde / Installateur / beide</td></tr>
+          <tr><td><b>Ursache</b></td><td>wenn bekannt</td></tr>
+          <tr><td><b>Lösung</b></td><td>nummerierte Schritte, wer was tut</td></tr>
+          <tr><td><b>Eskalation</b></td><td>wann an 3rd Level / Solar Manager</td></tr>
+          <tr><td><b>Quellen</b></td><td>pseudonyme Ticket-Refs, Produktdoku</td></tr>
+          <tr><td><b>Status</b></td><td>Entwurf → geprüft (Challenger) → freigegeben</td></tr>
+          <tr><td><b>Owner · Version</b></td><td>KB-Owner, Datum, Changelog</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card"><h4>Freigabe-Ablauf</h4><ol style="padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--ink-2); margin-top:6px">
+        <li><b>Service-Analyst</b> bzw. <b>Installation-Analyst</b> erstellt oder aktualisiert einen Entwurf mit Quellenangabe und legt ihn automatisch in Confluence ab.</li>
+        <li><b>Challenger</b> prüft: Widerspruch zu bestehenden Einträgen oder Produktdoku? Kritische Aussagen zu Preisen, Bonus, Recht (z. B. MiSpeL, Einspeisung), Sicherheit oder Garantie? Passt es zur Produktstrategie und Markensprache (Du, verständlich)? Ergebnis: OK / Überarbeiten / Kritisch mit Begründung.</li>
+        <li><b>KB-Owner</b> (vorerst Katharina) sieht Entwurf und Challenger-Ergebnis nebeneinander und gibt frei, ändert oder verwirft.</li>
+        <li>Freigegebene Einträge stehen allen zur Verfügung, später auch Chatbot und Sprachbot.</li>
+      </ol>
+      <p class="small muted" style="margin-top:12px">Der Challenger ist ab dem ersten Eintrag aktiv (Stufe 1), denn die Wissensbasis ist die künftige Basis für alles.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-briefing" data-title="Beispiel-Briefing">
+    <div class="kick theme-ai">Wöchentliches Briefing · Beispiel</div>
+    <h2 class="h-l">So sieht das Freitags-Briefing aus</h2>
+    <p class="txt">Erster Schritt im Reporting: <b>Wie viele Tickets gehen ein, und welche Themen haben wir?</b> Liegezeit und Erstrückmeldung zeigen wir, soweit der Export die Zeitstempel hergibt. Echte Auslastung und Bearbeitungsdauer kommen mit Odoo. Alle Zahlen unten sind <b>synthetisch</b>.</p>
+    <div class="mail">
+      <div class="mh"><span><b>Von:</b> eyond Service-Agent (Langdock)</span><span><b>An:</b> katharina.wagner@mobilityhouse.com</span><span><b>Betreff:</b> eyond Support-Briefing KW 7 · 15.–19.02.2027</span></div>
+      <div class="mb">
+        <span class="synth">Beispiel · synthetische Daten</span>
+        <h3 style="font-size:22px; margin-top:12px">Diese Woche in 30 Sekunden</h3>
+        <p class="txt" style="margin-top:6px">52 neue Tickets (+37 % zur Vorwoche, Trend seit dem Bestellstart am 31.01. klar steigend), getrieben von Fragen zur <b>Fahrzeug-Kompatibilität</b> nach dem Mailing an die Mercedes-Warteliste. Neu aufgetaucht: <b>eyond HEMS offline nach Router-Wechsel</b> (6 Fälle), dafür gibt es noch keinen FAQ-Eintrag. Die Erstrückmeldung lag im Schnitt bei 5,4 h; 3 Tickets lagen über 8 h.</p>
+        <div class="kpis" id="kpis"></div>
+        <div class="charts">
+          <div class="chart"><h5>Tickets nach Thema</h5><div class="sub">KW 7 · Anzahl neuer Tickets · n = 52</div><svg id="chTopics"></svg></div>
+          <div class="chart"><h5>Trend: neue Tickets pro Woche</h5><div class="sub">letzte 6 Wochen · seit Start der Bestellungen am 31.01.</div><svg id="chTrend"></svg>
+            <h5 style="margin-top:14px">Eingang pro Tag</h5><div class="sub">KW 7 · neue Tickets je Werktag</div><svg id="chDays"></svg>
+            <h5 style="margin-top:14px">Nach Produkt</h5><div class="sub">Anzahl neuer Tickets</div><svg id="chProd"></svg></div>
+        </div>
+        <div class="themes"><h5 style="font-size:14px; font-weight:800; margin-top:22px">Top-Themen & Trends</h5>
+          <div class="tbwrap" style="margin-top:8px; box-shadow:none"><table class="tb"><thead><tr><th>Thema (konkret)</th><th>Tickets</th><th>Trend</th><th>Beobachtung</th></tr></thead><tbody id="themeRows"></tbody></table></div>
+        </div>
+        <div class="grid g2" style="margin-top:6px">
+          <div class="mailsec"><h5>💡 Vorschläge an Product & Journeys</h5><ul>
+            <li><b>Kompatibilität:</b> „Welche Fahrzeuge funktionieren?“ auf Landingpage und im Mailing prominenter platzieren (9 Tickets).</li>
+            <li><b>Smart Meter:</b> Wartezeit und Rolle des Netzbetreibers im Onboarding erklären; Kund:innen erwarten den Bonus ab Tag 1.</li>
+            <li><b>Bonus:</b> Rechenbeispiel in Euro in der App ergänzen, da „kWh-Bonus“ missverstanden wird.</li>
+          </ul></div>
+          <div class="mailsec"><h5>📚 Wissensbasis diese Woche</h5><ul>
+            <li>6 neue FAQ-Entwürfe, davon 4 freigegeben, 1 in Überarbeitung</li>
+            <li>1 Entwurf vom Challenger als <b>kritisch</b> markiert: Aussage zur Einspeisung widerspricht dem MiSpeL-Stand</li>
+            <li>Fehlt noch: „HEMS offline nach Router-Wechsel“ (Lösung bei Solar Manager angefragt)</li>
+            <li>Installations-Wissen: 2 neue Einträge aus den Pilot-Installationen (z. B. Stele-Montage)</li>
+          </ul></div>
+          <div class="mailsec"><h5>⚠️ Auffälligkeiten</h5><ul>
+            <li>3 Tickets über 8 h bis zur Erstrückmeldung, alle am Montag (Mailing-Peak)</li>
+            <li>5 Tickets ohne Seriennummer: Pflichtfeld im Kontaktformular prüfen</li>
+          </ul></div>
+          <div class="mailsec"><h5>👀 Ausblick zum Kommunikationsstart</h5><ul>
+            <li>Erste Endkunden-Installationen seit 15.02.: mehr Fragen zur Inbetriebnahme erwartet</li>
+            <li>Erste Pilot-Installationen: 2 Termine gemeldet</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-guard" data-title="Leitplanken">
+    <div class="kick theme-ai">Leitplanken · was der Agent darf</div>
+    <h2 class="h-l">Klare Grenzen, bevor er startet</h2>
+    <div class="dodont">
+      <div class="card" style="--cc:var(--c-inst)"><h4>Darf</h4><ul>
+        <li>Anonymisierte Exporte lesen und klassifizieren</li>
+        <li>Entwürfe im Confluence-Bereich „Entwürfe“ anlegen und ändern</li>
+        <li>Änderungen an freigegebenen Einträgen vorschlagen</li>
+        <li>Das Briefing an die konfigurierte Empfängeradresse senden</li>
+        <li>Fragen von Mitarbeitenden auf Basis der Wissensbasis beantworten, mit Quellenangabe</li>
+        <li>Unsicherheit offen benennen („nicht belegt“, „widersprüchlich“)</li>
+      </ul></div>
+      <div class="card no" style="--cc:var(--c-red)"><h4>Darf nicht</h4><ul class="no">
+        <li>Kund:innen oder Installateure kontaktieren</li>
+        <li>Tickets in Salesforce ändern, zuweisen oder schließen</li>
+        <li>Einträge ohne menschliche Freigabe veröffentlichen</li>
+        <li>Personenbezogene Daten verarbeiten oder speichern; findet er welche, meldet er das, statt sie zu verwenden</li>
+        <li>Lösungen erfinden: nur belegte Aussagen aus Tickets und Produktdoku</li>
+        <li>Verbindliche Aussagen zu Preisen, Bonus, Recht, Garantie oder elektrischer Sicherheit ohne Challenger und Mensch</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-prompts" data-title="Agent-Anweisungen (Entwurf)">
+    <div class="kick theme-ai">Agent-Anweisungen · Entwurf für Langdock</div>
+    <h2 class="h-l">Startpunkt für den Bau, wird mit dem Ops-Team geschärft</h2>
+    <div class="chips" style="margin-top:12px"><span class="pill tbd">von Max zu prüfen</span></div>
+    <details class="pr" open><summary>A1 · Service-Analyst (Screening, Klassifizierung, FAQ-Entwurf)</summary><pre class="prompt" id="pr1"></pre></details>
+    <details class="pr"><summary>A2 · Challenger (Prüfung vor Freigabe)</summary><pre class="prompt" id="pr2"></pre></details>
+    <details class="pr"><summary>A3 · Briefing (freitags)</summary><pre class="prompt" id="pr3"></pre></details>
+    <details class="pr"><summary>A4 · Installation-Analyst (Wissensextraktion Installation)</summary><pre class="prompt" id="pr4"></pre></details>
+  </section>
+
+  <section class="sec" id="e-accept" data-title="Abnahmekriterien">
+    <div class="kick theme-ai">Abnahmekriterien MVP</div>
+    <h2 class="h-l">Wann ist der MVP fertig?</h2>
+    <div class="tbwrap"><table class="tb"><thead><tr><th>#</th><th>Kriterium</th><th>Prüfung</th></tr></thead><tbody id="accRows"></tbody></table></div>
+  </section>
+
+  <section class="sec" id="e-plan" data-title="Aufwand & Plan">
+    <div class="kick theme-ai">Aufwand & Plan</div>
+    <h2 class="h-l">Etwa 3 halbe Tage Konzept und 3 halbe Tage Bau</h2>
+    <div class="chips" style="margin-top:12px"><span class="pill tbd">Aufwand und Plan von Max bzw. Ferby zu challengen</span></div>
+    <div class="grid g3">
+      <div class="card top" style="--cc:#A78BFF"><span class="tag">Konzept · 3 × ½ Tag</span><ul><li>Taxonomie und Pflichtfelder mit dem Ops-Team final</li><li>Export-Feldliste und Bereinigung mit dem Datenschutz abstimmen</li><li>FAQ-Vorlage und Confluence-Struktur anlegen</li><li>Prompts und Testfälle (inkl. 5 bewusst fehlerhafter Entwürfe für den Challenger)</li><li>Struktur der Installations-Wissensbasis</li></ul></div>
+      <div class="card top" style="--cc:var(--c-ai)"><span class="tag">Bau · 3 × ½ Tag</span><ul><li>Vier Langdock-Agenten (A1–A4) inkl. Wissensquellen (ggf. + ½ Tag für A4)</li><li>Salesforce-Report für den Export und Upload-Routine</li><li>Confluence-Anbindung (Entwürfe / Freigegeben)</li><li>Briefing-Versand per Mail, zeitgesteuert</li></ul></div>
+      <div class="card top" style="--cc:#4B23C0"><span class="tag">Zeitplan (Vorschlag)</span><ul><li>Bis Kommunikationsstart: Must-haves umsetzen</li><li>Dezember: Konzept und Bau (Max, ggf. Ferby)</li><li>Bis Ende Dezember: Test mit Testtickets und den ersten echten Tickets</li><li>Ab Januar 2027: Regelbetrieb, Briefing jeden Freitag</li><li>Ab 31.01. / 15.02.: erste aussagekräftige Briefings mit echtem Volumen</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="e-open" data-title="Offene Entscheidungen Agent">
+    <div class="kick theme-red">Offene Entscheidungen zum Agenten</div>
+    <h2 class="h-l">Vor dem Bau zu klären</h2>
+    <div class="grid g2">
+      <div class="card"><ul>
+        <li><b>KB-Owner:</b> Katharina, oder perspektivisch jemand aus dem Produktteam?</li>
+        <li><b>Datenschutz / Compliance:</b> Wer verantwortet es? Freigabe der Export-Feldliste</li>
+        <li><b>Export-Rhythmus:</b> pro Ticket, täglich oder wöchentlich? Was sinnvoll und am einfachsten ist, prüfen wir mit Max</li>
+        <li><b>Fehlerkategorien:</b> eyond Wallbox mit Michael Göttlicher, HEMS mit Solar Manager (To-do Katharina)</li>
+      </ul></div>
+      <div class="card"><ul>
+        <li><b>Erstrückmeldung messbar?</b> Liefert Salesforce den Zeitstempel der ersten Antwort im Export?</li>
+        <li><b>Zugriff auf Produktdoku:</b> Wo liegen Schulung und Doku als Wissensquelle?</li>
+        <li><b>Empfängerkreis:</b> Bekommen später auch Product und Ops-Management das Briefing?</li>
+      </ul></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= F · OFFENE PUNKTE ======================= -->
+<div class="chapter" data-num="F" data-title="Offene Punkte">
+  <section class="sec" id="f-mgmt" data-title="Management-Entscheidungen">
+    <div class="kick theme-red">Für die Management-Runde</div>
+    <h1 class="h-xl">Was entschieden werden muss</h1>
+    <div class="mgmt" id="mgmtGrid"></div>
+  </section>
+  <section class="sec" id="f-process" data-title="Offene Punkte je Prozess">
+    <div class="kick theme-red">Offene Punkte je Prozess</div>
+    <h2 class="h-l">Alle TBDs aus den Diagrammen, automatisch gesammelt</h2>
+    <div id="openByProc"></div>
+  </section>
+  <section class="sec" id="f-misc" data-title="Sammelsurium aus dem Miro">
+    <div class="kick theme-red">Sammelsurium</div>
+    <h2 class="h-l">Themen, die noch zu betrachten sind</h2>
+    <div class="grid g3" id="miscGrid"></div>
+    <p class="foot">Quellen: Miro-Board „Operations & Service“ (Stand 03.12.), Prozessreview „Operations-Support und KI-Zielbild“ und Review „Supportprozess und KI-Agent“ vom 03.12.2026.</p>
+  </section>
+</div>
+
+  </main>
+</div>
+<aside id="drawer" aria-hidden="true"></aside>
+<div id="tip"></div>
+
+<script>
+const PROCS = [{"id": "p_day1_support", "file": "01_Supportprozess_ab_Kommunikationsstart.bpmn", "phase": "day1", "title": "Supportprozess ab Kommunikationsstart", "status": "Ab Kommunikationsstart verbindlich", "intro": "Alle Anfragen zu eyond Wallbox (ChargeLine BiDi), eyond HEMS und eyond Tarif laufen über support@mobilityhouse.com oder das Kontaktformular in Salesforce. Der 1st Level verschiebt sie in die BDQ; dort werden sie gesichtet, zugewiesen und bearbeitet. Ist die Lösung direkt klar, ist die qualifizierte Erstrückmeldung schon die Lösung. Sonst gehen wir an die Expert:innen und, bei der eyond Wallbox, als letzte Instanz an den Hersteller EVTec. Retoure oder Gewährleistung starten nur, wenn es keine Lösung gibt.", "band": null, "W": 3480, "H": 896, "LH": 896, "lanes": [{"id": "L1", "name": "Endkunde / Installateur", "kind": "cust", "y": 0, "h": 128}, {"id": "L2", "name": "Salesforce", "kind": "sys", "y": 128, "h": 128}, {"id": "L3", "name": "1st Level Support · Ricardo Anzano", "kind": "tmh", "y": 256, "h": 128}, {"id": "L4", "name": "BDQ · Marco Jelic & Team", "kind": "tmh", "y": 384, "h": 128}, {"id": "L5", "name": "Expert:innen (3rd Level)", "kind": "ext", "y": 512, "h": 128}, {"id": "L6", "name": "Hersteller EVTec (ChargeLine BiDi)", "kind": "ext", "y": 640, "h": 128}, {"id": "L7", "name": "KI-Agent (Regelbetrieb ab Jan. 2027)", "kind": "ai", "y": 768, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Frage oder Störung", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Anfrage per Mail oder Kontaktformular (Hotline)", "kind": "act", "desc": "Eingangskanäle ab Kommunikationsstart: E-Mail an support@mobilityhouse.com und das Kontaktformular auf der Support-Webseite (Auswahl Tarif / eyond Wallbox / eyond HEMS und Endkunde / Installateur). Die bestehende eyond-Hotline (Homepage, Stromrechnungen) ist nicht unser Ziel für den Anfang; Anrufe werden an Mitarbeitende weitergeleitet, die das Ticket anlegen.", "open": [], "sys": "support@mobilityhouse.com · Kontaktformular · (Hotline)", "link": null, "data": ["Seriennummer des Geräts", "Standort / Ort der Anlage", "Kontaktdaten", "Fehlerbeschreibung", "Auftragsnummer"], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Ticket wird in Salesforce angelegt", "kind": "auto", "desc": "Mail und Kontaktformular erzeugen automatisch ein Ticket. Salesforce ist aus Ops-Sicht nur das Ticket-Tool und wird 2027 durch Odoo abgelöst.", "open": [], "sys": "Salesforce", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "t3", "type": "task", "lane": "L3", "label": "Ticket sichten & klassifizieren", "kind": "man", "desc": "Der 1st Level Support sichtet den Eingang und erkennt Themen zu eyond Wallbox (ChargeLine BiDi), eyond HEMS und eyond Tarif. Bei Formular-Tickets hilft die Vorauswahl im Formular.", "open": [], "sys": "Salesforce", "link": null, "data": [], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L3", "label": "Thema eyond Wallbox, HEMS oder Tarif?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 889, "y": 295, "w": 50, "h": 50}, {"id": "x1", "type": "sub", "lane": "L2", "label": "Regulärer TMH-Supportprozess", "kind": "act", "desc": "Kein eyond-Produkt: Das Ticket bleibt im bestehenden DE-Supportprozess.", "open": [], "sys": "", "link": null, "data": [], "x": 1009, "y": 158, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L3", "label": "In die BDQ verschieben", "kind": "man", "desc": "Der 1st Level verschiebt das Ticket in die BDQ (die Queue für alle BiDi-Themen, z. B. auch Mercedes, Renault). Erst dann liegt es beim BDQ-Team.", "open": ["Must-have: HEMS-Anfragen in Salesforce erfassen und als eyond-Anfrage tracken können"], "sys": "Salesforce · BDQ", "link": null, "data": [], "x": 1009, "y": 286, "w": 138, "h": 68}, {"id": "t5", "type": "task", "lane": "L4", "label": "Sichten & zuweisen", "kind": "man", "desc": "Marco Jelic sichtet die BDQ und bearbeitet selbst oder weist zu, z. B. an Emma oder andere Kolleg:innen; Energiethemen gehen ans Energy-Team.", "open": [], "sys": "Salesforce · BDQ", "link": null, "data": [], "x": 1173, "y": 414, "w": 138, "h": 68}, {"id": "t6", "type": "task", "lane": "L4", "label": "Bearbeitung durch zuständige:n Mitarbeiter:in", "kind": "man", "desc": "Fehleranalyse anhand der Pflichtangaben. Fehlen Angaben, werden sie beim Kunden nachgefordert.", "open": [], "sys": "", "link": null, "data": ["Seriennummer des Geräts", "Standort / Ort der Anlage", "Kontaktdaten", "Fehlerbeschreibung", "Auftragsnummer"], "x": 1337, "y": 414, "w": 138, "h": 68}, {"id": "g2", "type": "gw", "lane": "L4", "label": "Lösung gefunden?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1545, "y": 423, "w": 50, "h": 50}, {"id": "t7", "type": "task", "lane": "L4", "label": "Qualifizierte Erstrückmeldung an Kunde (≤ 8 h)", "kind": "man", "desc": "SLA: Innerhalb von 8 Stunden (Servicezeiten Mo–Fr 9–17 Uhr) bekommt der Kunde eine qualifizierte Rückmeldung. Ist die Lösung schon klar, ist diese Rückmeldung bereits die Lösung (Pfad „ja“).", "open": [], "sys": "", "link": null, "data": [], "x": 1665, "y": 414, "w": 138, "h": 68}, {"id": "t8", "type": "task", "lane": "L5", "label": "Analyse durch Expert:innen (≤ 8 h)", "kind": "ext", "desc": "eyond Wallbox → Claudio / Michael (TMH Tech, 3rd Level). eyond HEMS → Solar Manager. SLA: Partner und Tech-Expert:innen geben innerhalb von 8 Stunden nach Eingang eine qualifizierte Rückmeldung an TMH.", "open": ["Kontaktdaten Solar Manager (liefert Katharina)"], "sys": "Mail / Teams", "link": null, "data": [], "x": 1829, "y": 542, "w": 138, "h": 68}, {"id": "g3", "type": "gw", "lane": "L5", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2037, "y": 551, "w": 50, "h": 50}, {"id": "t9", "type": "task", "lane": "L6", "label": "Eskalation an Hersteller EVTec (nur eyond Wallbox)", "kind": "ext", "desc": "Letzte Instanz. Parallel bekommt der Kunde einen Zwischenstand von TMH.", "open": [], "sys": "", "link": null, "data": [], "x": 2157, "y": 670, "w": 138, "h": 68}, {"id": "g4", "type": "gw", "lane": "L6", "label": "Lösung durch Hersteller?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2365, "y": 679, "w": 50, "h": 50}, {"id": "x2", "type": "sub", "lane": "L6", "label": "Bestehender HW-Prozess Retoure / Gewährleistung", "kind": "act", "desc": "Nur wenn es keine Lösung gibt. Für eyond starten wir mit den bestehenden Prozessen für andere Hardwareprodukte. Retoure und Gewährleistung sind getrennte Prozesse.", "open": [], "sys": "", "link": "retoure", "data": [], "x": 2485, "y": 670, "w": 138, "h": 68}, {"id": "t10", "type": "task", "lane": "L4", "label": "Lösung an Kunde kommunizieren", "kind": "man", "desc": "Die Rückmeldung an den Kunden läuft immer über den TMH-Support, nie direkt über Expert:innen oder Hersteller. Zielkorridor für die Lösung: 2–3 Werktage.", "open": [], "sys": "", "link": null, "data": [], "x": 2485, "y": 414, "w": 138, "h": 68}, {"id": "t11", "type": "task", "lane": "L4", "label": "Ticket schließen", "kind": "man", "desc": "", "open": [], "sys": "Salesforce", "link": null, "data": [], "x": 2649, "y": 414, "w": 138, "h": 68}, {"id": "e1", "type": "end", "lane": "L4", "label": "Ticket geschlossen", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2864, "y": 430, "w": 36, "h": 36}, {"id": "a1", "type": "task", "lane": "L7", "label": "Ticket exportieren, screenen & klassifizieren", "kind": "ai", "desc": "Das geschlossene Ticket wird anonymisiert (ohne personenbezogene Daten) exportiert und dem Langdock-Agenten übergeben. Er ordnet es der Taxonomie zu (Produkt mit Unterkategorie, Thema, Anfragende:r, Status, Liegezeit) und legt FAQ-Entwürfe automatisch in Confluence ab. Export und Übergabe macht bis zur API ein Mensch, den Rest die KI.", "open": ["Export-Weg klären: einzelnes Ticket exportieren und übergeben oder regelmäßiger Report"], "sys": "Langdock · Salesforce-Export", "link": "agent", "data": [], "x": 2813, "y": 798, "w": 138, "h": 68}, {"id": "a2", "type": "task", "lane": "L7", "label": "FAQ-Entwurf + Challenger-Check", "kind": "ai", "desc": "Aus gelösten Tickets entstehen FAQ- und Lösungsentwürfe für Confluence. Der Challenger-Agent prüft jeden Entwurf auf Widersprüche, kritische Aussagen und die Passung zur Produktstrategie.", "open": [], "sys": "Langdock · Confluence", "link": "agent", "data": [], "x": 2977, "y": 798, "w": 138, "h": 68}, {"id": "h1", "type": "task", "lane": "L4", "label": "KB-Owner Katharina prüft & gibt frei", "kind": "man", "desc": "Menschliche Freigabe, bevor ein Eintrag in der Wissensbasis gilt. Ändert der Agent etwas, schlägt er es vor; erst nach der Freigabe wird es übernommen. Vorerst Katharina, perspektivisch zu klären.", "open": [], "sys": "Confluence", "link": null, "data": [], "x": 3141, "y": 414, "w": 138, "h": 68}, {"id": "e2", "type": "end", "lane": "L4", "label": "FAQ freigegeben", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 3356, "y": 430, "w": 36, "h": 36}, {"id": "a3", "type": "task", "lane": "L7", "label": "Wochen-Briefing (freitags)", "kind": "ai", "desc": "Jeden Freitag automatisch per Mail an Katharina (Regelbetrieb ab Januar 2027): Ticketeingang, Themen, Trends, Auffälligkeiten, Vorschläge für Product.", "open": [], "sys": "Langdock · E-Mail", "link": "briefing", "data": [], "x": 3141, "y": 798, "w": 138, "h": 68}, {"id": "e3", "type": "end", "lane": "L7", "label": "Briefing im Postfach", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 3356, "y": 814, "w": 36, "h": 36}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "t3", "label": "", "pts": [[655, 192.0], [668, 192.0], [668, 320.0], [681, 320.0]]}, {"id": "f4", "src": "t3", "tgt": "g1", "label": "", "pts": [[819, 320.0], [889, 320.0]]}, {"id": "f5", "src": "g1", "tgt": "x1", "label": "nein", "pts": [[914.0, 295], [914.0, 192.0], [1009, 192.0]]}, {"id": "f6", "src": "g1", "tgt": "t4", "label": "ja", "pts": [[939, 320.0], [1009, 320.0]]}, {"id": "f7", "src": "t4", "tgt": "t5", "label": "", "pts": [[1147, 320.0], [1160, 320.0], [1160, 448.0], [1173, 448.0]]}, {"id": "f8", "src": "t5", "tgt": "t6", "label": "", "pts": [[1311, 448.0], [1337, 448.0]]}, {"id": "f9", "src": "t6", "tgt": "g2", "label": "", "pts": [[1475, 448.0], [1545, 448.0]]}, {"id": "f10", "src": "g2", "tgt": "t10", "label": "ja", "pts": [[1570.0, 423], [1570.0, 394], [2554.0, 394], [2554.0, 414]]}, {"id": "f11", "src": "g2", "tgt": "t7", "label": "nein", "pts": [[1595, 448.0], [1665, 448.0]]}, {"id": "f12", "src": "t7", "tgt": "t8", "label": "", "pts": [[1803, 448.0], [1816, 448.0], [1816, 576.0], [1829, 576.0]]}, {"id": "f13", "src": "t8", "tgt": "g3", "label": "", "pts": [[1967, 576.0], [2037, 576.0]]}, {"id": "f14", "src": "g3", "tgt": "t10", "label": "ja", "pts": [[2062.0, 551], [2062.0, 448.0], [2485, 448.0]]}, {"id": "f15", "src": "g3", "tgt": "t9", "label": "nein", "pts": [[2062.0, 601], [2062.0, 704.0], [2157, 704.0]]}, {"id": "f16", "src": "t9", "tgt": "g4", "label": "", "pts": [[2295, 704.0], [2365, 704.0]]}, {"id": "f17", "src": "g4", "tgt": "t10", "label": "ja", "pts": [[2390.0, 679], [2390.0, 448.0], [2485, 448.0]]}, {"id": "f18", "src": "g4", "tgt": "x2", "label": "nein", "pts": [[2415, 704.0], [2485, 704.0]]}, {"id": "f19", "src": "t10", "tgt": "t11", "label": "", "pts": [[2623, 448.0], [2649, 448.0]]}, {"id": "f20", "src": "t11", "tgt": "e1", "label": "", "pts": [[2787, 448.0], [2864, 448.0]]}, {"id": "f21", "src": "t11", "tgt": "a1", "label": "Export", "pts": [[2787, 448.0], [2800, 448.0], [2800, 832.0], [2813, 832.0]]}, {"id": "f22", "src": "a1", "tgt": "a2", "label": "", "pts": [[2951, 832.0], [2977, 832.0]]}, {"id": "f23", "src": "a2", "tgt": "h1", "label": "", "pts": [[3115, 832.0], [3128, 832.0], [3128, 448.0], [3141, 448.0]]}, {"id": "f24", "src": "h1", "tgt": "e2", "label": "", "pts": [[3279, 448.0], [3356, 448.0]]}, {"id": "f25", "src": "a1", "tgt": "a3", "label": "", "pts": [[2882.0, 866], [2882.0, 886], [3210.0, 886], [3210.0, 866]]}, {"id": "f26", "src": "a3", "tgt": "e3", "label": "", "pts": [[3279, 832.0], [3356, 832.0]]}]}, {"id": "p_install_pilot", "file": "02_Installations-Pilotsupport_ab_Kommunikationsstart.bpmn", "phase": "day1", "title": "Installations-Pilotsupport ab Kommunikationsstart", "status": "Ab Kommunikationsstart verbindlich", "intro": "Pilot-Installateur:innen melden jeden Installationstermin für eyond Wallbox oder eyond HEMS vorab per Mail an Katharina. So stehen am Tag der Installation Expert:innen als Backup bereit. Die Learnings fließen über den Installation-Analysten (KI) in eine eigene Installations-Wissensbasis. Nach zwei bis drei gemeinsamen Installationen ist die Erwartung, dass der Installateur selbstständig arbeitet.", "band": null, "W": 2332, "H": 640, "LH": 640, "lanes": [{"id": "L1", "name": "Installateur", "kind": "inst", "y": 0, "h": 128}, {"id": "L2", "name": "Service & Operations · Katharina", "kind": "tmh", "y": 128, "h": 128}, {"id": "L3", "name": "TMH Tech · Claudio / Michael", "kind": "tmh", "y": 256, "h": 128}, {"id": "L4", "name": "Solar Manager", "kind": "ext", "y": 384, "h": 128}, {"id": "L5", "name": "Installation Analyst (KI)", "kind": "ai", "y": 512, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Installation geplant", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Installationstermin per Mail an Katharina", "kind": "act", "desc": "Für eyond Wallbox und eyond HEMS: Datum, Uhrzeit, Ort, Komponenten und Ansprechpartner:in vor Ort.", "open": [], "sys": "E-Mail an Katharina", "link": null, "data": [], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Termin erfassen & Backup organisieren", "kind": "man", "desc": "Katharina plant die Expert:innen für das Zeitfenster ein. Voraussetzung (unabhängig von diesem Prozess): Sie hat sich vorab in Produktdoku und Schulungsunterlagen eingelesen.", "open": [], "sys": "", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "p1", "type": "pgw", "lane": "L2", "label": "", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 725, "y": 167, "w": 50, "h": 50}, {"id": "t3", "type": "task", "lane": "L3", "label": "Claudio / Michael stehen als Backup bereit", "kind": "man", "desc": "Backup für die eyond Wallbox am Installationstag.", "open": [], "sys": "", "link": null, "data": [], "x": 845, "y": 286, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L4", "label": "Backup für eyond HEMS", "kind": "ext", "desc": "Backup durch Solar Manager.", "open": ["Kontaktdaten Solar Manager (liefert Katharina)"], "sys": "", "link": null, "data": [], "x": 845, "y": 414, "w": 138, "h": 68}, {"id": "p2", "type": "pgw", "lane": "L2", "label": "", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1053, "y": 167, "w": 50, "h": 50}, {"id": "t6", "type": "task", "lane": "L1", "label": "Installation & Inbetriebnahme vor Ort", "kind": "act", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1173, "y": 30, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L1", "label": "Fragen oder Probleme?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1381, "y": 39, "w": 50, "h": 50}, {"id": "t7", "type": "task", "lane": "L2", "label": "Anruf / Mail an Katharina: Grundfragen klären", "kind": "man", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1337, "y": 158, "w": 138, "h": 68}, {"id": "g2", "type": "gw", "lane": "L2", "label": "Geklärt?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1545, "y": 167, "w": 50, "h": 50}, {"id": "t8", "type": "task", "lane": "L3", "label": "Eskalation: Wallbox → Claudio / Michael, HEMS → Solar Manager", "kind": "man", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1501, "y": 286, "w": 138, "h": 68}, {"id": "t9", "type": "task", "lane": "L1", "label": "Inbetriebnahme abschließen & dokumentieren", "kind": "act", "desc": "", "open": ["Welche Dokumentation brauchen wir (IBN-Protokoll, Asset-Doku, Checkliste)?"], "sys": "", "link": null, "data": [], "x": 1665, "y": 30, "w": 138, "h": 68}, {"id": "t10", "type": "task", "lane": "L5", "label": "Learnings in die Installations-KB", "kind": "ai", "desc": "Der Installation-Analyst (KI) baut aus den Fragen und Lösungen der Pilot-Installationen eine eigene Installations-Wissensbasis auf, parallel zur Support-Wissensbasis. Freigabe wie bei der Support-Wissensbasis.", "open": [], "sys": "Langdock · Confluence", "link": "agent", "data": [], "x": 1829, "y": 542, "w": 138, "h": 68}, {"id": "g3", "type": "gw", "lane": "L2", "label": "≥ 2–3 gemeinsame Installationen?", "kind": "gw", "desc": "Ob der Installateur es danach wirklich kann, wird zusätzlich in der Installer Journey gechallengt.", "open": [], "sys": "", "link": null, "data": [], "x": 2037, "y": 167, "w": 50, "h": 50}, {"id": "e1", "type": "end", "lane": "L2", "label": "Installateur arbeitet eigenständig", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2208, "y": 174, "w": 36, "h": 36}, {"id": "e2", "type": "end", "lane": "L1", "label": "Nächste Installation mit Pilotsupport", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2208, "y": 46, "w": 36, "h": 36}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "p1", "label": "", "pts": [[655, 192.0], [725, 192.0]]}, {"id": "f4", "src": "p1", "tgt": "t3", "label": "", "pts": [[750.0, 217], [750.0, 320.0], [845, 320.0]]}, {"id": "f5", "src": "p1", "tgt": "t4", "label": "", "pts": [[750.0, 217], [750.0, 448.0], [845, 448.0]]}, {"id": "f6", "src": "t3", "tgt": "p2", "label": "", "pts": [[983, 320.0], [996, 320.0], [996, 192.0], [1053, 192.0]]}, {"id": "f7", "src": "t4", "tgt": "p2", "label": "", "pts": [[983, 448.0], [996, 448.0], [996, 192.0], [1053, 192.0]]}, {"id": "f8", "src": "p2", "tgt": "t6", "label": "", "pts": [[1078.0, 167], [1078.0, 64.0], [1173, 64.0]]}, {"id": "f9", "src": "t6", "tgt": "g1", "label": "", "pts": [[1311, 64.0], [1381, 64.0]]}, {"id": "f10", "src": "g1", "tgt": "t7", "label": "ja", "pts": [[1406.0, 89], [1406.0, 158]]}, {"id": "f11", "src": "g1", "tgt": "t9", "label": "nein", "pts": [[1431, 64.0], [1665, 64.0]]}, {"id": "f12", "src": "t7", "tgt": "g2", "label": "", "pts": [[1475, 192.0], [1545, 192.0]]}, {"id": "f13", "src": "g2", "tgt": "t9", "label": "ja", "pts": [[1570.0, 167], [1570.0, 64.0], [1665, 64.0]]}, {"id": "f14", "src": "g2", "tgt": "t8", "label": "nein", "pts": [[1570.0, 217], [1570.0, 286]]}, {"id": "f15", "src": "t8", "tgt": "t9", "label": "", "pts": [[1639, 320.0], [1652, 320.0], [1652, 64.0], [1665, 64.0]]}, {"id": "f16", "src": "t9", "tgt": "t10", "label": "", "pts": [[1803, 64.0], [1816, 64.0], [1816, 576.0], [1829, 576.0]]}, {"id": "f17", "src": "t10", "tgt": "g3", "label": "", "pts": [[1967, 576.0], [1980, 576.0], [1980, 192.0], [2037, 192.0]]}, {"id": "f18", "src": "g3", "tgt": "e1", "label": "ja", "pts": [[2087, 192.0], [2208, 192.0]]}, {"id": "f19", "src": "g3", "tgt": "e2", "label": "nein", "pts": [[2062.0, 167], [2062.0, 64.0], [2208, 64.0]]}]}, {"id": "p_hw_order", "file": "03_Hardware-Bestellung_und_Abwicklung.bpmn", "phase": "exist", "title": "Hardware-Bestellung & Abwicklung", "status": "Existiert · weitgehend automatisiert", "intro": "Hardware bestellen ausschließlich Installateur:innen über den Partnershop (Magento); Endkund:innen bestellen bei uns keine Hardware. Die Bestellung landet in Sage, die Komponenten werden immer zusammen versendet. Sage wird im neuen Jahr durch Odoo abgelöst.", "band": null, "W": 1840, "H": 512, "LH": 512, "lanes": [{"id": "L1", "name": "Installateur", "kind": "inst", "y": 0, "h": 128}, {"id": "L2", "name": "Partnershop (Magento)", "kind": "sys", "y": 128, "h": 128}, {"id": "L3", "name": "Sage → künftig Odoo", "kind": "sys", "y": 256, "h": 128}, {"id": "L4", "name": "Lager & Versand (DSV)", "kind": "ext", "y": 384, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Bedarf", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Bestellung im Partnershop", "kind": "act", "desc": "", "open": ["Stele (ein bis zwei Varianten) im Bestellprozess mitdenken; sie hat keine Seriennummer"], "sys": "", "link": null, "data": ["Stückzahl", "Artikelnummer", "Lieferadresse", "Rechnungsadresse", "Zahlungsart", "USt-ID", "Kontaktdaten"], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Bestelleingang & automatische Auftragsbestätigung", "kind": "auto", "desc": "", "open": ["Auftragsbestätigung anpassen?"], "sys": "Magento", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "t3", "type": "task", "lane": "L3", "label": "Auftrag in Sage angelegt", "kind": "auto", "desc": "In Sage laufen auch Retourenbuchung, ggf. Gutschrift und ein neuer Auftrag zur Nachlieferung.", "open": [], "sys": "Sage → Odoo", "link": null, "data": [], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L3", "label": "Alle Komponenten verfügbar?", "kind": "gw", "desc": "Die Komponenten werden immer zusammen versendet. Bei Bestellung einer einzelnen Komponente ist die Bedingung automatisch erfüllt.", "open": [], "sys": "", "link": null, "data": [], "x": 889, "y": 295, "w": 50, "h": 50}, {"id": "t4", "type": "task", "lane": "L3", "label": "Auftrag ruht, bis alle Teile verfügbar sind", "kind": "auto", "desc": "", "open": ["Umgang mit unterschiedlichen Lieferzeiten"], "sys": "", "link": null, "data": [], "x": 1009, "y": 286, "w": 138, "h": 68}, {"id": "t5", "type": "task", "lane": "L3", "label": "Weitergabe an Lager", "kind": "auto", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1173, "y": 286, "w": 138, "h": 68}, {"id": "t6", "type": "task", "lane": "L4", "label": "Versand der Hardware", "kind": "ext", "desc": "", "open": [], "sys": "DSV", "link": null, "data": ["Seriennummer", "Sendungsnummer"], "x": 1337, "y": 414, "w": 138, "h": 68}, {"id": "t7", "type": "task", "lane": "L3", "label": "Lieferschein & Rechnung versenden", "kind": "auto", "desc": "", "open": ["Zahlungsarten: keine Vorkasse; Zielbild Rechnung, Kreditkarte, PayPal, Apple/Google Pay, Überweisung"], "sys": "", "link": null, "data": [], "x": 1501, "y": 286, "w": 138, "h": 68}, {"id": "e1", "type": "end", "lane": "L1", "label": "Hardware beim Installateur geliefert", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1716, "y": 46, "w": 36, "h": 36}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "t3", "label": "", "pts": [[655, 192.0], [668, 192.0], [668, 320.0], [681, 320.0]]}, {"id": "f4", "src": "t3", "tgt": "g1", "label": "", "pts": [[819, 320.0], [889, 320.0]]}, {"id": "f5", "src": "g1", "tgt": "t5", "label": "ja", "pts": [[914.0, 295], [914.0, 266], [1242.0, 266], [1242.0, 286]]}, {"id": "f6", "src": "g1", "tgt": "t4", "label": "nein", "pts": [[939, 320.0], [1009, 320.0]]}, {"id": "f7", "src": "t4", "tgt": "t5", "label": "", "pts": [[1147, 320.0], [1173, 320.0]]}, {"id": "f8", "src": "t5", "tgt": "t6", "label": "", "pts": [[1311, 320.0], [1324, 320.0], [1324, 448.0], [1337, 448.0]]}, {"id": "f9", "src": "t6", "tgt": "t7", "label": "", "pts": [[1475, 448.0], [1488, 448.0], [1488, 320.0], [1501, 320.0]]}, {"id": "f10", "src": "t7", "tgt": "e1", "label": "", "pts": [[1639, 320.0], [1652, 320.0], [1652, 64.0], [1716, 64.0]]}]}, {"id": "p_tariff", "file": "04_Abschluss_Stromtarif.bpmn", "phase": "exist", "title": "Abschluss eyond Tarif", "status": "Existiert · vollautomatisiert", "intro": "Der Tarifabschluss läuft vollständig systemseitig über den externen Dienstleister (SDK der GETEC/DAM). Für Operations fallen keine To-dos an. Der Smart-Meter-Prozess wird über den Tarifabschluss angestoßen und über Metrify abgewickelt; verantwortlich ist das Customer-Journey-Team.", "band": null, "W": 1348, "H": 512, "LH": 512, "lanes": [{"id": "L1", "name": "Endkunde", "kind": "cust", "y": 0, "h": 128}, {"id": "L2", "name": "Bestellstrecke eyond", "kind": "sys", "y": 128, "h": 128}, {"id": "L3", "name": "SDK · GETEC / DAM", "kind": "ext", "y": 256, "h": 128}, {"id": "L4", "name": "Metrify", "kind": "ext", "y": 384, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Tarif gewählt", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Tarif online in der Bestellstrecke abschließen", "kind": "act", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Vertragsdaten an SDK übergeben", "kind": "auto", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "t3", "type": "task", "lane": "L3", "label": "Kunde im SDK angelegt", "kind": "ext", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L3", "label": "Wechsel, Belieferung & Abrechnung durch die DAM", "kind": "ext", "desc": "", "open": ["SDK bleibt (Tool für die gesamte energietarifliche Abrechnung). Klären: wie das SDK Daten an Odoo übermittelt, die dort gepflegt werden müssen"], "sys": "", "link": null, "data": [], "x": 845, "y": 286, "w": 138, "h": 68}, {"id": "t5", "type": "task", "lane": "L4", "label": "Smart-Meter-Prozess (über Tarifabschluss getriggert)", "kind": "ext", "desc": "Verantwortung: Customer-Journey-Team (eyond-Onboarding-Journey).", "open": [], "sys": "", "link": null, "data": [], "x": 1009, "y": 414, "w": 138, "h": 68}, {"id": "e1", "type": "end", "lane": "L1", "label": "Aktiver Stromvertrag", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1224, "y": 46, "w": 36, "h": 36}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "t3", "label": "", "pts": [[655, 192.0], [668, 192.0], [668, 320.0], [681, 320.0]]}, {"id": "f4", "src": "t3", "tgt": "t4", "label": "", "pts": [[819, 320.0], [845, 320.0]]}, {"id": "f5", "src": "t4", "tgt": "t5", "label": "", "pts": [[983, 320.0], [996, 320.0], [996, 448.0], [1009, 448.0]]}, {"id": "f6", "src": "t5", "tgt": "e1", "label": "", "pts": [[1147, 448.0], [1160, 448.0], [1160, 64.0], [1224, 64.0]]}]}, {"id": "p_target_support", "file": "05_Zielbild_Allgemeiner_Supportprozess.bpmn", "phase": "target", "title": "Allgemeiner Supportprozess (Zielbild)", "status": "Zielbild · mit Odoo und KI", "intro": "Ein Ticket entsteht nur, wenn Self-Service in App, Chatbot oder Sprachbot nicht weiterhilft. Der KI-Agent klassifiziert, holt fehlende Daten ein, prüft die Backendsysteme, bewertet die Dringlichkeit und schlägt eine Lösung oder Antwort vor. Menschen übernehmen nur, was die KI nicht lösen kann.", "band": "Continuous Agentic Learning: Der Agent liest jede Kommunikation mit (Chat, Sprachbot, Ticket), pflegt die Wissensbasis und speist Briefing und Reporting.", "W": 2496, "H": 814, "LH": 768, "lanes": [{"id": "L1", "name": "Endkunde / Installateur", "kind": "cust", "y": 0, "h": 128}, {"id": "L2", "name": "Kanäle: App-Chatbot · Sprachbot · Formular", "kind": "sys", "y": 128, "h": 128}, {"id": "L3", "name": "KI-Agent (Odoo)", "kind": "ai", "y": 256, "h": 128}, {"id": "L4", "name": "TMH 1st / 2nd Level", "kind": "tmh", "y": 384, "h": 128}, {"id": "L5", "name": "TMH Tech Support", "kind": "tmh", "y": 512, "h": 128}, {"id": "L6", "name": "Hersteller (Solar Manager, EVTec)", "kind": "ext", "y": 640, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Störung / Anfrage", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L2", "label": "Self-Service: FAQ, KI-Chatbot in der App, Sprachbot", "kind": "ai", "desc": "Der Kunde oder Installateur hat bereits mit dem Chatbot bzw. Sprachbot gesprochen, beide auf Basis einer gemeinsamen Wissensbasis.", "open": [], "sys": "", "link": "app", "data": [], "x": 353, "y": 158, "w": 138, "h": 68}, {"id": "g0", "type": "gw", "lane": "L2", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 561, "y": 167, "w": 50, "h": 50}, {"id": "e0", "type": "end", "lane": "L2", "label": "Gelöst ohne Ticket (wird erfasst)", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 732, "y": 174, "w": 36, "h": 36}, {"id": "t2", "type": "task", "lane": "L3", "label": "Ticket in Odoo klassifizieren", "kind": "ai", "desc": "Energy- oder Hardware-Thema, Endkunde oder Installateur, Produkt.", "open": ["Weitere Kategorien festlegen (Vorschlag: Taxonomie in Kapitel E)"], "sys": "Odoo", "link": null, "data": [], "x": 517, "y": 286, "w": 138, "h": 68}, {"id": "t3", "type": "task", "lane": "L3", "label": "Pflichtdaten prüfen & nachfordern", "kind": "ai", "desc": "", "open": [], "sys": "", "link": null, "data": ["Seriennummer des Geräts", "Standort / Ort der Anlage", "Kontaktdaten", "Fehlerbeschreibung", "Auftragsnummer", "Fehlercodes / Logs"], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L3", "label": "Analyse: Backendsysteme & Wissensbasis", "kind": "ai", "desc": "", "open": ["Zugriff der KI auf Drittsysteme: Odoo, SDK, Solar Manager, TMH-Wallbox-Backend, ggf. Grafana"], "sys": "Odoo · SDK · Solar Manager · Wallbox-Backend", "link": null, "data": [], "x": 845, "y": 286, "w": 138, "h": 68}, {"id": "t5", "type": "task", "lane": "L3", "label": "Dringlichkeit bewerten & priorisieren", "kind": "ai", "desc": "", "open": ["Dringlichkeitsdefinition festlegen"], "sys": "", "link": null, "data": [], "x": 1009, "y": 286, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L3", "label": "Lösung gefunden?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1217, "y": 295, "w": 50, "h": 50}, {"id": "t6", "type": "task", "lane": "L2", "label": "Lösung an Anfragende:n kommunizieren", "kind": "ai", "desc": "Zielbild: Der KI-Agent löst Tickets eigenständig, z. B. indem er sich Rechnungen selbst zieht oder auf Basis der Wissensbasis antwortet. Mitarbeitende haben dann nichts mehr zu tun; Tickets werden nur noch für das Reporting erfasst.", "open": ["Festlegen, was die KI selbst darf"], "sys": "", "link": null, "data": [], "x": 1173, "y": 158, "w": 138, "h": 68}, {"id": "e1", "type": "end", "lane": "L2", "label": "Ticket geschlossen", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1388, "y": 174, "w": 36, "h": 36}, {"id": "t7", "type": "task", "lane": "L3", "label": "Lösungs- & Antwortvorschlag, Routing", "kind": "ai", "desc": "Routing zum richtigen Support bei TMH; parallel entsteht ein Antwortvorschlag für den Mitarbeitenden.", "open": [], "sys": "", "link": null, "data": [], "x": 1337, "y": 286, "w": 138, "h": 68}, {"id": "t13", "type": "task", "lane": "L2", "label": "Automatische Statusinfo an Kunde (nach Regeln)", "kind": "auto", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1501, "y": 158, "w": 138, "h": 68}, {"id": "e3", "type": "end", "lane": "L2", "label": "", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1716, "y": 174, "w": 36, "h": 36}, {"id": "t8", "type": "task", "lane": "L4", "label": "Analyse durch 1st / 2nd Level", "kind": "man", "desc": "Stellt sich ein Retouren- oder Gewährleistungsfall heraus, startet der jeweilige Prozess.", "open": [], "sys": "", "link": null, "data": [], "x": 1501, "y": 414, "w": 138, "h": 68}, {"id": "g2", "type": "gw", "lane": "L4", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1709, "y": 423, "w": 50, "h": 50}, {"id": "t10", "type": "task", "lane": "L5", "label": "Analyse durch TMH Tech", "kind": "man", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1665, "y": 542, "w": 138, "h": 68}, {"id": "g3", "type": "gw", "lane": "L5", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1873, "y": 551, "w": 50, "h": 50}, {"id": "t11", "type": "task", "lane": "L6", "label": "Analyse & Lösung durch Hersteller", "kind": "ext", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1829, "y": 670, "w": 138, "h": 68}, {"id": "t12", "type": "task", "lane": "L6", "label": "Rückmeldung an TMH", "kind": "ext", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1993, "y": 670, "w": 138, "h": 68}, {"id": "t9", "type": "task", "lane": "L4", "label": "Rückmeldung an Kunde (mit Antwortvorschlag)", "kind": "man", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2157, "y": 414, "w": 138, "h": 68}, {"id": "e2", "type": "end", "lane": "L4", "label": "Ticket geschlossen", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 2372, "y": 430, "w": 36, "h": 36}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [289, 64.0], [289, 192.0], [353, 192.0]]}, {"id": "f2", "src": "t1", "tgt": "g0", "label": "", "pts": [[491, 192.0], [561, 192.0]]}, {"id": "f3", "src": "g0", "tgt": "e0", "label": "ja", "pts": [[611, 192.0], [732, 192.0]]}, {"id": "f4", "src": "g0", "tgt": "t2", "label": "nein", "pts": [[586.0, 217], [586.0, 286]]}, {"id": "f5", "src": "t2", "tgt": "t3", "label": "", "pts": [[655, 320.0], [681, 320.0]]}, {"id": "f6", "src": "t3", "tgt": "t4", "label": "", "pts": [[819, 320.0], [845, 320.0]]}, {"id": "f7", "src": "t4", "tgt": "t5", "label": "", "pts": [[983, 320.0], [1009, 320.0]]}, {"id": "f8", "src": "t5", "tgt": "g1", "label": "", "pts": [[1147, 320.0], [1217, 320.0]]}, {"id": "f9", "src": "g1", "tgt": "t6", "label": "ja", "pts": [[1242.0, 295], [1242.0, 226]]}, {"id": "f10", "src": "t6", "tgt": "e1", "label": "", "pts": [[1311, 192.0], [1388, 192.0]]}, {"id": "f11", "src": "g1", "tgt": "t7", "label": "nein", "pts": [[1267, 320.0], [1337, 320.0]]}, {"id": "f12", "src": "t7", "tgt": "t13", "label": "", "pts": [[1475, 320.0], [1488, 320.0], [1488, 192.0], [1501, 192.0]]}, {"id": "f13", "src": "t13", "tgt": "e3", "label": "", "pts": [[1639, 192.0], [1716, 192.0]]}, {"id": "f14", "src": "t7", "tgt": "t8", "label": "", "pts": [[1475, 320.0], [1488, 320.0], [1488, 448.0], [1501, 448.0]]}, {"id": "f15", "src": "t8", "tgt": "g2", "label": "", "pts": [[1639, 448.0], [1709, 448.0]]}, {"id": "f16", "src": "g2", "tgt": "t9", "label": "ja", "pts": [[1759, 448.0], [2157, 448.0]]}, {"id": "f17", "src": "g2", "tgt": "t10", "label": "nein", "pts": [[1734.0, 473], [1734.0, 542]]}, {"id": "f18", "src": "t10", "tgt": "g3", "label": "", "pts": [[1803, 576.0], [1873, 576.0]]}, {"id": "f19", "src": "g3", "tgt": "t9", "label": "ja", "pts": [[1898.0, 551], [1898.0, 448.0], [2157, 448.0]]}, {"id": "f20", "src": "g3", "tgt": "t11", "label": "nein", "pts": [[1898.0, 601], [1898.0, 670]]}, {"id": "f21", "src": "t11", "tgt": "t12", "label": "", "pts": [[1967, 704.0], [1993, 704.0]]}, {"id": "f22", "src": "t12", "tgt": "t9", "label": "", "pts": [[2131, 704.0], [2144, 704.0], [2144, 448.0], [2157, 448.0]]}, {"id": "f23", "src": "t9", "tgt": "e2", "label": "", "pts": [[2295, 448.0], [2372, 448.0]]}]}, {"id": "p_app_support", "file": "06_Zielbild_KI-Support_in_den_Apps.bpmn", "phase": "target", "title": "KI-Support in den Apps (Zielbild)", "status": "Zielbild · Umsetzung mit Tech klären", "intro": "Es gibt keine eigene Support-App. Die Endkunden-App (alle gekauften und installierten Produkte im Blick) und die Installer-App (Bestandsobjekte verwalten, Inbetriebnahmen durchführen) bieten beide KI-gestützten Support: Ein Chatbot führt zur Lösung. Geht es nicht weiter, wird an den TMH-Support geroutet, und es entsteht ein Ticket, das später in Odoo landet. Ob das eine eigene eyond-App oder z. B. die Solar-Manager-App mit unseren Daten ist, klären wir mit Tech (Machbarkeit), ebenso das TMH-Portal.", "band": null, "W": 1512, "H": 384, "LH": 384, "lanes": [{"id": "L1", "name": "Endkunde / Installateur", "kind": "cust", "y": 0, "h": 128}, {"id": "L2", "name": "Endkunden- bzw. Installer-App · KI-Chatbot", "kind": "ai", "y": 128, "h": 128}, {"id": "L3", "name": "Systeme (Odoo, HEMS- / Wallbox-Backend)", "kind": "sys", "y": 256, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Frage / Störung", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Öffnet die Hilfe in seiner App", "kind": "act", "desc": "", "open": ["Welche App? Eigene eyond-App oder Solar-Manager-App mit unseren Daten: mit Tech klären"], "sys": "", "link": null, "data": [], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "KI-Chatbot antwortet auf Basis der Wissensbasis", "kind": "ai", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "t3", "type": "task", "lane": "L3", "label": "Gerätestatus & Fehlercodes abrufen", "kind": "auto", "desc": "", "open": ["Zugriff App → HEMS-/Wallbox-Backend klären"], "sys": "", "link": null, "data": [], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L2", "label": "Geführte Lösung (z. B. Neustart, Einstellungen)", "kind": "ai", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 845, "y": 158, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L2", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1053, "y": 167, "w": 50, "h": 50}, {"id": "e1", "type": "end", "lane": "L1", "label": "Gelöst · Gespräch wird erfasst", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1224, "y": 46, "w": 36, "h": 36}, {"id": "t5", "type": "task", "lane": "L2", "label": "Routing an TMH-Support: Ticket mit Pflichtdaten oder Rückruf", "kind": "ai", "desc": "", "open": [], "sys": "", "link": null, "data": ["Seriennummer des Geräts", "Standort / Ort der Anlage", "Kontaktdaten", "Fehlerbeschreibung", "Auftragsnummer"], "x": 1173, "y": 158, "w": 138, "h": 68}, {"id": "x1", "type": "sub", "lane": "L3", "label": "Allgemeiner Supportprozess (Zielbild)", "kind": "act", "desc": "", "open": [], "sys": "", "link": "p_target_support", "data": [], "x": 1337, "y": 286, "w": 138, "h": 68}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "t3", "label": "", "pts": [[655, 192.0], [668, 192.0], [668, 320.0], [681, 320.0]]}, {"id": "f4", "src": "t3", "tgt": "t4", "label": "", "pts": [[819, 320.0], [832, 320.0], [832, 192.0], [845, 192.0]]}, {"id": "f5", "src": "t4", "tgt": "g1", "label": "", "pts": [[983, 192.0], [1053, 192.0]]}, {"id": "f6", "src": "g1", "tgt": "e1", "label": "ja", "pts": [[1078.0, 167], [1078.0, 64.0], [1224, 64.0]]}, {"id": "f7", "src": "g1", "tgt": "t5", "label": "nein", "pts": [[1103, 192.0], [1173, 192.0]]}, {"id": "f8", "src": "t5", "tgt": "x1", "label": "", "pts": [[1311, 192.0], [1324, 192.0], [1324, 320.0], [1337, 320.0]]}]}, {"id": "p_inst_operation", "file": "07_Zielbild_Installer-Support_Betrieb.bpmn", "phase": "target", "title": "Installer-Support im laufenden Betrieb (Zielbild)", "status": "Zielbild", "intro": "Viele Endkund:innen rufen bei einer Störung zuerst ihren Installateur an. Er prüft die Anlage in der Installer-App, in der er seine verbauten Assets verwaltet, und löst das Problem mit KI-Assistent, FAQs und Remote-Diagnose. TMH kommt erst spät dazu, und dann mit einem vollständigen Ticket.", "band": null, "W": 1512, "H": 640, "LH": 640, "lanes": [{"id": "L1", "name": "Endkunde", "kind": "cust", "y": 0, "h": 128}, {"id": "L2", "name": "Installateur", "kind": "inst", "y": 128, "h": 128}, {"id": "L3", "name": "Installer-App · KI-Assistent", "kind": "ai", "y": 256, "h": 128}, {"id": "L4", "name": "Solar Manager Portal (TMH-Branding)", "kind": "ext", "y": 384, "h": 128}, {"id": "L5", "name": "TMH Support", "kind": "tmh", "y": 512, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Störung bemerkt", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Ruft seinen Installateur an", "kind": "act", "desc": "", "open": ["Annahme: Alle Installateure sind bei TMH registriert und befähigt?"], "sys": "", "link": null, "data": [], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Prüft die Anlage in der Installer-App", "kind": "act", "desc": "Dort verwaltet er seine verbauten Assets.", "open": [], "sys": "", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "g0", "type": "gw", "lane": "L2", "label": "Betroffene Komponente?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 725, "y": 167, "w": 50, "h": 50}, {"id": "t3", "type": "task", "lane": "L4", "label": "Analyse im Solar Manager Portal", "kind": "ext", "desc": "", "open": ["Solar Manager muss im Namen von TMH agieren", "Integration Solar Manager ↔ TMH-Portal?"], "sys": "", "link": null, "data": [], "x": 845, "y": 414, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L3", "label": "Fehleranalyse mit KI-Assistent, FAQ & Remote-Diagnose", "kind": "ai", "desc": "", "open": ["Remote-Zugriff?", "Grafana oder andere Analyse-Tools integrieren?"], "sys": "", "link": null, "data": [], "x": 845, "y": 286, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L3", "label": "Lösung gefunden?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1053, "y": 295, "w": 50, "h": 50}, {"id": "e1", "type": "end", "lane": "L2", "label": "Gelöst", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1224, "y": 174, "w": 36, "h": 36}, {"id": "t5", "type": "task", "lane": "L3", "label": "Ticket mit Pflichtdaten an TMH", "kind": "ai", "desc": "", "open": ["Welche Angaben können wir vom Installateur verlangen?", "Wie lange nehmen wir Anrufe von Installateuren im Betrieb noch manuell an?"], "sys": "", "link": null, "data": ["Seriennummer des Geräts", "Standort / Ort der Anlage", "Kontaktdaten", "Fehlerbeschreibung", "Auftragsnummer", "Fehlercodes", "Fehlerlogs"], "x": 1173, "y": 286, "w": 138, "h": 68}, {"id": "x1", "type": "sub", "lane": "L5", "label": "Allgemeiner Supportprozess (Zielbild)", "kind": "act", "desc": "", "open": [], "sys": "", "link": "p_target_support", "data": [], "x": 1337, "y": 542, "w": 138, "h": 68}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "g0", "label": "", "pts": [[655, 192.0], [725, 192.0]]}, {"id": "f4", "src": "g0", "tgt": "t4", "label": "eyond Wallbox", "pts": [[750.0, 217], [750.0, 320.0], [845, 320.0]]}, {"id": "f5", "src": "g0", "tgt": "t3", "label": "eyond HEMS", "pts": [[775, 192.0], [797, 192.0], [797, 448.0], [845, 448.0]]}, {"id": "f6", "src": "t4", "tgt": "g1", "label": "", "pts": [[983, 320.0], [1053, 320.0]]}, {"id": "f7", "src": "t3", "tgt": "g1", "label": "", "pts": [[983, 448.0], [996, 448.0], [996, 320.0], [1053, 320.0]]}, {"id": "f8", "src": "g1", "tgt": "e1", "label": "ja", "pts": [[1078.0, 295], [1078.0, 192.0], [1224, 192.0]]}, {"id": "f9", "src": "g1", "tgt": "t5", "label": "nein", "pts": [[1103, 320.0], [1173, 320.0]]}, {"id": "f10", "src": "t5", "tgt": "x1", "label": "", "pts": [[1311, 320.0], [1324, 320.0], [1324, 576.0], [1337, 576.0]]}]}, {"id": "p_install_target", "file": "08_Zielbild_Installationsprozess.bpmn", "phase": "target", "title": "Installationsprozess (Zielbild)", "status": "Zielbild · Vision", "intro": "Der Installateur wird in der Installer-App durch die Inbetriebnahme geführt, erfasst dort alle Daten und das IBN-Protokoll und löst Probleme zuerst selbst. Offen und längerfristig zu diskutieren: wie stark KI-gestützt der Prozess ist und ob es eine Installer-Hotline gibt.", "band": null, "W": 1840, "H": 512, "LH": 512, "lanes": [{"id": "L1", "name": "Installateur", "kind": "inst", "y": 0, "h": 128}, {"id": "L2", "name": "Installer-App · KI-Assistent", "kind": "ai", "y": 128, "h": 128}, {"id": "L3", "name": "Solar Manager", "kind": "ext", "y": 256, "h": 128}, {"id": "L4", "name": "TMH Support", "kind": "tmh", "y": 384, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Hardware geliefert", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L1", "label": "Installation vor Ort", "kind": "act", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 353, "y": 30, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Geführte Inbetriebnahme mit Checkliste", "kind": "ai", "desc": "", "open": ["Checkliste definieren"], "sys": "", "link": null, "data": ["Produktschulung", "Produkthandbücher", "Unterlagen für Installateur und Kunde", "FAQs"], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "t3", "type": "task", "lane": "L3", "label": "Registrierung im Solar Manager (für Installateure)", "kind": "ext", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "t4", "type": "task", "lane": "L2", "label": "Daten & IBN-Protokoll in der App erfassen", "kind": "act", "desc": "", "open": ["Wie werden HEMS und eyond Wallbox verknüpft?", "Wie und wo laufen Updates?"], "sys": "", "link": null, "data": [], "x": 845, "y": 158, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L2", "label": "Erfolgreich & Komponenten online?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1053, "y": 167, "w": 50, "h": 50}, {"id": "t5", "type": "task", "lane": "L2", "label": "Fehleranalyse mit KI-Assistent & FAQ", "kind": "ai", "desc": "", "open": ["Fehlercodes dokumentieren"], "sys": "", "link": null, "data": [], "x": 1173, "y": 158, "w": 138, "h": 68}, {"id": "g2", "type": "gw", "lane": "L2", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1381, "y": 167, "w": 50, "h": 50}, {"id": "e1", "type": "end", "lane": "L1", "label": "Installation abgeschlossen, Lösung in Betrieb", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1552, "y": 46, "w": 36, "h": 36}, {"id": "t6", "type": "task", "lane": "L4", "label": "Ticket an TMH-Support (Installer-Hotline: tbd)", "kind": "man", "desc": "", "open": ["Installer-Support per Hotline: ja oder nein, und wie gestaltet?"], "sys": "", "link": null, "data": [], "x": 1501, "y": 414, "w": 138, "h": 68}, {"id": "x1", "type": "sub", "lane": "L4", "label": "Allgemeiner Supportprozess (Zielbild)", "kind": "act", "desc": "", "open": [], "sys": "", "link": "p_target_support", "data": [], "x": 1665, "y": 414, "w": 138, "h": 68}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [353, 64.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 64.0], [504, 64.0], [504, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "t3", "label": "", "pts": [[655, 192.0], [668, 192.0], [668, 320.0], [681, 320.0]]}, {"id": "f4", "src": "t3", "tgt": "t4", "label": "", "pts": [[819, 320.0], [832, 320.0], [832, 192.0], [845, 192.0]]}, {"id": "f5", "src": "t4", "tgt": "g1", "label": "", "pts": [[983, 192.0], [1053, 192.0]]}, {"id": "f6", "src": "g1", "tgt": "e1", "label": "ja", "pts": [[1078.0, 167], [1078.0, 64.0], [1552, 64.0]]}, {"id": "f7", "src": "g1", "tgt": "t5", "label": "nein", "pts": [[1103, 192.0], [1173, 192.0]]}, {"id": "f8", "src": "t5", "tgt": "g2", "label": "", "pts": [[1311, 192.0], [1381, 192.0]]}, {"id": "f9", "src": "g2", "tgt": "e1", "label": "ja", "pts": [[1406.0, 167], [1406.0, 64.0], [1552, 64.0]]}, {"id": "f10", "src": "g2", "tgt": "t6", "label": "nein", "pts": [[1406.0, 217], [1406.0, 448.0], [1501, 448.0]]}, {"id": "f11", "src": "t6", "tgt": "x1", "label": "", "pts": [[1639, 448.0], [1665, 448.0]]}]}, {"id": "p_hotline", "file": "09_Zielbild_Hotline_Sprachbot.bpmn", "phase": "target", "title": "Hotline mit Sprachbot (Zielbild)", "status": "Zielbild · Entscheidung offen", "intro": "Eine besetzte Hotline können wir aktuell nicht leisten. Zielbild ist ein Sprachbot, der alle Daten abfragt, einfache Probleme selbst löst und sonst einen Rückruf zusagt. Offen ist, ob die gesetzliche Pflicht zur Erreichbarkeit (EnWG, zu prüfen) eine ausgelagerte, besetzte Hotline erfordert.", "band": null, "W": 1676, "H": 512, "LH": 512, "lanes": [{"id": "L1", "name": "Anrufer:in", "kind": "cust", "y": 0, "h": 128}, {"id": "L2", "name": "Sprachbot", "kind": "ai", "y": 128, "h": 128}, {"id": "L3", "name": "Ticketsystem (Odoo)", "kind": "sys", "y": 256, "h": 128}, {"id": "L4", "name": "Hotline-Team (intern oder ausgelagert)", "kind": "tmh", "y": 384, "h": 128}], "nodes": [{"id": "s1", "type": "start", "lane": "L1", "label": "Anruf eyond-Hotline", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 240, "y": 46, "w": 36, "h": 36}, {"id": "t1", "type": "task", "lane": "L2", "label": "Pflichtdaten abfragen", "kind": "ai", "desc": "Name, PLZ, Kunden- bzw. Vertragsnummer, Produkt (HEMS / Wallbox / Tarif), Seriennummer bzw. Vertragsnummer, Problem.", "open": [], "sys": "", "link": null, "data": ["Name", "PLZ", "Kunden-/Vertragsnummer", "Produkt", "Seriennummer", "Problembeschreibung"], "x": 353, "y": 158, "w": 138, "h": 68}, {"id": "t2", "type": "task", "lane": "L2", "label": "Problem mit gezielten Fragen lösen", "kind": "ai", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 517, "y": 158, "w": 138, "h": 68}, {"id": "g1", "type": "gw", "lane": "L2", "label": "Gelöst?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 725, "y": 167, "w": 50, "h": 50}, {"id": "t3", "type": "task", "lane": "L3", "label": "Als geschlossenes Ticket erfassen (Reporting)", "kind": "auto", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 681, "y": 286, "w": 138, "h": 68}, {"id": "e1", "type": "end", "lane": "L3", "label": "Erfasst", "kind": "ev", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 896, "y": 302, "w": 36, "h": 36}, {"id": "t4", "type": "task", "lane": "L2", "label": "Dringlichkeit nach Definition bewerten", "kind": "ai", "desc": "", "open": ["Dringlichkeitsdefinition fehlt noch"], "sys": "", "link": null, "data": [], "x": 845, "y": 158, "w": 138, "h": 68}, {"id": "g2", "type": "gw", "lane": "L2", "label": "Dringend?", "kind": "gw", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1053, "y": 167, "w": 50, "h": 50}, {"id": "t5", "type": "task", "lane": "L4", "label": "Weiterleitung an Mitarbeitende der Hotline", "kind": "man", "desc": "", "open": ["Hotline auslagern oder Sprachbot + Rückruf? (Management-Entscheidung)", "Wie lange lassen wir Anrufe noch zu uns durch, ab wann keine manuelle Hotline mehr?"], "sys": "", "link": null, "data": [], "x": 1173, "y": 414, "w": 138, "h": 68}, {"id": "t6", "type": "task", "lane": "L2", "label": "Rückruf zusagen, Mobilnummer aufnehmen", "kind": "ai", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1173, "y": 158, "w": 138, "h": 68}, {"id": "t7", "type": "task", "lane": "L3", "label": "Ticket anlegen", "kind": "auto", "desc": "", "open": [], "sys": "", "link": null, "data": [], "x": 1337, "y": 286, "w": 138, "h": 68}, {"id": "x1", "type": "sub", "lane": "L3", "label": "Allgemeiner Supportprozess (Zielbild)", "kind": "act", "desc": "", "open": [], "sys": "", "link": "p_target_support", "data": [], "x": 1501, "y": 286, "w": 138, "h": 68}], "edges": [{"id": "f1", "src": "s1", "tgt": "t1", "label": "", "pts": [[276, 64.0], [289, 64.0], [289, 192.0], [353, 192.0]]}, {"id": "f2", "src": "t1", "tgt": "t2", "label": "", "pts": [[491, 192.0], [517, 192.0]]}, {"id": "f3", "src": "t2", "tgt": "g1", "label": "", "pts": [[655, 192.0], [725, 192.0]]}, {"id": "f4", "src": "g1", "tgt": "t3", "label": "ja", "pts": [[750.0, 217], [750.0, 286]]}, {"id": "f5", "src": "t3", "tgt": "e1", "label": "", "pts": [[819, 320.0], [896, 320.0]]}, {"id": "f6", "src": "g1", "tgt": "t4", "label": "nein", "pts": [[775, 192.0], [845, 192.0]]}, {"id": "f7", "src": "t4", "tgt": "g2", "label": "", "pts": [[983, 192.0], [1053, 192.0]]}, {"id": "f8", "src": "g2", "tgt": "t5", "label": "ja", "pts": [[1078.0, 217], [1078.0, 448.0], [1173, 448.0]]}, {"id": "f9", "src": "g2", "tgt": "t6", "label": "nein", "pts": [[1103, 192.0], [1173, 192.0]]}, {"id": "f10", "src": "t6", "tgt": "t7", "label": "", "pts": [[1311, 192.0], [1324, 192.0], [1324, 320.0], [1337, 320.0]]}, {"id": "f11", "src": "t5", "tgt": "t7", "label": "", "pts": [[1311, 448.0], [1324, 448.0], [1324, 320.0], [1337, 320.0]]}, {"id": "f12", "src": "t7", "tgt": "x1", "label": "", "pts": [[1475, 320.0], [1501, 320.0]]}]}];
+const BPMN_DIR = 'Operations_BPMN/';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const KIND={man:{f:'#E6F0FF',s:'#0066FF',n:'Manueller Schritt TMH'},auto:{f:'#E3F6F8',s:'#00A3B4',n:'Systemseitig automatisiert'},ai:{f:'#F0EAFF',s:'#7C4DFF',n:'KI-Agent'},ext:{f:'#EEF0F5',s:'#002254',n:'Externer Partner'},act:{f:'#FFFFFF',s:'#646880',n:'Kunde / Installateur'},ev:{f:'#FFFFFF',s:'#000022',n:'Ereignis'},gw:{f:'#FFFFFF',s:'#000022',n:'Entscheidung'}};
+const LANE={cust:'#FFF0E8',inst:'#E6F6EF',tmh:'#EEF4FF',ai:'#F5F1FF',ext:'#F1F2F6',sys:'#EEF8F9'};
+const LANEB={cust:'#FF6B2C',inst:'#0E9F6E',tmh:'#0066FF',ai:'#7C4DFF',ext:'#002254',sys:'#00A3B4'};
+const PHASE={day1:['day1','ab Kommunikationsstart'],exist:['exist','existiert'],target:['target','Zielbild']};
+const LINK={agent:'e-overview',briefing:'e-briefing',retoure:'c-retoure',app:'c-app'};
+const procSection=id=>{const el=document.querySelector(`.proc[data-proc="${id}"]`); return el?el.closest('section').id:null;};
+const linkTarget=l=>!l?null:(l.startsWith('p_')?procSection(l):LINK[l]);
+
+function wrapText(str,max){const words=String(str).split(/\s+/); const L=[]; let cur='';
+  words.forEach(w=>{const c=cur?cur+' '+w:w; if(c.length>max&&cur){L.push(cur);cur=w;} else cur=c;}); if(cur)L.push(cur); return L;}
+
+/* ---------------- Prozessdiagramm ---------------- */
+function renderProc(host,p){
+  const [pc,pl]=PHASE[p.phase];
+  const allOpen=[]; p.nodes.forEach(n=>n.open.forEach(o=>allOpen.push([n,o])));
+  const allData=[...new Set(p.nodes.flatMap(n=>n.data))];
+  host.innerHTML=`
+   <div class="phead"><h2 class="h-l" style="max-width:none">${esc(p.title)}</h2><span class="pill ${pc}">${esc(p.status)}</span></div>
+   <p class="txt" style="margin-bottom:16px">${esc(p.intro)}</p>
+   <div class="pwrap">
+     <div class="pbar">
+       <div class="legend">
+         <span><i class="lg-box" style="background:#E6F0FF;border-color:#0066FF"></i>TMH manuell</span>
+         <span><i class="lg-box" style="background:#E3F6F8;border-color:#00A3B4"></i>systemseitig</span>
+         <span><i class="lg-box" style="background:#F0EAFF;border-color:#7C4DFF"></i>KI-Agent</span>
+         <span><i class="lg-box" style="background:#EEF0F5;border-color:#002254"></i>externer Partner</span>
+         <span><i class="lg-box" style="background:#fff;border-color:#646880"></i>Kunde / Installateur</span>
+         <span><span class="flag">!</span>offen</span>
+       </div>
+       <span style="flex:1"></span>
+       <button class="btn fitbtn" aria-pressed="false">Einpassen</button>
+       <a class="btn pri" href="${BPMN_DIR}${esc(p.file)}" download>⬇ BPMN-Datei</a>
+     </div>
+     <div class="pscroll">${svgProc(p)}</div>
+   </div>
+   <p class="small muted" style="margin-top:8px">Schritt anklicken für Details · Datei: <code>${esc(BPMN_DIR+p.file)}</code> (öffnet z. B. in Camunda Modeler, bpmn.io oder dem draw.io-/BPMN-Plugin in Confluence)</p>
+   <div class="pfoot">
+     <div class="card"><h4><span class="flag">!</span> Offene Punkte in diesem Prozess (${allOpen.length})</h4>${allOpen.length?`<ul class="olist">${allOpen.map(([n,o])=>`<li><span class="flag">!</span><span>${esc(o)}<span class="where">bei: ${esc(n.label)}</span></span></li>`).join('')}</ul>`:'<p class="muted">Keine.</p>'}</div>
+     <div class="card"><h4>Benötigte Daten</h4>${allData.length?`<div class="chips">${allData.map(d=>`<span>${esc(d)}</span>`).join('')}</div>`:'<p class="muted">Keine besonderen Pflichtangaben.</p>'}
+       <h4 style="margin-top:16px">Beteiligte</h4><div class="chips">${p.lanes.map(l=>`<span style="background:${LANE[l.kind]}">${esc(l.name)}</span>`).join('')}</div></div>
+   </div>`;
+  const sc=host.querySelector('.pscroll'), fb=host.querySelector('.fitbtn');
+  fb.onclick=()=>{const on=sc.classList.toggle('fit'); fb.setAttribute('aria-pressed',on);};
+  host.querySelectorAll('.node').forEach(g=>g.addEventListener('click',()=>{
+    host.querySelectorAll('.node.sel').forEach(x=>x.classList.remove('sel')); g.classList.add('sel');
+    openNode(p,p.nodes.find(n=>n.id===g.dataset.id));
+  }));
+}
+function svgProc(p){
+  const W=p.W, H=p.H, LW=150; let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(p.title)}">
+  <defs><marker id="ar-${p.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A4F6A"/></marker></defs>`;
+  p.lanes.forEach((l,i)=>{
+    s+=`<rect x="0" y="${l.y}" width="${W}" height="${l.h}" fill="${i%2?'#FFFFFF':'#FBFBFD'}"/>`;
+    s+=`<rect x="0" y="${l.y}" width="${LW}" height="${l.h}" fill="${LANE[l.kind]}"/><rect x="0" y="${l.y}" width="5" height="${l.h}" fill="${LANEB[l.kind]}"/>`;
+    const lines=wrapText(l.name,19); const y0=l.y+l.h/2-(lines.length-1)*8;
+    s+=`<text x="16" y="${y0}" font-size="12.5" font-weight="800" fill="#000022">${lines.map((t,k)=>`<tspan x="16" dy="${k?16:4}">${esc(t)}</tspan>`).join('')}</text>`;
+    s+=`<line x1="0" x2="${W}" y1="${l.y+l.h}" y2="${l.y+l.h}" stroke="#E3E5EC"/>`;
+  });
+  s+=`<line x1="${LW}" x2="${LW}" y1="0" y2="${p.LH}" stroke="#E3E5EC"/>`;
+  if(p.band){s+=`<rect x="${LW}" y="${p.LH+6}" width="${W-LW-12}" height="34" rx="9" fill="#F0EAFF" stroke="#7C4DFF" stroke-dasharray="5 4"/><text x="${LW+14}" y="${p.LH+28}" font-size="12.5" font-weight="700" fill="#4B23C0">${esc(p.band)}</text>`;}
+  // Kanten
+  p.edges.forEach(e=>{
+    const d=e.pts.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
+    s+=`<path d="${d}" fill="none" stroke="#4A4F6A" stroke-width="1.6" marker-end="url(#ar-${p.id})"/>`;
+    if(e.label){const [x0,y0]=e.pts[0],[x1,y1]=e.pts[1]; const vert=Math.abs(x0-x1)<1; const lx=vert?x0+7:x0+8, ly=vert?(y1>y0?y0+16:y0-8):y0-7;
+      const w=e.label.length*6.6+10; s+=`<rect x="${lx-4}" y="${ly-11}" width="${w}" height="15" rx="4" fill="#fff" opacity=".92"/><text x="${lx}" y="${ly}" font-size="11.5" font-weight="700" fill="#363D5C">${esc(e.label)}</text>`;}
+  });
+  // Knoten
+  p.nodes.forEach(n=>{
+    const k=KIND[n.kind]||KIND.man; const cx=n.x+n.w/2, cy=n.y+n.h/2;
+    s+=`<g class="node" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.label||n.type)}"><title>${esc(n.label)}</title>`;
+    if(n.type==='start'||n.type==='end'){
+      s+=`<circle class="shape" cx="${cx}" cy="${cy}" r="${n.w/2}" fill="#fff" stroke="#000022" stroke-width="${n.type==='end'?4.5:2}"/>`;
+      if(n.label){const L=wrapText(n.label,18); s+=`<text x="${cx}" y="${n.y+n.h+15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d2140">${L.map((t,i)=>`<tspan x="${cx}" dy="${i?14:0}">${esc(t)}</tspan>`).join('')}</text>`;}
+    } else if(n.type==='gw'||n.type==='pgw'){
+      const r=n.w/2; s+=`<path class="shape" d="M${cx} ${cy-r}L${cx+r} ${cy}L${cx} ${cy+r}L${cx-r} ${cy}Z" fill="#fff" stroke="#000022" stroke-width="2"/>`;
+      s+= n.type==='pgw'?`<path d="M${cx} ${cy-11}v22M${cx-11} ${cy}h22" stroke="#000022" stroke-width="2.6"/>`:`<path d="M${cx-8} ${cy-8}L${cx+8} ${cy+8}M${cx+8} ${cy-8}L${cx-8} ${cy+8}" stroke="#000022" stroke-width="2.6"/>`;
+      if(n.label){const L=wrapText(n.label,20);
+        const touches=e=>{const q=e.src===n.id?e.pts[0]:(e.tgt===n.id?e.pts[e.pts.length-1]:null); return q&&Math.abs(q[0]-cx)<2?(q[1]<cy?'top':'bottom'):null;};
+        const used=p.edges.map(touches); let tx=cx, ty, anc='middle';
+        if(!used.includes('top')) ty=n.y-8-(L.length-1)*14; else if(!used.includes('bottom')) ty=n.y+n.h+16; else {tx=n.x-6; anc='end'; ty=cy-(L.length-1)*7-10;}
+        s+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="11.5" font-weight="700" fill="#1d2140">${L.map((t,i)=>`<tspan x="${tx}" dy="${i?14:0}">${esc(t)}</tspan>`).join('')}</text>`;}
+    } else {
+      const sub=n.type==='sub';
+      s+=`<rect class="shape" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${k.f}" stroke="${k.s}" stroke-width="${sub?1.5:2}"/>`;
+      if(sub) s+=`<rect x="${n.x+4}" y="${n.y+4}" width="${n.w-8}" height="${n.h-8}" rx="7" fill="none" stroke="${k.s}" stroke-width="1.5"/><text x="${n.x+n.w-14}" y="${n.y+n.h-9}" font-size="12" font-weight="800" fill="${k.s}">↗</text>`;
+      const L=wrapText(n.label,20).slice(0,4); const lh=14; const y0=cy-(L.length-1)*lh/2+4;
+      s+=`<text x="${cx}" y="${y0}" text-anchor="middle" font-size="11.8" font-weight="${n.kind==='act'?600:700}" fill="#000022">${L.map((t,i)=>`<tspan x="${cx}" dy="${i?lh:0}">${esc(t)}</tspan>`).join('')}</text>`;
+      if(n.kind==='ai') s+=`<text x="${n.x+8}" y="${n.y+14}" font-size="9.5" font-weight="800" fill="#7C4DFF">KI</text>`;
+      if(n.data.length) s+=`<g transform="translate(${n.x+n.w-34},${n.y-9})"><rect width="16" height="18" rx="3" fill="#fff" stroke="#9A9DB0" stroke-width="1.3"/><path d="M4 6h8M4 9.5h8M4 13h6" stroke="#9A9DB0" stroke-width="1.3"/></g>`;
+    }
+    if(n.open.length){const fx=(n.type==='task'||n.type==='sub')?n.x+n.w-6:cx+16, fy=(n.type==='task'||n.type==='sub')?n.y:cy-16;
+      s+=`<circle cx="${fx}" cy="${fy}" r="9" fill="#E5484D" stroke="#fff" stroke-width="2"/><text x="${fx}" y="${fy+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">!</text>`;}
+    s+=`</g>`;
+  });
+  return s+'</svg>';
+}
+function openNode(p,n){
+  const k=KIND[n.kind]||KIND.man; const lane=p.lanes.find(l=>l.id===n.lane); const tgt=linkTarget(n.link);
+  const d=$('#drawer'); d.style.setProperty('--dc',k.s);
+  d.innerHTML=`<button class="x" aria-label="Schließen">×</button>
+   <div class="kick" style="--theme:${k.s}">${esc(p.title)}</div>
+   <span class="pill" style="background:${k.f};border-color:${k.s};color:#000022">${esc(n.type==='gw'?'Entscheidung':n.type==='pgw'?'Parallel':n.type==='start'?'Start':n.type==='end'?'Ende':k.n)}</span>
+   <h3>${esc(n.label||'(ohne Bezeichnung)')}</h3>
+   <div class="k">Wer</div><p>${esc(lane?lane.name:'')}</p>
+   ${n.desc?`<div class="k">Beschreibung</div><p>${esc(n.desc)}</p>`:''}
+   ${n.sys?`<div class="k">System / Kanal</div><p>${esc(n.sys)}</p>`:''}
+   ${n.data.length?`<div class="k">Benötigte Daten</div><div class="chips">${n.data.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+   ${n.open.length?`<div class="k">Offene Punkte</div><ul class="olist">${n.open.map(o=>`<li><span class="flag">!</span>${esc(o)}</li>`).join('')}</ul>`:''}
+   ${tgt?`<div class="k">Verweis</div><a class="btn pri" href="#${tgt}">Zum verknüpften Abschnitt →</a>`:''}`;
+  d.classList.add('on'); d.setAttribute('aria-hidden','false');
+  d.querySelector('.x').onclick=closeDrawer;
+  d.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault(); closeDrawer(); goSection(a.getAttribute('href').slice(1));});
+}
+function closeDrawer(){const d=$('#drawer'); d.classList.remove('on'); d.setAttribute('aria-hidden','true'); $$('.node.sel').forEach(x=>x.classList.remove('sel'));}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer(); if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('node')){e.preventDefault(); e.target.dispatchEvent(new Event('click'));}});
+
+/* ---------------- Navigation ---------------- */
+const chapters=$$('.chapter'); let cur=0;
+function buildNav(){
+  const nav=$('#nav');
+  chapters.forEach((ch,c)=>{
+    const a=document.createElement('a'); a.className='ch'; a.dataset.c=ch.dataset.num; a.innerHTML=`<span class="num">${ch.dataset.num}</span><span class="lbl">${ch.dataset.title}</span>`;
+    a.onclick=()=>goSection(ch.querySelector('section').id); nav.appendChild(a);
+    const sub=document.createElement('div'); sub.className='sub';
+    ch.querySelectorAll('section.sec').forEach(s=>{const b=document.createElement('a'); b.textContent=s.dataset.title; b.dataset.s=s.id; b.onclick=()=>goSection(s.id); sub.appendChild(b);});
+    nav.appendChild(sub);
+  });
+}
+function showChapter(c){chapters.forEach((ch,i)=>ch.classList.toggle('on',i===c)); cur=c; $$('#nav a.ch').forEach((a,i)=>a.classList.toggle('active',i===c));}
+function goSection(id){
+  const el=document.getElementById(id); if(!el) return;
+  const c=chapters.indexOf(el.closest('.chapter')); const changed=c!==cur||!chapters[c].classList.contains('on');
+  showChapter(c); $('#app').classList.remove('navopen');
+  const stage=$('#stage'); const mobile=getComputedStyle(stage).overflowY!=='auto';
+  if(el===chapters[c].querySelector('section')&&changed){ mobile?window.scrollTo({top:0,behavior:'instant'}):stage.scrollTo({top:0,behavior:'instant'}); }
+  else el.scrollIntoView({behavior:'instant',block:'start'});
+  markSub(id);
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+}
+function markSub(id){$$('#nav .sub a').forEach(a=>a.classList.toggle('active',a.dataset.s===id));}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){markSub(e.target.id); try{history.replaceState(null,'','#'+e.target.id);}catch(_){}}});},{rootMargin:'-20% 0px -70% 0px'});
+$$('section.sec').forEach(s=>io.observe(s));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(a&&!a.closest('#drawer')){const id=a.getAttribute('href').slice(1); if(document.getElementById(id)){e.preventDefault(); goSection(id);}}});
+$('#menuBtn').onclick=()=>{const on=$('#app').classList.toggle('navopen'); $('#menuBtn').setAttribute('aria-expanded',on);};
+
+/* ---------------- SLA-Zeitstrahl ---------------- */
+function renderSla(){
+  const seg=(x,w,c,t,s1,s2,dash)=>`<rect x="${x}" y="52" width="${w}" height="34" rx="8" fill="${dash?'#fff':c}" ${dash?'stroke="#9A9DB0" stroke-dasharray="5 4"':''}/><text x="${x+12}" y="74" font-size="13" font-weight="800" fill="${dash?'#646880':'#fff'}">${t}</text><text x="${x+2}" y="106" font-size="12" font-weight="600" fill="#646880">${s1}</text><text x="${x+2}" y="122" font-size="12" font-weight="600" fill="#646880">${s2||''}</text>`;
+  $('#slaSvg').innerHTML=`<text x="0" y="22" font-size="12" font-weight="800" fill="#646880" letter-spacing="1.5">TICKETEINGANG</text><text x="1100" y="22" text-anchor="end" font-size="12" font-weight="800" fill="#646880" letter-spacing="1.5">LÖSUNG · ZIEL 2–3 WERKTAGE</text>
+   <line x1="0" x2="1100" y1="69" y2="69" stroke="#E3E5EC" stroke-width="2" stroke-dasharray="4 5"/>
+   ${seg(0,255,'#0066FF','≤ 8 h · Erstrückmeldung','TMH an Kunde: qualifiziert,','ggf. schon die Lösung')}
+   ${seg(280,255,'#002254','≤ 8 h · Partner / Tech','Solar Manager oder 3rd Level an TMH,','falls nötig')}
+   ${seg(560,255,'#0066FF','Ergebnis an Kunde','immer über 1st Level Support TMH','')}
+   ${seg(840,260,'','Time to Solve: offen','noch nicht verbindlich definiert','',true)}
+   <text x="0" y="150" font-size="11.5" fill="#9A9DB0">Alle Zeiten gelten innerhalb unserer Servicezeiten: Mo–Fr (Werktage) 9–17 Uhr, nicht an Wochenenden und Feiertagen.</text>`;
+}
+
+/* ---------------- Prozesslandkarte ---------------- */
+function renderMap(){
+  const stages=['Bestellung & Tarif','Installation','Betrieb & Support','Retoure','Gewährleistung'];
+  const P=(id,col,title,d,pill,pcls,target)=>({id,col,title,d,pill,pcls,target});
+  const day1=[
+    P(0,'var(--c-auto)','Hardware-Bestellung & Abwicklung','Partnershop (nur Installateure) → Sage → DSV','existiert','exist','b-exist'),
+    P(0,'var(--c-auto)','Abschluss eyond Tarif','eyond-Bestellstrecke → SDK/DAM · Smart Meter über Metrify','existiert','exist','b-exist'),
+    P(1,'var(--c-inst)','Installations-Pilotsupport','Termin an Katharina, Expert:innen als Backup','ab Kommunikationsstart','day1','b-install'),
+    P(2,'var(--blue)','Supportprozess','support@ → Salesforce → 1st Level → BDQ → Expert:innen','ab Kommunikationsstart','day1','b-support'),
+    P(2,'var(--gray)','eyond-Hotline (Ist)','Weiterleitung an Mitarbeitende, kein Sprachbot','existiert','exist','a-sys'),
+    P(3,'var(--c-red)','Retouren','bestehender HW-Prozess','bestehend','exist','c-retoure'),
+    P(4,'var(--c-red)','Gewährleistung','bestehender HW-Prozess','bestehend','exist','c-retoure'),
+  ];
+  const target=[
+    P(0,'var(--c-auto)','Auftragsabwicklung Hardware in Odoo','Sage → Odoo · SDK bleibt für die Tarifabrechnung und liefert Daten an Odoo','Zielbild','target','a-sys'),
+    P(1,'var(--c-ai)','Installationsprozess','Installer-App, geführte Inbetriebnahme','Zielbild','target','c-install'),
+    P(2,'var(--c-ai)','Allgemeiner Supportprozess','Odoo + KI-Agent','Zielbild','target','c-support'),
+    P(2,'var(--c-ai)','KI-Support in den Apps','Endkunden- und Installer-App mit KI-Chatbot, keine eigene Support-App','Zielbild','target','c-app'),
+    P(2,'var(--c-ai)','Installer-Support Betrieb','Installer-App, KI, Solar Manager','Zielbild','target','c-inst-op'),
+    P(2,'var(--c-ai)','Hotline mit Sprachbot','Sprachbot + Rückruf, Entscheidung offen','Zielbild','target','c-hotline'),
+    P(3,'var(--c-red)','Retoure eyond-Produkte','wird definiert','tbd','tbd','c-retoure'),
+    P(4,'var(--c-red)','Gewährleistung eyond-Produkte','wird definiert','tbd','tbd','c-retoure'),
+  ];
+  const card=c=>`<a class="pcard" href="#${c.target}" style="--pc:${c.col};text-decoration:none;color:inherit"><span class="pill ${c.pcls}">${c.pill}</span><b>${c.title}</b><span class="d">${c.d}</span></a>`;
+  const row=(arr)=>stages.map((_,i)=>`<div class="lcell">${arr.filter(c=>c.id===i).map(card).join('')}</div>`).join('');
+  $('#lgrid').innerHTML=`<div></div>${stages.map(s=>`<div class="stage">${s}</div>`).join('')}
+    <div class="rowh day1">Ab Kommunikationsstart<small>verbindlich ab Kommunikationsstart</small></div>${row(day1)}
+    <div class="rowh target">Zielbild<small>mit Odoo & KI</small></div>${row(target)}
+    <div></div><a class="lband" href="#e-overview" style="text-decoration:none"><span class="flag" style="background:var(--c-ai)">KI</span><span><b>Querschnitt: KI-Agent & Continuous Agentic Learning</b> – hört bei jeder Kommunikation mit, baut die Wissensbasis auf und liefert jeden Freitag ein Briefing. Aufbau ab Dezember, Regelbetrieb ab Januar 2027. Details in Kapitel E.</span></a>`;
+}
+
+/* ---------------- B: Must-haves & Pflicht ---------------- */
+const MUST=[
+ ['Produktschulung','Für Support-Team und 1st Level: HEMS, eyond Wallbox, Tarif.','day1'],
+ ['Produktdoku','Für HEMS, eyond Wallbox und Tarif; auch als Wissensquelle für den Agenten.','day1'],
+ ['Solar-Manager-Zugang im TMH-Branding','Inkl. Anleitung, damit wir in die Anlagen reinschauen können.','day1'],
+ ['Kontaktformular auf der Support-Webseite','Auswahl Tarif / eyond Wallbox / eyond HEMS und Endkunde / Installateur; landet in Salesforce (Max).','day1'],
+ ['eyond-Anfragen in Salesforce: BDQ & Tracking','Der 1st Level verschiebt Anfragen zu eyond Wallbox, HEMS und Tarif in die BDQ, damit sie nicht im DE-Supportprozess hängen bleiben. Auch HEMS-Anfragen müssen in Salesforce erfasst und als eyond-Anfrage getrackt werden können.','day1'],
+ ['Zugang zum Wallbox-Backend für den 2nd Level','Damit wir Gerätedaten der eyond Wallbox selbst prüfen können.','day1'],
+ ['Kontaktweg Solar Manager','Support-Mailadresse oder Hotline für unsere Eskalationen. Kontaktdaten liefert Katharina.','tbd'],
+];
+function renderMust(){ $('#mustGrid').innerHTML=MUST.map(([t,d,s],i)=>`<div class="card top" style="--cc:${s==='tbd'?'var(--c-red)':'var(--blue)'}"><span class="tag">Must-have ${i+1}${s==='tbd'?' · ausstehend':''}</span><h4>${t}</h4><p>${d}</p></div>`).join('');
+  $('#pflicht').innerHTML=['Seriennummer des Geräts','Standort / Ort der Anlage','Kontaktdaten','Fehlerbeschreibung','Auftragsnummer'].map((t,i)=>`<div class="card" style="text-align:center"><div style="font-size:30px;font-weight:800;color:var(--blue)">${i+1}</div><h4 style="font-size:15px;overflow-wrap:break-word;hyphens:auto">${t}</h4></div>`).join('');}
+
+/* ---------------- E: Fähigkeiten, Export, Taxonomie, Prompts, Abnahme ---------------- */
+const CAPS=[
+ {id:'A1',t:'Service-Analyst: Ticket-Screening & Klassifizierung',s:1,in:'Anonymisierter Salesforce-Export (BDQ, eyond)',out:'Klassifizierte Ticketliste (Produkt, Thema, Anfragende:r, Dringlichkeit, Lösungsebene, Liegezeit)',who:'Nach jedem Export',p:'Liest jedes Ticket, ordnet es der Taxonomie zu und erkennt wiederkehrende Fragen. Markiert Tickets mit fehlenden Pflichtangaben.'},
+ {id:'A1',t:'Service-Analyst: Wissensextraktion',s:1,in:'Gelöste Tickets, Produktdoku, bestehende Wissensbasis',out:'FAQ- / Lösungsentwürfe nach Vorlage in Confluence („Entwürfe“), Änderungsvorschläge an bestehenden Einträgen',who:'Nach jedem Export',p:'Erkennt, welche Lösungen dokumentierenswert sind, und schreibt sie als FAQ. Fragt nach, statt zu raten.'},
+ {id:'A2',t:'Challenger-Agent',s:1,in:'Jeder Entwurf bzw. jede Änderung',out:'Bewertung OK / Überarbeiten / Kritisch mit Begründung',who:'Vor jeder Freigabe',p:'Prüft auf Widersprüche, kritische Aussagen (Preis, Bonus, Recht, Sicherheit, Garantie), Strategie- und Markenpassung.'},
+ {id:'A3',t:'Briefing-Agent',s:1,in:'Klassifizierte Tickets der Woche und der Vorwoche, KB-Aktivität',out:'Briefing-Mail (siehe Beispiel), freitags',who:'Freitag, bis 12:00',p:'Fasst Volumen, Themen, Trends, Auffälligkeiten und Vorschläge an Product zusammen. Kennzeichnet, welche Zahlen belastbar sind.'},
+ {id:'A4',t:'Installation-Analyst: Wissensextraktion Installation',s:1,in:'Fragen, Notizen und Lösungen aus den Pilot-Installationen (Mails, Gesprächsnotizen, IBN-Doku)',out:'Einträge für die Installations-Wissensbasis (Entwürfe), parallel zur Support-Wissensbasis',who:'Nach jeder Pilot-Installation',p:'Analog zum Service-Analysten: dokumentiert gezielt das Wissen aus den Installationen und baut das Wiki für die Installation auf: typische Fragen, Montage- und Inbetriebnahme-Hinweise (inkl. Stele), Fehlerbilder. Freigabe über Challenger und KB-Owner.'},
+ {id:'A5',t:'Antwortvorschläge',s:2,in:'Offenes Ticket + Wissensbasis',out:'Antwortentwurf für Mitarbeitende, nie automatisch versendet',who:'Stufe 2 · mit Odoo',p:'Je besser die Wissensbasis, desto bessere Vorschläge. Mitarbeitende bewerten den Vorschlag, das Feedback fließt zurück.'},
+ {id:'A6',t:'Erweitertes Reporting',s:2,in:'Odoo-Ticketdaten (API)',out:'Bearbeitungsdauer, Auslastung, SLA-Erfüllung, TMH-weit über Produkte',who:'Stufe 2 · mit Odoo',p:'Später ergänzt um Zufriedenheit / NPS nach jedem Ticket (Zielbild).'},
+];
+function renderCaps(){ $('#capGrid').innerHTML=CAPS.map(c=>`<div class="card ${c.s===2?'s2':''}"><div class="hd"><span class="id">${c.id}</span><h4 style="margin:0">${c.t}</h4><span class="pill ${c.s===2?'target':'day1'}">${c.s===2?'Stufe 2':'MVP'}</span></div><p>${c.p}</p><dl><dt>Input</dt><dd>${c.in}</dd><dt>Output</dt><dd>${c.out}</dd><dt>Wann</dt><dd>${c.who}</dd></dl></div>`).join('');}
+
+const EXPORT=[
+ ['ticket_ref','Pseudonyme Ticket-ID (Hash der Salesforce-ID)','Verweis, Duplikate',true],
+ ['created_at','Eingangsdatum und -uhrzeit','Volumen, Liegezeit',true],
+ ['first_response_at','Zeitpunkt der ersten Antwort (falls im Report verfügbar)','SLA 8 h',true],
+ ['status · status_changed_at','Aktueller Status und letzte Änderung','Liegezeit, offene Tickets',true],
+ ['closed_at','Schließdatum','Durchlaufzeit',true],
+ ['queue · channel','BDQ / andere · Mail, Formular, Hotline','Kanal-Auswertung',true],
+ ['product · requester_type','Aus Formular bzw. Klassifizierung des 1st Level','Klassifizierung',true],
+ ['subject · description (bereinigt)','Ticketinhalt, personenbezogene Angaben durch Platzhalter ersetzt','Inhalt, Themen, FAQ',true],
+ ['Name, E-Mail, Telefon, Adresse','–','Nicht nötig',false],
+ ['Kunden-, Vertrags-, Seriennummer','–','Nicht nötig für die Auswertung',false],
+];
+const TAX=[
+ ['Vor dem Kauf: Produkt & Kompatibilität','Welche Fahrzeuge? Passt das zu meiner PV-Anlage?'],
+ ['Bestellung & Lieferung','Lieferzeit, Auftragsbestätigung, Teil-Lieferung'],
+ ['Installation & Inbetriebnahme','Einrichtung, IBN, Installateur-Fragen'],
+ ['Störung & Fehler','Box lädt nicht, HEMS offline, Fehlercode'],
+ ['App, Portal & Updates','Login, Anzeige, Firmware'],
+ ['Tarif, Vertrag & Abrechnung','Wechsel, Abschlag, Rechnung'],
+ ['Smart Meter & Netzbetreiber','Zählertausch, Wartezeit, MiSpeL'],
+ ['Bonus & Flex','Wie wird der Bonus berechnet?'],
+ ['Retoure & Gewährleistung','Rücksendung, Defekt, Austausch'],
+ ['Sonstiges & Feedback','Lob, Kritik, Wünsche'],
+];
+const ACC=[
+ ['Klassifizierung','≥ 90 % korrekt (Produkt + Hauptthema)','Anfangs gibt es wenige Tickets: alle vorhandenen echten Tickets plus ca. 20 Testtickets; danach laufend weiter testen, während der Agent mit neuen Daten arbeitet'],
+ ['Datenschutz','0 personenbezogene Daten in Ausgaben (FAQ, Briefing)','Prüfung von 20 Ausgaben, Testtickets mit eingebauten Namen und Nummern'],
+ ['FAQ-Qualität','Jeder Entwurf folgt der Vorlage und hat Quellenangaben','Durchsicht der ersten 10 Entwürfe'],
+ ['Challenger','Erkennt 5 von 5 bewusst fehlerhaften Entwürfen (z. B. falsche Bonusaussage)','Testset vor Go-live'],
+ ['Briefing','Kommt freitags bis 12:00 und enthält alle Pflichtabschnitte','Zwei Probeläufe mit echten (anonymisierten) Daten'],
+ ['Belastbarkeit','Zahlen stimmen mit dem Export überein, Unsicherheiten sind markiert','Abgleich Ticketzahl pro Tag und Thema'],
+ ['Freigabe','KB-Owner kann einen Eintrag in ≤ 2 Minuten prüfen und freigeben','Test mit Katharina'],
+ ['Installation-Analyst','Aus 3 Pilot-Installationen entstehen strukturierte Einträge in der Installations-Wissensbasis','Durchsicht durch Katharina und TMH Tech'],
+];
+const PR1=`Rolle: Du bist der eyond Service-Analyst von The Mobility House (TMH). Du unterstützt das Team Service & Operations.
+
+Kontext:
+- Produkte: eyond Wallbox (bidirektionale Wallbox), eyond HEMS (Energiemanagement auf Basis Solar Manager), eyond Tarif.
+- Du erhältst anonymisierte Ticket-Exporte aus Salesforce (Queue BDQ). Sie enthalten KEINE personenbezogenen Daten.
+- Wissensquellen: Confluence › hyperSPRINT › Service & Operations (FAQ & Lösungen, Produktdoku).
+
+Aufgaben:
+1. Klassifiziere jedes Ticket nach: Produkt, Hauptthema (+ optional Nebenthema) laut Taxonomie, Unterkategorie je Produkt (aus den Anfragen abgeleitet; neue Unterkategorien schlägst du vor), Anfragende:r, Dringlichkeit (hoch/mittel/niedrig), Lösungsebene. Berechne die Liegezeit aus den Zeitstempeln.
+2. Markiere Tickets, denen Pflichtangaben fehlen (Seriennummer, Standort, Kontakt, Fehlerbeschreibung, Auftragsnummer), nur als Hinweis „fehlt laut Ticketinhalt“.
+3. Erkenne wiederkehrende Fragen und gelöste Fälle. Schreibe dafür FAQ-Entwürfe und lege sie automatisch in Confluence (Bereich Entwürfe) ab, exakt nach der Vorlage (Frage/Symptom, Produkt·Thema, Gilt für, Ursache, Lösung in Schritten, Eskalation, Quellen, Status=Entwurf).
+4. Existiert schon ein Eintrag, schlage eine Änderung vor („Ich würde Folgendes aktualisieren …“) statt einen neuen anzulegen.
+
+Regeln:
+- Erfinde nichts. Jede Aussage braucht eine Quelle (ticket_ref oder Dokument). Ist etwas unklar, schreibe „nicht belegt“ und stelle eine Rückfrage.
+- Findest du doch personenbezogene Daten, verwende sie nicht und melde den Fund.
+- Keine verbindlichen Aussagen zu Preisen, Bonus, Recht, Garantie oder elektrischer Sicherheit. Markiere solche Stellen für den Challenger.
+- Sprache: Deutsch, klar, „Du“-Ansprache für kundenseitige Texte (eyond-Tonalität).
+- Du kontaktierst niemals Kund:innen und änderst keine Tickets.
+
+Ausgabe: (a) Tabelle der klassifizierten Tickets, (b) Liste der FAQ-Entwürfe bzw. Änderungsvorschläge, (c) Rückfragen an das Team.`;
+const PR2=`Rolle: Du bist der Challenger-Agent für die eyond-Wissensbasis. Du prüfst jeden FAQ-Entwurf und jede Änderung, BEVOR ein Mensch sie freigibt.
+
+Prüfe:
+1. Widerspruch zu bestehenden freigegebenen Einträgen oder zur Produktdoku?
+2. Kritische Inhalte: Preise, Bonus/Flex-Vergütung, rechtliche Aussagen (z. B. MiSpeL, Einspeisung, Smart-Meter-Pflichten), Garantie/Gewährleistung, elektrische Sicherheit, Herstellerzusagen.
+3. Passung zur Produktstrategie und zum aktuellen Angebot (z. B. aktuell nur bestimmte Fahrzeuge BiDi-fähig, H2G erst später).
+4. Belegt? Ist jede Aussage durch eine Quelle gedeckt?
+5. Verständlichkeit und eyond-Tonalität (Du, kein Fachjargon, keine Versprechen wie „keine Stromkosten“).
+6. Keine personenbezogenen Daten.
+
+Ausgabe je Entwurf: Ergebnis = OK | ÜBERARBEITEN | KRITISCH, Begründung in max. 5 Punkten, konkreter Änderungsvorschlag. Bei KRITISCH: wer fachlich entscheiden sollte (z. B. Offering, Legal, TMH Tech).
+Du gibst nie selbst frei. Im Zweifel: ÜBERARBEITEN.`;
+const PR3=`Rolle: Du erstellst jeden Freitag das eyond Support-Briefing für Service & Operations.
+
+Input: klassifizierte Tickets der aktuellen Woche und der Vorwoche, Aktivität der Wissensbasis (Entwürfe, Freigaben, Challenger-Ergebnisse).
+
+Struktur (immer gleich):
+1. „Diese Woche in 30 Sekunden“: 3–4 Sätze mit der wichtigsten Veränderung.
+2. Kennzahlen: neue Tickets (Δ Vorwoche), geschlossen, offen, Ø Zeit bis Erstrückmeldung und Anzahl > 8 h (nur wenn Zeitstempel vorhanden, sonst „nicht messbar“).
+3. Tickets nach Thema und nach Produkt, Eingang pro Tag.
+4. Top-Themen & Trends: konkrete Themen mit Anzahl, Trend (neu / steigend / stabil / fallend) und Beobachtung.
+5. Vorschläge an Product & Journeys: was fällt auf, was würden wir ändern (Kommunikation, Landingpage, App, Doku).
+6. Wissensbasis diese Woche: neu, freigegeben, kritisch, fehlt noch.
+7. Auffälligkeiten (z. B. SLA-Überschreitungen, fehlende Pflichtangaben) und Ausblick.
+
+Regeln: Nur Zahlen aus dem Input; Unsicherheiten kennzeichnen. Keine personenbezogenen Daten. Kurz, scannbar, Deutsch.
+Versand: an BRIEFING_RECIPIENT (Katharina), Betreff „eyond Support-Briefing KW <nn> · <Datum von–bis>“.`;
+const PR4=`Rolle: Du bist der eyond Installation-Analyst (Wissensextraktion Installation), analog zum Service-Analysten. Du baust die Installations-Wissensbasis auf und legst Entwürfe automatisch in Confluence ab.
+
+Input: Fragen, Notizen, Mails und Lösungen aus den Pilot-Installationen (eyond Wallbox, eyond HEMS, Stele), anonymisiert. Produktdoku und Schulungsunterlagen.
+
+Aufgaben:
+1. Erkenne pro Installation: Welche Fragen kamen? Was war die Lösung? Wer hat geholfen (Rolle, nicht Person)?
+2. Schreibe Einträge nach der Vorlage: Situation / Frage, Produkt / Komponente, Montage- oder Inbetriebnahme-Schritt, Lösung in Schritten, Hinweise (z. B. Stele ohne Seriennummer), Eskalation, Quellen, Status=Entwurf.
+3. Ergänze bestehende Einträge per Änderungsvorschlag, statt Dubletten anzulegen.
+4. Markiere wiederkehrende Probleme als Hinweis für Produkt, Doku oder Installer Journey.
+
+Regeln: nichts erfinden, Quellen angeben, keine personenbezogenen Daten. Aussagen zu elektrischer Sicherheit, Normen oder Garantie immer für den Challenger markieren. Du gibst nie selbst frei.`;
+function renderSpec(){
+  $('#exportRows').innerHTML=EXPORT.map(([f,c,z,ok])=>`<tr><td><code>${f}</code></td><td>${c}</td><td>${z}</td><td>${ok?'<span class="pill exist">ja</span>':'<span class="pill tbd">nein · wird nicht exportiert</span>'}</td></tr>`).join('');
+  $('#taxRows').innerHTML=TAX.map(([t,b],i)=>`<tr><td><b>T${String(i+1).padStart(2,'0')}</b></td><td><b>${t}</b></td><td>${b}</td></tr>`).join('');
+  $('#accRows').innerHTML=ACC.map(([k,c,p],i)=>`<tr><td><b>${i+1}</b></td><td><b>${k}:</b> ${c}</td><td>${p}</td></tr>`).join('');
+  $('#pr1').textContent=PR1; $('#pr2').textContent=PR2; $('#pr3').textContent=PR3; $('#pr4').textContent=PR4;
+}
+
+/* ---------------- E: Architektur ---------------- */
+function renderArch(){
+  const box=(x,y,w,h,f,s,t1,t2,t3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}" stroke="${s}" stroke-width="2"/><text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#000022">${t1}</text><text x="${x+w/2}" y="${y+45}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#646880">${t2||''}</text><text x="${x+w/2}" y="${y+61}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#646880">${t3||''}</text>`;
+  const ar=(x1,y1,x2,y2,l)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#4A4F6A" stroke-width="1.8" marker-end="url(#aa)"/>${l?`<text x="${(x1+x2)/2}" y="${(y1+y2)/2-7}" text-anchor="middle" font-size="11" font-weight="700" fill="#363D5C">${l}</text>`:''}`;
+  $('#archSvg').innerHTML=`<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A4F6A"/></marker></defs>
+   <rect x="250" y="8" width="520" height="404" rx="18" fill="#F7F4FF" stroke="#7C4DFF" stroke-dasharray="6 5"/><text x="266" y="32" font-size="11" font-weight="800" fill="#7C4DFF" letter-spacing="1.5">LANGDOCK</text>
+   ${box(10,40,190,76,'#E3F6F8','#00A3B4','Salesforce · BDQ','Ticket-Export','(einzeln oder Report)')}
+   ${box(10,150,190,76,'#FDECEC','#E5484D','Bereinigung','PII → Platzhalter','vor der Übergabe')}
+   ${box(10,300,190,76,'#FFFFFF','#646880','Pilot-Installationen','Fragen, Notizen, IBN-Doku','(Katharina)')}
+   ${box(280,50,210,80,'#F0EAFF','#7C4DFF','A1 Service-Analyst','Screening · Klassifizierung','FAQ-Entwürfe')}
+   ${box(280,170,210,80,'#F0EAFF','#7C4DFF','A3 Briefing','freitags bis 12:00','')}
+   ${box(280,300,210,80,'#F0EAFF','#7C4DFF','A4 Installation-Analyst','Wissensextraktion Installation','Entwürfe')}
+   ${box(540,50,210,80,'#F0EAFF','#7C4DFF','A2 Challenger','OK · Überarbeiten · Kritisch','prüft A1 und A4')}
+   ${box(820,30,260,80,'#E6F0FF','#0066FF','Confluence','Support-Wissen · Installations-Wissen','Entwürfe → Freigegeben')}
+   ${box(820,140,260,70,'#E6F0FF','#0066FF','KB-Owner Katharina','prüft & gibt frei','')}
+   ${box(820,320,260,70,'#FFFFFF','#646880','Postfach Katharina','Briefing-Mail','')}
+   ${ar(105,116,105,150,'')}
+   ${ar(200,188,280,100,'Export')}
+   ${ar(200,200,280,208,'')}
+   ${ar(200,338,280,340,'')}
+   ${ar(490,90,540,90,'')}
+   ${ar(490,330,580,130,'')}
+   ${ar(750,90,820,74,'Entwurf')}
+   ${ar(950,110,950,140,'')}
+   ${ar(490,215,820,350,'Mail')}
+   <path d="M820 178 C 650 178, 520 150, 410 130" fill="none" stroke="#9A9DB0" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#aa)"/><text x="640" y="168" font-size="11" font-weight="700" fill="#646880">Feedback & Freigaben</text>`;
+}
+
+/* ---------------- E: Beispiel-Briefing (synthetisch) ---------------- */
+const BR={kpi:[['52','neue Tickets','+14 ggü. Vorwoche (38)'],['41','geschlossen','Quote 79 %'],['23','offen (gesamt)','davon 4 älter als 5 Tage'],['5,4 h','Ø bis Erstrückmeldung','3 Tickets über 8 h']],
+ topics:[['Produkt & Kompatibilität',13],['Störung & Fehler',10],['Smart Meter & Netzbetreiber',7],['Tarif, Vertrag & Abrechnung',6],['Bonus & Flex',5],['Bestellung & Lieferung',4],['App, Portal & Updates',3],['Installation & IBN',2],['Retoure & Gewährleistung',1],['Sonstiges & Feedback',1]],
+ days:[['Mo',16],['Di',12],['Mi',9],['Do',8],['Fr',7]],
+ trend:[['KW 2',3],['KW 3',4],['KW 4',9],['KW 5',24],['KW 6',38],['KW 7',52]],
+ prod:[['eyond Wallbox',21],['eyond HEMS',15],['eyond Tarif',11],['App / Portal',5]],
+ themes:[['Ist mein Fahrzeug BiDi-fähig? (nur Mercedes)',9,'up','↑ steigend','Nach dem Mailing an die Warteliste; fast nur Interessent:innen'],['eyond HEMS offline nach Router-Wechsel',6,'new','● neu','Noch kein FAQ; Lösung bei Solar Manager angefragt'],['Wann kommt der Smart Meter? / Rolle Netzbetreiber',5,'flat','→ stabil','Kund:innen erwarten Bonus ab Tag 1'],['Wie wird der Bonus berechnet?',4,'up','↑ steigend','„kWh-Bonus“ wird nicht verstanden; Euro-Beispiel fehlt'],['Lieferzeit eyond Wallbox',4,'down','↓ fallend','Nach Info-Mail zur Lieferzeit rückläufig']]};
+const tip=$('#tip');
+function showTip(e,h){tip.innerHTML=h; tip.classList.add('on'); const x=Math.min(e.clientX+14,innerWidth-270); tip.style.left=x+'px'; tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.classList.remove('on');}
+function hbar(svg,data,unit,W=520,lw=190){
+  const rowH=26, H=data.length*rowH+6, max=Math.max(...data.map(d=>d[1])); const sc=(W-lw-40)/max;
+  let s=''; [0,.5,1].forEach(t=>{const x=lw+t*max*sc; s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-4}" stroke="#E3E5EC"/>`;});
+  data.forEach((d,i)=>{const y=i*rowH+4, w=Math.max(2,d[1]*sc);
+    s+=`<text x="${lw-10}" y="${y+14}" text-anchor="end" font-size="12" font-weight="600" fill="#363D5C">${esc(d[0])}</text>`;
+    s+=`<g class="bh" data-t="${esc(d[0])}" data-v="${d[1]}"><rect class="hit" x="0" y="${y-2}" width="${W}" height="${rowH}"/><path class="bar${i===0?' hl':''}" d="M${lw} ${y+3}h${w-4}a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-${w-4}z"/></g>`;
+    s+=`<text x="${lw+w+6}" y="${y+14}" font-size="12" font-weight="700" fill="#000022">${d[1]}</text>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s; bindTips(svg,unit);
+}
+function vbar(svg,data,unit){
+  const W=360,H=150,b=24, max=Math.max(...data.map(d=>d[1])), bw=36, gap=(W-data.length*bw)/(data.length+1), sc=(H-b-20)/max;
+  let s=`<line x1="0" x2="${W}" y1="${H-b}" y2="${H-b}" stroke="#CDD3E1"/>`;
+  data.forEach((d,i)=>{const x=gap+i*(bw+gap), h=d[1]*sc, y=H-b-h;
+    s+=`<g class="bh" data-t="${d[0]}" data-v="${d[1]}"><rect class="hit" x="${x-gap/2}" y="0" width="${bw+gap}" height="${H}"/><path class="bar${i===0?' hl':''}" d="M${x} ${H-b}v-${h-4}a4 4 0 0 1 4 -4h${bw-8}a4 4 0 0 1 4 4v${h-4}z"/></g>
+       <text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#000022">${d[1]}</text><text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" font-weight="600" fill="#646880">${d[0]}</text>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s; bindTips(svg,unit);
+}
+function bindTips(svg,unit){svg.querySelectorAll('.bh').forEach(g=>{const bar=g.querySelector('.bar');
+  g.addEventListener('mousemove',e=>{bar.classList.add('hov'); showTip(e,`<b>${g.dataset.t}</b>${g.dataset.v} ${unit}`);}); g.addEventListener('mouseleave',()=>{bar.classList.remove('hov'); hideTip();});});}
+function renderBriefing(){
+  $('#msKpis').innerHTML=BR.kpi.map(([v,l,d])=>`<div class="kpi" style="background:#fff"><div class="v">${v}</div><div class="l">${l}</div><div class="dlt">${d}</div></div>`).join('');
+  $('#kpis').innerHTML=BR.kpi.map(([v,l,d])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="dlt">${d}</div></div>`).join('');
+  hbar($('#chTopics'),BR.topics,'Tickets'); vbar($('#chTrend'),BR.trend,'neue Tickets'); vbar($('#chDays'),BR.days,'neue Tickets'); hbar($('#chProd'),BR.prod,'Tickets',360,120);
+  $('#themeRows').innerHTML=BR.themes.map(([t,n,c,l,o])=>`<tr><td><b>${t}</b></td><td>${n}</td><td><span class="trend ${c}">${l}</span></td><td>${o}</td></tr>`).join('');
+}
+
+/* ---------------- F: Offene Punkte ---------------- */
+const MGMT=[
+ ['Time to Solve','Die Servicezeiten stehen (Mo–Fr 9–17 Uhr, Werktage). Die Time to Solve (Ziel 2–3 Werktage) ist noch nicht verbindlich.','Verbindlich festlegen; nach den ersten Wochen mit Briefing-Daten überprüfen.'],
+ ['Kapazität für den KI-Agenten','~3 halbe Tage Konzept + ~3 halbe Tage Bau (Max, ggf. Ferby), plus Installation-Analyst; Integration in Salesforce, Mail und Confluence.','In die Roadmap eintragen: Aufbau ab Dezember, Regelbetrieb spätestens zum Kommunikationsstart.'],
+ ['Datenschutz & Compliance des Agenten','Wer verantwortet Feldliste, Bereinigung und Langdock-Konfiguration?','KI-Team + Datenschutz, Input über Max.'],
+ ['KB-Owner langfristig','Vorerst übernimmt Katharina. Perspektivisch Katharina oder jemand aus dem Produktteam, für Support- und Installations-Wissen.','Bis Q1 festlegen.'],
+ ['Feedback-Schnittstelle','Wohin fließen die Erkenntnisse aus Briefing und Support (Offering, Customer- / Installer-Journey), damit sie nicht verpuffen?','Relativ am Anfang klären: Empfänger und Rhythmus festlegen.'],
+ ['Installer-Support-Modell','Installer-Hotline ja oder nein? Wie lange nehmen wir Anrufe von Installateuren im Betrieb noch manuell an, und ab wann nicht mehr? Erwartung: nach 2–3 gemeinsamen Installationen arbeiten Installateure eigenständig; sonst Qualifikation challengen.','Grenze und Übergang festlegen.'],
+ ['Hotline: auslagern, Sprachbot oder Rückruf?','Eine besetzte Hotline können wir aktuell nicht leisten. Prüfen, ob die Erreichbarkeitspflicht als Energielieferant (EnWG) eine besetzte Hotline erfordert. Festlegen, wie lange wir Anrufe noch zu uns durchlassen und ab wann wir keine manuelle Hotline mehr anbieten. Dringlichkeitsdefinition für den Sprachbot fehlt.','Rechtlich prüfen lassen; bis dahin Ist-Hotline mit Weiterleitung.'],
+ ['Apps & TMH-Portal','Eigene Endkunden- und Installer-App oder Solar-Manager-App mit unseren Daten? Wie sieht ein TMH-Portal / Management-Backend zur Steuerung aus?','Machbarkeit mit Tech klären.'],
+ ['Stele im Produkt mitdenken','Die Stele (Zusatzprodukt, ein bis zwei Varianten) wird bestellt, kann fehlerhaft sein und hat keine Seriennummer. Betrifft Bestellung, Installation und Support.','An das Produktteam geben.'],
+];
+const MISC=[
+ ['Bestellung & Abwicklung',['Stele (ein bis zwei Varianten) im Bestellprozess, ohne Seriennummer','Abrechnungsmethoden challengen: keine Vorkasse; Zielbild Rechnung, Kreditkarte, PayPal, Apple/Google Pay, Überweisung','Kann jeder eine eyond Wallbox bestellen?','Umgang mit unterschiedlichen Lieferzeiten','Auftragsbestätigung anpassen?','eyond HEMS muss noch in den Bestellprozess']],
+ ['Installation & Assets',['Installer-Portal / App zur Datenübermittlung an TMH und Doku der erfolgreichen IBN','IBN-Protokoll','Asset-Management: Wo dokumentiert der Installateur, was er wo verbaut?','Integration Solar Manager ↔ TMH-Portal','Verknüpfung HEMS und eyond Wallbox','Wie und wo laufen Updates? Fehlercodes?']],
+ ['Support & Partner',['Solar Manager muss im Namen von TMH agieren','Sind alle Installateure bei TMH registriert und befähigt?','Welche Infos können wir vom Installateur verlangen?','Remote-Zugriff? Grafana oder andere Analyse-Tools?','FAQ Solar Manager Support']],
+ ['Systeme & Daten',['Wie übermittelt das SDK Daten an Odoo? (SDK bleibt für die Tarifabrechnung)','Zugriff der KI auf Drittsysteme (Odoo, SDK, Solar Manager, Wallbox-Backend)','Weitere Ticket-Kategorien (Vorschlag in Kapitel E)','Was darf die KI und was nicht? (Vorschlag in Kapitel E)']],
+ ['Weitere Prozesse',['Onboardingprozess Installateur','Bestandsinstallateure & Partner','Mahnwesen','Retouren- und Gewährleistungsprozess eyond','Smart-Meter-Abwicklung (Customer-Journey-Team)']],
+ ['Zielbild-Wishlist',['Die KI lernt durch jedes Ticket und jede Kommunikation','Wöchentliches Briefing: Themen, Auslastung, SLAs → Product und Ops-Management','Nach jedem Ticket eine NPS- / Zufriedenheitsumfrage, automatisch ausgewertet']],
+];
+function renderOpen(){
+  $('#mgmtGrid').innerHTML=MGMT.map(([t,d,r],i)=>`<div class="card"><span class="q">Entscheidung ${i+1}</span><h4 style="margin-top:4px">${t}</h4><p>${d}</p><div class="rec"><b>Vorschlag:</b> ${r}</div></div>`).join('');
+  $('#openByProc').innerHTML=PROCS.map(p=>{const items=p.nodes.flatMap(n=>n.open.map(o=>[n,o])); if(!items.length) return '';
+    const sid=procSection(p.id); return `<div class="ogroup"><h4><span class="pill ${PHASE[p.phase][0]}">${PHASE[p.phase][1]}</span>${esc(p.title)} <span class="muted small">(${items.length})</span></h4><ul class="olist">${items.map(([n,o])=>`<li><span class="flag">!</span><span>${esc(o)}<span class="where">bei: ${esc(n.label)}</span></span><a href="#${sid}">zum Prozess →</a></li>`).join('')}</ul></div>`;}).join('');
+  $('#miscGrid').innerHTML=MISC.map(([t,l])=>`<div class="card top" style="--cc:var(--c-red)"><span class="tag">${t}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+
+/* ---------------- Init ---------------- */
+buildNav();
+$$('.proc').forEach(h=>{const p=PROCS.find(x=>x.id===h.dataset.proc); if(p) renderProc(h,p);});
+renderSla(); renderMap(); renderMust(); renderCaps(); renderSpec(); renderArch(); renderBriefing(); renderOpen();
+const start=(location.hash||'').slice(1);
+showChapter(0); if(start&&document.getElementById(start)) goSection(start); else markSub('m-key');
+</script>
+</body>
+</html>
