@@ -19,3 +19,5 @@ due: "Setup Do · final Fr 13:00"
 
 ## Bausteine
 <!-- Lieferungen, Builds und Reports, die in dieses Deliverable einfließen -->
+- Interviews Fr 04.12. (Aufbereitung im Wiki): [[26-12-04-kundeninterview-philipp]], [[26-12-04-kundeninterview-thorsten]], [[26-12-04-installateur-interview-portal]], [[26-12-04-abschlusspraesentation]]
+- Hypothesen und offene Fragen: [[hypotheses]], [[open-questions]]

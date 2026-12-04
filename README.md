@@ -6,6 +6,7 @@ Git-Repo und Obsidian-Vault der zwölf Capabilities. Hier liegen Sprint Context,
 - **Wie wir kommunizieren:** [KOMMUNIKATION.md](KOMMUNIKATION.md) (Nachrichtentypen, Formate, Status, Rechte)
 - **Regeln für Agenten:** [AGENTS.md](AGENTS.md) plus je Ordner eine `AGENTS.md`
 - **Templates:** `_templates/`
+- **Aufbereitetes Wissen (Vorbereitung und Sprint):** `70-wiki/`, Einstieg [[wiki-index]]; Rohmaterial dazu in `00-inbox/`
 - **Obsidian-Views:** `_views/*.base` (Gate, Lieferungen, An mich, Decision Log, Deliverables)
 - **Team-Kit für OpenCode + Confluence:** `team-kit/` bzw. `team-kit.zip`
 - **Prüfen:** `node scripts/lint.mjs`

@@ -54,6 +54,7 @@ Steckbrief je Capability: `10-capabilities/<id>/capability.md`.
 | `40-generators/` | – | Bau-Rezepte der Asset Factory | Asset Factory |
 | `50-artifacts/` | – | gebaute Artefakte (Klick-Dummy, Landingpage, Print) | nur durch Generierung |
 | `60-deliverables/` | Deliverables | D1–D10: Owner, Zuarbeit, Stand v1/final | Owner des Deliverables |
+| `70-wiki/` | – | Aufbereitetes Wissen aus Vorbereitung und Sprint: Quellen-Zusammenfassungen, Personen, Konzepte, Hypothesen, offene Fragen, Research. Kein entschiedener Stand (das ist `30-ledger/`) | Orchestration |
 
 Die Teams arbeiten in Confluence. Die Asset Factory synchronisiert mit `/sync-confluence` in dieses Repo. Der Knowledge Ledger und der Decision Log werden schreibgeschützt nach Confluence gespiegelt.
 
