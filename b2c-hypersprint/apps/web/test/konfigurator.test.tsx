@@ -4,7 +4,7 @@ import { Druckblatt } from '../components/konfigurator/Druckblatt';
 import Konfigurator from '../components/konfigurator/Konfigurator';
 import { KONDITIONEN } from '../lib/konditionen';
 import {
-  ERGEBNIS, SCHRITTE, START_ZUSTAND, alsZeitrafferAnlage, berechne, chatFokus, fehlenderHersteller, frageOk, ganz, gruende, konfigLink, plusMonate, pruefeGeraet,
+  ERGEBNIS, SCHRITTE, START_ZUSTAND, alsZeitrafferAnlage, berechne, chatFokus, fehlenderHersteller, frageOk, ganz, gruende, konfigLink, plusMonate, pruefeGeraet, setupStatus, startZustand,
   tarifFenster, vorbelegungAusUrl, type KonfigZustand,
 } from '../lib/konfigurator';
 
@@ -28,6 +28,16 @@ describe('Konfigurator: Rechenmodell', () => {
     expect(e.nachher.netto).toBeCloseTo(e.vorher.netto - e.ersparnisJahr, 6);
   });
 
+  it('Kunden-Stromkosten ohne Einspeisevergütung, Installateur-Rechnung unverändert mit', () => {
+    const k = berechne(passend(), HEUTE);
+    const n = k.nachher;
+    expect(n.einspeiseErloes).toBeGreaterThan(0);
+    expect(n.netto).toBeCloseTo(n.rechnung - n.par14a + n.gebuehrHems + n.smartMeterJahr, 6);
+    expect(k.ersparnisJahr).toBeCloseTo(k.vorher.netto - n.netto, 6);
+    const i = berechne(passend(), HEUTE, 'installateur').nachher;
+    expect(i.netto).toBeCloseTo(i.rechnung - i.par14a + i.gebuehrHems + i.smartMeterJahr - i.einspeiseErloes, 6);
+  });
+
   it('rechnet das Jahresmodell wie das Original (feste Eingaben)', () => {
     const e = berechne(passend(), HEUTE);
     // PV 9 kWp × 950 = 8.550 kWh; Auto 15.000 km × 18/100 × 80 % = 2.160 kWh; Haushalt 3.400 kWh
@@ -41,13 +51,42 @@ describe('Konfigurator: Rechenmodell', () => {
     expect(e.hardware).toBe(KONDITIONEN.emPreis + KONDITIONEN.clPreis);
   });
 
-  it('Bonus nur mit eyond Stromtarif und Smart Meter', () => {
-    expect(berechne(passend(), HEUTE).nachher.bonusEuro).toBeGreaterThan(0);
-    expect(berechne(passend({ smartMeter: 'nein' }), HEUTE).nachher.bonusEuro).toBe(0);
+  it('Bonus nur mit eyond Stromtarif; Smart Meter: Messkosten nur über Metrify, offen = Annahme Metrify', () => {
+    const mitSm = berechne(passend(), HEUTE);
+    expect(mitSm.nachher.bonusEuro).toBeGreaterThan(0);
+    const selbst = berechne(passend({ smartMeter: 'selbst' }), HEUTE);
+    expect(selbst.nachher.bonusEuro).toBe(mitSm.nachher.bonusEuro);
+    expect(selbst.nachher.smartMeterJahr).toBe(0);
+    expect(selbst.bonusErstesJahr).toBeLessThanOrEqual(mitSm.bonusErstesJahr);
+    expect(berechne(passend({ smartMeter: 'metrify' }), HEUTE).nachher.smartMeterJahr).toBe(KONDITIONEN.meterJahr);
+    expect(berechne(passend({ smartMeter: null }), HEUTE).nachher.smartMeterJahr).toBe(KONDITIONEN.meterJahr);
     const ohneTarif = berechne(passend({ wechsel: 'nein' }), HEUTE);
     expect(ohneTarif.tarifAktiv).toBe(false);
     expect(ohneTarif.nachher.bonusEuro).toBe(0);
     expect(ohneTarif.mitTarif.bonusEuro).toBeGreaterThan(0);
+  });
+
+  it('nur Hardware (ohne Tarifwechsel): kein Smart Meter nötig, keine Metrify-Kosten, kein Bonus', () => {
+    for (const smartMeter of [null, 'metrify'] as const) {
+      const e = berechne(passend({ wechsel: 'nein', smartMeter }), HEUTE);
+      expect(e.nachher.smartMeterJahr).toBe(0);
+      expect(e.bruecke.smartMeter).toBe(0);
+      expect(e.nachher.bonusEuro).toBe(0);
+      // Der Vergleich „mit Tarif“ braucht den Smart Meter und rechnet die Messkosten mit (offen = Annahme Metrify).
+      expect(e.mitTarif.smartMeterJahr).toBe(KONDITIONEN.meterJahr);
+    }
+    const ohne = berechne(passend({ wechsel: 'nein', smartMeter: null }), HEUTE);
+    expect(ohne.ersparnisJahr).toBeCloseTo(berechne(passend({ wechsel: 'nein', smartMeter: 'metrify' }), HEUTE).ersparnisJahr, 6);
+    // Installateur-Variante unverändert: Option 1 ohne Tarifwechsel rechnet weiter mit Smart Meter über Metrify.
+    expect(berechne(passend({ wechsel: null }), HEUTE, 'installateur').nachher.smartMeterJahr).toBe(KONDITIONEN.meterJahr);
+  });
+
+  it('dynamischer Stromtarif heute: keine eigene Logik, gerechnet wie ein Standardtarif', () => {
+    const fest = berechne(passend({ wechsel: 'nein', ctEingabe: '32' }), HEUTE);
+    const dynamisch = berechne(passend({ wechsel: 'nein', ctEingabe: '32', tarifArt: 'dynamisch' }), HEUTE);
+    expect(dynamisch.ersparnisJahr).toBe(fest.ersparnisJahr);
+    expect(dynamisch.vorher.netto).toBe(fest.vorher.netto);
+    expect(START_ZUSTAND.tarifArt).toBe('fest');
   });
 
   it('Speicherbonus nur für ein kompatibles Gerät aus der Liste', () => {
@@ -168,16 +207,34 @@ describe('Konfigurator: Gründe und Fragen', () => {
     expect(frageOk(passend({ wp: null }), 'wp')).toBe(false);
     expect(frageOk(passend({ wp: 'ja', geraete: mitHersteller('wp') }), 'wp')).toBe(true);
     expect(frageOk(passend({ hems: null }), 'hems')).toBe(false);
+    // Smart-Meter-Frage steht im Tarif-Schritt und ist nur mit Tarifwechsel Pflicht (Feedback 04.12.).
+    expect(frageOk(passend({ smartMeter: null }), 'hems')).toBe(true);
+    expect(frageOk(passend({ smartMeter: null }), 'tarif')).toBe(false);
+    expect(frageOk(passend({ smartMeter: 'selbst' }), 'tarif')).toBe(true);
+    expect(frageOk(passend({ smartMeter: null, wechsel: 'nein' }), 'tarif')).toBe(true);
+    expect(START_ZUSTAND.smartMeter).toBeNull();
     expect(frageOk(passend({ hems: 'ja', hemsHersteller: '' }), 'hems')).toBe(false);
     expect(frageOk(passend({ hems: 'ja', hemsHersteller: 'SolarManager' }), 'hems')).toBe(true);
-    // Tarif ist optional
-    expect(frageOk(passend({ wechsel: null }), 'tarif')).toBe(true);
+    // Tarif: Wechsel ist als Empfehlung vorausgewählt
+    expect(startZustand('kunde').wechsel).toBe('ja');
+    expect(startZustand('installateur').wechsel).toBeNull();
+    expect(startZustand('kunde').smartMeter).toBeNull();
+    expect(frageOk(passend({ wechsel: null, smartMeter: null }), 'tarif')).toBe(true);
   });
 
   it('Schritte: Wärmepumpe nach dem Speicher, Energiemanager nach dem E-Auto, Tarif zuletzt', () => {
     expect(SCHRITTE).toEqual(['house', 'pv', 'speicher', 'wp', 'auto', 'hems', 'tarif', 'result']);
     expect(berechne(passend({ schritt: 3 }), HEUTE).schritt).toBe('wp');
     expect(berechne(passend({ schritt: 5 }), HEUTE).fragen).toBe(7);
+  });
+
+  it('Setup-Status: kompatibel, Fahrzeug bald/in Prüfung, Gerät laut Liste nicht kompatibel', () => {
+    expect(setupStatus(passend())).toBe('kompatibel');
+    expect(setupStatus(passend({ modell: 'cla' }))).toBe('fahrzeugBald');
+    expect(setupStatus(passend({ modell: 'other' }))).toBe('fahrzeugPruefen');
+    const geraete = { ...START_ZUSTAND.geraete, pv: { name: 'X', klasse: 'nicht-kompatibel' as const } };
+    expect(setupStatus(passend({ geraete }))).toBe('geraetPruefen');
+    expect(setupStatus(passend({ geraete, pv: 'nein' }))).toBe('kompatibel');
   });
 
   it('prüft Geräte gegen die Liste', () => {
@@ -192,6 +249,8 @@ describe('Konfigurator: Vorbelegung und Schnittstellen', () => {
     expect(vorbelegungAusUrl('?segment=medium&sm=ohne')).toEqual({ pv: 'ja', speicher: 'nein', smartMeter: 'metrify' });
     expect(vorbelegungAusUrl('?segment=cold')).toEqual({ pv: 'nein', speicher: 'nein' });
     expect(vorbelegungAusUrl('?segment=foo')).toEqual({});
+    // Ältere Links: „ohne Smart Meter“ heißt heute Einbau in Eigenregie.
+    expect(vorbelegungAusUrl('?zaehler=nein').smartMeter).toBe('selbst');
   });
 
   it('Vorbelegung mit Verbrauch, PV und E-Auto beantwortet den PV-Schritt und belegt das E-Auto vor', () => {
@@ -245,7 +304,7 @@ describe('Konfigurator: Render-Smoke', () => {
     const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('wp'), { wp: 'ja' })} />);
     expect(html).toContain('Hast du eine Wärmepumpe?');
     expect(html).toContain('Strombedarf deiner Wärmepumpe pro Jahr');
-    expect(html).toContain('Kompatibilität deiner Wärmepumpe');
+    expect(html).toContain('Hersteller deiner Wärmepumpe');
   });
 
   it('Energiemanager-Schritt fragt nur das vorhandene HEMS und optional den Hersteller', () => {
@@ -253,30 +312,121 @@ describe('Konfigurator: Render-Smoke', () => {
     expect(html).toContain('Hast du schon einen Energiemanager?');
     expect(html).toContain('Hersteller deines Energiemanagers');
     expect(html).toContain('value="SolarManager"');
-    expect(html).not.toContain('Kompatibilität deiner Wärmepumpe');
+    expect(html).not.toContain('Hersteller deiner Wärmepumpe');
   });
 
-  it('Energiemanager-Hersteller ist Pflicht: kein „Optional“, Hinweis aufs Typenschild, Fehler nur nach Weiter', () => {
+  it('Energiemanager-Hersteller ist Pflicht: kein „Optional“, kein Pflichtfeld-Tag, Hinweis aufs Typenschild, Fehler nur nach Weiter', () => {
     const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('hems'), { hems: 'ja', hemsHersteller: '' })} />);
     expect(html).toContain('Hersteller deines Energiemanagers');
     expect(html).not.toContain('Optional');
     expect(html).not.toContain('lass das');
-    expect(html).toContain('Pflichtfeld');
+    expect(html).not.toContain('Pflichtfeld');
     expect(html).toContain('Typenschild');
     expect(html).not.toContain('Bitte gib den Hersteller deines Energiemanagers an.');
     // „Weiter“ bleibt klickbar, damit die Fehlermeldung am Feld erscheinen kann.
     expect(html).toMatch(/<button type="button" class="btn">Weiter<\/button>/);
   });
 
-  it('Tarif-Schritt: optional, nur Wechsel in sechs Monaten ja/nein, keine Monate, mit Smart Meter', () => {
-    const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { wechsel: null })} />);
-    expect(html).toContain('Schritt 7 von 7 · optional');
-    expect(html).toContain('Würdest du deinen Stromtarif wechseln?');
-    expect(html).toContain('Mit eyond Stromtarif rechnen');
-    expect(html).toContain('Überspringen');
-    expect(html).not.toContain('Sofort');
+  it('Tarif-Schritt: Wechsel bis zum Termin in sechs Monaten als Empfehlung, ohne Überspringen', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { wechsel: startZustand('kunde').wechsel })} />);
+    expect(html).toContain('Schritt 7 von 7');
+    expect(html).toMatch(/Kannst du deinen Stromtarif bis \S+ \d{4} wechseln\?/);
+    expect(html).toContain('eyond Home ist auf den eyond Home Stromtarif ausgelegt');
+    expect(html).toMatch(/aria-pressed="true"><span class="seg-t">Ja, bis /);
+    expect(html).not.toContain('Überspringen');
     expect(html).not.toContain('class="months"');
-    expect(html).toContain('Über Metrify einbauen');
+  });
+
+  it('Smart Meter nur im Tarif-Schritt und nur mit Tarifwechsel: Ja / Nein, bei Nein Partner oder selbst', () => {
+    const hems = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('hems'), { smartMeter: null })} />);
+    expect(hems).not.toContain('Smart Meter');
+    expect(hems).toContain('<button type="button" class="btn">Weiter</button>');
+
+    const tarif = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { smartMeter: null })} />);
+    expect(tarif).toContain('Hast du schon einen Smart Meter?');
+    expect(tarif).toContain('Für den eyond Home Stromtarif brauchst du einen Smart Meter.');
+    expect(tarif).toMatch(/<span class="seg-t">Ja<small>/);
+    expect(tarif).toMatch(/<span class="seg-t">Nein<small>/);
+    expect(tarif).not.toContain('Über unseren Partner Metrify');
+    expect(tarif).toContain('<button type="button" class="btn" disabled="">Ergebnis ansehen</button>');
+
+    const nein = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { smartMeter: 'metrify' })} />);
+    expect(nein).toMatch(/aria-pressed="true"><span class="seg-t">Nein<small>/);
+    for (const t of ['Über unseren Partner Metrify', 'Selbst beantragen', 'kostenfrei ein']) expect(nein).toContain(t);
+
+    const ohneTarif = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { wechsel: 'nein', smartMeter: null })} />);
+    expect(ohneTarif).not.toContain('Hast du schon einen Smart Meter?');
+    expect(ohneTarif).toContain('Ohne den eyond Home Stromtarif brauchst du keinen Smart Meter.');
+    expect(ohneTarif).toContain('<button type="button" class="btn">Ergebnis ansehen</button>');
+  });
+
+  it('Heutiger Strompreis: eingeklappt, mit Auswahl „Dynamischer Stromtarif“', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'))} />);
+    expect(html).toMatch(/<details class="ux-disclosure kf-strompreis"><summary>/);
+    expect(html).toContain('Dein heutiger Strompreis');
+    expect(html).toContain('Dynamischer Stromtarif');
+    expect(renderToString(<Konfigurator vorbelegung={z(SCHRITTE.indexOf('tarif'), { ctEingabe: '30' })} />))
+      .toMatch(/<details class="ux-disclosure kf-strompreis" open="">/);
+  });
+
+  it('Zuhause: „ohne E-Auto und Wärmepumpe“ steht in der Überschrift des Verbrauchs', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(0)} />);
+    expect(html).toMatch(/<label for="hh">[^<]*ohne E-Auto und Wärmepumpe/);
+  });
+
+  it('Ergebnis: ganz oben die Kompatibilität, kein Smart-Meter-Abschnitt in den Kosten', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS)} />);
+    expect(html).toContain('Dein Setup ist kompatibel mit eyond Home');
+    expect(html.indexOf('kf-kompatibel')).toBeLessThan(html.indexOf('r-hero'));
+    expect(html).not.toContain('class="cmeter"');
+    expect(html).not.toContain('class="c-hdr"');
+    const bald = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS, { modell: 'cla' })} />);
+    expect(bald).not.toContain('Dein Setup ist kompatibel mit eyond Home');
+    expect(bald).toContain('in Kürze freigegeben');
+  });
+
+  it('Ergebnis: Haus-Karte mit Haushalt, Wärmepumpe, Heimspeicher und Energiemanager, Summen in der Leiste statt unten', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS, { speicher: 'ja', wp: 'ja' })} />);
+    const haus = html.slice(html.indexOf('Dein Haus<'), html.indexOf('Dein Elektrofahrzeug'));
+    for (const t of ['>Haushalt<', '>Wärmepumpe<', 'Heimspeicher, ', '>eyond Energiemanager<', 'Kosten fürs Haus']) expect(haus).toContain(t);
+    expect(html).not.toContain('Laufende Kosten und Einnahmen');
+    expect(html).not.toContain('class="rtotal');
+    expect(html).toContain('class="kf-leiste"');
+  });
+
+  it('Ergebnis: keine Einspeisevergütung als Betrag, nur grauer EEG-Hinweis (Feedback 20261204T072439-7db441, 20261204T091542-ad063a)', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS)} />);
+    expect(html).not.toContain('Vergütung für eingespeisten');
+    expect(html).not.toContain('und Einspeisung');
+    expect(html).toContain('Deine EEG-Einspeisevergütung bekommst du weiter.');
+  });
+
+  it('Ergebnis: wiederkehrende Preise pro Jahr, kein Umschalter Monatlich (Feedback 20261204T072536-cf6934)', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS, { speicher: 'ja', wp: 'ja' })} />);
+    const ergebnis = html.slice(html.indexOf('id="kf-kosten"'), html.indexOf('id="kf-handoff"'));
+    expect(ergebnis).not.toContain('pro Monat');
+    expect(ergebnis).not.toContain('Monatlich');
+    expect(ergebnis).toContain(`${ganz(KONDITIONEN.hemsMonat * 12)} €</b><span>pro Jahr`);
+    expect(ergebnis).toContain(`${ganz(KONDITIONEN.grundpreis * 12)} €</b><span>Grundpreis pro Jahr`);
+  });
+
+  it('Ergebnis betont bidirektionales Laden (Feedback 20261204T091945-bd6fb8, 20261204T092008-6a3810)', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS)} />);
+    expect(html).toContain('Mit bidirektionalem Laden wird dein Zuhause deutlich unabhängiger.');
+    expect(html).toContain('Lädt dein Auto bidirektional und holt Strom zurück ins Haus');
+  });
+
+  it('Ergebnis-Hero: grün = bezahlte kWh, grau = weniger als heute, ohne Kleingedrucktes', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS)} />);
+    expect(html).toContain('bezahlst du noch');
+    expect(html).toContain('weniger als heute');
+    for (const t of ['Gesamtverbrauch', 'eigener PV-Strom, auch über dein Auto', 'Aufschlüsselung ansehen', 'Wie wir genau rechnen']) expect(html).not.toContain(t);
+  });
+
+  it('Ergebnis ohne Tarifwechsel: voller Nutzen mit dem eyond Home Stromtarif', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z(ERGEBNIS, { wechsel: 'nein' })} />);
+    expect(html).toContain('Den vollen Nutzen bringt eyond Home mit dem eyond Home Stromtarif');
+    expect(html).not.toContain('Optional, wechselbar');
   });
 
   it('Ergebnis ohne Simulation', () => {
@@ -319,7 +469,7 @@ describe('Konfigurator: Link zur Konfiguration (QR-Code)', () => {
   const voll = passend({
     schritt: ERGEBNIS, weitester: ERGEBNIS, personen: 4, haushaltKwh: 4100, kwp: 11.5, speicher: 'ja', speicherKwh: 7.5,
     kmJahr: 22000, anteilZuhause: 65, wallbox: 'ja', hems: 'ja', hemsHersteller: 'SolarManager', wp: 'ja', wpKwh: 4200, smartMeter: 'metrify',
-    ctEingabe: '34,5', grundpreisEingabe: '12', empfohlenVonInstallateur: true, zeitraffer: { abfahrt: 6, rueckkehr: 18, zielAkku: 90, minAkku: 20 },
+    tarifArt: 'dynamisch', ctEingabe: '34,5', grundpreisEingabe: '12', empfohlenVonInstallateur: true, zeitraffer: { abfahrt: 6, rueckkehr: 18, zielAkku: 90, minAkku: 20 },
     geraete: { pv: pruefeGeraet('pv', 'SMA'), speicher: pruefeGeraet('speicher', 'BYD'), wp: pruefeGeraet('wp', 'Vaillant') },
   });
   const zurueck = (z: KonfigZustand) => {
@@ -334,8 +484,8 @@ describe('Konfigurator: Link zur Konfiguration (QR-Code)', () => {
   });
 
   it('Round-Trip für andere Marke, geplante PV, Wechsel offen oder nein', () => {
-    for (const wechsel of [null, 'nein'] as const) {
-      const z0 = passend({ schritt: ERGEBNIS, weitester: ERGEBNIS, pv: 'plan', auto: 'bald', marke: 'other', markeAndere: 'Polestar', modell: '', wechsel, smartMeter: 'nein' });
+    for (const wechsel of ['ja', 'nein'] as const) {
+      const z0 = passend({ schritt: ERGEBNIS, weitester: ERGEBNIS, pv: 'plan', auto: 'bald', marke: 'other', markeAndere: 'Polestar', modell: '', wechsel, smartMeter: 'selbst' });
       expect(zurueck(z0).z).toEqual(z0);
     }
   });
@@ -396,5 +546,26 @@ describe('Konfigurator: Druckblatt', () => {
     expect(h).not.toContain('Was dein Installateur noch prüft');
     expect(h).toContain('Angebot vormerken');
     expect(h).toContain('Wir schicken dir dein Angebot per E-Mail zu.');
+    // Kundenversion des Druckblatts über „Angebot als PDF speichern“ in der Leiste
+    expect(h).toContain('Angebot als PDF speichern');
+  });
+});
+
+describe('Konfigurator: Ergebnis nur Hardware (ohne Tarifwechsel)', () => {
+  const z = passend({ schritt: ERGEBNIS, weitester: ERGEBNIS, wechsel: 'nein', smartMeter: 'metrify' });
+  const e = berechne(z, HEUTE);
+
+  it('keine Smart-Meter-Kosten, Smart Meter nur als Voraussetzung für einen späteren Tarif', () => {
+    const html = renderToString(<Konfigurator vorbelegung={z} />);
+    expect(html).not.toContain('Smart Meter über Metrify');
+    expect(html).toContain('Dafür brauchst du einen Smart Meter.');
+    expect(html).not.toContain('dazu Smart Meter und eyond Home Stromtarif');
+    expect(chatFokus(z, e)).toContain('Smart Meter: nicht nötig ohne Tarifwechsel');
+  });
+
+  it('Druckblatt ohne Metrify-Zeile', () => {
+    const h = renderToString(<Druckblatt z={z} e={e} link="https://beispiel.test" datum={HEUTE} />);
+    expect(h).not.toContain('Smart Meter über Metrify');
+    expect(h).toContain('Nicht nötig ohne Tarifwechsel');
   });
 });

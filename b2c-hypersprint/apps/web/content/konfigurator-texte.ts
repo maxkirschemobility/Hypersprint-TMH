@@ -12,7 +12,8 @@ type GeraetFeld = 'pv' | 'speicher' | 'wp';
 
 export interface KonfiguratorTexte {
   kopf: { titel: string; fuss: string };
-  fragen: Record<'house' | 'pv' | 'speicher' | 'wp' | 'auto' | 'hems', Frage> & { tarif?: Frage };
+  /** Tarif-Frage nur in der Kunden-Variante, mit dem spätesten Wechseltermin (z. B. „Juni 2027“). */
+  fragen: Record<'house' | 'pv' | 'speicher' | 'wp' | 'auto' | 'hems', Frage> & { tarif?: (bis: string) => Frage };
   /** Überschrift der Tagessimulation im Ergebnis; nur die Installateur-Variante zeigt sie. */
   simulation?: Frage;
   zuhause: { plzHinweis: string; verbrauch: string; verbrauchHinweis: string; ohneStellplatz: string };
@@ -45,7 +46,9 @@ export interface KonfiguratorTexte {
     unbekanntTitel: (name: string) => string;
     unbekannt: string;
   };
-  fahrzeug: { hinweis: string; modellBald: string; modellPruefen: string; markeBald: (name: string) => string; markeNein: (name: string) => string };
+  fahrzeug: {
+    hinweis: string; modellWaehlen: string; unterstuetzt: string; modellBald: string; modellPruefen: string; markeBald: (name: string) => string; markeNein: (name: string) => string;
+  };
   /** „Sag mir Bescheid“ per E-Mail bei (noch) nicht unterstützten Fahrzeugen und Geräten. */
   benachrichtigung: boolean;
   vorschau: { titel: string; text: string; leer: string; fuss: string };
@@ -53,7 +56,8 @@ export interface KonfiguratorTexte {
   /** Dialog „Angaben anpassen“ im Ergebnis (components/konfigurator/AngabenAnpassen.tsx). */
   anpassen: { knopf: string; titel: string; text: string; passtNicht: string };
   alternativ: { tag: string; titel: string; text: string };
-  annahmen: { titel: string; mitHems: string; zusatz: string[] };
+  /** `einspeisung`: Zeile zur Einspeisevergütung, mit dem Satz in ct/kWh. */
+  annahmen: { titel: string; mitHems: string; einspeisung: (ct: string) => string; zusatz: string[] };
   druck: {
     titel: string; angaben: string; ergebnis: string; passtNicht: string; wallbox: string; tarifOptional: string;
     bald: (fahrzeug: string, status: string) => string; modellPruefen: string;
@@ -62,7 +66,9 @@ export interface KonfiguratorTexte {
   /** Texte der Prüfliste aus lib/konfigurator.ts (`pruefungen`). */
   pruefung: {
     stellplatzJa: string; pvOk: (name: string) => string; pvOffen: string; speicherOk: string; speicherOffen: string;
-    wallbox: string; smartMeterJa: string; smartMeterMetrify: string; hemsJa: (hersteller: string) => string; wpOk: string; wpOffen: string;
+    wallbox: string; smartMeterJa: string; smartMeterMetrify: string; smartMeterSelbst: string;
+    /** Nur Kunde ohne Tarifwechsel: kein Smart Meter nötig. */
+    smartMeterOhneTarif?: string; hemsJa: (hersteller: string) => string; wpOk: string; wpOffen: string;
   };
 }
 
@@ -78,12 +84,12 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
       wp: ['Hast du eine Wärmepumpe?', 'Sie heizt mit Strom. Eine steuerbare Wärmepumpe bindet der eyond Energiemanager ein, dafür gibt es einen zusätzlichen Bonus.'],
       auto: ['Fährst du elektrisch?', 'Dein E-Auto speichert Sonnenstrom und versorgt damit abends dein Zuhause. So nutzt du mehr eigenen Strom.'],
       hems: ['Hast du schon einen Energiemanager?', 'Ein Energiemanager (HEMS) steuert PV-Anlage, Speicher und Geräte gemeinsam. Damit vergleichen wir fair mit deinem heutigen Setup.'],
-      tarif: ['Würdest du deinen Stromtarif wechseln?', 'Bist du bereit, in den nächsten sechs Monaten in den eyond Stromtarif zu wechseln? Dann rechnen wir mit Tarif und Bonus. Du kannst den Schritt auch überspringen.'],
+      tarif: (bis) => [`Kannst du deinen Stromtarif bis ${bis} wechseln?`, 'eyond Home ist auf den eyond Home Stromtarif ausgelegt. Erst mit ihm bekommst du den Bonus und damit den vollen Nutzen. Wechseln kannst du innerhalb der nächsten sechs Monate.'],
     },
     zuhause: {
       plzHinweis: 'Für regionale Tarifpreise und Partnerbetriebe in deiner Nähe.',
-      verbrauch: 'Stromverbrauch deines Haushalts',
-      verbrauchHinweis: 'Nur Haushaltsstrom, ohne E-Auto und Wärmepumpe. Die Personenzahl setzt einen typischen Wert. Mit dem Regler passt du ihn an deine Jahresabrechnung an.',
+      verbrauch: 'Stromverbrauch deines Haushalts ohne E-Auto und Wärmepumpe',
+      verbrauchHinweis: 'Die Personenzahl setzt einen typischen Wert. Mit dem Regler passt du ihn an deine Jahresabrechnung an.',
       ohneStellplatz: 'Für eine Wallbox braucht es einen festen Stellplatz. Du kannst trotzdem weitermachen: Am Ende zeigen wir dir passende Alternativen.',
     },
     pv: {
@@ -123,13 +129,13 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
     },
     geraet: {
       felder: {
-        pv: { titel: 'Kompatibilität deines Wechselrichters', dein: 'dein Wechselrichter', label: 'Hersteller, dein Wechselrichter' },
-        speicher: { titel: 'Kompatibilität deines Heimspeichers', dein: 'dein Heimspeicher', label: 'Hersteller, dein Heimspeicher' },
-        wp: { titel: 'Kompatibilität deiner Wärmepumpe', dein: 'deine Wärmepumpe', label: 'Hersteller, deine Wärmepumpe' },
+        pv: { titel: 'Hersteller deines Wechselrichters', dein: 'dein Wechselrichter', label: 'Hersteller, dein Wechselrichter' },
+        speicher: { titel: 'Hersteller deines Heimspeichers', dein: 'dein Heimspeicher', label: 'Hersteller, dein Heimspeicher' },
+        wp: { titel: 'Hersteller deiner Wärmepumpe', dein: 'deine Wärmepumpe', label: 'Hersteller, deine Wärmepumpe' },
       },
       hinweis: (dein) => `Wir prüfen, ob ${dein} mit dem eyond Energiemanager zusammenarbeitet. Den Hersteller findest du auf dem Typenschild am Gerät.`,
       hinweisGeplant: (dein) => `Steht der Hersteller schon fest? Dann prüfen wir, ob ${dein} mit dem eyond Energiemanager zusammenarbeitet.`,
-      fehlt: 'Bitte gib den Hersteller an oder fotografiere das Typenschild.',
+      fehlt: 'Bitte gib den Hersteller an.',
       kompatibel: (dein) => `Laut Herstellerangaben arbeitet ${dein} mit dem eyond Energiemanager zusammen. Das genaue Modell bestätigt dein Installateur.`,
       nichtKompatibel: 'Dein Installateur zeigt dir beim Installationscheck, welche Möglichkeiten es gibt.',
       unbekanntTitel: (name) => `${name} prüfen wir für dich.`,
@@ -137,6 +143,8 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
     },
     fahrzeug: {
       hinweis: `Dein Auto wird zum Stromspeicher für dein Zuhause, wenn es Strom zurückgeben kann. ${WALLBOX_HINWEIS}`,
+      modellWaehlen: 'Wähle dein Modell aus der Liste.',
+      unterstuetzt: 'Dein Auto kann Strom an dein Zuhause zurückgeben.',
       modellBald: 'Für dieses Modell folgt die Freigabe zum Laden in beide Richtungen in Kürze. Wir rechnen dein Potenzial schon jetzt.',
       modellPruefen: 'Ob dein Modell Strom ans Haus zurückgeben kann, prüfen wir mit dir. Wir rechnen vorerst mit den Werten der freigegebenen Modelle.',
       markeBald: (name) => `Für ${name} ist das Laden in beide Richtungen bald verfügbar. Wir zeigen dir schon jetzt, was mit deinem Auto möglich wird.`,
@@ -151,14 +159,17 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
       titel: 'Für dein Zuhause gibt es einen anderen Weg.',
       text: 'Dass dein Auto Strom ans Haus zurückgibt, klappt bei dir gerade noch nicht. Wir lassen dich damit nicht allein: Hier siehst du, was fehlt und welche Angebote zu dir passen.',
     },
-    annahmen: { titel: 'So haben wir gerechnet', mitHems: ', inklusive deines Energiemanagers', zusatz: [] },
+    annahmen: {
+      titel: 'So haben wir gerechnet', mitHems: ', inklusive deines Energiemanagers', zusatz: [],
+      einspeisung: () => 'Deine EEG-Einspeisevergütung bekommst du weiter. In Stromkosten und Ersparnis ist sie nicht eingerechnet.',
+    },
     druck: {
       titel: 'eyond Home – dein Home-Check',
       angaben: 'Deine Angaben',
       ergebnis: 'Dein Ergebnis',
       passtNicht: 'Dass dein Auto Strom ans Haus zurückgibt, klappt bei dir gerade noch nicht. Das fehlt:',
-      wallbox: 'Lädt dein Auto und holt Strom zurück ins Haus',
-      tarifOptional: 'Optional, wechselbar sobald dein Vertrag endet',
+      wallbox: 'Lädt dein Auto bidirektional und holt Strom zurück ins Haus',
+      tarifOptional: 'Für den vollen Nutzen von eyond Home, Wechsel in den nächsten sechs Monaten',
       bald: (fahrzeug, status) => `${fahrzeug}: ${status}. Die Rückgabe von Strom ans Haus wird für dein Fahrzeug in Kürze freigegeben. Die Werte zeigen dein Potenzial ab Freigabe.`,
       modellPruefen: 'Dein Modell prüfen wir noch. Die Werte zeigen das Potenzial eines freigegebenen Modells.',
       pruefungen: 'Was dein Installateur noch prüft',
@@ -177,6 +188,8 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
       wallbox: 'ChargeLine BiDi vorgesehen. Montageort und Leitungsweg prüft dein Installateur.',
       smartMeterJa: 'Vorhanden. Dein Installateur prüft, ob es deinen Verbrauch viertelstündlich misst. Das ist Voraussetzung für den vollen Bonus.',
       smartMeterMetrify: 'Einbau über Metrify geplant. Bis zur Aktivierung ist der Bonus noch offen.',
+      smartMeterSelbst: 'Einbau organisierst du selbst. Bis der Smart Meter läuft, ist der Bonus noch offen.',
+      smartMeterOhneTarif: 'Nicht nötig ohne Tarifwechsel. Erst der eyond Home Stromtarif braucht einen Smart Meter.',
       hemsJa: (hersteller) => `Vorhandener Energiemanager${hersteller ? ` (${hersteller})` : ''} im heutigen Vergleich berücksichtigt. Übernahme oder Austausch klärt dein Installateur.`,
       wpOk: 'Laut Geräteliste steuerbar. Bonusberechtigung bestätigt dein Installateur.',
       wpOffen: 'Modell offen. Steuerbarkeit und Bonus klärt dein Installateur.',
@@ -237,13 +250,13 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
     },
     geraet: {
       felder: {
-        pv: { titel: 'Kompatibilität des Wechselrichters', dein: 'der Wechselrichter deines Kunden', label: 'Hersteller des Wechselrichters' },
-        speicher: { titel: 'Kompatibilität des Heimspeichers', dein: 'der Heimspeicher deines Kunden', label: 'Hersteller des Heimspeichers' },
-        wp: { titel: 'Kompatibilität der Wärmepumpe', dein: 'die Wärmepumpe deines Kunden', label: 'Hersteller der Wärmepumpe' },
+        pv: { titel: 'Hersteller des Wechselrichters', dein: 'der Wechselrichter deines Kunden', label: 'Hersteller des Wechselrichters' },
+        speicher: { titel: 'Hersteller des Heimspeichers', dein: 'der Heimspeicher deines Kunden', label: 'Hersteller des Heimspeichers' },
+        wp: { titel: 'Hersteller der Wärmepumpe', dein: 'die Wärmepumpe deines Kunden', label: 'Hersteller der Wärmepumpe' },
       },
       hinweis: (dein) => `Wir prüfen, ob ${dein} mit dem eyond Energiemanager zusammenarbeitet. Den Hersteller findest du auf dem Typenschild.`,
       hinweisGeplant: (dein) => `Steht der Hersteller schon fest? Dann prüfen wir, ob ${dein} mit dem eyond Energiemanager zusammenarbeitet.`,
-      fehlt: 'Gib den Hersteller an oder fotografiere das Typenschild.',
+      fehlt: 'Gib den Hersteller an.',
       kompatibel: (dein) => `Laut Herstellerangaben arbeitet ${dein} mit dem eyond Energiemanager zusammen. Die Modellfreigabe bestätigst du.`,
       nichtKompatibel: 'Klär beim Installationscheck, welche Alternativen es für deinen Kunden gibt.',
       unbekanntTitel: (name) => `${name} steht noch nicht in unserer Liste.`,
@@ -251,6 +264,8 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
     },
     fahrzeug: {
       hinweis: `Das Auto wird zum Stromspeicher fürs Haus, wenn es Strom zurückgeben kann. ${WALLBOX_HINWEIS}`,
+      modellWaehlen: 'Wähle das Modell aus der Liste.',
+      unterstuetzt: 'Das Auto kann Strom ans Haus zurückgeben.',
       modellBald: 'Für dieses Modell folgt die Freigabe zum Laden in beide Richtungen in Kürze. Wir rechnen das Potenzial schon jetzt.',
       modellPruefen: 'Ob dieses Modell Strom ans Haus zurückgeben kann, ist noch offen. Wir rechnen vorerst mit den Werten der freigegebenen Modelle.',
       markeBald: (name) => `Für ${name} ist das Laden in beide Richtungen bald verfügbar. Du siehst schon jetzt, was mit dem Auto möglich wird.`,
@@ -268,6 +283,7 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
     annahmen: {
       titel: 'So ist gerechnet',
       mitHems: ', inklusive des vorhandenen Energiemanagers',
+      einspeisung: (ct) => `Vergütung für eingespeisten Strom: ${ct} ct/kWh.`,
       zusatz: ['Tarif: Standardwerte statt Kundendaten. Bisheriges Setup mit Grundversorgung als Annahme, Smart Meter über Metrify. Option 1 ohne Tarifwechsel, Option 2 zusätzlich mit eyond Stromtarif und Bonus ab dem spätesten Wechseltermin.'],
     },
     druck: {
@@ -295,6 +311,7 @@ export const TEXTE: Record<Variante, KonfiguratorTexte> = {
       wallbox: 'ChargeLine BiDi vorgesehen. Montageort und Leitungsweg prüfst du vor Ort.',
       smartMeterJa: 'Vorhanden. Prüf, ob es den Verbrauch viertelstündlich misst. Das ist Voraussetzung für den vollen Bonus.',
       smartMeterMetrify: 'Mit Einbau über Metrify gerechnet (Standardwert). Klär vor Ort, ob schon ein Smart Meter verbaut ist.',
+      smartMeterSelbst: 'Einbau organisiert dein Kunde selbst. Klär vor Ort, wann der Smart Meter kommt.',
       hemsJa: (hersteller) => `Vorhandener Energiemanager${hersteller ? ` (${hersteller})` : ''} im heutigen Vergleich berücksichtigt. Übernahme oder Austausch klärst du vor Ort.`,
       wpOk: 'Laut Geräteliste steuerbar. Bonusberechtigung bestätigst du vor Ort.',
       wpOffen: 'Modell offen. Steuerbarkeit und Bonus klärst du vor Ort.',

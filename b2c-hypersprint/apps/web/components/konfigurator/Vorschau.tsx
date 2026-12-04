@@ -5,6 +5,8 @@ import { useTexte } from './variante';
 
 /** Ab diesem Schritt (Energiemanager) zeigt die Seitenleiste die grobe Autarkie. */
 const METRIK_AB_SCHRITT = SCHRITTE.indexOf('hems');
+/** Das E-Auto ist im Home-Check vorausgewählt: erst zeigen, wenn der Schritt erreicht ist. */
+const AUTO_SCHRITT = SCHRITTE.indexOf('auto');
 
 interface Eintrag { bild: string | ReactNode; label: string; wert: string }
 
@@ -14,7 +16,7 @@ function eintraege(z: KonfigZustand, e: Ergebnis): Eintrag[] {
   if (z.pv) liste.push({ bild: BILD.pv, label: 'PV-Anlage', wert: z.pv === 'nein' ? 'keine' : `${dezimal(z.kwp)} kWp${z.pv === 'plan' ? ' geplant' : ''}` });
   if (z.speicher) liste.push({ bild: BILD.speicher, label: 'Heimspeicher', wert: z.speicher === 'ja' ? `${dezimal(z.speicherKwh)} kWh` : 'keiner' });
   if (z.wp) liste.push({ bild: Icon.heat, label: 'Wärmepumpe', wert: z.wp === 'ja' ? `${ganz(z.wpKwh)} kWh` : 'keine' });
-  if (z.auto) liste.push({ bild: BILD.auto, label: 'E-Auto', wert: e.auto ? markenName(z) || 'Marke offen' : 'keins' });
+  if (z.auto && z.weitester >= AUTO_SCHRITT) liste.push({ bild: BILD.auto, label: 'E-Auto', wert: e.auto ? markenName(z) || 'Marke offen' : 'keins' });
   if (z.hems) liste.push({ bild: BILD.em, label: 'Energiemanager', wert: z.hems === 'ja' ? z.hemsHersteller.trim() || 'vorhanden' : 'keiner' });
   return liste;
 }

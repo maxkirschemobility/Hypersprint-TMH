@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import {
-  GERAET_KATEGORIE, geraetAusFoto, haeufigeHersteller, pruefeGeraet, type Geraet, type GeraetFeld,
+  GERAET_KATEGORIE, TYPENSCHILD_AKTIV, geraetAusFoto, haeufigeHersteller, pruefeGeraet, type Geraet, type GeraetFeld,
 } from '../../lib/konfigurator';
 import TypenschildFoto from '../typenschild/TypenschildFoto';
 import { Block, FeldFehler, Icon } from './bausteine';
@@ -11,7 +11,7 @@ import AutoBenachrichtigung from './AutoBenachrichtigung';
 import { useTexte } from './variante';
 
 /**
- * Kompatibilitäts-Check wie im Offering Studio: Hersteller wählen (Combobox) oder Typenschild fotografieren.
+ * Kompatibilitäts-Check wie im Offering Studio: Hersteller wählen (Combobox); das Typenschild-Foto nur bei `TYPENSCHILD_AKTIV`.
  * `pflicht` (Standard): vorhandenes Gerät, Hersteller muss angegeben sein (Regel: `fehlenderHersteller`);
  * `fehler` zeigt nach „Weiter“ die Meldung am Feld.
  */
@@ -27,7 +27,7 @@ export default function GeraetCheck({ feld, geraet, onGeraet, pflicht = true, fe
   const [text, setText] = useState<string | null>(null);
   const uebernimm = (g: Geraet) => { setText(null); onGeraet(g); };
   return (
-    <Block titel={t.titel} optional={!pflicht} pflicht={pflicht} cls="qb-compat"
+    <Block titel={t.titel} optional={!pflicht} cls="qb-compat"
       hinweis={pflicht ? texte.hinweis(t.dein) : texte.hinweisGeplant(t.dein)}>
       <div className="cx">
         <HerstellerCombobox id={id} kategorie={GERAET_KATEGORIE[feld]} wert={text ?? geraet.name}
@@ -45,13 +45,17 @@ export default function GeraetCheck({ feld, geraet, onGeraet, pflicht = true, fe
         </div>
       </div>
       {fehlerId ? <FeldFehler id={fehlerId}>{texte.fehlt}</FeldFehler> : null}
-      <p className="kf-oder">Oder Typenschild fotografieren</p>
-      <TypenschildFoto onErkannt={(e) => uebernimm(geraetAusFoto(feld, e))} />
+      {TYPENSCHILD_AKTIV ? (
+        <>
+          <p className="kf-oder">Oder Typenschild fotografieren</p>
+          <TypenschildFoto onErkannt={(e) => uebernimm(geraetAusFoto(feld, e))} />
+        </>
+      ) : null}
     </Block>
   );
 }
 
-function Meldung({ ok, titel, children }: { ok: boolean; titel: string; children: ReactNode }) {
+export function Meldung({ ok, titel, children }: { ok: boolean; titel: string; children: ReactNode }) {
   return (
     <div className={`cx-msg ${ok ? 'ok' : 'check'}`}>
       <span className="cx-dot">{ok ? Icon.check : Icon.info}</span>

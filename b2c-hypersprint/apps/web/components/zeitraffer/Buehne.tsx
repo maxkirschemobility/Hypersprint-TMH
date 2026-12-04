@@ -35,29 +35,32 @@ function Wert({ x, y, text, farbe }: { x: number; y: number; text: string; farbe
 }
 
 /** Heimspeicher im Keller: Fluss vom/zum eyond Energiemanager und Füllstand, im Lauf der Stunde linear. */
-function Speicher({ s, kapazitaet, anteil }: { s: Stunde; kapazitaet: number; anteil: number }) {
+function Speicher({ s, kapazitaet, anteil, anzeige = true }: { s: Stunde; kapazitaet: number; anteil: number; anzeige?: boolean }) {
   const start = s.speicherKwh - s.speicherLadenKw + s.speicherEntladenKw;
   const stand = start + (s.speicherKwh - start) * anteil;
   const kw = s.speicherLadenKw > 0 ? s.speicherLadenKw : s.speicherEntladenKw;
   return (
     <>
       <Fluss d={PFADE.speicher} leistung={kw} farbe={FARBE.speicher} rueckwaerts={s.speicherEntladenKw > 0} />
-      <g transform="translate(478 790)">
+      {anzeige ? <g transform="translate(478 790)">
         <rect x={-120} y={-36} width={240} height={72} rx={36} fill="#fff" opacity={0.95} />
         <text x={-96} y={-4} fontSize={20} fill="#5b5b5b">Speicher</text>
         <text x={96} y={-2} textAnchor="end" fontSize={24} fontWeight={700} fill="#000022">{Math.round((stand / kapazitaet) * 100)} %</text>
         <rect x={-96} y={10} width={192} height={10} rx={5} fill="#e1e1e6" />
         <rect x={-96} y={10} width={1.92 * Math.max(0, Math.min(100, (stand / kapazitaet) * 100))} height={10} rx={5} fill={FARBE.speicher} />
-      </g>
+      </g> : null}
     </>
   );
 }
 
-export default function Buehne({ stunde, uhr: t, akku, saison, rueckkehr, speicherKwh = 0 }: {
+export default function Buehne({ stunde, uhr: t, akku, saison, rueckkehr, speicherKwh = 0, nurBuehne = false }: {
   stunde: Stunde; uhr: number; akku: number; saison: Saison; rueckkehr: number;
   /** Kapazität des Heimspeichers; 0 = keiner (dann keine Anzeige). */
   speicherKwh?: number;
+  /** Nur Bild, Tageslicht und Stromflüsse: ohne Uhrzeit, Strompreis, kW-Werte, Akku-/Speicheranzeige und Garagen-Text. */
+  nurBuehne?: boolean;
 }) {
+  const angaben = !nurBuehne;
   const dunkel = dunkelheit(t, saison);
   const daemmerung = dunkel * (1 - dunkel) * 4;
   const sonne = sonnenstand(t, saison);
@@ -92,7 +95,7 @@ export default function Buehne({ stunde, uhr: t, akku, saison, rueckkehr, speich
 
         <g className="zr-weg" opacity={s.zuhause ? 0 : 1}>
           <rect x="1088" y="515" width="335" height="148" fill="url(#zr-garage)" />
-          <text x="1255" y="600" textAnchor="middle" fontSize="26" fill="#5b5b5b">Unterwegs · zurück um {uhrzeit(rueckkehr)}</text>
+          {angaben ? <text x="1255" y="600" textAnchor="middle" fontSize="26" fill="#5b5b5b">Unterwegs · zurück um {uhrzeit(rueckkehr)}</text> : null}
         </g>
 
         <Fluss d={PFADE.pv} leistung={s.pvKw} farbe={FARBE.pv} />
@@ -100,13 +103,13 @@ export default function Buehne({ stunde, uhr: t, akku, saison, rueckkehr, speich
         <Fluss d={PFADE.haus} leistung={s.hausKw} farbe={FARBE.haus} />
         <Fluss d={PFADE.wallbox} leistung={autoKw} farbe={autoFarbe} rueckwaerts={s.entladenKw > 0} />
         <Fluss d={PFADE.kabel} leistung={autoKw} farbe={autoFarbe} rueckwaerts={s.entladenKw > 0} />
-        {speicherKwh > 0 ? <Speicher s={s} kapazitaet={speicherKwh} anteil={t - Math.floor(t)} /> : null}
+        {speicherKwh > 0 ? <Speicher s={s} kapazitaet={speicherKwh} anteil={t - Math.floor(t)} anzeige={angaben} /> : null}
 
-        {s.pvKw >= 0.05 ? <Wert x={735} y={405} text={kw(s.pvKw)} farbe={FARBE.pv} /> : null}
-        {Math.abs(s.netzKw) >= 0.05 ? <Wert x={1250} y={380} text={kw(Math.abs(s.netzKw))} farbe={FARBE.netz} /> : null}
-        {autoKw >= 0.05 ? <Wert x={968} y={485} text={kw(autoKw)} farbe={autoFarbe} /> : null}
+        {angaben && s.pvKw >= 0.05 ? <Wert x={735} y={405} text={kw(s.pvKw)} farbe={FARBE.pv} /> : null}
+        {angaben && Math.abs(s.netzKw) >= 0.05 ? <Wert x={1250} y={380} text={kw(Math.abs(s.netzKw))} farbe={FARBE.netz} /> : null}
+        {angaben && autoKw >= 0.05 ? <Wert x={968} y={485} text={kw(autoKw)} farbe={autoFarbe} /> : null}
 
-        {s.zuhause ? (
+        {angaben && s.zuhause ? (
           <g transform="translate(1260 470)">
             <rect x={-105} y={-36} width={210} height={72} rx={36} fill="#fff" opacity={0.95} />
             <text x={-80} y={-4} fontSize={20} fill="#5b5b5b">Akku</text>
@@ -117,14 +120,18 @@ export default function Buehne({ stunde, uhr: t, akku, saison, rueckkehr, speich
         ) : null}
       </svg>
 
-      <div className="zr-uhr" aria-live="off">
-        <span className="zr-uhr__zeit">{uhrzeit(t)}</span>
-        <span className="zr-uhr__status">{status(s)}</span>
-      </div>
-      <div className={`zr-preis zr-preis--${preisStufe(s.preisCt)}`}>
-        <span>Strompreis jetzt</span>
-        <b>{preisText(s.preisCt)}</b>
-      </div>
+      {angaben ? (
+        <>
+          <div className="zr-uhr" aria-live="off">
+            <span className="zr-uhr__zeit">{uhrzeit(t)}</span>
+            <span className="zr-uhr__status">{status(s)}</span>
+          </div>
+          <div className={`zr-preis zr-preis--${preisStufe(s.preisCt)}`}>
+            <span>Strompreis jetzt</span>
+            <b>{preisText(s.preisCt)}</b>
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }

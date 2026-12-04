@@ -93,10 +93,10 @@ describe('Komponenten (Smoke)', () => {
     expect(html).toContain('Beispielfoto verwenden');
   });
 
-  it('Knopf steht im Kompatibilitäts-Check und genau einmal über der Suche der Geräteliste', () => {
+  it('Knopf steht genau einmal über der Suche der Geräteliste, im Kompatibilitäts-Check vorerst nicht (TYPENSCHILD_AKTIV)', () => {
     const html = renderToString(<KompatibilitaetPage />);
     const [check, liste] = html.split('id="alle-geraete"');
-    expect(check).toContain('Typenschild fotografieren');
+    expect(check).not.toContain('Typenschild fotografieren');
     expect(liste.split('Typenschild fotografieren').length - 1).toBe(1);
     expect(liste.indexOf('Typenschild fotografieren')).toBeLessThan(liste.indexOf('Gerät suchen'));
   });

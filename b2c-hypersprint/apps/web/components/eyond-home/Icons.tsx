@@ -18,6 +18,15 @@ export function IconKurve() {
   );
 }
 
+/** Münze mit Euro-Zeichen: monatlicher Bonus. */
+export function IconBonus() {
+  return (
+    <svg viewBox="0 0 32 32" stroke="#fff" strokeWidth={2} {...LINIE} aria-hidden="true">
+      <circle cx="16" cy="16" r="12" /><path d="M20.5 11.5a6 6 0 1 0 0 9" /><path d="M9.5 14.5H17" /><path d="M9.5 17.5H17" />
+    </svg>
+  );
+}
+
 export function IconOrt({ farbe = '#fff', groesse }: { farbe?: string; groesse?: number }) {
   return groesse ? (
     <svg width={groesse} height={groesse} viewBox="0 0 24 24" stroke={farbe} strokeWidth={2} {...LINIE} aria-hidden="true">

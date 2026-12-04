@@ -15,7 +15,7 @@ describe('Ergebnis: Dein Elektrofahrzeug', () => {
     const h = renderToString(<Details z={z} e={berechne(z, HEUTE)} setze={() => {}} />);
     const start = h.indexOf('Dein Elektrofahrzeug');
     expect(start).toBeGreaterThan(0);
-    const auto = h.slice(start, h.indexOf('Laufende Kosten', start));
+    const auto = h.slice(start);
     expect(auto).toContain('Gesamtpreis ohne Bonus');
     expect(auto).not.toContain('Grundpreis<');
     expect(auto).not.toContain('+ Grundpreis');

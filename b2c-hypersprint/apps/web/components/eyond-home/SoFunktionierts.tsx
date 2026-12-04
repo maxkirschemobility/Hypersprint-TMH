@@ -12,7 +12,10 @@ export const SCHRITTE = [
   { tab: 'Bonus', t: 'Flexibilität wird belohnt.', p: 'Für jede Kilowattstunde, die dein Auto zu Hause lädt, gibt es mit dem eyond Stromtarif einen Bonus als Gutschrift auf deine Stromrechnung.' },
 ] as const;
 
-/** „So funktioniert's“: vier Schritte als Tabs; rechts die Tagessimulation, ein Schritt springt zur passenden Uhrzeit. */
+/**
+ * „So funktioniert's“ als Eyebrow, darunter der Schritt-Titel als Überschrift, Text, Stepper (Tabs) und Pfeile;
+ * rechts je Schritt ein Standbild der Bühne zur passenden Uhrzeit (nur die Stromflüsse bewegen sich).
+ */
 export default function SoFunktionierts() {
   const [schritt, setSchritt] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -34,17 +37,17 @@ export default function SoFunktionierts() {
   return (
     <section className="screen how" id="so-funktionierts" aria-labelledby="how-title">
       <div className="wrap how-grid">
-        <h2 className="h2 how-head" id="how-title">So funktioniert&apos;s</h2>
         <div className="how-txt">
+          <p className="sys-kick how-kick" id="how-title">So funktioniert&apos;s</p>
+          <div className="how-panel swap" key={schritt} id="how-panel" role="tabpanel" aria-labelledby={`how-tab-${schritt}`} aria-live="polite">
+            <h2 className="h2">{s.t}</h2><p>{s.p}</p>
+          </div>
           <div className="how-tabs" role="tablist" aria-label="Schritte" onKeyDown={taste}>
             {SCHRITTE.map((x, i) => (
               <button key={x.tab} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`how-tab-${i}`}
-                aria-controls="how-panel" aria-selected={i === schritt} aria-label={`Schritt ${i + 1}: ${x.tab}`}
+                aria-controls="how-panel" aria-selected={i === schritt} aria-label={`Schritt ${i + 1} von ${SCHRITTE.length}: ${x.tab}`}
                 tabIndex={i === schritt ? 0 : -1} className={i < schritt ? 'is-done' : undefined} onClick={() => geh(i)}><i /></button>
             ))}
-          </div>
-          <div className="how-panel swap" key={schritt} id="how-panel" role="tabpanel" aria-labelledby={`how-tab-${schritt}`} aria-live="polite">
-            <span className="k">0{schritt + 1} / 0{SCHRITTE.length}</span><h3>{s.t}</h3><p>{s.p}</p>
           </div>
           <div className="how-ctrl">
             <button type="button" className="how-arrow" aria-label="Vorheriger Schritt" disabled={schritt === 0} onClick={() => geh(schritt - 1)}><PfeilLinks /></button>

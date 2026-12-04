@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { dezimal, fahrzeugName, ganz, type Ergebnis, type KonfigZustand } from '../../lib/konfigurator';
+import { dezimal, fahrzeugName, ganz, monatLabel, smartMeterNoetig, type Ergebnis, type KonfigZustand } from '../../lib/konfigurator';
 import { BILD, Icon } from './bausteine';
 import SchrittInhalt, { type Inhalt, type Setze } from './Schritte';
 import { useTexte, useVariante } from './variante';
@@ -15,6 +15,7 @@ export const SETUP_ZEILEN: { inhalt: Inhalt; bild: string | null; label: string 
   { inhalt: 'auto', bild: BILD.auto, label: 'E-Auto' },
   { inhalt: 'hems', bild: BILD.em, label: 'Energiemanager' },
   { inhalt: 'tarif', bild: BILD.tarif, label: 'Stromtarif' },
+  // Nur mit Tarifwechsel, siehe `sichtbareZeilen`.
   { inhalt: 'sm', bild: null, label: 'Smart Meter' },
 ];
 
@@ -35,10 +36,16 @@ export function zusammenfassung(inhalt: Inhalt, z: KonfigZustand, e: Ergebnis): 
     case 'hems':
       return z.hems === 'ja' ? mitGeraet('Vorhanden', z.hemsHersteller.trim()) : 'Kein Energiemanager vorhanden';
     case 'tarif':
-      return `${z.wechsel === 'ja' ? 'Wechsel in den nächsten sechs Monaten' : z.wechsel === 'nein' ? 'Bisherigen Tarif behalten' : 'Wechsel offen'} · heute ${dezimal(e.ct)} ct/kWh`;
+      return `${z.wechsel === 'ja' ? `Wechsel bis ${monatLabel(e.tarifGrenze)}` : z.wechsel === 'nein' ? 'Bisherigen Tarif behalten' : 'Wechsel offen'} · heute ${z.tarifArt === 'dynamisch' ? 'dynamisch, Ø ' : ''}${dezimal(e.ct)} ct/kWh`;
     case 'sm':
-      return z.smartMeter === 'metrify' ? 'Einbau über Metrify' : z.smartMeter === 'ja' ? 'Vorhanden' : 'Ohne Smart Meter';
+      if (!smartMeterNoetig(z)) return 'Nicht nötig ohne Tarifwechsel';
+      return z.smartMeter === 'metrify' ? 'Einbau über Metrify' : z.smartMeter === 'ja' ? 'Vorhanden' : z.smartMeter === 'selbst' ? 'Einbau in Eigenregie' : 'Noch offen';
   }
+}
+
+/** Kunde: Die Smart-Meter-Zeile gibt es nur mit Tarifwechsel (ohne Tarif braucht es keinen Smart Meter). */
+export function sichtbareZeilen(z: KonfigZustand) {
+  return SETUP_ZEILEN.filter((x) => x.inhalt !== 'sm' || smartMeterNoetig(z));
 }
 
 /** „Dein Setup“: Angaben direkt im Ergebnis ändern. Die Prüfliste gibt es nur in der Installateur-Variante (Empfehlung). */
@@ -47,7 +54,7 @@ export default function Setup({ z, e, setze }: { z: KonfigZustand; e: Ergebnis; 
   const t = useTexte().setup;
   // Installateur: keine Tarifdaten des Kunden.
   const installateur = useVariante() === 'installateur';
-  const zeilen = installateur ? SETUP_ZEILEN.filter((x) => x.inhalt !== 'tarif' && x.inhalt !== 'sm') : SETUP_ZEILEN;
+  const zeilen = installateur ? SETUP_ZEILEN.filter((x) => x.inhalt !== 'tarif' && x.inhalt !== 'sm') : sichtbareZeilen(z);
   return (
     <section className="r-sec" id="kf-setup">
       <div className="r-sec-h"><h2>{t.titel}</h2><p>{t.text}</p></div>

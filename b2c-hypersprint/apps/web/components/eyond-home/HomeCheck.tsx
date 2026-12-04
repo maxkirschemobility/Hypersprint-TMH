@@ -14,7 +14,7 @@ export default function HomeCheck() {
       <main id="top">
         <section className="screen eh-konfigurator" id="konfigurator" aria-labelledby="konfigurator-titel">
           <div className="wrap">
-            <h2 className="h2" id="konfigurator-titel">Was bringt eyond Home bei dir?</h2>
+            <h2 className="h2" id="konfigurator-titel">Dein eyond Home-Check</h2>
             <KonfiguratorMitSimulation />
           </div>
         </section>

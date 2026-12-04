@@ -6,7 +6,7 @@ import type { Abschluss as AbschlussStand } from '../../lib/abschluss';
 import { landingpageLink } from '../../lib/homeCheck';
 import { setzeChatFokus } from '../../lib/chatKontext';
 import {
-  SCHRITT_LABEL, START_ZUSTAND, alsZeitrafferAnlage, berechne, chatFokus, fehlenderHersteller, installateurOptionen, mitStandardtarif, schritteFuer, vergleichMitWechsel, weiterKlickbar, type KonfigZustand, type Schritt,
+  SCHRITT_LABEL, startZustand, alsZeitrafferAnlage, berechne, chatFokus, fehlenderHersteller, installateurOptionen, mitStandardtarif, monatLabel, schritteFuer, vergleichMitWechsel, weiterKlickbar, type KonfigZustand, type Schritt,
   type Variante, type ZeitrafferAnlage, type ZeitrafferEinstellungen,
 } from '../../lib/konfigurator';
 import Abschluss from './Abschluss';
@@ -16,7 +16,7 @@ import AngabenAnpassen, { AnpassenKnopf } from './AngabenAnpassen';
 import DruckAktion from './Druckblatt';
 import Empfehlung, { Pruefliste } from './Empfehlung';
 import Optionen from './Optionen';
-import { Annahmen, Banner, Details, Hero, Kosten } from './Ergebnis';
+import { Annahmen, Banner, Details, Hero, KompatibilitaetsStatus, Kosten } from './Ergebnis';
 import SchrittInhalt, { type Inhalt } from './Schritte';
 import Setup from './Setup';
 import { VarianteKontext } from './variante';
@@ -46,7 +46,7 @@ type FrageSchritt = Exclude<Schritt, 'result'>;
 
 /** Schritt-für-Schritt-Konfigurator „Dein Home-Check“ im Offering-Design; Variante `kunde` (Standard) oder `installateur`. */
 export default function Konfigurator({ vorbelegung, simulation, variante = 'kunde', abschlussStart = null, beiAenderung, ergebnisAktionen }: KonfiguratorProps) {
-  const [zustand, setZ] = useState<KonfigZustand>(() => ({ ...START_ZUSTAND, ...vorbelegung }));
+  const [zustand, setZ] = useState<KonfigZustand>(() => ({ ...startZustand(variante), ...vorbelegung }));
   // Abschlussbildschirm nach „Installateur finden“ / „An meinen Installateur senden“ (nur Kunden-Variante).
   const [abschluss, setAbschluss] = useState<AbschlussStand | null>(abschlussStart);
   const ersterAbschluss = useRef(true);
@@ -110,7 +110,9 @@ export default function Konfigurator({ vorbelegung, simulation, variante = 'kund
   useEffect(() => { setzeChatFokus(fokus); }, [fokus]);
   useEffect(() => () => setzeChatFokus(null), []);
   const knopf = <AnpassenKnopf onOeffnen={() => setAnpassen(true)} />;
-  const frage = t.fragen[e.schritt as FrageSchritt] ?? ['', ''];
+  const frage = e.schritt === 'tarif'
+    ? t.fragen.tarif?.(monatLabel(e.tarifGrenze)) ?? ['', '']
+    : t.fragen[e.schritt as Exclude<FrageSchritt, 'tarif'>] ?? ['', ''];
   const simulationsAbschnitt = simulation ? (
     <section className="r-sec kf-simulation" id="kf-simulation">
       <div className="r-sec-h"><h2>{t.simulation?.[0]}</h2><p>{t.simulation?.[1]}</p></div>
@@ -121,16 +123,17 @@ export default function Konfigurator({ vorbelegung, simulation, variante = 'kund
   return (
     <VarianteKontext.Provider value={variante}>
     <div id="cfg" className="kf" ref={wurzel}>
-      <header className="c-hdr">
-        <div className="wrap">
-          <span className="ux-header-title">{t.kopf.titel}</span>
-          {z.empfohlenVonInstallateur && !installateur ? <p className="bs-empfehlung">Empfohlen von deinem Installateur</p> : null}
-        </div>
-        <div className="c-prog" role="progressbar" aria-label="Fortschritt" aria-valuemin={0} aria-valuemax={100} aria-valuenow={e.fortschritt}>
-          <div style={{ width: `${e.fortschritt}%` }} />
-        </div>
-      </header>
+      {/* Kunde: Die Seite trägt die Überschrift „Dein eyond Home-Check“, darunter keine eigene Kopfzeile (Feedback 03.12.). */}
+      {installateur ? (
+        <header className="c-hdr">
+          <div className="wrap"><span className="ux-header-title">{t.kopf.titel}</span></div>
+          <div className="c-prog" role="progressbar" aria-label="Fortschritt" aria-valuemin={0} aria-valuemax={100} aria-valuenow={e.fortschritt}>
+            <div style={{ width: `${e.fortschritt}%` }} />
+          </div>
+        </header>
+      ) : null}
       <main className={`c-main${istErgebnis ? ' is-result' : ''}`}>
+        {z.empfohlenVonInstallateur && !installateur ? <p className="bs-empfehlung">Empfohlen von deinem Installateur</p> : null}
         {istErgebnis && abschluss && !installateur ? (
           <div className="r-wrap">
             <Abschluss z={z} e={e} stand={abschluss} onZurueck={() => setAbschluss(null)} onStart={zurStartseite} />
@@ -150,10 +153,11 @@ export default function Konfigurator({ vorbelegung, simulation, variante = 'kund
               <>
                 {e.passtNicht ? <Alternativ z={z} e={e} aktion={knopf} /> : (
                   <>
+                    <KompatibilitaetsStatus z={z} />
                     <Hero z={z} e={e} setze={setze} aktion={knopf} vergleich={vergleichMitWechsel(z, heute, variante)} />
                     {simulationsAbschnitt}
                     <Banner z={z} e={e} setze={setze} />
-                    <Kosten z={z} e={e} setze={setze} />
+                    <Kosten e={e} />
                     <Details z={z} e={e} setze={setze} />
                   </>
                 )}
@@ -183,7 +187,7 @@ export default function Konfigurator({ vorbelegung, simulation, variante = 'kund
             <div className="c-cols">
               <section className="c-q">
                 <div className="qt">
-                  <span className="eb">{`Schritt ${z.schritt + 1} von ${e.fragen}${e.schritt === 'tarif' ? ' · optional' : ''}`}</span>
+                  <span className="eb">{`Schritt ${z.schritt + 1} von ${e.fragen}`}</span>
                   <h1 tabIndex={-1}>{frage[0]}</h1>
                   <p>{frage[1]}</p>
                 </div>
@@ -191,7 +195,6 @@ export default function Konfigurator({ vorbelegung, simulation, variante = 'kund
                 <div className="c-nav">
                   <button type="button" className="back" disabled={z.schritt === 0} onClick={() => gehe(z.schritt - 1)}>{Icon.back}Zurück</button>
                   <div className="ux-nav-actions">
-                    {e.schritt === 'tarif' && !z.wechsel ? <button type="button" className="skip" onClick={() => gehe(ende)}>Überspringen</button> : null}
                     <button type="button" className="btn" disabled={!weiterKlickbar(z, e.schritt)} onClick={weiter}>{z.schritt === ende - 1 ? 'Ergebnis ansehen' : 'Weiter'}</button>
                   </div>
                 </div>

@@ -5,6 +5,12 @@ import { GERAET_KATEGORIE, type Geraet, type GeraetFeld } from './zustand';
 
 // ---------- Kompatibilität ----------
 
+/**
+ * Schalter für das Typenschild-Foto (Knopf, Upload, QR-Code fürs Handy) im Home-Check, beiden Varianten und im
+ * Kompatibilitäts-Check der Konfigurator-Formulare. Vorerst aus (Feedback 03.12.2026); der Code bleibt für eine spätere Variante.
+ */
+export const TYPENSCHILD_AKTIV = false;
+
 /** Häufige Hersteller aus dem Original (Reihenfolge = Priorität der „Häufig“-Schnellauswahl). */
 export const HAEUFIG_ORIGINAL: Record<GeraetFeld, readonly string[]> = {
   pv: ['SMA', 'Fronius', 'Huawei', 'SolarEdge', 'Kostal', 'GoodWe', 'Sungrow', 'Enphase', 'Fox ESS'],

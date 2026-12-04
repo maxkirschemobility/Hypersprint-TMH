@@ -1,4 +1,3 @@
-import HomeCheckLink from './HomeCheckLink';
 import { BILD } from './bilder';
 
 /** „Überblick behalten“ (App) und „Offizieller Mercedes-Benz Partner“. */
@@ -18,9 +17,8 @@ export default function Produktabschnitte() {
       <section className="screen" id="mb-partner">
         <div className="wrap k-grid">
           <div className="k-txt">
-            <h2 className="h2">Offizieller Mercedes-Benz Partner für bidirektionales Laden</h2>
+            <h2 className="h2">Offizieller Mercedes-Benz Partner</h2>
             <p className="lead">In enger Abstimmung mit den Mercedes-Benz Qualitätsstandards entwickelt, damit die ChargeLine BiDi optimal zu deinem Fahrzeug passt. Die Batterie deines Mercedes-Benz wird auf bidirektionales Laden abgestimmt.</p>
-            <HomeCheckLink />
           </div>
           <div className="k-vis"><img src={BILD.mercedes} alt="Mercedes-Benz GLC an einer ChargeLine BiDi in der Einfahrt" /></div>
         </div>

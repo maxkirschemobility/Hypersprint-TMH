@@ -7,10 +7,10 @@ import { uhrzeit } from './format';
 import type { Wiedergabe } from './useWiedergabe';
 
 /** Bühne an Position t, z. B. für einen Schlüsselmoment. */
-export function BuehneBei({ tag, e, t }: { tag: Tag; e: Einstellungen; t: number }) {
+export function BuehneBei({ tag, e, t, nurBuehne = false }: { tag: Tag; e: Einstellungen; t: number; nurBuehne?: boolean }) {
   return (
     <Buehne stunde={stundeBei(tag, t)} uhr={uhrBei(t)} akku={akkuBei(tag, t)} saison={e.saison} rueckkehr={e.rueckkehr}
-      speicherKwh={e.anlage?.speicherKwh ?? 0} />
+      speicherKwh={e.anlage?.speicherKwh ?? 0} nurBuehne={nurBuehne} />
   );
 }
 

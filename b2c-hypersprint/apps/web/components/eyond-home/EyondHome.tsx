@@ -13,7 +13,6 @@ import Hero from './Hero';
 import HomeCheckLink from './HomeCheckLink';
 import InstallateurVorOrt from './InstallateurVorOrt';
 import Komponenten from './Komponenten';
-import Nachruesten from './Nachruesten';
 import Produktabschnitte from './Produktabschnitte';
 import SoFunktionierts from './SoFunktionierts';
 import Stimmen from './Stimmen';
@@ -35,7 +34,6 @@ export default function EyondHome() {
         <Komponenten oeffne={setDetail} />
         <SoFunktionierts />
         <Produktabschnitte />
-        <Nachruesten oeffne={setDetail} />
         <InstallateurVorOrt />
         <Stimmen />
         <Wissen />

@@ -10,7 +10,7 @@ import {
   EINWILLIGUNG_TEXT, GRENZEN, KLEINSCHRIFT, LEERES_ANGEBOT_FORMULAR, alsAngebot, dankeText, kurzergebnis, pruefeAngebot,
   type Angebot, type AngebotFormular,
 } from '../lib/angebote';
-import { START_ZUSTAND, berechne, ergebnisIndex, type KonfigZustand } from '../lib/konfigurator';
+import { START_ZUSTAND, berechne, ergebnisIndex, ganz, type KonfigZustand } from '../lib/konfigurator';
 import { ergebnisBlock } from '../lib/leads';
 
 const Z: KonfigZustand = {
@@ -49,11 +49,20 @@ describe('lib/angebote: Validierung', () => {
   });
 });
 
-describe('„So geht es weiter“: dritter Knopf', () => {
-  it('hat „Angebot vormerken“ mit Kleinschrift neben den beiden anderen Knöpfen', () => {
-    const html = renderToString(<Weiter z={Z} e={E} />);
-    for (const t of ['An meinen Installateur senden', 'Installateur finden', 'Angebot vormerken', KLEINSCHRIFT]) expect(html).toContain(t);
-    expect(html.match(/class="ux-handoff-choice"/g)).toHaveLength(3);
+describe('„Mit Installateur umsetzen“ (Feedback 20261203T202900-f571db)', () => {
+  const html = renderToString(<Weiter z={Z} e={E} />);
+  it('Wahl im Dialog: bereits einen Installateur oder Partnerinstallateur finden, „Angebot vormerken“ als Link', () => {
+    for (const t of ['Ich habe bereits einen Installateur', 'Partnerinstallateur finden', 'Erst Angebot vormerken.', KLEINSCHRIFT]) expect(html).toContain(t);
+    expect(html.match(/class="ux-handoff-choice"/g)).toHaveLength(2);
+    expect(html).toContain('class="kf-umsetzen-link"');
+  });
+  it('feste Leiste unten: Stromkosten mit eyond Home, heute durchgestrichen, PDF und Umsetzen', () => {
+    const leiste = html.slice(html.indexOf('class="kf-leiste"'));
+    expect(leiste).toContain(`${ganz(E.nachher.netto)} €`);
+    expect(leiste).toMatch(new RegExp(`<s[^>]*>${ganz(E.vorher.netto).replace('.', '\\.')} €</s>`));
+    expect(leiste).toContain('Angebot als PDF speichern');
+    expect(leiste).toContain('Angebot bei Installateur einholen');
+    expect(leiste).not.toContain('Mit Installateur umsetzen');
   });
 });
 

@@ -35,16 +35,20 @@ export function angaben(z: KonfigZustand, e: Ergebnis, mitTarif: boolean): [stri
   return zeilen;
 }
 
-/** Empfohlenes Setup mit Preisen, alle aus lib/konditionen.ts. Ohne `mitTarif` nur die Hardware. */
+/**
+ * Empfohlenes Setup mit Preisen, alle aus lib/konditionen.ts. Ohne `mitTarif` (Installateur) nur die Hardware und
+ * Gebühren pro Monat; die Kundenversion nennt alle wiederkehrenden Beträge pro Jahr (Feedback 20261204T072536-cf6934).
+ */
 function setup(z: KonfigZustand, e: Ergebnis, t: DruckTexte, mitTarif: boolean): [string, string, string][] {
+  const gebuehr = mitTarif ? `${ganz(K.hemsMonat * 12)} € pro Jahr` : `${dezimal(K.hemsMonat)} € pro Monat`;
   const zeilen: [string, string, string][] = [
     ['ChargeLine BiDi', t.wallbox, `${ganz(K.clPreis)} € einmalig`],
-    ['eyond Energiemanager', 'Steuert PV-Anlage, Speicher, Auto und Wärmepumpe', `${ganz(K.emPreis)} € einmalig, ${dezimal(K.hemsMonat)} € pro Monat`],
+    ['eyond Energiemanager', 'Steuert PV-Anlage, Speicher, Auto und Wärmepumpe', `${ganz(K.emPreis)} € einmalig, ${gebuehr}`],
   ];
   if (!mitTarif) return zeilen;
   zeilen.push(['eyond Stromtarif', e.tarifAktiv ? `Wechsel bis ${monatLabel(e.tarifGrenze)}, 100 % Ökostrom` : t.tarifOptional,
-    `${dezimal(K.eyondCt)} ct pro kWh, ${dezimal(K.grundpreis)} € Grundpreis pro Monat`]);
-  if (z.smartMeter === 'metrify') zeilen.push(['Smart Meter über Metrify', 'Einbau kostenfrei, Voraussetzung für den vollen Bonus', `${ganz(K.meterJahr)} € pro Jahr`]);
+    `${dezimal(K.eyondCt)} ct pro kWh, ${ganz(K.grundpreis * 12)} € Grundpreis pro Jahr`]);
+  if (e.tarifAktiv && z.smartMeter === 'metrify') zeilen.push(['Smart Meter über Metrify', 'Einbau kostenfrei, Voraussetzung für den vollen Bonus', `${ganz(K.meterJahr)} € pro Jahr`]);
   return zeilen;
 }
 
@@ -57,8 +61,14 @@ export function hinweise(z: KonfigZustand, e: Ergebnis, t: DruckTexte): string[]
   return liste;
 }
 
-/** Das Blatt selbst: reine Darstellung, am Bildschirm unsichtbar (druckblatt.css). */
-export function Druckblatt({ z, e, link, datum }: Props & { link: string; datum: Date }) {
+/** Empfänger im Kopf des heruntergeladenen PDFs (Kunden-Variante, PdfSpeichern.tsx). */
+export interface DruckEmpfaenger { name: string; email: string }
+
+/**
+ * Das Blatt selbst: reine Darstellung, am Bildschirm unsichtbar (druckblatt.css). `fuer` nennt Name und E-Mail im Kopf,
+ * `pdf` macht es für den PDF-Export außerhalb des sichtbaren Bereichs sichtbar.
+ */
+export function Druckblatt({ z, e, link, datum, fuer, pdf = false }: Props & { link: string; datum: Date; fuer?: DruckEmpfaenger; pdf?: boolean }) {
   const qr = qrPfad(link);
   const a = e.nachher;
   const texte = warum(z);
@@ -92,10 +102,11 @@ export function Druckblatt({ z, e, link, datum }: Props & { link: string; datum:
     </section>
   );
   return (
-    <article className="kf-druckblatt" aria-hidden="true">
+    <article className={`kf-druckblatt${pdf ? ' db-pdf' : ''}`} aria-hidden="true">
       <header className="db-kopf">
         <div><span className="db-marke">eyond Home</span><h1>{t.titel}</h1></div>
-        <p><b>Vorläufiger Check</b><span>{DATUM.format(datum)}</span></p>
+        <p><b>Vorläufiger Check</b><span>{DATUM.format(datum)}</span>
+          {fuer ? <span className="db-fuer">{`Für ${fuer.name} · ${fuer.email}`}</span> : null}</p>
       </header>
 
       <section>
@@ -137,13 +148,20 @@ export function Druckblatt({ z, e, link, datum }: Props & { link: string; datum:
 }
 
 /**
- * Knopf im Ergebnis; das Druckblatt hängt direkt am body, damit im Druck alles andere ausgeblendet werden kann.
- * Nur in der Installateur-Variante: Kund:innen merken ihr Angebot stattdessen vor (Weiter.tsx, „Angebot vormerken“).
+ * Das Druckblatt im Browser: hängt direkt am body, damit im Druck alles andere ausgeblendet werden kann.
+ * Kunden-Variante: Download über „Angebot als PDF speichern“ (PdfSpeichern.tsx), Drucken bleibt über den Browser möglich;
+ * Installateur: `DruckAktion`.
  */
-export default function DruckAktion({ z, e }: Props) {
+export function DruckblattImBrowser({ z, e }: Props) {
   // Statischer Export: Origin und Datum gibt es erst im Browser.
   const [ziel, setZiel] = useState<{ origin: string; datum: Date } | null>(null);
   useEffect(() => { setZiel({ origin: window.location.origin, datum: new Date() }); }, []);
+  const variante = useVariante();
+  return ziel ? createPortal(<Druckblatt z={z} e={e} link={konfigLink(z, ziel.origin, variante)} datum={ziel.datum} />, document.body) : null;
+}
+
+/** Knopf „Als PDF speichern oder drucken“ im Ergebnis der Installateur-Variante. */
+export default function DruckAktion({ z, e }: Props) {
   const variante = useVariante();
   const t = useTexte().druck;
   if (variante !== 'installateur') return null;
@@ -151,7 +169,7 @@ export default function DruckAktion({ z, e }: Props) {
     <div className="kf-druck-aktion">
       <button type="button" className="btn btn-ghost" onClick={() => window.print()}>Als PDF speichern oder drucken</button>
       <small>{t.aktion}</small>
-      {ziel ? createPortal(<Druckblatt z={z} e={e} link={konfigLink(z, ziel.origin, variante)} datum={ziel.datum} />, document.body) : null}
+      <DruckblattImBrowser z={z} e={e} />
     </div>
   );
 }

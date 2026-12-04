@@ -92,8 +92,10 @@ function angabenAusLink(q: URLSearchParams, basis: Partial<KonfigZustand>): Part
       hemsHersteller: q.get('hemsx')?.slice(0, LINK_TEXT_MAX),
       wp: wahl(q.get('wp'), jaNein),
       wpKwh: zahlAusLink(q, 'wpkwh'),
-      smartMeter: wahl(q.get('zaehler'), ['metrify', 'ja', 'nein'] as const),
+      // Ältere Links kennen noch „nein“ (ohne Smart Meter); eyond Home setzt ihn voraus, das heißt heute Einbau in Eigenregie.
+      smartMeter: q.get('zaehler') === 'nein' ? 'selbst' : wahl(q.get('zaehler'), ['ja', 'metrify', 'selbst'] as const),
       wechsel: wahl(q.get('wechsel'), jaNein),
+      tarifArt: wahl(q.get('tarifart'), ['fest', 'dynamisch'] as const),
       ctEingabe: PREIS_EINGABE.test(ct) ? ct : undefined,
       grundpreisEingabe: PREIS_EINGABE.test(gp) ? gp : undefined,
     }),
@@ -149,6 +151,7 @@ export function konfigLink(eingabe: KonfigZustand, origin: string, variante: Var
   if (z.wp === 'ja') { setz('wpkwh', z.wpKwh); setz(LINK_GERAET.wp, z.geraete.wp.name); }
   setz('zaehler', z.smartMeter);
   setz('wechsel', z.wechsel);
+  if (z.tarifArt === 'dynamisch') setz('tarifart', z.tarifArt);
   setz('ct', z.ctEingabe.trim());
   setz('gp', z.grundpreisEingabe.trim());
   setz('ab', z.zeitraffer.abfahrt);

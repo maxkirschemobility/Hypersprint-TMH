@@ -90,7 +90,7 @@ describe('Installateur-Variante: Standardtarif', () => {
     expect(mit.tarifAktiv).toBe(false);
     expect(mit.ct).toBe(KONDITIONEN.vergleichCt);
     const z = mitStandardtarif(passend());
-    expect(z).toMatchObject({ smartMeter: START_ZUSTAND.smartMeter, wechsel: null, ctEingabe: '', grundpreisEingabe: '' });
+    expect(z).toMatchObject({ smartMeter: 'metrify', wechsel: null, ctEingabe: '', grundpreisEingabe: '' });
   });
 
   it('Prüfliste in Installateur-Sicht, Kundenausgabe unverändert', () => {
@@ -203,7 +203,7 @@ describe('Installateur-Variante: Druckblatt und QR-Link', () => {
     const zurueck = vorbelegungAusUrl(url.search);
     expect(zurueck.empfohlenVonInstallateur).toBe(true);
     expect(zurueck.ctEingabe ?? '').toBe('');
-    expect(zurueck.smartMeter).toBe(START_ZUSTAND.smartMeter);
+    expect(zurueck.smartMeter).toBe('metrify');
     expect(html).toContain(link.replace(/&/g, '&amp;'));
   });
 });

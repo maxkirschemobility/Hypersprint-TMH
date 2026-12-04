@@ -81,11 +81,11 @@ describe('Konfigurator: Kompatibilitäts-Combobox', () => {
 
   it('zeigt leer die Combobox mit „Häufig“-Schnellauswahl', () => {
     const html = zeige('');
-    expect(html).toContain('Kompatibilität deines Wechselrichters');
+    expect(html).toContain('Hersteller deines Wechselrichters');
     expect(html).toContain('Wir prüfen, ob dein Wechselrichter mit dem eyond Energiemanager zusammenarbeitet. Den Hersteller findest du auf dem Typenschild am Gerät.');
     expect(html).not.toContain('lass das');
     expect(html).not.toContain('Optional');
-    expect(html).toContain('Pflichtfeld');
+    expect(html).not.toContain('Pflichtfeld');
     expect(html).toContain('aria-required="true"');
     expect(html).not.toContain('kf-fehler');
     expect(html).toContain('role="combobox"');
@@ -95,7 +95,8 @@ describe('Konfigurator: Kompatibilitäts-Combobox', () => {
     expect(html).toContain('Hersteller eingeben, etwa SMA');
     expect(html).toContain('Häufig:');
     expect(html).toContain('class="cx-pick"');
-    expect(html).toContain('Oder Typenschild fotografieren');
+    // Typenschild-Foto vorerst ausgeblendet (TYPENSCHILD_AKTIV), Feedback Lars 03.12.2026.
+    expect(html).not.toContain('Typenschild fotografieren');
     expect(html).not.toContain('cx-clear');
   });
 
@@ -132,7 +133,7 @@ describe('Fahrzeug nicht unterstützt: per E-Mail informieren', () => {
   it('zeigt das E-Mail-Feld bei nicht oder bald unterstützten Marken, nicht bei freigegebenem Modell', async () => {
     const { renderToString } = await import('react-dom/server');
     const { default: FahrzeugWahl } = await import('../components/konfigurator/FahrzeugWahl');
-    const zeige = (marke: string, modell = '') => renderToString(<FahrzeugWahl wahl={{ marke, modell, markeAndere: '' } as never} onWahl={() => {}} />);
+    const zeige = (marke: string, modell = '') => renderToString(<FahrzeugWahl wahl={{ marke, modell, markeAndere: '' }} onWahl={() => {}} />);
     expect(zeige('bmw')).toContain('Sag mir Bescheid, sobald');
     expect(zeige('bmw')).toContain('BMW');
     expect(zeige('vw')).toContain('Sag mir Bescheid, sobald');
@@ -157,7 +158,7 @@ describe('Hersteller nicht in der Liste: weitermachen und benachrichtigen lassen
 describe('Konfigurator: Hersteller als Pflichtangabe', () => {
   it('zeigt die Fehlermeldung am Feld, wenn nach „Weiter“ der Hersteller fehlt', () => {
     const html = renderToString(<GeraetCheck feld="speicher" geraet={{ name: '', klasse: null }} onGeraet={() => undefined} fehler />);
-    expect(html).toContain('Bitte gib den Hersteller an oder fotografiere das Typenschild.');
+    expect(html).toContain('Bitte gib den Hersteller an.');
     expect(html).toContain('aria-invalid="true"');
     expect(html).toContain('role="alert"');
   });

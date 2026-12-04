@@ -1,34 +1,12 @@
-/* Tagessimulation in der rechten Spalte von „So funktioniert's“ (Grundstil der Bühne: .zr-* in globals.css). */
+/* Standbilder in der rechten Spalte von „So funktioniert's“ (Grundstil der Bühne: .zr-* in globals.css). */
 .how-sim {
-  --zr-pv: #f5b700; --zr-netz: #0066ff; --zr-bidi: #8b5cf6; --zr-laden: #19c37d; --zr-weg: #e1e1e6; --zr-ruhe: #c9c9d1;
-  display: grid; gap: 12px; min-width: 0;
-  padding: 12px; border-radius: 28px; background: linear-gradient(180deg, #F3F6FA 0%, #FAFBFC 100%);
+  min-width: 0; padding: 12px; border-radius: 28px; background: linear-gradient(180deg, #F3F6FA 0%, #FAFBFC 100%);
 }
-.how-sim-buehne { position: relative; }
 .how-sim .zr-buehne { border-radius: 20px; }
-.how-sim .zr-uhr__zeit { font-size: clamp(1.1rem, 2.4vw, 1.8rem); }
-.how-sim .hw-bonus { left: auto; right: 3%; top: 5%; }
-
-.how-sim-leiste { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.how-sim-knopf {
-  flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
-  display: grid; place-items: center; background: var(--navy); color: #fff;
-}
-.how-sim-knopf:hover { background: var(--blue); }
-.how-sim-knopf:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.how-sim-zaehler { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex: 1; min-width: 0; font-size: 14px; color: #6B6A85; }
-.how-sim-zaehler b { font-family: var(--head); font-weight: 500; font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
-
-.how-sim .zr-leiste { padding: 12px 14px; border-radius: 20px; }
-.how-sim .zr-legende { font-size: 12px; gap: 4px 12px; }
+/* Standbild: beim Schrittwechsel kein Überblenden von Licht, Himmel und Auto; nur die Stromflüsse bewegen sich. */
+.how-sim .zr-buehne svg rect, .how-sim .zr-buehne svg ellipse, .how-sim .zr-weg { transition: none; }
 
 @media (max-width: 600px) {
-  .how-sim { padding: 8px; border-radius: 20px; gap: 8px; }
-  .how-sim .zr-buehne, .how-sim .zr-leiste { border-radius: 14px; }
-  .how-sim .zr-uhr { padding: 4px 8px; border-radius: 12px; }
-  .how-sim .zr-uhr__status { font-size: 11px; }
-  .how-sim .zr-preis { padding: 3px 8px; border-radius: 12px; font-size: 10px; }
-  .how-sim .zr-preis b { font-size: 12px; }
-  .how-sim .zr-leiste { padding: 8px 10px; }
-  .how-sim .zr-legende { font-size: 11px; }
+  .how-sim { padding: 8px; border-radius: 20px; }
+  .how-sim .zr-buehne { border-radius: 14px; }
 }

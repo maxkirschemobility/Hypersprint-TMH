@@ -1,7 +1,7 @@
 /** Konfigurator: Schritte und die Regeln, wann eine Frage beantwortet ist. */
 import type { Variante } from '../../content/konfigurator-texte';
 import { plzOk } from './format';
-import { hatAuto, type GeraetFeld, type KonfigZustand } from './zustand';
+import { hatAuto, smartMeterNoetig, type GeraetFeld, type KonfigZustand } from './zustand';
 
 // ---------- Schritte ----------
 
@@ -48,7 +48,9 @@ function antwortOk(z: KonfigZustand, schritt: Schritt): boolean {
     case 'wp': return Boolean(z.wp);
     case 'auto': return z.auto === 'nein' || (hatAuto(z) && Boolean(z.marke) && (z.marke !== 'mercedes' || Boolean(z.modell)) && Boolean(z.wallbox));
     case 'hems': return Boolean(z.hems);
-    // Tarif ist optional: ohne Antwort rechnen wir mit dem bisherigen Tarif.
+    // Tarif: Wechsel ist vorausgewählt; ohne Antwort (alter Link) rechnen wir mit dem bisherigen Tarif.
+    // Mit Wechsel ist die Smart-Meter-Frage Pflicht, ohne Wechsel braucht es keinen Smart Meter.
+    case 'tarif': return !smartMeterNoetig(z) || Boolean(z.smartMeter);
     default: return true;
   }
 }

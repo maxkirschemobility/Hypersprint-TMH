@@ -1,6 +1,5 @@
 import Faq from '../wissen/Faq';
 import { BILD } from './bilder';
-import HomeCheckLink from './HomeCheckLink';
 import { LogoMercedes, LogoRenault, LogoVolkswagen } from './Icons';
 
 /** „Gut zu wissen.“: Fragen aus der eyond Wissensbasis (Kanal faq). */
@@ -15,7 +14,10 @@ export function Wissen() {
   );
 }
 
-/** „eyond Home von The Mobility House Energy“. */
+/** Homepage von The Mobility House (Feedback 20261203T200811-da512a). */
+export const TMH_HOMEPAGE = 'https://www.mobilityhouse.com/de_de/';
+
+/** „eyond Home von The Mobility House Energy“; „Mehr erfahren“ öffnet die Mobility-House-Homepage im neuen Tab. */
 export function Unternehmen() {
   return (
     <section className="tmh" id="tmh" aria-labelledby="tmh-title">
@@ -25,7 +27,7 @@ export function Unternehmen() {
           <h2 id="tmh-title">eyond Home von The Mobility House Energy</h2>
           <p>The Mobility House ist der Experte im Bereich Elektromobilität mit über 15 Jahren Erfahrung und mehr als 80.000 Kunden weltweit. Heute bringen sie die Technologie, die für Renault, Mercedes, Volkswagen und Amazon entwickelt wurde, direkt an den Endkunden.</p>
           <ul className="oem" aria-label="Fahrzeughersteller"><li><LogoMercedes /></li><li><LogoRenault /></li><li><LogoVolkswagen /></li></ul>
-          <HomeCheckLink />
+          <a className="btn" href={TMH_HOMEPAGE} target="_blank" rel="noreferrer">Mehr erfahren</a>
         </div>
       </div>
     </section>

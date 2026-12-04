@@ -5,12 +5,16 @@ import { HOME_CHECK_PFAD } from '../../lib/homeCheck';
 export type KopfLink = readonly [href: string, text: string];
 export interface KopfCta { href: string; text: string }
 
-/** Endkunden-Landingpage /eyond-home/: Anker auf derselben Seite, CTA ist `HomeCheckLink`. */
+/**
+ * Endkunden-Landingpage /eyond-home/: nur Anker auf Abschnitte derselben Seite, in Seitenreihenfolge
+ * (Feedback 20261204T110148-bc8edc); CTA ist `HomeCheckLink`.
+ */
 export const EYOND_HOME_LINKS: KopfLink[] = [
   ['#system', 'eyond Home'],
   ['#so-funktionierts', "So funktioniert's"],
-  ['#kompatibel', 'Kompatibilität'],
+  ['#app-overview', 'App'],
   ['#installateure', 'Installateure'],
+  ['#stimmen', 'Erfahrungen'],
   ['#fragen', 'Fragen'],
 ];
 

@@ -8,13 +8,15 @@ import { dezimal, ganz, geld, monateZwischen, prozent, tarifFenster } from './fo
 import { frageOk, schritteFuer, type Schritt } from './fragen';
 import { steuerbar } from './geraete';
 import {
-  AUTO_KWH_JE_100KM, PV_ERTRAG_KWH_JE_KWP, STATUS_LABEL, fahrzeugName, fahrzeugStatus, hatAuto, mitStandardtarif, pvAn, smartMeterOk,
-  type FahrzeugStatus, type Grund, type KonfigZustand, type ZeitrafferAnlage,
+  AUTO_KWH_JE_100KM, PV_ERTRAG_KWH_JE_KWP, STATUS_LABEL, fahrzeugName, fahrzeugStatus, hatAuto, mitStandardtarif, pvAn, smartMeterAnnahme,
+  type FahrzeugStatus, type GeraetFeld, type Grund, type KonfigZustand, type SmartMeter, type ZeitrafferAnlage, smartMeterNoetig,
 } from './zustand';
 
 // ---------- Rechenmodell ----------
 
-interface Rechenbasis extends KonfigZustand {
+interface Rechenbasis extends Omit<KonfigZustand, 'smartMeter'> {
+  /** Antwort der Smart-Meter-Frage, solange offen die Annahme `smartMeterAnnahme`. */
+  smartMeter: SmartMeter;
   /** Heutiger Arbeitspreis ct/kWh und Grundpreis €/Monat (Eingabe oder Vergleichswert). */
   ct: number;
   grundpreisHeute: number;
@@ -22,7 +24,13 @@ interface Rechenbasis extends KonfigZustand {
   wpSteuerbar: boolean;
 }
 
-interface Optionen { em: boolean; tarif: boolean; wallboxNeu: boolean; bidi: boolean; vergleich?: boolean; par14a: boolean }
+interface Optionen {
+  em: boolean; tarif: boolean; wallboxNeu: boolean; bidi: boolean; vergleich?: boolean; par14a: boolean;
+  /** Einspeisevergütung in `netto` abziehen (nur Installateur-Rechnung; Kund:innen bekommen sie unverändert weiter). */
+  einspeisung: boolean;
+  /** Smart-Meter-Messkosten auch ohne eyond Tarif (Installateur-Variante, Option 1 mit Smart Meter über Metrify). */
+  smartMeterOhneTarif?: boolean;
+}
 
 export interface Jahresmodell {
   /** Gesamtlast, Haus (Haushalt + Wärmepumpe), Haushalt, Wärmepumpe, E-Auto, PV-Ertrag (kWh/Jahr) */
@@ -36,7 +44,7 @@ export interface Jahresmodell {
   /** Bonus umgerechnet in kWh, in Euro, ungedeckelt in Euro. */
   bonusKwh: number; bonusEuro: number; bonusRoh: number; gedeckelt: boolean;
   par14a: number; rechnung: number; gebuehrHems: number; smartMeterJahr: number; bezahlteKwh: number;
-  /** Jährliche Nettokosten: Rechnung − §14a + Gebühren − Einspeisevergütung. */
+  /** Jährliche Nettokosten: Rechnung − §14a + Gebühren, in der Installateur-Rechnung zusätzlich − Einspeisevergütung. */
   netto: number;
 }
 
@@ -87,9 +95,9 @@ export function jahresmodell(s: Rechenbasis, opt: Optionen): Jahresmodell {
   const preisCt = opt.tarif ? K.eyondCt : s.ct;
   const arbeitskosten = (netz * preisCt) / 100;
 
-  // Bonus nur mit aktivem eyond Tarif, Energiemanager und Smart Meter. Kein Bonus für die PV-Anlage selbst.
+  // Bonus nur mit aktivem eyond Tarif und Energiemanager (ein Smart Meter ist Voraussetzung für eyond Home). Kein Bonus für die PV-Anlage selbst.
   let teile = { speicher: 0, wp: 0, auto: 0 };
-  if (opt.tarif && opt.em && smartMeterOk(s.smartMeter)) {
+  if (opt.tarif && opt.em) {
     if (sp && s.speicherSteuerbar) teile.speicher = K.bonusSpeicher * 12;
     if (s.wp === 'ja' && s.wpSteuerbar) teile.wp = K.bonusWp * 12;
     if (auto && wb) teile.auto = (ev * K.bonusAutoCt) / 100;
@@ -103,7 +111,8 @@ export function jahresmodell(s: Rechenbasis, opt: Optionen): Jahresmodell {
   const grundpreisMonat = opt.tarif ? K.grundpreis : s.grundpreisHeute;
   const par14a = opt.par14a && auto ? K.par14aYear : 0;
   const gebuehrHems = opt.em && !opt.vergleich ? K.hemsMonat * 12 : 0;
-  const smartMeterJahr = !opt.vergleich && s.smartMeter === 'metrify' ? K.meterJahr : 0;
+  // Messkosten nur, wenn ein Smart Meter nötig ist: mit eyond Tarif (Kunde ohne Tarif = nur Hardware, kein Smart Meter).
+  const smartMeterJahr = !opt.vergleich && (opt.tarif || opt.smartMeterOhneTarif) && s.smartMeter === 'metrify' ? K.meterJahr : 0;
   const einspeiseErloes = (einspeisung * K.einspeiseCt) / 100;
   const rechnung = arbeitskosten + grundpreisMonat * 12 - bonusEuro;
   const bonusKwh = preisCt > 0 ? bonusEuro / (preisCt / 100) : 0;
@@ -114,7 +123,7 @@ export function jahresmodell(s: Rechenbasis, opt: Optionen): Jahresmodell {
     netz, netzHaushalt, netzWp, netzEv, einspeisung, einspeiseErloes,
     preisCt, grundpreisMonat, arbeitskosten, bonusTeile: teile, bonusKwh, bonusEuro, bonusRoh, gedeckelt: bonusRoh > bonusEuro + 0.01,
     par14a, rechnung, gebuehrHems, smartMeterJahr, bezahlteKwh: Math.max(0, netz - bonusKwh),
-    netto: rechnung - par14a + gebuehrHems + smartMeterJahr - einspeiseErloes,
+    netto: rechnung - par14a + gebuehrHems + smartMeterJahr - (opt.einspeisung ? einspeiseErloes : 0),
   };
 }
 
@@ -169,6 +178,7 @@ function rechenbasis(z: KonfigZustand): Rechenbasis & { ctEigen: boolean } {
   const gpEigen = Number.isFinite(gpZahl) && gpZahl >= 0 && gpZahl <= 60;
   return {
     ...z,
+    smartMeter: smartMeterAnnahme(z),
     ct: ctEigen ? ctZahl : K.vergleichCt,
     grundpreisHeute: gpEigen ? gpZahl : K.vergleichGrundpreis,
     speicherSteuerbar: z.speicher === 'ja' && steuerbar(z.geraete.speicher),
@@ -187,6 +197,21 @@ export function gruende(z: KonfigZustand): Grund[] {
   return r;
 }
 
+/**
+ * Statuszeile ganz oben im Kunden-Ergebnis, wenn bidirektionales Laden grundsätzlich passt (`gruende` leer):
+ * kompatibel, Fahrzeug bald freigegeben, Fahrzeugmodell in Prüfung oder ein vorhandenes Gerät laut Liste nicht kompatibel.
+ */
+export type SetupStatus = 'kompatibel' | 'fahrzeugBald' | 'fahrzeugPruefen' | 'geraetPruefen';
+
+export function setupStatus(z: KonfigZustand): SetupStatus {
+  const status = fahrzeugStatus(z);
+  if (status === 'soon') return 'fahrzeugBald';
+  if (status === 'check') return 'fahrzeugPruefen';
+  const vorhanden = (feld: GeraetFeld, da: boolean) => da && z.geraete[feld].klasse === 'nicht-kompatibel';
+  if (vorhanden('pv', pvAn(z)) || vorhanden('speicher', z.speicher === 'ja') || vorhanden('wp', z.wp === 'ja')) return 'geraetPruefen';
+  return 'kompatibel';
+}
+
 function pruefungen(z: KonfigZustand, b: Rechenbasis, status: FahrzeugStatus | null, variante: Variante): Pruefung[] {
   const pv = z.geraete.pv;
   const t = TEXTE[variante].pruefung;
@@ -202,10 +227,11 @@ function pruefungen(z: KonfigZustand, b: Rechenbasis, status: FahrzeugStatus | n
       ? `${fahrzeugName(z)}: ${status ? STATUS_LABEL[status] : 'offen'}. Fahrzeug- und Softwarefreigabe werden vor der Inbetriebnahme bestätigt.`
       : 'Kein E-Auto angegeben.' },
     { label: 'Wallbox', relevant: true, stand: 'neu', text: t.wallbox },
-    { label: 'Smart Meter', relevant: true, stand: z.smartMeter === 'ja' ? 'pruefen' : z.smartMeter === 'metrify' ? 'neu' : 'fehlt', text: z.smartMeter === 'ja'
-      ? t.smartMeterJa
-      : z.smartMeter === 'metrify' ? t.smartMeterMetrify
-        : 'Kein Smart Meter geplant. Ohne Smart Meter rechnen wir ohne Bonus.' },
+    smartMeterNoetig(z, variante)
+      ? { label: 'Smart Meter', relevant: true, stand: b.smartMeter === 'ja' ? 'pruefen' : 'neu', text: b.smartMeter === 'ja'
+        ? t.smartMeterJa
+        : b.smartMeter === 'metrify' ? t.smartMeterMetrify : t.smartMeterSelbst }
+      : { label: 'Smart Meter', relevant: false, stand: 'fehlt', text: t.smartMeterOhneTarif ?? '' },
     { label: 'Energiemanager', relevant: true, stand: z.hems === 'ja' ? 'pruefen' : 'neu', text: z.hems === 'ja' ? t.hemsJa(z.hemsHersteller.trim()) : 'eyond Energiemanager neu vorgesehen.' },
     { label: 'Wärmepumpe', relevant: z.wp !== 'nein', stand: z.wp === 'nein' ? 'fehlt' : b.wpSteuerbar ? 'ok' : 'pruefen', text: z.wp === 'ja'
       ? (b.wpSteuerbar ? t.wpOk : t.wpOffen)
@@ -218,6 +244,14 @@ function pruefungen(z: KonfigZustand, b: Rechenbasis, status: FahrzeugStatus | n
  * `variante` bestimmt die Schritte und die Texte der Prüfliste; `installateur` rechnet immer mit Standardtarif.
  */
 export function berechne(eingabe: KonfigZustand, heute: Date = new Date(), variante: Variante = 'kunde'): Ergebnis {
+  return rechne(eingabe, heute, variante, variante === 'installateur');
+}
+
+/**
+ * Kern von `berechne`. `einspeisung`: Einspeisevergütung in den Nettokosten. Im Kunden-Ergebnis nicht (die EEG-Vergütung
+ * bekommen Kund:innen weiter, Feedback 20261204T072439-7db441), in der Installateur-Rechnung wie bisher.
+ */
+function rechne(eingabe: KonfigZustand, heute: Date, variante: Variante, einspeisung: boolean): Ergebnis {
   const z = variante === 'installateur' ? mitStandardtarif(eingabe) : eingabe;
   const schritte = schritteFuer(variante);
   const ende = schritte.length - 1;
@@ -233,13 +267,11 @@ export function berechne(eingabe: KonfigZustand, heute: Date = new Date(), varia
   const wartemonate = tarifAktiv ? monateZwischen(start, grenze) : 12;
   const wartezeitAnteil = tarifAktiv ? Math.min(1, wartemonate / 12) : 1;
 
-  const vorher = jahresmodell(b, { em: z.hems === 'ja', tarif: false, wallboxNeu: false, bidi: false, vergleich: true, par14a: z.wallbox === 'ja' });
-  const physisch = jahresmodell(b, { em: true, tarif: false, wallboxNeu: true, bidi: bidiRechnung, par14a: true });
-  const nachher = jahresmodell(b, { em: true, tarif: tarifAktiv, wallboxNeu: true, bidi: bidiRechnung, par14a: true });
-  const mitTarif = tarifAktiv ? nachher : jahresmodell(
-    { ...b, smartMeter: z.smartMeter === 'nein' ? 'metrify' : z.smartMeter },
-    { em: true, tarif: true, wallboxNeu: true, bidi: bidiRechnung, par14a: true },
-  );
+  const smartMeterOhneTarif = variante === 'installateur';
+  const vorher = jahresmodell(b, { em: z.hems === 'ja', tarif: false, wallboxNeu: false, bidi: false, vergleich: true, par14a: z.wallbox === 'ja', einspeisung });
+  const physisch = jahresmodell(b, { em: true, tarif: false, wallboxNeu: true, bidi: bidiRechnung, par14a: true, smartMeterOhneTarif, einspeisung });
+  const nachher = jahresmodell(b, { em: true, tarif: tarifAktiv, wallboxNeu: true, bidi: bidiRechnung, par14a: true, smartMeterOhneTarif, einspeisung });
+  const mitTarif = tarifAktiv ? nachher : jahresmodell(b, { em: true, tarif: true, wallboxNeu: true, bidi: bidiRechnung, par14a: true, einspeisung });
 
   const ersparnisJahr = vorher.netto - nachher.netto;
   const xVorher = vorher.netto + vorher.par14a;
@@ -249,7 +281,8 @@ export function berechne(eingabe: KonfigZustand, heute: Date = new Date(), varia
     eigenverbrauch: xVorher - xPhysisch, tarif: xPhysisch - xNachher, bonus: nachher.bonusEuro,
     par14a: nachher.par14a - vorher.par14a, gebuehr: nachher.gebuehrHems, smartMeter: nachher.smartMeterJahr,
   };
-  const smartMeterVerzug = z.smartMeter === 'metrify' ? 2 / 12 : 0;
+  // Ein neuer Smart Meter (Metrify oder Eigenregie) läuft erst nach dem Einbau, in der Regel nach 6 bis 8 Wochen.
+  const smartMeterVerzug = b.smartMeter === 'ja' ? 0 : 2 / 12;
   const gebuehrErstesJahr = tarifAktiv ? nachher.gebuehrHems * (1 - wartezeitAnteil) : nachher.gebuehrHems;
   const bonusErstesJahr = tarifAktiv ? nachher.bonusEuro * (1 - Math.max(wartezeitAnteil, smartMeterVerzug)) : 0;
   const ersparnisErstesJahr = bruecke.eigenverbrauch + bruecke.par14a + bruecke.tarif * (1 - wartezeitAnteil)
@@ -317,7 +350,7 @@ const alsOption = (e: Ergebnis): InstallateurOption => ({
 export function installateurOptionen(eingabe: KonfigZustand, heute: Date = new Date()): InstallateurVergleich {
   const hardware = berechne(eingabe, heute, 'installateur');
   // Variante „kunde“ nur für die Rechnung: sie übernimmt `wechsel: 'ja'`, die Installateur-Variante setzt ihn zurück.
-  const mitTarif = berechne({ ...mitStandardtarif(eingabe), wechsel: 'ja' }, heute, 'kunde');
+  const mitTarif = rechne({ ...mitStandardtarif(eingabe), wechsel: 'ja' }, heute, 'kunde', true);
   return {
     basis: { ct: K.vergleichCt, grundpreis: K.vergleichGrundpreis },
     autarkieHeute: hardware.vorher.autarkie,
@@ -342,6 +375,8 @@ export function alsZeitrafferAnlage(z: KonfigZustand): ZeitrafferAnlage {
     bidi: auto && Boolean(status) && status !== 'no',
   };
 }
+const SMART_METER_KURZ: Record<SmartMeter, string> = { ja: 'vorhanden', metrify: 'Einbau über Metrify', selbst: 'Einbau in Eigenregie' };
+
 /** Kurzer Kontext für den Energy Manager im Ergebnis. */
 export function chatFokus(z: KonfigZustand, e: Ergebnis): string {
   const teile = [
@@ -351,7 +386,7 @@ export function chatFokus(z: KonfigZustand, e: Ergebnis): string {
     `Haushalt ${ganz(z.haushaltKwh)} kWh/Jahr`,
     z.wp === 'ja' ? `Wärmepumpe ${ganz(z.wpKwh)} kWh/Jahr` : 'keine Wärmepumpe',
     z.hems === 'ja' ? `vorhandener Energiemanager${z.hemsHersteller.trim() ? ` (${z.hemsHersteller.trim()})` : ''}` : 'kein Energiemanager',
-    `Smart Meter: ${z.smartMeter === 'ja' ? 'vorhanden' : z.smartMeter === 'metrify' ? 'Einbau über Metrify' : 'ohne'}`,
+    `Smart Meter: ${smartMeterNoetig(z) ? SMART_METER_KURZ[smartMeterAnnahme(z)] : 'nicht nötig ohne Tarifwechsel'}`,
   ];
   const ergebnis = e.passtNicht
     ? 'Ergebnis: bidirektionales Laden passt gerade nicht.'

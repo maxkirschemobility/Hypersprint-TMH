@@ -1,4 +1,4 @@
-import { IconGluehbirne, IconKurve, IconOrt } from './Icons';
+import { IconBonus, IconGluehbirne, IconKurve } from './Icons';
 
 /** Drei Vorteile unter dem Hero. */
 export default function Vorteile() {
@@ -16,9 +16,9 @@ export default function Vorteile() {
           <p>Mit der ChargeLine BiDi wird dein Fahrzeug zum Stromspeicher für dein Zuhause.</p>
         </article>
         <article className="usp">
-          <IconOrt />
-          <h3>Wirklich nachhaltig</h3>
-          <p>Immer 100&nbsp;% zertifizierter Ökostrom. Die Virtual Battery hilft, das Stromnetz zu stabilisieren.</p>
+          <IconBonus />
+          <h3>Monatlicher Bonus</h3>
+          <p>Erhalte jeden Monat für das Laden deines Autos und die Anbindung deiner Geräte einen Bonus.</p>
         </article>
       </div>
     </section>

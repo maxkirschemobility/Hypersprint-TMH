@@ -29,14 +29,15 @@ export function Tag({ art, children }: { art: string; children: ReactNode }) {
   return <span className={`badge ${art}`}>{children}</span>;
 }
 
-export function Block({ titel, hinweis, optional, pflicht, cls, children }: {
-  titel?: string; hinweis?: ReactNode; optional?: boolean; pflicht?: boolean; cls?: string; children: ReactNode;
+/** Frageblock mit Überschrift; Pflichtangaben tragen kein eigenes Schild (Feedback 03.12.2026), nur `optional` wird gekennzeichnet. */
+export function Block({ titel, hinweis, optional, cls, children }: {
+  titel?: string; hinweis?: ReactNode; optional?: boolean; cls?: string; children: ReactNode;
 }) {
   return (
     <section className={`qb${cls ? ` ${cls}` : ''}`}>
       {titel ? (
         <div className="qb-h"><h3>{titel}</h3>
-          {optional ? <span className="tag-opt">Optional</span> : pflicht ? <span className="tag-opt tag-pflicht">Pflichtfeld</span> : null}
+          {optional ? <span className="tag-opt">Optional</span> : null}
         </div>
       ) : null}
       {hinweis ? <p className="ux-helper">{hinweis}</p> : null}

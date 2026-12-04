@@ -12,8 +12,14 @@ export type { Variante };
 export type JaNein = 'ja' | 'nein';
 export type PvAntwort = 'ja' | 'plan' | 'nein';
 export type AutoAntwort = 'ja' | 'bald' | 'nein';
-/** Smart Meter: Einbau über Metrify, schon vorhanden oder ohne. */
-export type SmartMeter = 'metrify' | 'ja' | 'nein';
+/**
+ * Smart Meter (Frage im Tarif-Schritt, nur mit Tarifwechsel): schon vorhanden, Einbau über den Partner Metrify oder
+ * Einbau in Eigenregie. Nur der eyond Home Stromtarif braucht ihn; ohne Tarifwechsel (nur Hardware) bleibt die Antwort
+ * unbeachtet, siehe `smartMeterNoetig`.
+ */
+export type SmartMeter = 'ja' | 'metrify' | 'selbst';
+/** Art des heutigen Stromtarifs (eingeklappte Angabe im Tarif-Schritt). */
+export type TarifArt = 'fest' | 'dynamisch';
 export type Anwesenheit = 'tag' | 'abend' | 'selten';
 export type FahrzeugStatus = 'ok' | 'soon' | 'check' | 'no';
 export type Grund = 'stellplatz' | 'pv' | 'auto' | 'marke';
@@ -58,9 +64,15 @@ export interface KonfigZustand {
   wp: JaNein | null;
   wpKwh: number;
   geraete: Record<GeraetFeld, Geraet>;
-  smartMeter: SmartMeter;
+  /** Leer = noch nicht beantwortet (Pflichtfrage im Tarif-Schritt, nur mit Tarifwechsel). */
+  smartMeter: SmartMeter | null;
   /** Bereit, den Stromtarif innerhalb der nächsten sechs Monate zu wechseln? Optional, leer = bisheriger Tarif. */
   wechsel: JaNein | null;
+  /**
+   * Heutiger Tarif: Festpreis oder dynamisch. Es gibt (noch) keine eigene Rechenlogik für dynamische Tarife; gerechnet
+   * wird wie beim Standardtarif mit dem eingegebenen bzw. dem Vergleichs-Arbeitspreis.
+   */
+  tarifArt: TarifArt;
   ctEingabe: string;
   grundpreisEingabe: string;
   zeitraum: 'jahr' | 'monat';
@@ -117,17 +129,26 @@ export const START_ZUSTAND: KonfigZustand = {
   auto: null, marke: null, markeAndere: '', modell: '', wallbox: null, kmJahr: 15000, anteilZuhause: 80, anwesenheit: 'abend',
   hems: null, hemsHersteller: '', wp: null, wpKwh: 3000,
   geraete: { pv: LEERES_GERAET, speicher: LEERES_GERAET, wp: LEERES_GERAET },
-  smartMeter: 'metrify', wechsel: null, ctEingabe: '', grundpreisEingabe: '', zeitraum: 'jahr',
+  smartMeter: null, wechsel: null, tarifArt: 'fest', ctEingabe: '', grundpreisEingabe: '', zeitraum: 'jahr',
   empfohlenVonInstallateur: false, zeitraffer: {},
 };
 
 /**
- * Installateur-Variante: keine Tarifdaten des Kunden. Es gelten die Startwerte des Tarif-Schritts (Vergleichspreis und
- * Grundpreis aus lib/konditionen.ts, Smart Meter über Metrify), ohne Wechsel in den eyond Stromtarif wie beim Überspringen.
+ * Vorauswahl im Endkunden-Home-Check (Feedback 03.12.2026): „Ich fahre elektrisch“, keine Wallbox und der Wechsel in
+ * den eyond Home Stromtarif als Empfehlung (eyond Home ist auf den Tarif ausgelegt). Die Smart-Meter-Frage bleibt leer.
+ * Die Installateur-Variante startet ohne Vorauswahl. Eine Vorbelegung aus Link oder Segment geht vor.
+ */
+export const KUNDE_VORAUSWAHL: Partial<KonfigZustand> = { auto: 'ja', wallbox: 'nein', wechsel: 'ja' };
+
+export const startZustand = (variante: Variante = 'kunde'): KonfigZustand =>
+  (variante === 'kunde' ? { ...START_ZUSTAND, ...KUNDE_VORAUSWAHL } : START_ZUSTAND);
+
+/**
+ * Installateur-Variante: keine Tarifdaten des Kunden. Es gelten Standardwerte (Vergleichspreis und Grundpreis aus
+ * lib/konditionen.ts, Smart Meter über Metrify), ohne Wechsel in den eyond Stromtarif.
  */
 export function mitStandardtarif(z: KonfigZustand): KonfigZustand {
-  const { smartMeter, wechsel, ctEingabe, grundpreisEingabe } = START_ZUSTAND;
-  return { ...z, smartMeter, wechsel, ctEingabe, grundpreisEingabe };
+  return { ...z, smartMeter: 'metrify', wechsel: null, tarifArt: 'fest', ctEingabe: '', grundpreisEingabe: '' };
 }
 
 // ---------- Fahrzeug ----------
@@ -161,4 +182,12 @@ export function haushaltSchaetzung(personen: number): number {
   return personen <= 1 ? 1800 : personen === 2 ? 2600 : personen === 3 ? 3400 : personen === 4 ? 4000 : 4800;
 }
 
-export const smartMeterOk = (sm: SmartMeter) => sm === 'ja' || sm === 'metrify';
+/**
+ * Braucht das Setup einen Smart Meter? Nur mit dem eyond Home Stromtarif (Feedback 04.12.2026: Hardware ohne Tarif
+ * braucht keinen). Die Installateur-Variante rechnet unverändert immer mit Smart Meter über Metrify (`mitStandardtarif`).
+ */
+export const smartMeterNoetig = (z: Pick<KonfigZustand, 'wechsel'>, variante: Variante = 'kunde'): boolean =>
+  variante === 'installateur' || z.wechsel === 'ja';
+
+/** Solange die Smart-Meter-Frage offen ist, rechnen wir mit dem Einbau über Metrify (vorsichtig, mit Messkosten). */
+export const smartMeterAnnahme = (z: Pick<KonfigZustand, 'smartMeter'>): SmartMeter => z.smartMeter ?? 'metrify';

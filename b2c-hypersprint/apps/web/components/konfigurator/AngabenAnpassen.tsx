@@ -1,6 +1,6 @@
 'use client';
 
-import { dezimal, geld, prozent, type Ergebnis, type KonfigZustand } from '../../lib/konfigurator';
+import { dezimal, geld, prozent, smartMeterNoetig, type Ergebnis, type KonfigZustand } from '../../lib/konfigurator';
 import Dialog from '../ui/Dialog';
 import { Icon } from './bausteine';
 import SchrittInhalt, { type Inhalt, type Setze } from './Schritte';
@@ -9,8 +9,8 @@ import { useTexte, useVariante } from './variante';
 import './angaben-anpassen.css';
 
 /** Wichtigste Angaben zum schnellen Ändern; die Installateur-Variante rechnet ohne Tarifdaten des Kunden. */
-const KUNDE: Inhalt[] = ['house', 'pv', 'speicher', 'wp', 'auto', 'tarif'];
-const INSTALLATEUR: Inhalt[] = KUNDE.filter((i) => i !== 'tarif');
+const KUNDE: Inhalt[] = ['house', 'pv', 'speicher', 'wp', 'auto', 'tarif', 'sm'];
+const INSTALLATEUR: Inhalt[] = KUNDE.filter((i) => i !== 'tarif' && i !== 'sm');
 
 /** Knopf im Ergebnis-Kopf, öffnet den Dialog „Angaben anpassen“. */
 export function AnpassenKnopf({ onOeffnen }: { onOeffnen: () => void }) {
@@ -42,7 +42,8 @@ export default function AngabenAnpassen({ z, e, setze, offen, onSchliessen }: {
   z: KonfigZustand; e: Ergebnis; setze: Setze; offen: boolean; onSchliessen: () => void;
 }) {
   const t = useTexte().anpassen;
-  const inhalte = useVariante() === 'installateur' ? INSTALLATEUR : KUNDE;
+  // Smart Meter nur mit Tarifwechsel (Feedback 04.12.2026).
+  const inhalte = useVariante() === 'installateur' ? INSTALLATEUR : KUNDE.filter((i) => i !== 'sm' || smartMeterNoetig(z));
   return (
     <Dialog offen={offen} onSchliessen={onSchliessen} titel={t.titel} className="kf-anpassen"
       aktionen={<button type="button" className="btn" onClick={onSchliessen}>Fertig</button>}>

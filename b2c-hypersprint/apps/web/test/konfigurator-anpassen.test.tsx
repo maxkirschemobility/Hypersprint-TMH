@@ -84,7 +84,7 @@ describe('Vergleich mit Tarifwechsel', () => {
     const z = passend();
     const v = vergleichMitWechsel(z, HEUTE);
     const html = renderToString(<Hero z={z} e={berechne(z, HEUTE)} setze={nichts} vergleich={v} />);
-    expect(html).toContain('Mit Wechsel in den eyond Stromtarif');
+    expect(html).toContain('Den vollen Nutzen bringt eyond Home mit dem eyond Home Stromtarif. Mit Wechsel bis ');
     expect(html).toContain(`${dezimal(v?.amortisationJahre ?? 0)} Jahren`);
     expect(html).toContain(geld(v?.ersparnisJahr ?? 0));
     expect(html).toContain('Mit Tarifwechsel rechnen');

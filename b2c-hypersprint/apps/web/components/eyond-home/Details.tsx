@@ -10,6 +10,10 @@ import { IconSchliessen, PfeilRechts } from './Icons';
 export type DetailArt = 'em' | 'cl' | 'tarif' | 'kompat' | 'kontrolle';
 
 export const TARIF_DETAIL = 'Der eyond Stromtarif belohnt dich mit einem monatlichen Bonus, wenn dein Zuhause flexibel Strom nutzt. Der Bonus ist eine Gutschrift auf deiner Rechnung. Er startet mit der Belieferung und braucht ein Smart Meter.';
+/** Hinweis im Tarif-Popup (Feedback 20261204T091807-2f1cd4): fester Arbeitspreis plus monatlicher Bonus. */
+export const TARIF_PREIS = `Du zahlst einen festen Arbeitspreis von ${zahl(K.eyondCt)} ct pro Kilowattstunde (Arbeitsstand, Grundpreis ${zahl(K.grundpreis)} € im Monat). Dazu bekommst du jeden Monat einen Bonus.`;
+/** Hinweis im ChargeLine-Popup (Feedback 20261204T091703-02ee1b). */
+export const CL_DC = 'Die ChargeLine BiDi arbeitet mit DC-Technik: Sie lädt dein Auto mit Gleichstrom und holt den Strom auf demselben Weg zurück ins Haus. Der Wandler sitzt in der Wallbox, nicht im Auto.';
 export const FAHRZEUGE = 'Heute: Mercedes-Benz GLC und C-Klasse, jeweils elektrisch. In Kürze folgen CLA, der neue EQS ab Baujahr 2026 und der VLE. Volkswagen, Škoda und Cupra sind bald verfügbar.';
 export const CHECK_HINWEIS = 'Der Check gibt eine vorläufige Einschätzung auf Basis von Herstellerannahmen. Die konkrete Fahrzeug- und Gerätekombination bestätigt dein Installateur im ausführlichen Installationscheck.';
 export const GERAETE = {
@@ -57,16 +61,13 @@ function Inhalt({ art, oeffne, onSchliessen }: { art: DetailArt; oeffne: (a: Det
       </>);
     case 'cl':
       return (<>
-        <img className="d-img" src={BILD.wallboxGarage} alt="ChargeLine BiDi in der Garage, Mercedes-Benz wird geladen" />
-        <div className="d-gallery">
-          <img src={BILD.wallboxHauswand} alt="ChargeLine BiDi an der Hauswand mit Ladekabel" />
-          <img src={BILD.wallboxAbend} alt="Haus mit PV-Anlage und ChargeLine BiDi in der Abendstimmung" />
-        </div>
+        <img className="d-img" src={BILD.wallboxHauswand} alt="ChargeLine BiDi an der Hauswand mit Ladekabel" />
         <div className="d-body">
           <span className="pill">Teil 2 von eyond Home</span>
           <h2 id="d-title">ChargeLine BiDi</h2>
           <p className="lead">Die Wallbox für bidirektionales Laden. Dein Mercedes-Benz wird zum Stromspeicher für dein Zuhause.</p>
           <Feat items={[
+            ['DC-Technologie', CL_DC],
             ['Strom zurück ins Haus', 'Dein Auto versorgt abends dein Haus mit gespeichertem Sonnenstrom.'],
             ['Mehr eigener Strom', 'Dein Auto speichert tagsüber Sonnenstrom und versorgt abends dein Zuhause. So kaufst du weniger Strom aus dem Netz. Wie viel, hängt von deinem Haushalt ab.'],
             ['Deine Mobilität zählt', 'Ladegrenzen und Einstellungen vor der Inbetriebnahme gemeinsam prüfen.'],
@@ -83,7 +84,8 @@ function Inhalt({ art, oeffne, onSchliessen }: { art: DetailArt; oeffne: (a: Det
         <div className="d-body">
           <span className="pill">Teil 3 von eyond Home</span>
           <h2 id="d-title">eyond Home Stromtarif</h2>
-          <p className="lead">Bonus (Arbeitsstand)</p>
+          <p className="lead">Fester Arbeitspreis, dazu jeden Monat ein Bonus.</p>
+          <p>{TARIF_PREIS}</p>
           <p>{TARIF_DETAIL}</p>
           <Liste items={[
             `Arbeitsstand: ${zahl(K.bonusSpeicher)} € pro Monat für einen steuerbaren Heimspeicher, ${zahl(K.bonusWp)} € pro Monat für eine steuerbare Wärmepumpe. Für die PV-Anlage selbst gibt es keinen Bonus.`,

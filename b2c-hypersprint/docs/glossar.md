@@ -17,13 +17,13 @@ Zielgruppe: **E** = Endkund:in, **I** = Installateur, **intern** = Support/Sprin
 | **Support-Anfrage** | Eine Nachricht über das Support-Kontaktformular `/support/`, die im Support auf `/service/` landet. | E, I, intern | Anfrage (ohne „Support-“), Ticket (im sichtbaren Text für Kund:innen) |
 | **eyond Energiemanager** | Das Gerät, das PV-Anlage, Speicher, Wärmepumpe und Wallbox im Haus gemeinsam steuert. | E, I | Energy Manager, eyond Home Energy Manager, HEMS, eyond HEMS (im Produkttext) |
 | **ChargeLine BiDi** | Die bidirektionale Wallbox von The Mobility House, die das E-Auto laden und das Haus aus dem Auto versorgen kann. | E, I | ChargeLine Bidi, Chargeline |
-| **eyond Home Stromtarif** | Der dynamische Stromtarif von eyond mit Bonus je zu Hause geladener kWh; Voraussetzung ist ein Smart Meter. | E, I | eyond Tarif, eyond-Tarif |
+| **eyond Home Stromtarif** | Der Stromtarif von eyond mit festem Arbeitspreis und monatlichem Bonus (u. a. je zu Hause geladener kWh); Voraussetzung ist ein Smart Meter. | E, I | eyond Tarif, eyond-Tarif |
 | **Vehicle-to-Home Lösung** | ChargeLine BiDi plus eyond Energiemanager ohne Tarifwechsel, im Ergebnis „Option 1“ (Option 2 = zusätzlich eyond Home Stromtarif). | E, I | Vehicle-to-Home-Lösung, V2H-Lösung (im Fließtext) |
 | **Inbetriebnahme** | Der Abschluss beim Kunden: Geräte registriert, Seriennummern erfasst, Anlage läuft; ein Lead mit erledigter Inbetriebnahme ist abgeschlossen. | I, intern | Installation abgeschlossen, Go-live |
 | **Installationscheck vor Ort** | Die Prüfung beim Kunden nach dem Kompatibilitäts-Check am Schreibtisch (Fotos vom Zählerschrank, App sagt welche). | I | Vor-Ort-Check, Installations-Check |
 | **Partnershop** | Der externe Shop von The Mobility House, in dem Partnerbetriebe die Komponenten bestellen. | I | Partner-Shop |
 | **Technik-Coach** | Ein Ansprechpartner, der auf Wunsch das erste Projekt begleitet; immer als Angebot „auf Wunsch“, nie als Pflicht. | I | Techniker-Coach, Pflicht-Coaching |
-| **Smart Meter** | Der intelligente Zähler, eingebaut über Metrify (Einbau kostenfrei, jährliche Messkosten), Voraussetzung für den vollen Bonus. | E, I | Smartmeter, intelligenter Zähler (als Hauptbegriff) |
+| **Smart Meter** | Der intelligente Zähler, Voraussetzung für den eyond Home Stromtarif und den Bonus (ohne Tarifwechsel, also nur Hardware, nicht nötig); vorhanden, über den Partner Metrify eingebaut (Einbau kostenfrei, jährliche Messkosten) oder selbst beantragt. | E, I | Smartmeter, intelligenter Zähler (als Hauptbegriff) |
 
 ## Sonderfälle und Entscheidungen
 

@@ -5,6 +5,13 @@
   #cfg.kf .c-hdr { position: relative; top: auto; z-index: 1; }
   #cfg.kf .c-hdr .wrap { min-height: 56px; flex-wrap: wrap; }
   #cfg.kf .bs-empfehlung { margin: 0; color: var(--blue); }
+  #cfg.kf .c-main > .bs-empfehlung { margin: 0 0 16px; }
+
+  /* Erster Indikator im Kunden-Ergebnis: klein, aber direkt über dem Hero (Feedback 20261203T202523-c09c2a). */
+  #cfg.kf .kf-kompatibel { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--navy); }
+  #cfg.kf .kf-kompatibel-ic { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--soon-bg); color: var(--blue); }
+  #cfg.kf .kf-kompatibel.ok .kf-kompatibel-ic { background: var(--ok-bg); color: var(--ok); }
+  #cfg.kf .kf-kompatibel-ic svg { width: 16px; height: 16px; }
 
   /* Touch-Ziele ≥ 44 px */
   #cfg.kf .seg button, #cfg.kf .mo, #cfg.kf .brand, #cfg.kf .srow-h, #cfg.kf .back, #cfg.kf .skip, #cfg.kf .cancel { min-height: 44px; }
@@ -42,6 +49,16 @@
   #cfg.kf .kf-simulation { overflow: hidden; }
   #cfg.kf .kf-neu { justify-content: center; border: 0; }
   #cfg.kf .kf-portal-aktionen { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+
+  /* Smart Meter (Tarif-Schritt): bei „Nein“ die Unterauswahl Partner oder selbst */
+  #cfg.kf .kf-sm-neu { display: grid; gap: 10px; margin-top: 14px; }
+  #cfg.kf .kf-sm-frage { font-size: 14px; font-weight: 600; color: var(--navy); }
+
+  /* Heutiger Strompreis: eingeklappt, Überschrift wie ein Frageblock */
+  #cfg.kf .kf-strompreis > summary { justify-content: flex-start; font-size: 15px; font-weight: 600; }
+  #cfg.kf .kf-strompreis > summary > .tag-opt { margin-left: 0; font-size: 11px; }
+  #cfg.kf .kf-strompreis > summary::after { margin-left: auto; }
+  #cfg.kf .kf-strompreis > .qb { margin-top: 12px; display: grid; gap: 12px; }
 
   @media (max-width: 520px) {
     #cfg.kf .kf-kennzahlen { grid-template-columns: 1fr; }
@@ -90,7 +107,17 @@
 .of #cfg .kf-pruefliste li { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ux-border); }
 .of #cfg .kf-pruefliste li > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .of #cfg .kf-pruefliste p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--ux-muted); }
-/* Pflicht-Hersteller: Kennzeichnung und Meldung am Feld nach „Weiter“. */
-#cfg.kf .tag-pflicht { color: #8A1C2B; background: #FBEAEC; }
+/* Pflicht-Hersteller: Meldung am Feld nach „Weiter“. */
 #cfg.kf .kf-fehler { margin: 8px 0 0; color: #B00020; font-size: 13px; font-weight: 600; }
-#cfg.kf .cx-input[aria-invalid="true"] { border-color: #B00020; }
+#cfg.kf .cx-field:has(.cx-input[aria-invalid="true"]) { border-color: #B00020; }
+
+/* Hersteller- und Fahrzeugfeld im Home-Check als normaler Frageblock wie die übrigen Fragen, ohne gestrichelte Extra-Box
+   (Feedback 03.12.2026). Der eigenständige Kompatibilitäts-Check (.kc) behält seine Karten. */
+#cfg.kf:not(.kc) .qb-compat { padding: 0; border: 0; border-radius: 0; background: none; }
+#cfg.kf .qb-car .cx-status { margin-top: 10px; }
+#cfg.kf .qb-car .cx-status:empty { display: none; }
+#cfg.kf .qb-car .cx-status .ux-inline-note + .ux-inline-note { margin-top: 8px; }
+
+/* Karte „Dein Haus“ im Kunden-Ergebnis: Zwischenüberschriften je Gerät (Feedback 20261203T203114-377726) */
+.of #cfg .bcard2 .bgrp { margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--ux-border); font-size: 13px; font-weight: 600; color: var(--navy); }
+.of #cfg .bcard2 .bgrp:first-child { margin-top: 0; padding-top: 0; border-top: 0; }

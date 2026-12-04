@@ -20,7 +20,6 @@ export default function Hero() {
           {hero.hinweis ? <p className="lead eh-hinweis">{hero.hinweis}</p> : null}
           <div className="eh-hero-cta">
             <HomeCheckLink />
-            <span>Home-Check in wenigen Schritten: deine Ersparnis und die passenden Komponenten.</span>
           </div>
         </div>
       </div>

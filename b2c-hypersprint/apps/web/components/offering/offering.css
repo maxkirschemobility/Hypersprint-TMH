@@ -15,7 +15,6 @@
 
 @keyframes howIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-@keyframes hwBump{0%,72%,100%{transform:scale(1)}84%{transform:scale(1.16)}}
 
 .of {
 
@@ -1469,17 +1468,18 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 
 .how{background:#fff}
 
-.how-grid{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:'. vis' 'head vis' 'txt vis' '. vis';column-gap:clamp(40px,6vw,96px);align-items:center}
+.how-grid{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);grid-template-areas:'txt vis';column-gap:clamp(40px,6vw,96px);align-items:center}
 
-.how-head{grid-area:head;align-self:end}
 .how-txt{grid-area:txt}
 .how-vis{grid-area:vis}
 
-.how-txt{display:flex;flex-direction:column;min-width:0;max-width:400px}
+.how-txt{display:flex;flex-direction:column;min-width:0;max-width:420px}
 
-.how .h2{font-size:clamp(30px,3vw,42px);margin-bottom:36px;white-space:nowrap}
+.how-kick{margin:0 0 14px}
 
-.how-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:28px}
+.how .h2{font-size:clamp(30px,3vw,42px);line-height:1.12;margin:0 0 16px}
+
+.how-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px}
 
 .how-tabs button{height:20px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
 
@@ -1495,19 +1495,14 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 
 .how-tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
 
-.how-panel{min-height:190px}
-
-.how-panel .k{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:#9A9AB0;margin-bottom:14px;font-variant-numeric:tabular-nums}
-
-.how-panel h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
+.how-panel{min-height:250px}
 
 .how-panel p{font-size:16px;line-height:1.6;color:var(--text);margin:0}
 
 .how-panel.swap>*{animation:howIn .55s var(--ease) both}
 .how-panel.swap>*:nth-child(2){animation-delay:.05s}
-.how-panel.swap>*:nth-child(3){animation-delay:.1s}
 
-.how-ctrl{display:flex;align-items:center;gap:10px;margin-top:28px}
+.how-ctrl{display:flex;align-items:center;gap:10px;margin-top:24px}
 
 .how-arrow{width:48px;height:48px;border-radius:50%;border:1px solid #DEDFE6;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
 
@@ -1526,22 +1521,9 @@ h1:where(:not(.ofb *)),h2:where(:not(.ofb *)),.h2{letter-spacing:-.025em}
 
 .how-vis{min-width:0}
 
+@media(max-width:960px){.how-grid{grid-template-columns:1fr;grid-template-areas:'txt' 'vis';row-gap:28px}.how-txt{max-width:none}.how-panel{min-height:170px}}
 
-.hw-bonus{position:absolute;z-index:2;left:68%;top:6%;display:flex;gap:10px;align-items:center;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(20,30,60,.12);opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
-
-.how-vis[data-s="4"] .hw-bonus{opacity:1;transform:none}
-
-.hw-coin{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#9AF5C8,#14A86A);color:#fff;font:700 18px/1 var(--body);box-shadow:0 4px 12px rgba(20,168,106,.35)}
-
-.how-vis[data-s="4"] .hw-coin{animation:hwBump 1.3s ease-in-out infinite}
-
-.hw-bonus b{display:block;font-family:var(--head);font-weight:500;font-size:14px;color:var(--navy);white-space:nowrap}
-
-.hw-bonus small{display:block;font-size:11px;color:#6B6A85;margin-top:1px;white-space:nowrap}
-
-@media(max-width:960px){.how-grid{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:'head' 'vis' 'txt';row-gap:24px}.how-txt{max-width:none}.how .h2{margin-bottom:0}.how-panel{min-height:140px}}
-
-@media(max-width:600px){.hw-bonus{left:auto;right:3%;top:4%;padding:6px 10px 6px 6px;gap:6px}.hw-coin{width:22px;height:22px;font-size:14px}.hw-bonus b{font-size:12px}.hw-bonus small{display:none}.how-cta{margin-left:auto}}
+@media(max-width:600px){.how-cta{margin-left:auto}}
 
 @media(prefers-reduced-motion:reduce){.how-panel *{animation:none!important;transition-duration:.01s!important}}
 

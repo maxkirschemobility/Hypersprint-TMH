@@ -41,7 +41,9 @@ describe('Baustein KompatibilitaetsCheck', () => {
   it.each(['kunde', 'installateur'] as const)('rendert drei Geräte-Checks, Fahrzeug und Zusammenfassung (%s)', (zielgruppe) => {
     const html = renderToString(<KompatibilitaetsCheck zielgruppe={zielgruppe} />);
     for (const feld of ['pv', 'speicher', 'wp']) expect(html).toContain(`id="kf-geraet-${feld}"`);
-    expect(html.match(/role="combobox"/g)).toHaveLength(3);
+    // Drei Geräte plus das Fahrzeug, alle als Freitext mit Vorschlägen.
+    expect(html.match(/role="combobox"/g)).toHaveLength(4);
+    expect(html).toContain('id="q-fahrzeug"');
     expect(html).toContain('Häufig:');
     expect(html).toContain('Mercedes-Benz');
     expect(html).toContain('class="i-kmock"');

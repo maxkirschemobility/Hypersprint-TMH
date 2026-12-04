@@ -34,12 +34,12 @@ describe('Home-Check: Schritt 1 → 2', () => {
     await user.click(screen.getByRole('button', { name: 'Weiter' }));
 
     expect(screen.getByText('Schritt 2 von 7')).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toBe('Bitte gib den Hersteller an oder fotografiere das Typenschild.');
+    expect(screen.getByRole('alert').textContent).toBe('Bitte gib den Hersteller an.');
 
     // Mit einem häufigen Hersteller verschwindet die Meldung, es geht weiter.
     const haeufig = screen.getAllByRole('button').find((b) => b.classList.contains('cx-pick'))!;
     await user.click(haeufig);
-    expect(screen.queryByText('Bitte gib den Hersteller an oder fotografiere das Typenschild.')).toBeNull();
+    expect(screen.queryByText('Bitte gib den Hersteller an.')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Weiter' }));
     expect(screen.getByText('Schritt 3 von 7')).toBeTruthy();
   });
