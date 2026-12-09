@@ -1,0 +1,4 @@
+/* „Kunden einbringen“: PLZ schmal neben dem Ort, auf schmalen Geräten untereinander. */
+.pa-k-plzort { display: grid; grid-template-columns: minmax(6.5rem, 9rem) 1fr; gap: 0 .75rem; }
+@media (max-width: 420px) { .pa-k-plzort { grid-template-columns: 1fr; } }
+.pa-feldfehler { font-style: normal; font-size: .82rem; color: #B3261E; }

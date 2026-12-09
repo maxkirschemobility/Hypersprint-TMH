@@ -1,0 +1,16 @@
+{
+  "name": "b2c-hypersprint",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "infra"
+  ],
+  "scripts": {
+    "test": "npm run test:ts && npm run test:api",
+    "typecheck": "npm run typecheck --workspaces",
+    "build:web": "npm run build -w apps/web",
+    "test:api": "uv run --directory apps/api pytest -q",
+    "test:ts": "npm run test --workspaces",
+    "check": "npm run typecheck && npm test"
+  }
+}

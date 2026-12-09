@@ -1,0 +1,102 @@
+/*
+ * Design tokens from the Mobility House design guideline
+ * (docs/design/tmh-design-guideline.md).
+ */
+@font-face {
+  font-family: "Sculpin";
+  src: url("fonts/sculpin-bold.woff2?v=e7dcb494") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-regular.woff2?v=b6f9db9e") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-medium.woff2?v=8458f8af") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-semibold.woff2?v=8e52a861") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* TMH brand palette */
+  --lp-color-tmh-blue-0: #000022;
+  --lp-color-tmh-blue-50: #0066ff;
+  --lp-color-tmh-blue-50-hover: #1a75ff;
+  --lp-color-tmh-blue-50-tint: rgba(0, 102, 255, 0.08);
+  --lp-color-tmh-blue-hero-card: #212142;
+  --lp-color-tmh-neutral-10: #f3f3f3;
+  --lp-color-tmh-neutral-60: #979797;
+  --lp-color-tmh-neutral-80: #5b5b5b;
+  --lp-color-white: #ffffff;
+  --lp-color-black: #000000;
+
+  /* Semantic roles (default: white section) */
+  --lp-color-text: var(--lp-color-black);
+  --lp-color-body: var(--lp-color-tmh-neutral-80);
+  --lp-color-muted: var(--lp-color-tmh-neutral-80);
+  --lp-color-surface: var(--lp-color-white);
+  --lp-color-surface-alt: var(--lp-color-tmh-neutral-10);
+  --lp-color-brand: var(--lp-color-tmh-blue-50);
+  --lp-color-brand-hover: var(--lp-color-tmh-blue-0);
+  --lp-color-brand-contrast: var(--lp-color-white);
+  --lp-color-focus: var(--lp-color-tmh-blue-50);
+  --lp-color-overlay: rgba(0, 0, 34, 0.56);
+  --lp-color-border-functional: rgba(0, 0, 34, 0.16);
+
+  /* Surface-adaptive card & control tokens */
+  --lp-card-bg: var(--lp-color-tmh-neutral-10);
+  --lp-card-heading: var(--lp-color-black);
+  --lp-card-text: var(--lp-color-tmh-neutral-80);
+  --lp-track-bg: var(--lp-color-tmh-neutral-10);
+
+  /* Typography */
+  --lp-font-heading: "Sculpin", Inter, system-ui, sans-serif;
+  --lp-font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --lp-font-size-xs: 0.875rem;
+  --lp-font-size-base: 1rem;
+  --lp-font-size-lg: 1.125rem;
+  --lp-font-size-xl: 1.25rem;
+  --lp-line-height: 1.55;
+  --lp-line-height-heading: 1.12;
+
+  /* Spacing */
+  --lp-space-1: 0.5rem;
+  --lp-space-2: 1rem;
+  --lp-space-3: 2rem;
+  --lp-space-4: 4rem;
+  --lp-space-5: 6rem;
+
+  /* Shape & subtle elevation */
+  --lp-radius-sm: 8px;
+  --lp-radius: 12px;
+  --lp-radius-lg: 16px;
+  --lp-radius-pill: 999px;
+  --lp-shadow-sm: 0 2px 10px rgba(0, 0, 34, 0.06);
+  --lp-shadow-md: 0 12px 32px rgba(0, 0, 34, 0.14);
+
+  /* Motion */
+  --lp-duration-fast: 150ms;
+  --lp-duration-base: 220ms;
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --lp-max-width: 72rem;
+  --lp-narrow-width: 48rem;
+}

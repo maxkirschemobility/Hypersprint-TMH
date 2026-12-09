@@ -1,0 +1,36 @@
+/* Installateur-Portal: Bereich „Inbetriebnahme“ (Seriennummern, Protokoll, Zusammenfassung). Ergänzt die pa-Klassen, ändert sie nicht. */
+.ibn .pa-card { min-width: 0; }
+.ibn-projekte .ui-segmente__option { white-space: normal; text-align: left; padding: 8px 16px; }
+.ibn-wert { font-size: .9rem; text-align: right; overflow-wrap: anywhere; }
+
+.ibn-geraet { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--neutral-10); }
+.ibn-geraet .pa-field input { min-height: 44px; width: 100%; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ibn-geraet .pa-field input[aria-invalid='true'], .ibn #ibn-datum[aria-invalid='true'] { box-shadow: inset 0 0 0 2px #B3261E; }
+.ibn-fehler { color: #B3261E; font-size: .85rem; }
+.ibn-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.ibn-foto { flex: 1 1 200px; width: auto; justify-content: center; padding: 10px 14px; font-size: .9rem; text-align: center; cursor: pointer; }
+.ibn-beispiel { flex: none; font-size: .88rem; }
+.ibn-beleg { align-self: flex-start; }
+
+.ibn-liste, .ibn-ergebnis { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ibn-punkt { min-height: 44px; align-items: center; padding: 6px 8px; border-radius: 12px; cursor: pointer; }
+.ibn-punkt input { flex: none; margin-top: 0; width: 22px; height: 22px; }
+.ibn-punkt span { min-width: 0; overflow-wrap: anywhere; }
+.ibn-punkt small, .ibn-ergebnis small, .ibn-daten small { color: var(--neutral-80); font-size: .8rem; }
+.ibn-punkt.is-offen { background: #FFF1B8; }
+
+.ibn .pa-field input, .ibn-notiz { min-height: 44px; width: 100%; box-sizing: border-box; }
+.ibn-notiz { border: 0; border-radius: 16px; background: var(--neutral-10); padding: 11px 16px; font: inherit; color: var(--blue-0); resize: vertical; }
+
+.ibn-daten { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.ibn-daten div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.ibn-daten dt { font-size: .82rem; font-weight: 600; color: var(--neutral-80); }
+.ibn-daten dd { margin: 0; font-size: .9rem; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.ibn-sn { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ibn-ergebnis { gap: 8px; }
+.ibn-ergebnis li { display: flex; gap: 10px; font-size: .9rem; color: var(--neutral-80); }
+.ibn-ergebnis li.is-erledigt { color: var(--blue-0); }
+.ibn-ergebnis li.is-erledigt > span:first-child { color: #1E6B3F; font-weight: 700; }
+
+/* Knopf im Lead-Fluss: Text bleibt im Knopf */
+.ibn-einstieg { min-height: 44px; }

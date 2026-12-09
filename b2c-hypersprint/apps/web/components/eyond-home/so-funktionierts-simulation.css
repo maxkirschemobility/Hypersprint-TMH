@@ -1,0 +1,12 @@
+/* Standbilder in der rechten Spalte von „So funktioniert's“ (Grundstil der Bühne: .zr-* in globals.css). */
+.how-sim {
+  min-width: 0; padding: 12px; border-radius: 28px; background: linear-gradient(180deg, #F3F6FA 0%, #FAFBFC 100%);
+}
+.how-sim .zr-buehne { border-radius: 20px; }
+/* Standbild: beim Schrittwechsel kein Überblenden von Licht, Himmel und Auto; nur die Stromflüsse bewegen sich. */
+.how-sim .zr-buehne svg rect, .how-sim .zr-buehne svg ellipse, .how-sim .zr-weg { transition: none; }
+
+@media (max-width: 600px) {
+  .how-sim { padding: 8px; border-radius: 20px; }
+  .how-sim .zr-buehne { border-radius: 14px; }
+}

@@ -1,0 +1,51 @@
+/* Feedback-Heatmap (/feedback/heatmap/): Kennzahlen, Seitenkarten, Bild mit Linien-Ebenen, Kommentare. */
+.hm { display: grid; gap: 24px; }
+
+.hm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.hm-kpis > div { background: var(--neutral-10); border-radius: 16px; padding: 16px 20px; }
+.hm-kpis dt { font-size: .85rem; color: var(--neutral-80); }
+.hm-kpis dd { margin: 4px 0 0; font-family: var(--font-head); font-weight: 700; font-size: 2.2rem; color: var(--blue-0); line-height: 1.1; }
+.hm-kpis .hm-kpi--rot dd { color: #e5002b; }
+.hm-kpis .hm-kpi--gruen dd { color: #00a651; }
+.hm-personen { margin: -12px 0 0; color: var(--blue-0); }
+
+.hm-seite { display: grid; gap: 16px; padding: 24px; border-radius: 24px; background: var(--white); box-shadow: 0 0 0 1px var(--neutral-10), 0 8px 24px rgba(0, 0, 34, .06); }
+.hm-seite__kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.hm-seite__kopf h3 { margin: 0 8px 0 0; font-family: var(--font-head); color: var(--blue-0); word-break: break-all; }
+.hm-seite__kopf h3 a { color: inherit; }
+.hm-zahl { border-radius: 999px; padding: 2px 12px; font-size: .85rem; background: var(--neutral-10); color: var(--blue-0); }
+.hm-zahl--rot { background: rgba(229, 0, 43, .1); color: #b00021; }
+.hm-zahl--gruen { background: rgba(0, 166, 81, .12); color: #007a3c; }
+
+.hm-pill { justify-self: start; border: 1px solid var(--blue-50); border-radius: 999px; padding: 8px 18px; background: var(--white); color: var(--blue-50); font-family: var(--font-head); font-weight: 700; font-size: .9rem; cursor: pointer; }
+.hm-pill[aria-pressed='true'] { background: var(--blue-50); color: var(--white); }
+
+.hm-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+.hm-raster:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.hm-karte { margin: 0; display: grid; gap: 8px; }
+.hm-karte--schmal { max-width: 360px; }
+.hm-karte:only-child.hm-karte--breit { max-width: 960px; }
+.hm-karte figcaption { font-size: .85rem; color: var(--neutral-80); }
+.hm-karte__knopf { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 12px; overflow: hidden; outline-offset: 3px; }
+.hm-karte__knopf[aria-pressed='true'] { outline: 3px solid var(--blue-50); }
+
+.hm-bild { position: relative; line-height: 0; background: var(--neutral-10); }
+.hm-bild img { display: block; width: 100%; height: auto; filter: saturate(.6) brightness(1.05); }
+.hm-ebene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+/* Weicher Glow: breite, stark geblurrte Linien; Überlagerungen addieren sich zur „Hitze“. */
+.hm-ebene--glow { filter: blur(8px); }
+.hm-ebene--glow polyline { stroke-width: 22px; stroke-opacity: .28; }
+.hm-ebene--linie polyline { stroke-width: 3px; stroke-opacity: .55; }
+
+.hm-kommentare { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hm-kommentare li { background: var(--neutral-10); border-radius: 12px; padding: 12px 16px; }
+.hm-kommentare p { margin: 0; white-space: pre-wrap; }
+.hm-kommentare .hm-kommentare__meta { font-size: .85rem; color: var(--neutral-80); margin-bottom: 4px; }
+
+@media (max-width: 720px) {
+  .hm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-kpis dd { font-size: 1.8rem; }
+  .hm-seite { padding: 16px; border-radius: 16px; }
+  .hm-raster { grid-template-columns: minmax(0, 1fr); }
+  .hm-karte--schmal { max-width: none; }
+}

@@ -1,0 +1,37 @@
+/* Feste Leiste unten im Kunden-Ergebnis (components/konfigurator/ErgebnisLeiste.tsx) */
+.of #cfg .kf-leiste {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  border-top: 1px solid rgba(0, 0, 34, .08); box-shadow: 0 -8px 24px rgba(0, 0, 34, .06);
+  padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+}
+.of #cfg .kf-leiste-innen { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.of #cfg .kf-leiste-kosten { margin: 0; display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; color: var(--navy); }
+.of #cfg .kf-leiste-kosten span { flex-basis: 100%; font-size: 13px; color: var(--ux-muted); }
+.of #cfg .kf-leiste-kosten b { font-family: var(--head); font-size: 30px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.of #cfg .kf-leiste-kosten s { font-size: 18px; color: var(--ux-muted); font-variant-numeric: tabular-nums; }
+.of #cfg .kf-leiste-knoepfe { display: flex; gap: 10px; margin-left: auto; }
+/* Platz unten auf der Seite, damit Fuß und letzte Abschnitte nicht unter der Leiste liegen */
+body:has(.kf-leiste) { padding-bottom: 104px; }
+/* Feedback-Knöpfe des Nutzertests über die Leiste heben */
+body:has(.kf-leiste) .fb__ecke { bottom: 104px; }
+
+/* Wahl „Mit Installateur umsetzen“ und das Formular im Dialog */
+.kf-umsetzen-dialog { max-width: 640px; }
+.kf-umsetzen-dialog .ux-handoff-choices { margin: 8px 0 12px; }
+.kf-umsetzen-link { background: none; border: 0; padding: 8px 0; min-height: 44px; text-align: left; font: inherit; font-size: 14px; color: var(--ux-muted, #5B6478); cursor: pointer; }
+.kf-umsetzen-link b { color: var(--blue); font-weight: 600; }
+.of #cfg .kf-umsetzen { margin-top: 12px; align-self: flex-start; }
+
+@media (max-width: 720px) {
+  .of #cfg .kf-leiste { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .of #cfg .kf-leiste-innen { gap: 10px; }
+  .of #cfg .kf-leiste-kosten span { flex-basis: auto; }
+  .of #cfg .kf-leiste-kosten b { font-size: 24px; }
+  .of #cfg .kf-leiste-kosten s { font-size: 15px; }
+  .of #cfg .kf-leiste-knoepfe { width: 100%; margin-left: 0; }
+  .of #cfg .kf-leiste-knoepfe .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; font-size: 13px; line-height: 1.2; white-space: normal; }
+  body:has(.kf-leiste) { padding-bottom: 140px; }
+  body:has(.kf-leiste) .fb__ecke { bottom: 140px; }
+  .kf-umsetzen-dialog .ux-handoff-choices { grid-template-columns: 1fr; }
+}

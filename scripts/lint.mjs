@@ -20,6 +20,7 @@ const TYPES = {
   anfrage:      { req: ['id', 'kind', 'owner', 'status', 'to'], status: ['offen', 'zugesagt', 'abgelehnt'] },
   status:       { req: ['owner', 'updated'] },
   source:       { req: ['id', 'owner', 'origin'] },
+  wiki:         { req: ['id', 'kind', 'owner'], kind: ['source', 'entity', 'concept', 'workshop', 'synthesis', 'research'] },
   ledger:       { req: ['id', 'kind', 'owner', 'status', 'decisions'], status: ['entwurf', 'stabil'] },
   deliverable:  { req: ['id', 'owner', 'status'], status: ['offen', 'v1', 'final'] },
   capability:   { req: ['id', 'name', 'lead'] },
@@ -61,6 +62,7 @@ for (const f of files.filter(f => f.endsWith('.md'))) {
   const base = path.basename(f);
   const txt = fs.readFileSync(f, 'utf8');
   const prose = txt.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+  if (!f.includes(`${path.sep}00-inbox${path.sep}`)) // Rohmaterial bleibt unverändert, seine Links werden nicht geprüft
   for (const [, target] of prose.matchAll(/\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g)) {
     const t = target.trim();
     if (t.includes('…') || t.includes('<')) continue; // Platzhalter

@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EYONDhome · Integrierte Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   EYONDhome · Integrated Customer & Installer Journey — The Mobility House
+   hyperSPRINT Day 1 synthesis
+   ========================================================================== */
+:root{
+  --ink:#000022; --ink-2:#1d2140; --navy:#002254; --blue:#0066FF; --blue-d:#0049B6; --blue-dd:#00327C;
+  --blue-l:#E6F0FF; --bg:#F3F3F3; --paper:#FFFFFF; --line:#E3E5EC; --gray:#646880; --gray-l:#9A9DB0;
+  --c-cust:#FF6B2C; --c-cust-l:#FFF0E8;
+  --c-inst:#0E9F6E; --c-inst-l:#E6F6EF;
+  --c-tmh:#0066FF;  --c-tmh-l:#E6F0FF;
+  --c-ai:#7C4DFF;   --c-ai-l:#F0EAFF;
+  --ph-aw:#7FB2FF; --ph-co:#3D8BFF; --ph-de:#0066FF; --ph-fu:#0049B6; --ph-us:#00327C; --ph-ad:#00A3B4;
+  --theme:var(--blue); --theme-l:var(--blue-l);
+  --side-w:290px; --side-rail:64px;
+  --f:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%; overflow:hidden;}
+body{background:#F5F6F8; background-image:linear-gradient(135deg,#FFFFFF 0%,#F5F6F8 50%,#EAF1FF 100%);
+  color:var(--ink); font-family:var(--f); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{color:var(--ink); line-height:1.08; font-weight:800; letter-spacing:-.015em;}
+button{font:inherit; cursor:pointer;}
+.theme-aw{--theme:#3D8BFF; --theme-l:#EAF2FF;}
+.theme-or{--theme:var(--c-cust); --theme-l:var(--c-cust-l);}
+.theme-gr{--theme:var(--c-inst); --theme-l:var(--c-inst-l);}
+.theme-ai{--theme:var(--c-ai); --theme-l:var(--c-ai-l);}
+.theme-tl{--theme:var(--ph-ad); --theme-l:#E3F6F8;}
+
+/* ---------- App shell ---------- */
+#app{position:fixed; inset:0; display:flex;}
+#side{width:var(--side-w); flex:none; height:100%; padding:24px 18px 16px; background:rgba(255,255,255,.95);
+  border-right:1px solid var(--line); box-shadow:10px 0 28px rgba(0,0,34,.05); position:relative; z-index:30;
+  display:flex; flex-direction:column; transition:width .22s ease, padding .22s ease; overflow:hidden;}
+#side:before{content:""; position:absolute; top:0; left:0; right:0; height:5px;
+  background:linear-gradient(90deg,var(--c-cust),var(--c-inst),var(--blue),var(--c-ai));}
+.brand{display:flex; flex-direction:column; gap:10px; margin:6px 0 22px; color:var(--ink);}
+.brand .logo{width:178px; height:auto; display:block;}
+.brand .logo-mini{display:none; width:34px; height:auto; color:var(--blue);}
+.brand .t{font-size:12px; color:var(--gray); font-weight:600; line-height:1.35; white-space:nowrap;}
+.brand .t b{display:block; color:var(--ink); font-size:15px; font-weight:800; margin-bottom:1px;}
+#nav{flex:1; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:1px; margin:0 -6px; padding:0 6px;}
+#nav a.ch{display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:10px; color:var(--ink);
+  font-weight:600; font-size:14px; text-decoration:none; white-space:nowrap; cursor:pointer;}
+#nav a.ch .num{width:26px; height:26px; flex:none; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:12.5px; font-weight:800; color:var(--gray); background:var(--bg);}
+#nav a.ch .lbl{overflow:hidden; text-overflow:ellipsis;}
+#nav a.ch:hover{background:var(--bg);}
+#nav a.ch.active{background:#fff; box-shadow:0 6px 18px rgba(0,0,34,.08);}
+#nav a.ch.active .num{background:var(--blue); color:#fff;}
+#nav .sub{display:none; flex-direction:column; gap:1px; margin:2px 0 6px 37px;}
+#nav a.ch.active + .sub{display:flex;}
+#nav .sub a{display:block; padding:5px 9px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--gray);
+  text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;}
+#nav .sub a:hover{background:var(--bg); color:var(--ink);}
+#nav .sub a.active{color:var(--blue); background:var(--blue-l);}
+.side-foot{border-top:1px solid var(--line); padding-top:12px; margin-top:10px; display:flex; flex-direction:column; gap:8px;}
+.side-tools{display:flex; gap:6px; flex-wrap:wrap;}
+.side-tools button{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:6px 9px;
+  font-size:12px; font-weight:600; display:inline-flex; gap:6px; align-items:center; white-space:nowrap;}
+.side-tools button:hover{border-color:#c7cbe0;}
+.side-tools button.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+.side-tools kbd{font-family:var(--f); font-size:10px; color:var(--gray); border:1px solid var(--line); border-radius:4px; padding:0 4px;}
+.side-note{font-size:10.5px; color:var(--gray); white-space:nowrap;}
+#sideToggle{position:absolute; top:22px; right:12px; width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:#fff;
+  color:var(--gray); font-weight:700; display:flex; align-items:center; justify-content:center; z-index:2;}
+#app.collapsed #side{width:var(--side-rail); padding-left:10px; padding-right:10px;}
+#app.collapsed .brand .logo, #app.collapsed .brand .t, #app.collapsed #nav .lbl, #app.collapsed #nav .sub, #app.collapsed .side-foot{display:none;}
+#app.collapsed .brand .logo-mini{display:block; margin:34px auto 0;}
+#app.collapsed #sideToggle{right:auto; left:17px; top:12px;}
+#app.collapsed #nav a.ch{justify-content:center; padding:7px 0;}
+
+/* ---------- Stage ---------- */
+#stage{flex:1; min-width:0; position:relative; overflow:hidden;}
+#track{position:absolute; inset:0; display:flex; transition:transform .7s cubic-bezier(.65,.05,.25,1); will-change:transform;}
+.chapter{flex:none; width:100%; height:100%; position:relative;}
+.screens{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; scroll-snap-type:y mandatory; scroll-behavior:smooth; scrollbar-width:none;}
+.screens::-webkit-scrollbar{display:none;}
+.screen{position:relative; height:100%; scroll-snap-align:start; scroll-snap-stop:always; padding:6vh 5.5vw 7vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden;}
+.screen.tight{padding:3.2vh 2.4vw 2.6vh; justify-content:flex-start;}
+.pageno{position:absolute; right:2.2vw; bottom:2vh; font-size:11px; color:var(--gray-l); font-variant-numeric:tabular-nums; letter-spacing:.04em;}
+.src{position:absolute; left:5.5vw; right:8vw; bottom:2.4vh; font-size:11px; color:var(--gray-l); line-height:1.4;}
+.src a{color:inherit;}
+
+.kick{font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:800; color:var(--theme); margin-bottom:1.8vh; display:flex; align-items:center; gap:10px;}
+.kick:before{content:""; width:28px; height:3px; border-radius:2px; background:var(--theme);}
+.h-xxl{font-size:clamp(42px,6.6vw,108px); letter-spacing:-.03em;}
+.h-xl{font-size:clamp(34px,4.6vw,72px); letter-spacing:-.025em;}
+.h-l{font-size:clamp(26px,3vw,46px); letter-spacing:-.02em;}
+.h-m{font-size:clamp(20px,1.9vw,30px);}
+.lead{font-size:clamp(16px,1.45vw,22px); color:var(--ink-2); max-width:60ch; margin-top:2vh; line-height:1.5;}
+.muted{color:var(--gray);}
+.accent{color:var(--theme);}
+.rv{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+.screen.in .rv{opacity:1; transform:none;}
+.screen.in .rv.d1{transition-delay:.15s;} .screen.in .rv.d2{transition-delay:.3s;} .screen.in .rv.d3{transition-delay:.45s;}
+.screen.in .rv.d4{transition-delay:.6s;} .screen.in .rv.d5{transition-delay:.75s;} .screen.in .rv.d6{transition-delay:.9s;}
+
+/* ---------- Cover ---------- */
+.cover .h-xxl{max-width:13ch;}
+.cover .bar{width:140px; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c-cust),var(--c-inst),var(--blue),var(--c-ai)); margin:4vh 0 0;}
+.cover .meta{margin-top:4vh; font-size:13px; color:var(--gray); letter-spacing:.03em; display:flex; gap:18px; align-items:center; flex-wrap:wrap;}
+.cover .meta svg{height:16px; width:auto; color:var(--ink);}
+.chev-bg{position:absolute; right:-6vw; top:50%; transform:translateY(-50%); width:52vw; max-width:820px; opacity:.07; color:var(--blue); pointer-events:none;}
+.trio{display:flex; gap:10px; margin-top:3vh; flex-wrap:wrap;}
+.pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; background:#fff; border:1px solid var(--line);}
+.pill i{width:10px; height:10px; border-radius:50%; display:inline-block;}
+
+/* ---------- Summary ---------- */
+.sum-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:4vw; align-items:start; margin-top:3vh;}
+.sum-list{list-style:none; display:flex; flex-direction:column; gap:1.1vh;}
+.sum-list li{display:grid; grid-template-columns:34px 1fr; gap:14px; font-size:clamp(13px,.98vw,16px); line-height:1.4;}
+.sum-list li b{color:var(--ink);}
+.sum-list .n{width:30px; height:30px; border-radius:9px; background:var(--blue); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:1px;}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; box-shadow:0 8px 24px rgba(0,0,34,.05);}
+.card h4{font-size:16px; margin-bottom:6px;}
+.card p{font-size:14px; color:var(--ink-2); line-height:1.45;}
+.quote{border-left:4px solid var(--blue); padding:6px 0 6px 16px; font-size:clamp(15px,1.2vw,19px); line-height:1.45; color:var(--ink-2);}
+.quote small{display:block; font-size:12px; color:var(--gray); margin-top:6px; font-weight:600;}
+
+/* Triangle */
+.tri-wrap{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:3vw; align-items:center; flex:1; min-height:0;}
+.tri-svg{width:100%; height:100%; max-height:72vh;}
+.tri-svg text{font-family:var(--f);}
+.tri-side{display:flex; flex-direction:column; gap:1.4vh;}
+.role-card{border-radius:14px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--rc); cursor:default; transition:transform .2s, box-shadow .2s;}
+.role-card:hover{transform:translateX(4px); box-shadow:0 10px 26px rgba(0,0,34,.08);}
+.role-card h4{font-size:16px; display:flex; align-items:center; gap:8px;}
+.role-card p{font-size:13.5px; color:var(--ink-2); margin-top:4px; line-height:1.45;}
+.role-card .gets{font-size:12.5px; color:var(--gray); margin-top:6px;}
+.role-card .gets b{color:var(--rc);}
+
+/* Principles */
+.princ{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:3vh;}
+.princ .card{padding:16px 18px;}
+.princ .card .ic{font-size:22px; margin-bottom:6px;}
+
+/* ---------- Entry points ---------- */
+.entries{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:3vh;}
+.entry-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:10px; cursor:pointer;
+  transition:transform .2s, box-shadow .2s, border-color .2s; position:relative; overflow:hidden;}
+.entry-card:before{content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--ec);}
+.entry-card:hover{transform:translateY(-4px); box-shadow:0 16px 36px rgba(0,0,34,.10); border-color:var(--ec);}
+.entry-card .tag{font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ec);}
+.entry-card h3{font-size:clamp(17px,1.35vw,21px);}
+.entry-card p{font-size:13.5px; color:var(--ink-2); line-height:1.45;}
+.entry-card ol{list-style:none; display:flex; flex-direction:column; gap:6px; counter-reset:s; margin-top:2px;}
+.entry-card ol li{counter-increment:s; font-size:12.5px; line-height:1.4; display:grid; grid-template-columns:20px 1fr; gap:6px; color:var(--ink-2);}
+.entry-card ol li:before{content:counter(s); width:18px; height:18px; border-radius:50%; background:var(--bg); font-size:10.5px; font-weight:800; display:flex; align-items:center; justify-content:center; color:var(--gray); margin-top:1px;}
+.entry-card .joins{margin-top:auto; font-size:12px; font-weight:700; color:var(--gray); padding-top:8px; border-top:1px dashed var(--line);}
+.entry-card .joins b{color:var(--ink);}
+
+/* ---------- Journey map ---------- */
+.map-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:.6vh;}
+.map-head h2{font-size:clamp(22px,2.1vw,34px);}
+.map-head .hint{font-size:12.5px; color:var(--gray); display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+.map-head .hint kbd{font-family:var(--f); font-size:10.5px; border:1px solid var(--line); border-radius:4px; padding:1px 5px; background:#fff; color:var(--ink);}
+.btn{border:1px solid var(--line); background:#fff; border-radius:10px; height:34px; padding:0 13px; color:var(--ink); font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:7px; box-shadow:0 2px 6px rgba(0,0,34,.05);}
+.btn:hover{border-color:#c7cbe0;}
+.btn.primary{background:var(--ink); color:#fff; border-color:var(--ink);}
+.map-wrap{flex:1; min-height:0; position:relative;}
+#mapSvg{width:100%; height:100%; display:block;}
+#mapSvg text{font-family:var(--f);}
+.tp{cursor:pointer;}
+.tp circle.o{fill:#fff; stroke-width:3; transition:r .2s, fill .2s;}
+.tp text.num{font-weight:800; font-size:17px; text-anchor:middle; dominant-baseline:central; pointer-events:none;}
+.tp text.lab{font-weight:700; font-size:13.5px; text-anchor:middle; fill:var(--ink); pointer-events:none;}
+.tp:hover circle.o, .tp.sel circle.o{r:31;}
+.tp.sel circle.o{fill:var(--ink); stroke:var(--ink);}
+.tp.sel text.num{fill:#fff;}
+.tp.dim{opacity:.28;}
+.cell{cursor:pointer;}
+.cell rect{transition:opacity .2s;}
+.cell text{font-size:11.2px; letter-spacing:-.01em; font-weight:600; fill:var(--ink-2); text-anchor:middle; pointer-events:none;}
+.cell.dim{opacity:.25;}
+.lane-lbl text{font-size:14px; font-weight:800;}
+.lane-lbl text.s{font-size:11.5px; font-weight:600; fill:var(--gray);}
+.entry-chip{cursor:pointer;}
+.entry-chip rect{fill:#fff; stroke:var(--line); stroke-width:1.5; transition:stroke .2s, fill .2s;}
+.entry-chip:hover rect, .entry-chip.sel rect{stroke:var(--ec); stroke-width:2.5;}
+.entry-chip.sel rect{fill:var(--ecl);}
+.entry-chip text{font-size:12.5px; font-weight:700; fill:var(--ink);}
+.entry-chip text.k{font-size:11px; font-weight:800; fill:var(--ec);}
+.conv{fill:none; stroke:#cfd3e2; stroke-width:2; transition:stroke .2s, stroke-width .2s;}
+.conv.on{stroke:var(--ec); stroke-width:4;}
+.spine{fill:none; stroke:#d3d7e6; stroke-width:4;}
+.spine.flow{stroke:var(--blue); stroke-width:4; stroke-dasharray:6 14; animation:flow 1.2s linear infinite; opacity:.55;}
+@keyframes flow{to{stroke-dashoffset:-20;}}
+.ready-arc{fill:none; stroke:var(--c-ai); stroke-width:2.5; stroke-dasharray:7 7; animation:flow 1.4s linear infinite;}
+.loop-arc{fill:none; stroke:var(--ph-ad); stroke-width:2.5; stroke-dasharray:7 7; animation:flow 1.4s linear infinite reverse;}
+.conf-line{fill:none; stroke:var(--c-cust); stroke-width:3;}
+.conf-area{fill:url(#confGrad);}
+.token{fill:var(--c-cust); stroke:#fff; stroke-width:3; filter:drop-shadow(0 3px 6px rgba(0,0,34,.3));}
+
+/* Tooltip */
+#tip{position:fixed; z-index:80; pointer-events:none; background:var(--ink); color:#fff; border-radius:12px; padding:11px 14px; max-width:330px;
+  font-size:13px; line-height:1.4; box-shadow:0 14px 34px rgba(0,0,34,.3); opacity:0; transform:translateY(6px); transition:opacity .15s, transform .15s;}
+#tip.on{opacity:1; transform:none;}
+#tip b{display:block; font-size:14px; margin-bottom:3px;}
+#tip .ph{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#9fb8ff; font-weight:800; margin-bottom:4px;}
+#tip .roles{display:flex; gap:10px; margin-top:7px; font-size:11px; color:#c9cde0;}
+#tip .roles span{display:inline-flex; align-items:center; gap:4px;}
+#tip .roles i{width:8px; height:8px; border-radius:50%; display:inline-block;}
+
+/* Drawer */
+#scrim{position:absolute; inset:0; background:rgba(0,0,34,.18); opacity:0; pointer-events:none; transition:opacity .25s; z-index:40;}
+#scrim.on{opacity:1; pointer-events:auto;}
+#drawer{position:absolute; top:0; right:0; bottom:0; width:min(700px,56%); background:#fff; z-index:50; box-shadow:-20px 0 50px rgba(0,0,34,.16);
+  transform:translateX(104%); transition:transform .35s cubic-bezier(.4,.1,.2,1); display:flex; flex-direction:column;}
+#drawer.on{transform:none;}
+.dr-top{padding:20px 26px 14px; border-bottom:1px solid var(--line); position:relative;}
+.dr-top .ph{display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:#fff; background:var(--phc); border-radius:999px; padding:4px 11px;}
+.dr-top h3{font-size:clamp(22px,2vw,30px); margin-top:10px; display:flex; gap:12px; align-items:center;}
+.dr-top h3 .no{width:40px; height:40px; border-radius:12px; background:var(--ink); color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; flex:none;}
+.dr-top .one{font-size:15.5px; color:var(--ink-2); margin-top:8px; line-height:1.45;}
+.dr-nav{position:absolute; top:18px; right:18px; display:flex; gap:6px;}
+.dr-nav button{width:34px; height:34px; border-radius:9px; border:1px solid var(--line); background:#fff; font-weight:800; color:var(--ink);}
+.dr-nav button:hover{border-color:#c7cbe0;}
+.dr-body{flex:1; overflow-y:auto; padding:18px 26px 30px; display:flex; flex-direction:column; gap:18px;}
+.dr-sec h5{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--gray); margin-bottom:8px;}
+.dr-sec p{font-size:14.5px; line-height:1.55; color:var(--ink-2);}
+.roles3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.roles3 .r{border-radius:12px; padding:12px 13px; background:var(--rl); border-top:4px solid var(--rc);}
+.roles3 .r h6{font-size:12.5px; font-weight:800; color:var(--rc); margin-bottom:5px; display:flex; gap:6px; align-items:center;}
+.roles3 .r p{font-size:13px; line-height:1.45; color:var(--ink);}
+.assets{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.assets .col{border:1px solid var(--line); border-radius:12px; padding:11px 13px;}
+.assets .col h6{font-size:12px; font-weight:800; margin-bottom:6px; display:flex; align-items:center; gap:6px;}
+.assets ul{list-style:none; display:flex; flex-direction:column; gap:5px;}
+.assets li{font-size:13px; line-height:1.4; padding-left:14px; position:relative; color:var(--ink-2);}
+.assets li:before{content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:2px; background:var(--blue);}
+.assets .col.p li:before{background:var(--gray-l);}
+.ai-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.ai-grid .a{border-radius:12px; padding:11px 13px; background:var(--c-ai-l);}
+.ai-grid .a h6{font-size:12px; font-weight:800; color:var(--c-ai); margin-bottom:4px;}
+.ai-grid .a p{font-size:13px; line-height:1.45;}
+.ai-grid .a.agent{grid-column:1 / -1; background:linear-gradient(90deg,#EFE8FF,#F6F2FF); border:1px solid #DCCBFF;}
+.kpi{display:flex; gap:8px; flex-wrap:wrap;}
+.kpi span{font-size:12.5px; font-weight:700; background:var(--bg); border-radius:8px; padding:5px 10px;}
+.voices{display:flex; flex-direction:column; gap:10px;}
+.voices .quote{font-size:14px;}
+.fact{border-radius:12px; background:#FFF8E6; border:1px solid #F5DFA5; padding:11px 13px; font-size:13px; line-height:1.5;}
+.fact b{color:#8a5a00;}
+
+/* ---------- Concepts ---------- */
+.concepts{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:2.6vh;}
+.concept{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:7px; position:relative; transition:transform .2s, box-shadow .2s;}
+.concept:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,0,34,.08);}
+.concept .ic{width:36px; height:36px; border-radius:10px; background:var(--blue-l); color:var(--blue); display:flex; align-items:center; justify-content:center; font-size:18px;}
+.concept h4{font-size:15px; line-height:1.2;}
+.concept p{font-size:12.8px; line-height:1.45; color:var(--ink-2);}
+.concept .tps{display:flex; gap:4px; flex-wrap:wrap; margin-top:auto;}
+.tpchip{font-size:10.5px; font-weight:800; border-radius:6px; padding:2px 6px; background:var(--bg); color:var(--ink); cursor:pointer; border:1px solid transparent;}
+.tpchip:hover{border-color:var(--blue); color:var(--blue);}
+
+/* Home Passport */
+.hp{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1.15fr); gap:16px; margin-top:1.6vh; align-items:stretch;}
+.hp-def{display:flex; flex-direction:column; gap:10px;}
+.hp-def .card p{font-size:13.5px;}
+.hp-princ{list-style:none; display:flex; flex-direction:column; gap:7px;}
+.hp-princ li{font-size:12.8px; line-height:1.42; color:var(--ink-2); display:grid; grid-template-columns:24px 1fr; gap:8px;}
+.hp-princ li span{width:22px; height:22px; border-radius:7px; background:var(--ink); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+.hp-princ li b{color:var(--ink);}
+.hp-layers{display:flex; flex-direction:column; gap:6px;}
+.hp-layers .lh{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--gray); margin-bottom:2px;}
+.hl{display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:center; text-align:left; border:1px solid var(--line); background:#fff; border-radius:12px; padding:9px 12px; border-left:6px solid var(--lc); transition:all .2s;}
+.hl:hover{transform:translateX(3px); box-shadow:0 8px 20px rgba(0,0,34,.07);}
+.hl.on{background:var(--ink); border-color:var(--ink); border-left-color:var(--lc); color:#fff; transform:translateX(6px); box-shadow:0 12px 26px rgba(0,0,34,.18);}
+.hl .no{width:28px; height:28px; border-radius:8px; background:var(--lc); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;}
+.hl b{display:block; font-size:13.5px;}
+.hl small{display:block; font-size:11.5px; color:var(--gray); font-weight:600; line-height:1.3;}
+.hl.on small{color:#c9cde0;}
+.hp-detail{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; border-top:5px solid var(--lc);}
+.hp-detail h4{font-size:17px;}
+.hp-detail .q4{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+.hp-detail .q4 div{background:var(--bg); border-radius:10px; padding:9px 11px;}
+.hp-detail .q4 h6{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--gray); margin-bottom:4px;}
+.hp-detail .q4 p{font-size:12.5px; line-height:1.42;}
+.hp-detail .ex{font-size:12.5px; color:var(--ink-2); background:var(--blue-l); border-radius:10px; padding:9px 11px;}
+.hp-detail .ex b{color:var(--blue-d);}
+.hp-quality{display:flex; gap:4px; flex-wrap:wrap; align-items:center; font-size:11.5px; font-weight:700;}
+.hp-quality span{padding:4px 8px; border-radius:7px; background:var(--bg);}
+.hp-quality i{font-style:normal; color:var(--gray-l);}
+.hp-grow{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:14px;}
+.hp-grow .g{background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 11px; display:flex; flex-direction:column; gap:5px;}
+.hp-grow .g .t{font-size:12px; font-weight:800; display:flex; justify-content:space-between; gap:6px;}
+.hp-grow .g .t em{font-style:normal; color:var(--blue);}
+.hp-grow .bar{height:6px; border-radius:3px; background:var(--bg); overflow:hidden;}
+.hp-grow .bar i{display:block; height:100%; background:linear-gradient(90deg,#7FB2FF,#0066FF); border-radius:3px; width:0; transition:width 1.2s ease;}
+.screen.in .hp-grow .bar i{width:var(--w);}
+.hp-grow .g p{font-size:11.5px; line-height:1.35; color:var(--ink-2);}
+.hp-short{border-radius:14px; padding:12px 15px; background:var(--ink); color:#fff; cursor:pointer; transition:transform .2s;}
+.hp-short:hover{transform:translateX(4px);}
+.hp-short h4{color:#fff; font-size:15px; display:flex; gap:8px; align-items:center;}
+.hp-short p{font-size:12.8px; line-height:1.45; color:#d5d9ea; margin-top:4px;}
+.hp-short p b{color:#9fc2ff;}
+.tri-side .role-card{padding:11px 14px;}
+.tri-side .role-card p{font-size:12.8px;}
+.tri-side{gap:1vh;}
+
+/* Readiness */
+.ready{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); gap:3vw; margin-top:2.4vh; align-items:start;}
+.assets-tg{display:flex; flex-direction:column; gap:8px;}
+.tg{display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 13px; cursor:pointer; user-select:none; transition:border-color .2s, background .2s;}
+.tg .sw{width:38px; height:22px; border-radius:11px; background:#d7dbe8; position:relative; flex:none; transition:background .2s;}
+.tg .sw:after{content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .2s; box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.tg.on{border-color:var(--blue); background:var(--blue-l);}
+.tg.on .sw{background:var(--blue);}
+.tg.on .sw:after{left:19px;}
+.tg .tx{font-size:14px; font-weight:700;}
+.tg .tx small{display:block; font-size:11.5px; color:var(--gray); font-weight:600;}
+.presets{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;}
+.presets button{font-size:12px; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 11px;}
+.presets button:hover{border-color:var(--blue); color:var(--blue);}
+.unlocks{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.unl{border-radius:16px; padding:16px 18px; background:#fff; border:2px dashed #d3d7e6; position:relative; transition:all .3s;}
+.unl.on{border:2px solid var(--blue); box-shadow:0 14px 32px rgba(0,102,255,.14);}
+.unl .st{position:absolute; top:14px; right:14px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--bg); color:var(--gray);}
+.unl.on .st{background:var(--blue); color:#fff;}
+.unl h4{font-size:17px; padding-right:90px;}
+.unl .val{font-size:13px; color:var(--ink-2); margin-top:4px;}
+.unl ul{list-style:none; margin-top:9px; display:flex; flex-direction:column; gap:4px;}
+.unl li{font-size:12.5px; display:flex; gap:7px; align-items:center; color:var(--gray);}
+.unl li.ok{color:var(--ink);}
+.unl li i{width:15px; height:15px; border-radius:50%; flex:none; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-style:normal; background:#e8eaf2; color:var(--gray);}
+.unl li.ok i{background:var(--c-inst); color:#fff;}
+.ready-sum{margin-top:12px; border-radius:14px; background:var(--ink); color:#fff; padding:14px 18px; font-size:14px; line-height:1.5;}
+.ready-sum b{color:#9fc2ff;}
+.base-tile{border-radius:14px; padding:12px 16px; background:linear-gradient(90deg,var(--blue-l),#fff); border:1px solid #cfe0ff; margin-bottom:12px; font-size:13.5px;}
+.base-tile b{color:var(--blue-d);}
+
+/* ---------- AI chapter ---------- */
+.agents{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:2.4vh;}
+.agent{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; border-top:4px solid var(--ac);}
+.agent h4{font-size:14.5px; display:flex; gap:7px; align-items:center;}
+.agent .for{font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ac);}
+.agent p{font-size:12.5px; line-height:1.42; color:var(--ink-2);}
+.agent .tps{display:flex; gap:4px; flex-wrap:wrap; margin-top:auto;}
+.roles4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:2.4vh;}
+.role4{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px;}
+.role4 h3{font-size:18px; display:flex; gap:8px; align-items:center;}
+.role4 .q{font-size:12.5px; color:var(--gray); font-weight:600;}
+.role4 ul{list-style:none; display:flex; flex-direction:column; gap:7px;}
+.role4 li{font-size:13px; line-height:1.42; display:grid; grid-template-columns:34px 1fr; gap:8px; align-items:start;}
+.lines{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+.lines .card h4{display:flex; gap:8px; align-items:center;}
+.lines ul{list-style:none; margin-top:6px; display:flex; flex-direction:column; gap:4px;}
+.lines li{font-size:13px; line-height:1.4; padding-left:14px; position:relative; color:var(--ink-2);}
+.lines li:before{content:"–"; position:absolute; left:0; color:var(--gray);}
+
+/* ---------- Research ---------- */
+.facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:1.6vh;}
+.factc{background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 14px; display:flex; flex-direction:column; gap:4px;}
+.factc .big{font-size:clamp(19px,1.6vw,26px); font-weight:800; color:var(--blue); letter-spacing:-.02em; line-height:1.05;}
+.factc h4{font-size:14px;}
+.factc p{font-size:12px; line-height:1.4; color:var(--ink-2);}
+.screen.compact{padding-top:3vh; padding-bottom:3vh; justify-content:safe center; overflow-y:auto; scrollbar-width:none;}
+.screen.compact::-webkit-scrollbar{display:none;}
+.screen.compact .h-l{font-size:clamp(24px,2.6vw,40px);}
+.factc .so{font-size:12px; font-weight:700; color:var(--c-inst); margin-top:auto; padding-top:6px; border-top:1px dashed var(--line);}
+.factc .so:before{content:"→ Journey: "; color:var(--gray);}
+.factc a{font-size:11px; color:var(--gray-l);}
+
+/* ---------- Circular ---------- */
+.circ{display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:22px; flex:1; min-height:0; margin-top:1vh;}
+.circ-canvas{position:relative; min-height:0; display:flex; align-items:center; justify-content:center;}
+#circSvg{width:100%; height:100%; max-height:100%;}
+#circSvg text{font-family:var(--f);}
+.circ-side{display:flex; flex-direction:column; gap:10px; min-height:0;}
+.scen{display:flex; flex-direction:column; gap:6px;}
+.scen button{text-align:left; border:1px solid var(--line); background:#fff; border-radius:12px; padding:9px 12px; font-size:13px; font-weight:700; display:flex; gap:10px; align-items:center;}
+.scen button small{display:block; font-weight:600; color:var(--gray); font-size:11.5px;}
+.scen button.on{border-color:var(--ink); background:var(--ink); color:#fff;}
+.scen button.on small{color:#c9cde0;}
+.scen button .dot{width:12px; height:12px; border-radius:50%; flex:none;}
+.log{flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:7px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%); mask-image:linear-gradient(to bottom,transparent 0,#000 28%);}
+.msg{background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:13.5px; line-height:1.4; box-shadow:0 4px 12px rgba(0,0,34,.05);
+  animation:msgin .4s ease both; opacity:.55; border-left:4px solid var(--mc);}
+.msg:last-child{opacity:1; box-shadow:0 8px 22px rgba(0,0,34,.10);}
+.msg .who{display:flex; justify-content:space-between; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--gray); margin-bottom:2px; text-transform:uppercase;}
+.msg .who b{color:var(--mc);}
+@keyframes msgin{from{opacity:0; transform:translateY(10px);} to{transform:none;}}
+.circ-ctrl{display:flex; gap:6px;}
+.seg-lbl{font-size:19px; font-weight:800; fill:#fff; letter-spacing:.02em;}
+.door rect{fill:#fff; stroke:var(--line); stroke-width:1.5;}
+.door text{font-size:13px; font-weight:700; fill:var(--ink);}
+.jump{fill:none; stroke:#b8bfd6; stroke-width:1.6; stroke-dasharray:4 5;}
+.jump-lbl{font-size:12px; font-weight:600; fill:var(--gray);}
+
+/* ---------- Decisions ---------- */
+.dec{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:2.4vh;}
+.dec .card h4{font-size:15px; display:flex; gap:8px; align-items:flex-start;}
+.dec .card h4 span{flex:none; font-size:11px; font-weight:800; background:var(--c-cust-l); color:var(--c-cust); border-radius:6px; padding:2px 7px; margin-top:1px;}
+.dec .card p{font-size:13px; margin-top:4px;}
+.dec .card .rec{font-size:12.5px; margin-top:8px; color:var(--blue-d); font-weight:700;}
+
+/* Help overlay */
+#help{position:fixed; inset:0; background:rgba(0,0,34,.5); z-index:90; display:none; align-items:center; justify-content:center;}
+#help.on{display:flex;}
+#help .box{background:#fff; border-radius:18px; padding:26px 30px; min-width:380px; box-shadow:0 30px 60px rgba(0,0,0,.3);}
+#help h3{font-size:20px; margin-bottom:12px;}
+#help table{border-collapse:collapse; font-size:14px;}
+#help td{padding:5px 12px 5px 0;}
+#help kbd{font-family:var(--f); font-size:12px; border:1px solid var(--line); border-radius:5px; padding:2px 7px; background:var(--bg);}
+
+@media (max-width:1100px){
+  .concepts{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .agents{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .entries,.princ,.roles4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .screen{height:auto; min-height:100%;}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="tmhLogo" viewBox="0 0 180 18"><path fill="currentColor" d="M15.963 13.265h-1.67V9.631h-3.83v3.634H8.755V4.44h1.696v3.415h3.803V4.44h1.696v8.825h.014zm2.913-7.035V4.44h5.882v1.79h-5.882zm0 3.524V7.951h3.775v1.803h-3.775zm5.882 3.511h-5.882v-1.803h5.882v1.803zM51.02 8.866c0 .615-.11 1.202-.329 1.722-.218.532-.52.997-.889 1.393a4.13 4.13 0 0 1-1.313.943 3.864 3.864 0 0 1-1.627.341c-.575 0-1.122-.11-1.628-.341a3.832 3.832 0 0 1-1.313-.957 4.215 4.215 0 0 1-.903-1.393 4.586 4.586 0 0 1-.328-1.722c0-.6.11-1.174.328-1.707.205-.52.506-.997.903-1.42.37-.397.807-.725 1.313-.957a3.865 3.865 0 0 1 1.628-.342 3.83 3.83 0 0 1 1.627.355c.506.233.944.56 1.327.957.37.396.657.86.89 1.42.204.52.314 1.093.314 1.708zm-1.696 0c0-.205-.028-.45-.096-.71a2.424 2.424 0 0 0-.287-.71 2.395 2.395 0 0 0-.52-.615c-.547-.492-1.409-.71-2.12-.533a3.64 3.64 0 0 0-.561.218c-.192.11-.37.246-.533.397a3.22 3.22 0 0 0-.452.573c-.164.287-.26.56-.3.82 0 .041-.014.082-.028.137 0 .04-.014.082-.014.136-.013.082-.013.164-.013.273 0 .356.068.697.191.998.123.314.301.6.533.833.22.246.48.437.78.574.301.136.616.218.958.218.342 0 .642-.068.943-.204.288-.123.548-.315.78-.56.219-.233.397-.506.533-.82.124-.314.192-.656.206-1.025zM61.839 4.44h1.696v8.839H61.84v-8.84zm10.3 8.825h-5.882V4.44h1.697v7.035h4.185v1.79zM74.56 4.44h1.696v8.839H74.56v-8.84zm10.915 1.79h-2.694v7.035h-1.696V6.23h-2.709V4.44h7.113l-.014 1.79zm9.247-1.79l-3.146 5.628v3.197H89.88v-3.183L86.72 4.44h1.97l2.01 3.606 2.038-3.606h1.984zm13.911 8.825h-1.683V9.631h-3.83v3.634h-1.696V4.426h1.696v3.416h3.803V4.426h1.696l.014 8.84zm28.108-7.035V4.44h5.882v1.79h-5.882zm0 3.524V7.951h3.776v1.803h-3.776zm5.882 3.511h-5.882v-1.803h5.882v1.803zM40.98 4.44v8.839h-1.641v-7.09h-1.437v7.076h-1.641V6.19h-1.436v7.076h-1.642V4.44h7.797zM7.113 6.23H4.418v7.035h-1.71V6.23H0V4.44h7.113v1.79zm119.999-1.804V9.59c0 2.036-1.559 3.675-3.488 3.675s-3.488-1.64-3.488-3.675V4.426h1.71V9.59c.013 1.025.807 1.845 1.778 1.845s1.751-.82 1.778-1.845V4.426h1.71zm5.02.041c.779.123 1.532.533 1.997 1.175.123.164.246.355.314.56l-1.45.765c-.232-.56-.889-.874-1.477-.82-.67.055-1.067.697-.656 1.285.273.41.793.546 1.203.765.698.396 1.409.67 1.82 1.407.519.929.369 2.09-.356 2.869-1.081 1.147-3.146 1.01-4.227-.082a3.626 3.626 0 0 1-.615-.902l1.422-.765c.288.656 1.272 1.08 1.929.697a.808.808 0 0 0 .342-.97c-.151-.396-.602-.56-.944-.752-.875-.491-1.942-.915-2.325-1.912-.41-1.066-.027-2.432 1.026-2.992.629-.328 1.327-.437 1.997-.328zM58.748 8.852c.424.465.684 1.093.684 1.763 0 1.461-1.19 2.65-2.654 2.65h-4.13V11.49h4.226a.837.837 0 0 0 .834-.833.846.846 0 0 0-.834-.834h-4.227V7.91h4.227a.837.837 0 0 0 .834-.833.846.846 0 0 0-.834-.834h-4.227V4.44h4.186a2.652 2.652 0 0 1 2.599 2.65c0 .67-.26 1.298-.684 1.762zm55.739-4.426c-2.298 0-4.158 1.981-4.158 4.426 0 2.446 1.86 4.427 4.158 4.427s4.158-1.981 4.158-4.427c0-2.445-1.86-4.426-4.158-4.426zm0 7.05c-1.368 0-2.462-1.175-2.462-2.624 0-1.448 1.108-2.622 2.462-2.622s2.462 1.174 2.462 2.622c0 1.449-1.094 2.623-2.462 2.623z"/><path fill="var(--blue)" d="M162.504 10.344a1.64 1.64 0 0 0 0-2.306L154.483 0l-1.857 1.86a1.64 1.64 0 0 0 0 2.307l5.052 4.985-6.203 6.216 1.858 1.862a1.63 1.63 0 0 0 2.301 0l6.87-6.886zM171.015 10.344a1.638 1.638 0 0 0 0-2.306L162.994 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885h.001zM179.525 8.038L171.505 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885a1.636 1.636 0 0 0 0-2.306v-.001z"/></symbol>
+    <symbol id="chev" viewBox="150 0 30 18"><path fill="currentColor" d="M162.504 10.344a1.64 1.64 0 0 0 0-2.306L154.483 0l-1.857 1.86a1.64 1.64 0 0 0 0 2.307l5.052 4.985-6.203 6.216 1.858 1.862a1.63 1.63 0 0 0 2.301 0l6.87-6.886zM171.015 10.344a1.638 1.638 0 0 0 0-2.306L162.994 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885h.001zM179.525 8.038L171.505 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885a1.636 1.636 0 0 0 0-2.306v-.001z"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <aside id="side">
+    <button id="sideToggle" title="Menü (M)">«</button>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 180 18" aria-label="The Mobility House"><use href="#tmhLogo"/></svg>
+      <svg class="logo-mini" viewBox="150 0 30 18"><use href="#chev"/></svg>
+      <div class="t"><b>EYONDhome · Integrierte Journey</b>hyperSPRINT · Synthese Tag 1</div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="side-tools">
+        <button data-tool="full">Vollbild <kbd>F</kbd></button>
+        <button data-tool="menu">Menü <kbd>M</kbd></button>
+        <button data-tool="help">Tasten <kbd>?</kbd></button>
+      </div>
+      <div class="side-note">→ Kapitel · ↓ Screen · Touchpoint anklicken</div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="track">
+
+<!-- ================= A · ZUSAMMENFASSUNG ================= -->
+<section class="chapter" data-num="A" data-title="Zusammenfassung" data-short="Zusammenfassung">
+ <div class="screens">
+  <article class="screen cover" data-title="Titel">
+    <svg class="chev-bg" viewBox="150 0 30 18"><use href="#chev"/></svg>
+    <div class="kick rv">EYONDhome · Spezifikation der integrierten Journey</div>
+    <h1 class="h-xxl rv d1">Ein Zuhause.<br>Drei Partner.<br><span style="color:var(--blue)">Eine Journey.</span></h1>
+    <p class="lead rv d2">Wie Hausbesitzer:in, Installateur und The Mobility House eine gemeinsame, KI-gestützte Journey durchlaufen: vom ersten Impuls bis zu einem Zuhause, das Geld verdient – und wieder zurück zum nächsten Kunden.</p>
+    <div class="trio rv d3">
+      <span class="pill"><i style="background:var(--c-cust)"></i>Hausbesitzer:in</span>
+      <span class="pill"><i style="background:var(--c-inst)"></i>Installateur</span>
+      <span class="pill"><i style="background:var(--c-tmh)"></i>The Mobility House</span>
+      <span class="pill"><i style="background:var(--c-ai)"></i>KI-Agenten in jedem Schritt</span>
+    </div>
+    <div class="bar rv d4"></div>
+    <div class="meta rv d4"><svg viewBox="0 0 180 18"><use href="#tmhLogo"/></svg><span>hyperSPRINT · Synthese Map Day · Entwurf zur Diskussion im Team · 1. Dez. 2026</span></div>
+  </article>
+
+  <article class="screen compact" data-title="Management Summary">
+    <div class="kick rv">Management Summary</div>
+    <h2 class="h-l rv d1" style="max-width:28ch">Wir gewinnen mit dem Installateur und über den Installateur – nie an ihm vorbei.</h2>
+    <div class="sum-grid">
+      <ul class="sum-list rv d2">
+        <li><span class="n">1</span><span><b>Viele Türen, eine Journey.</b> Kund:innen kommen auf vier Wegen: Der Installateur spricht sie an, sie fragen einen Partner-Installateur, ihr Installateur ist noch kein Partner, oder sie haben gar keinen Installateur. Alle vier münden in denselben <b>Home Check</b> und denselben gemeinsamen <b>Home Passport</b>.</span></li>
+        <li><span class="n">2</span><span><b>Der Installateur ist das Gesicht, TMH ist der Motor.</b> Der Installateur hat das Vertrauen, den Termin vor Ort und die Hardware-Marge. TMH übernimmt alles Schwierige: Energiemarkt, Tarif, Flex-Vermarktung, Software, Kompatibilität, Papierkram, Second-Level-Support.</span></li>
+        <li><span class="n">3</span><span><b>Niemand wird abgewiesen.</b> Ein <b>Readiness-Pfad</b> zeigt, was heute geht und was später freigeschaltet wird (bidi-fähiges Auto, Smart Meter, Netzbetreiber bereit für MiSpeL). Wer noch nicht ganz bereit ist, bekommt einen <b>Ready-Pass</b>: jetzt starten, später automatisch upgraden.</span></li>
+        <li><span class="n">4</span><span><b>Einfacher Kern, modularer Mehrwert.</b> HEMS + einfacher Tarif, am Küchentisch in unter 10 Minuten erklärt; der Flex-Bonus als modulares Add-on, bezahlt in der Einheit, die der Markt schon nutzt: <b>pro angesteckter Stunde</b>.</span></li>
+        <li><span class="n">5</span><span><b>Digital zuerst, Print immer, KI überall.</b> Zehn KI-Agenten bereiten vor, erklären, werten Fotos aus, füllen Formulare aus, überwachen und machen Upselling. Menschen übernehmen Vertrauen, Installation und Entscheidungen. Jedes digitale Asset gibt es auch als Print-Version.</span></li>
+        <li><span class="n">6</span><span><b>Die Journey ist ein Kreislauf.</b> Nachweisbarer Nutzen (der Magic Moment), Upgrades zur richtigen Zeit und Empfehlungen aus der Community holen Kund:innen zurück und bringen neue.</span></li>
+      </ul>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card rv d3"><h4>Warum es zusammenpasst</h4><p>Jeder Partner bekommt, was er von den anderen braucht. Kund:innen bekommen <b>Ersparnis, Autarkie und Kontrolle</b> ohne Aufwand. Der Installateur bekommt <b>Leads, Werkzeuge und wiederkehrende Hardware-Aufträge</b> ohne After-Sales-Ärger. TMH bekommt <b>flexible Assets zu niedrigen Akquisekosten</b> und langlebige Kundenbeziehungen. Ein gemeinsamer Home Passport heißt: Niemand fragt zweimal dasselbe.</p></div>
+        <div class="quote rv d4">Das Vertrauen liegt beim Elektriker. Wenn wir den begeistern – mit einem Angebot, das er in drei Sätzen erklären kann – macht er unser Marketing.<small>Herbert Diess, Experteninterview Tag 1 (sinngemäß)</small></div>
+        <div class="quote rv d5" style="border-color:var(--c-inst)">Ich brauche keine Incentivierung. Ich brauche ein Produkt, das funktioniert, und den einfachsten möglichen Stromvertrag.<small>Installateur Lars, Interview Tag 1 (sinngemäß)</small></div>
+      </div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen" data-title="Warum die drei passen">
+    <div class="kick rv">Warum die drei Player perfekt zusammenpassen</div>
+    <h2 class="h-l rv d1">Drei Partner, ein gemeinsamer Datensatz.</h2>
+    <div class="tri-wrap" style="margin-top:2vh">
+      <svg class="tri-svg rv d2" viewBox="0 0 760 600" id="triSvg"></svg>
+      <div class="tri-side">
+        <div class="role-card rv d2" style="--rc:var(--c-cust)"><h4><span style="color:var(--c-cust)">●</span> Hausbesitzer:in</h4><p>Will niedrigere Energiekosten, Autarkie und ein Auto, das für sie arbeitet – ohne Kontrollverlust und ohne Energieexpert:in werden zu müssen.</p><div class="gets"><b>Bekommt:</b> ein vertrautes Gesicht, ein ehrliches Angebot, Nutzen nach dem Prinzip „einrichten und vergessen“, ein Auto, das nie leer ist, wenn man es braucht.</div></div>
+        <div class="role-card rv d3" style="--rc:var(--c-inst)"><h4><span style="color:var(--c-inst)">●</span> Installateur</h4><p>Vertrauensanker und Gatekeeper. Verdient an Hardware und Installation, hat zu wenig Personal, hasst unbezahlten After-Sales.</p><div class="gets"><b>Bekommt:</b> vorqualifizierte Leads, eine Drei-Satz-Story, geführte Inbetriebnahme, Remote-Second-Level-Support, Folgeaufträge.</div></div>
+        <div class="role-card rv d4" style="--rc:var(--c-tmh)"><h4><span style="color:var(--c-tmh)">●</span> The Mobility House</h4><p>Der Motor: ChargeLine BD, HEMS, EYOND-Tarif, Flex-Vermarktung, Kompatibilität mit Autos und Geräten, digitale Journey, KI-Agenten.</p><div class="gets"><b>Bekommt:</b> flexible Haushalte zu niedrigen CAC, lange Kundenlebensdauer, einen Installateurkanal, der ohne großes Marketingbudget skaliert.</div></div>
+        <div class="role-card rv d5" style="--rc:var(--c-ai)"><h4><span style="color:var(--c-ai)">●</span> KI-Ebene</h4><p>Arbeitet für alle drei: bereitet vor, erklärt, füllt Formulare aus, überwacht, lernt. Räumt die „Prozesse aus der Hölle“ aus dem Weg.</p><div class="gets"><b>Regel:</b> Agenten bereiten vor und führen aus; Menschen schaffen Vertrauen, installieren und entscheiden.</div></div>
+        <div class="hp-short rv d6" onclick="goTo(2,1)"><h4>🪪 Home Passport, kurz erklärt</h4><p>Die <b>digitale Akte des Zuhauses</b>: Haus, Geräte, Zähler, Verträge, Wünsche und Verlauf an einem Ort. Er <b>gehört der Kundin</b>; Installateur, TMH und KI-Agenten arbeiten mit ihrer Freigabe darauf. Einmal erfassen, nie wieder fragen – und er wächst mit jeder Station der Journey. <b>→ Details in Kapitel C</b></p></div>
+      </div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen" data-title="Gestaltungsprinzipien">
+    <div class="kick rv">Gestaltungsprinzipien für jeden Touchpoint</div>
+    <h2 class="h-l rv d1">Acht Regeln, denen die Journey folgt.</h2>
+    <div class="princ">
+      <div class="card rv d1"><div class="ic">🤝</div><h4>Nie am Installateur vorbei</h4><p>Alle Kund:innen bekommen einen Installateur: ihren eigenen, einen neu onboardeten oder einen vermittelten Partner. Leads gehen als Geschenk an Installateure.</p></div>
+      <div class="card rv d1"><div class="ic">🪪</div><h4>Einmal fragen</h4><p>Ein Home Passport, geteilt mit Einwilligung. Fotos, Geräte, Zählerdaten und Entscheidungen werden einmal erfasst und überall wiederverwendet.</p></div>
+      <div class="card rv d2"><div class="ic">🪜</div><h4>Dort starten, wo man steht</h4><p>Readiness-Pfad + Ready-Pass: keine Sackgasse. Nutzen ab Tag 1, Freischaltungen später.</p></div>
+      <div class="card rv d2"><div class="ic">⏱️</div><h4>10-Minuten-Energiegespräch</h4><p>Der Tarif muss ins Küchentischgespräch passen. Einfacher Kern, modulare Extras.</p></div>
+      <div class="card rv d3"><div class="ic">🔋</div><h4>Kund:innen behalten die Kontrolle</h4><p>Mobilitätsreserve, Abfahrtszeit, Override per Fingertipp. Die Sorge beantworten, bevor sie ausgesprochen wird.</p></div>
+      <div class="card rv d3"><div class="ic">✅</div><h4>Beweise statt Versprechen</h4><p>Ehrliche Spannbreiten vorab, dann echte Zahlen: Story der ersten Nacht, Monatsnutzen, Dashboard für den Installateur.</p></div>
+      <div class="card rv d4"><div class="ic">📱</div><h4>Digital zuerst, Print-freundlich</h4><p>Jedes Asset funktioniert auf dem Handy und auf Papier. Digital ist optional, nie eine Hürde.</p></div>
+      <div class="card rv d4"><div class="ic">✨</div><h4>KI in jedem Schritt</h4><p>Agenten erstellen, beantworten, beraten und führen aus. Die Journey wird jede Woche besser.</p></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= B · JOURNEY ================= -->
+<section class="chapter theme-aw" data-num="B" data-title="Journey Map" data-short="Journey Map">
+ <div class="screens">
+  <article class="screen" data-title="Vier Einstiegspunkte">
+    <div class="kick rv">Einstiegspunkte</div>
+    <h2 class="h-l rv d1">Vier Wege hinein, eine gemeinsame Journey.</h2>
+    <p class="lead rv d1" style="max-width:80ch">Egal wie Kund:innen ankommen – der erste relevante Schritt ist derselbe: ein Home Check, der den gemeinsamen Home Passport anlegt. Klick auf einen Einstieg, um zu sehen, wie er in die Journey mündet.</p>
+    <div class="entries" id="entryCards"></div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen tight" data-title="Integrierte Journey Map">
+    <div class="map-head">
+      <div><div class="kick" style="margin-bottom:.6vh">Die integrierte Journey · 14 Touchpoints</div><h2>Kund:in, Installateur und The Mobility House – Schritt für Schritt</h2></div>
+      <div class="hint"><span>Hover = Kurzinfo · Klick = Spezifikation · <kbd>←</kbd><kbd>→</kbd> durchgehen · <kbd>Esc</kbd> schließen</span>
+        <button class="btn" id="mapPlay">▶ Journey durchgehen</button><button class="btn primary" id="mapOpen1">Touchpoint 1 öffnen</button></div>
+    </div>
+    <div class="map-wrap"><svg id="mapSvg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid meet"></svg></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= C · KONZEPTE ================= -->
+<section class="chapter theme-gr" data-num="C" data-title="Kernkonzepte" data-short="Konzepte">
+ <div class="screens">
+  <article class="screen" data-title="Zehn Kernkonzepte">
+    <div class="kick rv">Kernkonzepte</div>
+    <h2 class="h-l rv d1">Die Ideen, die die Journey zusammenhalten.</h2>
+    <div class="concepts" id="conceptGrid"></div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Home Passport im Detail">
+    <div class="kick rv">Kernkonzept im Detail · Home Passport</div>
+    <h2 class="h-l rv d1">Das gemeinsame Gedächtnis eines Zuhauses.</h2>
+    <div class="hp">
+      <div class="hp-def rv d2">
+        <div class="card"><h4>Was ist der Home Passport?</h4><p>Die <b>digitale Akte eines Zuhauses</b>: ein lebendiger Datensatz, der alles bündelt, was über Haus, Geräte, Zähler, Verträge und Wünsche eines Haushalts bekannt ist. Er <b>gehört der Kundin</b>. Installateur, TMH und KI-Agenten arbeiten mit ihrer Freigabe darauf. Technisch ist er der <b>digitale Zwilling</b> des Hauses.</p></div>
+        <div class="card"><h4>Wie funktioniert er?</h4>
+          <ul class="hp-princ" style="margin-top:6px">
+            <li><span>1</span><div><b>Einmal erfassen, überall nutzen.</b> Was im Home Check, per Foto oder von der Rechnung kommt, wird einmal gespeichert und an jedem Touchpoint wiederverwendet.</div></li>
+            <li><span>2</span><div><b>Die Kundin hat die Hoheit.</b> Sie sieht alles, gibt Bereiche je Partner frei und kann Freigaben jederzeit widerrufen (DSGVO).</div></li>
+            <li><span>3</span><div><b>Er wächst mit der Journey.</b> Start mit wenigen Angaben, dann vollständiger und verlässlicher mit jedem Schritt.</div></li>
+            <li><span>4</span><div><b>Arbeitsgrundlage für Agenten.</b> Agenten lesen und schreiben nach festen Rechten; jede Änderung ist protokolliert (wer, wann, warum). Daraus entstehen Next Best Actions und Upgrade-Trigger.</div></li>
+          </ul></div>
+        <div class="card" style="padding:12px 16px"><h4 style="font-size:14px">Jeder Eintrag hat eine Verlässlichkeitsstufe</h4>
+          <div class="hp-quality" style="margin-top:6px"><span>geschätzt</span><i>→</i><span>angegeben</span><i>→</i><span>per Foto erkannt</span><i>→</i><span>vom Installateur bestätigt</span><i>→</i><span style="background:var(--blue);color:#fff">live gemessen</span></div></div>
+      </div>
+      <div class="hp-layers rv d3"><div class="lh">Aufbau · 6 Schichten (anklicken)</div><div id="hpLayers" style="display:flex;flex-direction:column;gap:6px"></div></div>
+      <div class="rv d4" id="hpDetail"></div>
+    </div>
+    <div class="rv d5" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gray);margin-top:14px">So wächst der Home Passport entlang der Journey (Vollständigkeit)</div>
+    <div class="hp-grow rv d5" id="hpGrow" style="margin-top:6px"></div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen" data-title="Readiness-Pfad & Ready-Pass">
+    <div class="kick rv">Konzept im Detail · Readiness-Pfad & Ready-Pass</div>
+    <h2 class="h-l rv d1">Nicht jeder braucht heute schon alles.</h2>
+    <p class="lead rv d1" style="max-width:86ch">Schalte ein, was ein Haushalt hat. Der EYONDhome-Kern funktioniert immer; jede Freischaltung leuchtet auf, sobald ihre Voraussetzungen erfüllt sind. Was noch nicht bereit ist, landet auf dem <b>Ready-Pass</b> – einer Warteposition, die TMH beobachtet und automatisch freischaltet.</p>
+    <div class="ready">
+      <div class="rv d2">
+        <div class="presets" id="presets"></div>
+        <div class="assets-tg" id="assetToggles"></div>
+      </div>
+      <div class="rv d3">
+        <div class="base-tile"><b>EYONDhome-Kern (immer):</b> HEMS + einfacher EYOND-Tarif + App. Optimiert, was vorhanden ist – die Kund:innen behalten die Kontrolle. Funktioniert auch mit vorhandenen Wallboxen und Geräten anderer Hersteller.</div>
+        <div class="unlocks" id="unlocks"></div>
+        <div class="ready-sum" id="readySum"></div>
+      </div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= D · DIGITAL & KI ================= -->
+<section class="chapter theme-ai" data-num="D" data-title="Digital & KI" data-short="Digital & KI">
+ <div class="screens">
+  <article class="screen" data-title="Vier Aufgaben für KI">
+    <div class="kick rv">Wo Digital und KI helfen</div>
+    <h2 class="h-l rv d1">Vier Aufgaben, die KI an jedem Touchpoint übernimmt.</h2>
+    <div class="roles4" id="aiRoles"></div>
+    <div class="lines rv d4">
+      <div class="card"><h4>👤 Human Line: was bei Menschen bleibt</h4><ul><li>Vertrauen und Beziehung am Küchentisch (Installateur)</li><li>Physische Installation und Sicherheitsabnahme</li><li>Entscheidungen zu Preis, Vertrag und Partnern; Ausnahmen und Beschwerden</li><li>Freigabe von Agentenvorschlägen, die die Journey verändern (Selbstverbesserungs-Loop)</li></ul></div>
+      <div class="card"><h4>✨ Agent Line: was Agenten übernehmen</h4><ul><li>Vorbereitung: Home Check, Foto-Begehung, Angebotsentwürfe, Ersparnisblätter</li><li>Papierkram: Wechsel, Zähler, Netzbetreiber- und §14a-Anmeldung, Protokolle</li><li>Monitoring: Aufträge, Anlagen, Trigger, Vertragsfenster</li><li>Content: co-gebrandete Assets je Installateur und Kanal, per A/B-Test optimiert</li></ul></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen" data-title="Das Agenten-Team">
+    <div class="kick rv">Das Agenten-Team</div>
+    <h2 class="h-l rv d1">Zehn Agenten, die für alle drei Partner arbeiten.</h2>
+    <p class="lead rv d1" style="max-width:90ch">Jeder Agent liest aus dem gemeinsamen Home Passport und schreibt hinein. Klick auf einen Touchpoint-Chip, um in die Journey Map zu springen. Wo Human Line und Agent Line genau verlaufen, entscheiden wir am Mittwoch.</p>
+    <div class="agents" id="agentGrid"></div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= E · MARKTFAKTEN ================= -->
+<section class="chapter theme-or" data-num="E" data-title="Marktfakten" data-short="Marktfakten">
+ <div class="screens">
+  <article class="screen compact" data-title="Was die Journey berücksichtigen muss">
+    <div class="kick rv">Recherche · was die Journey berücksichtigen muss (Stand Dez. 2026)</div>
+    <h2 class="h-l rv d1">Externe Fakten, die die Touchpoints prägen.</h2>
+    <div class="facts" id="factGrid"></div>
+    <div style="font-size:11px;color:var(--gray-l);margin-top:8px">Zahlen wie in öffentlichen Quellen berichtet (pv magazine, BNetzA, Verbraucherzentrale, electrive, metrify/Enpal, Studien zur V2G-Akzeptanz); vor externer Verwendung prüfen.</div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= F · NICHT-LINEAR ================= -->
+<section class="chapter theme-tl" data-num="F" data-title="Die lebendige Journey" data-short="Lebendige Journey">
+ <div class="screens">
+  <article class="screen tight" data-title="Zirkuläre, nicht-lineare Journey">
+    <div class="map-head">
+      <div><div class="kick" style="margin-bottom:.6vh">Nicht-lineare Sicht</div><h2>Echte Journeys drehen Schleifen, springen und starten neu</h2></div>
+      <div class="hint">Jeder Punkt ist ein Haushalt. Die Türen außen sind Einstiegspunkte. Wähle eine Geschichte, um einer Familie zu folgen.</div>
+    </div>
+    <div class="circ">
+      <div class="circ-canvas"><svg id="circSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="circ-side">
+        <div class="scen" id="scenList"></div>
+        <div class="circ-ctrl"><button class="btn" id="scPrev">◀</button><button class="btn primary" id="scPlay">❚❚ Pause</button><button class="btn" id="scNext">▶</button><button class="btn" id="scAll">Alle Haushalte</button></div>
+        <div class="log" id="scLog"></div>
+      </div>
+    </div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= G · OFFENE ENTSCHEIDUNGEN ================= -->
+<section class="chapter" data-num="G" data-title="Offene Entscheidungen" data-short="Entscheidungen">
+ <div class="screens">
+  <article class="screen" data-title="Entscheidungen für Di/Mi">
+    <div class="kick rv">Im Sprint zu entscheiden</div>
+    <h2 class="h-l rv d1">Wovon die Journey noch abhängt.</h2>
+    <div class="dec" id="decGrid"></div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+    </div>
+    <div id="scrim"></div>
+    <aside id="drawer" aria-hidden="true"></aside>
+  </main>
+</div>
+<div id="tip"></div>
+<div id="help"><div class="box"><h3>Tastatur</h3><table>
+  <tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>Nächstes / vorheriges Kapitel (bei geöffnetem Touchpoint: nächster / vorheriger Touchpoint)</td></tr>
+  <tr><td><kbd>↓</kbd> <kbd>↑</kbd></td><td>Nächster / vorheriger Screen</td></tr>
+  <tr><td><kbd>Leertaste</kbd> <kbd>Bild↓</kbd></td><td>Vorwärts (Presenter)</td></tr>
+  <tr><td><kbd>F</kbd></td><td>Vollbild</td></tr>
+  <tr><td><kbd>M</kbd></td><td>Menü einklappen</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Panel schließen</td></tr>
+</table></div></div>
+
+<script>
+/* =====================================================================
+   DATEN
+   ===================================================================== */
+const ROLES={c:{n:'Hausbesitzer:in',c:'var(--c-cust)',l:'var(--c-cust-l)'},i:{n:'Installateur',c:'var(--c-inst)',l:'var(--c-inst-l)'},t:{n:'The Mobility House',c:'var(--c-tmh)',l:'var(--c-tmh-l)'},a:{n:'KI-Agent',c:'var(--c-ai)',l:'var(--c-ai-l)'}};
+const PHASES=[
+  {k:'aw',n:'Awareness',c:'#7FB2FF',from:0,to:0},
+  {k:'co',n:'Consideration',c:'#3D8BFF',from:1,to:4},
+  {k:'de',n:'Entscheidung',c:'#0066FF',from:5,to:7},
+  {k:'fu',n:'Umsetzung',c:'#0049B6',from:8,to:10},
+  {k:'us',n:'Nutzung & Wachstum',c:'#00327C',from:11,to:12},
+  {k:'ad',n:'Empfehlung',c:'#00A3B4',from:13,to:13}
+];
+function phaseOf(i){return PHASES.find(p=>i>=p.from&&i<=p.to);}
+
+const TP=[
+{s:`Erster Impuls`, t:`Erster Impuls`, lead:[2,1,1], conf:.42,
+ lanes:[`wird neugierig`,`erkennt Bedarf vor Ort`,`Content · OEM-Empfehlung`,`Content Studio`],
+ one:`Der erste Impuls – vom Installateur, einem Autohersteller, aus dem Netz, von einem KI-Assistenten oder aus der Nachbarschaft.`,
+ what:`Viele Türen, ein Ziel. Jeder erste Kontakt (Gespräch mit dem Installateur, OEM-Konfigurator von Mercedes oder VW/Elli, Suche und KI-Antworten, Social Stories, Presse, Systempartner wie Fertighaushersteller oder Großhandel) führt zum selben nächsten Schritt: dem Home Check. Jede Tür ist markiert, damit wir sehen, welcher Kanal funktioniert.`,
+ cust:`Hört ein einfaches Versprechen von jemandem, dem sie vertraut: „Dein Auto und dein Haus können deine Stromrechnung senken – und du behältst die Kontrolle.“ Ein Link oder QR-Code, keine Formulare.`,
+ inst:`Bekommt sofort einsetzbares, co-gebrandetes Material für Gespräche, die er ohnehin führt (neue PV, Wärmepumpe, Wallbox) – und einen Weg, seinen Kundenbestand zu reaktivieren.`,
+ tmh:`Marken- und Content-Maschine, OEM-Empfehlungsstrecken (z. B. Mercedes vermittelt Home-Kund:innen mit PV), Kanal-Landingpages, Partnerkarte, Tracking je Tür.`,
+ ad:[`Kanal-Landingpages (OEM, Installateur, Suche)`,`90-Sek.-Video „Dein Auto versorgt dein Haus“`,`Social Stories von Kund:innen`,`Co-gebrandeter Installateur-Link / QR`,`FAQ, strukturiert für KI-Suchantworten`],
+ ap:[`Installateur-Flyer und Leave-behind-Karte mit QR`,`Showroom-Poster / Thekenaufsteller`,`Infoabend-Kit für Installateur-Events`],
+ ai:{create:`Das Content Studio erzeugt kanal- und installateurspezifische Landingpages, Posts und Flyer im Branding des Installateurs in Minuten; Agenten testen Varianten per A/B-Test gegen synthetische skeptische Kund:innen.`,answer:`Beantwortet „Funktioniert das mit meinem Auto / meiner PV?“ auf der Website und in KI-Suchantworten.`,consult:`Erkennt den Ausgangspunkt (Auto zuerst, PV zuerst, Wärme zuerst) und passt die Story an.`,agent:[`Content Studio`,`Hält jede Tür aktuell, testet Texte, lernt, welcher Kanal konvertiert, und spielt die Ergebnisse ans Marketing zurück.`]},
+ kpi:[`Home-Check-Starts je Tür`,`Kosten pro qualifiziertem Lead`,`Anteil installateurgenerierter Leads`],
+ voice:[[`Wenn Installateure das Angebot lieben und es in drei Sätzen erklären können, machen sie unser Marketing. Social Media und echte Kundengeschichten erledigen den Rest.`,`Herbert Diess`],[`Kund:innen kommen durch das OEM-Marketing schon vorgewärmt: „Ich habe mir einen ID.7 gekauft – wie binde ich den in mein Energiemanagement ein?“`,`Installateur Lars`]]},
+{s:`Home Check`, t:`Home Check`, lead:[2,1,2], conf:.55,
+ lanes:[`2-Min.-Check am Handy`,`füllt Bekanntes vor`,`Readiness- & Ersparnis-Engine`,`EYOND Concierge`],
+ one:`Ein 2-Minuten-Check am Handy: Was habe ich, was passt, was könnte ich sparen?`,
+ what:`Schrittweise Abfrage: Start mit Postleitzahl, Automodell und „was ist schon im Haus“. Sofort eine realistische Ersparnis-Spanne und die Readiness-Stufe zeigen. Dann Schritt für Schritt vertiefen (Verbrauch, PV-Größe, Speicher, Wärmepumpe, Smart Meter, EEG-Vergütungsmodell) – Präzision für Techies, Tempo für alle anderen. Ein Foto der letzten Stromrechnung erfasst Lieferanten, Kündigungsfrist und MaLo-ID. Das Ergebnis wird zum Home Passport – ein gemeinsamer Datensatz für Kund:in, Installateur und TMH.`,
+ cust:`Sieht in unter zwei Minuten, ob es für ihr Haus und Auto funktioniert – als ehrliche Spanne, nicht als Werbeversprechen. Kann speichern, später weitermachen oder an den Installateur übergeben.`,
+ inst:`Füllt vor, was er von der Baustelle schon weiß, und bekommt einen strukturierten, qualifizierten Lead statt einer Telefonnotiz.`,
+ tmh:`Readiness- und Ersparnis-Engine, Kompatibilitätsdatenbank (Autos inkl. Softwarestand, Wechselrichter, Speicher, Wärmepumpen, Fremd-Wallboxen), Zählerstatus-Check, Home Passport.`,
+ ad:[`Home Check im Web und in der App (Chat oder Formular)`,`Visualisierung der Ersparnis-Spanne`,`Readiness-Badge (Stufe jetzt + nächste Freischaltung)`,`Foto-Check „Ist mein Zähler wirklich smart?“`,`Rechnungsfoto (Lieferant, Kündigungsfrist, MaLo)`],
+ ap:[`Einseitige Checkliste „Was ist in meinem Haus?“ für das persönliche Gespräch`],
+ ai:{create:`Erstellt eine persönliche einseitige Ergebniszusammenfassung in einfacher Sprache.`,answer:`Erklärt jede Frage („Was ist kWp? Wo finde ich das?“) und erkennt auf einem Zählerfoto, ob es ein echtes iMSys oder nur ein blinkendes Display ist.`,consult:`Empfiehlt den wertvollsten ersten Schritt für dieses Haus.`,agent:[`EYOND Concierge`,`Führt den Check als Gespräch (Chat oder Sprache) und merkt sich alles im Home Passport.`]},
+ kpi:[`Abschlussquote`,`Zeit bis zum ersten Ergebnis < 2 Min.`,`% mit bekanntem Zählerstatus`],
+ voice:[[`Viele glauben, sie hätten einen Smart Meter, weil am Zähler etwas blinkt. Die Journey muss klarmachen, was sie wirklich haben.`,`Team, Tag 1`],[`Techies erkennen ein hochgerechnetes Angebot sofort. Sie brauchen ein präzises Ergebnis, zu dem sie sich durchklicken können.`,`Team, Tag 1`]],
+ fact:`<b>Recherche:</b> Wer die feste EEG-Einspeisevergütung nutzt, kann MiSpeL nicht anwenden – das Vergütungsmodell früh erfassen. Beim 24-h-Lieferantenwechsel ist die MaLo-ID das zentrale Datum.`},
+{s:`Verstehen & Vertrauen`, t:`Verstehen & Vertrauen`, lead:[2,1,2], conf:.5,
+ lanes:[`Batterie? Kontrolle? Kosten?`,`leitet 90-Sek.-Video weiter`,`Erklärer · Stories · Garantie`,`Concierge · Einwand-Radar`],
+ one:`Die Sorgen beantworten, bevor sie ausgesprochen werden: Flexibilität, Batterieverschleiß, Kosten, Garantie.`,
+ what:`Wir wissen, wo Menschen aussteigen: „Ist mein Auto morgens leer?“, „Geht meine Batterie kaputt?“, „Was kostet das wirklich?“, „Was ist mit meinem Leasingvertrag?“. Wir antworten mit Mobilitätsreserve, Abfahrtszeiten, Override per Fingertipp, OEM-gestützten Garantieaussagen, echten Geschichten von Menschen wie ihnen und transparenten Preisen – inklusive der Frage, wie OEM-Förderungen funktionieren (oft nur mit Tarif).`,
+ cust:`Fühlt sich in Kontrolle: legt ihren Mindestladestand fest und kann jederzeit übersteuern. Sieht Menschen wie sich selbst, die es nutzen.`,
+ inst:`Kann zögernden Kund:innen ein 90-Sekunden-Video oder eine Geschichte weiterleiten, statt eine Stunde lang zu erklären.`,
+ tmh:`Erklär-Bibliothek, OEM-Garantie-Rückendeckung, Einwand-Playbook, transparente Preislogik (inkl. Förderungen und Leasing), Live-Beispiele.`,
+ ad:[`90-Sek.-Erklärvideos (Kontrolle, Batterie, Ersparnis)`,`Interaktive Animation „Eine Nacht in deinem Haus“`,`Videos mit Kundengeschichten`,`FAQ inkl. Leasing und Garantie`],
+ ap:[`Onepager „Dein Auto bleibt deins“`,`Story-Postkarten für Infoabende`],
+ ai:{create:`Macht aus neuen, geprüften Kundendaten frische Geschichten und FAQ-Antworten.`,answer:`24/7-Concierge auf Website, App und Messenger; übergibt bei Bedarf an einen Menschen oder den Installateur.`,consult:`Simuliert die eigene Woche: „Du fährst um 7:30 mit 80 % los – das passiert über Nacht.“`,agent:[`Einwand-Radar`,`Clustert die Fragen je Kanal und spielt sie zurück an Content, Produkt und Installateur-Pitch.`]},
+ kpi:[`Absprung an Vertrauensschritten`,`Top-10-Fragen je Kanal`,`Übergabequote an Menschen`],
+ voice:[[`Die Angst um die Batterie ist der stärkste Conversion-Killer. Mobilitätsreserve und manueller Override sind Pflicht.`,`Agent Briefing`],[`Wir haben die OEM-Kooperationen und können das garantieren – die Sorge adressieren, aber die Technik nicht überbetonen.`,`Valentin`]],
+ fact:`<b>Recherche:</b> In Akzeptanzstudien ist der <b>Verlust an Flexibilität</b> (≈55 %) die Haupthürde, vor Batteriealterung (≈27 %) und Datenschutz (≈18 %). Einstellbarer Mindestladestand, Live-SoC und klare Vergütung erhöhen die Teilnahme.`},
+{s:`Installateur-Match`, t:`Installateur-Match`, lead:[1,2,2], conf:.63,
+ lanes:[`behält / wählt Installateur`,`nimmt Lead an / Onboarding`,`Routing · Partner-Fast-Track`,`Lead Router`],
+ one:`Alle Kund:innen bekommen einen Installateur: ihren eigenen, einen neu onboardeten Partner oder einen von uns vermittelten.`,
+ what:`Hier laufen drei Fälle zusammen. (a) Die Kundin hat schon einen Partner-Installateur: Handshake. (b) Ihr Installateur ist noch kein Partner: Partner-Fast-Track. (c) Kein Installateur: Wir schlagen 2–3 Partner in der Nähe vor, nach Region, Kapazität und Schwerpunkt (PV, Wärme, Elektro). Der Home Passport wird mit Einwilligung geteilt – niemand fragt zweimal. Die rund 2.000 wartenden Mercedes-Leads gehen als „Geschenk“ an Partner-Installateure.`,
+ cust:`Behält oder wählt „ihren“ Installateur. Bekommt eine Bestätigung mit Name, Gesicht und Termin für den nächsten Kontakt.`,
+ inst:`Bekommt einen vorqualifizierten Lead inkl. Home Check als Geschenk – oder ein 15-minütiges digitales Onboarding, um seine eigene Kundin zu bedienen.`,
+ tmh:`Lead-Routing, Partnernetz und Kapazitätsübersicht, Partner-Fast-Track (Vertrag, Schulung, Buddy beim ersten Auftrag), Key Account Management.`,
+ ad:[`Partnerkarte`,`Lead-Karte in der Installateur-App`,`Fast-Track-Onboarding (Vertrag, 2-Min.-Videos, Quiz)`,`Checkliste für den ersten Auftrag`],
+ ap:[`Partnerzertifikat und Fensteraufkleber`,`Willkommenspaket inkl. Angebot Testgerät / Showroom`],
+ ai:{create:`Schreibt eine persönliche Vorstellung des Installateurs für die Kundin und umgekehrt.`,answer:`Beantwortet die Fragen neuer Installateure im Onboarding (Produkt, Marge, Prozess).`,consult:`Schlägt den besten Match vor (Entfernung, Auslastung, Kompetenz).`,agent:[`Lead Router`,`Verteilt Leads ausgewogen auf Partner und eskaliert, wenn ein Lead nach 48 h unbeantwortet ist.`]},
+ kpi:[`Zeit Lead → Erstkontakt`,`Annahmequote der Partner`,`Dauer bis Fast-Track-Abschluss`],
+ voice:[[`Wir werden nicht alle Installateure in unser Netz bekommen. Da müssen wir flexibel sein.`,`Herbert Diess`],[`Wir haben 2.000 Mercedes-Leads, die warten. Gebt sie Partner-Installateuren – das ist ein Geschenk, das Loyalität schafft.`,`Team, Tag 1`]]},
+{s:`Foto-Check`, t:`Foto-Begehung`, lead:[2,1,2], conf:.68,
+ lanes:[`macht 6 geführte Fotos`,`prüft Begehung remote`,`Geräte- & Standort-Analyse`,`Survey Vision`],
+ one:`Die Kundin bereitet den Termin mit sechs geführten Fotos vor – der Installateur kommt und weiß schon alles.`,
+ what:`Bevor jemand losfährt, wird die Kundin durch einen kurzen Foto-Rundgang geführt: Zählerschrank, Zähler, Typenschild des Wechselrichters, Speicher, Wand und Stellplatz, Weg zum Schrank. KI liest Beschriftungen und schätzt die Kabellänge. Fehlende Zugangsdaten (Installateur-/Admin-Passwörter, Modbus) werden früh markiert. Funktioniert offline im Keller und synchronisiert später. Wer das nicht selbst machen möchte: Der Installateur macht die Fotos vor Ort.`,
+ cust:`Fühlt sich eingebunden und schneller am Ziel: 10 Minuten mit dem Handy statt eines zusätzlichen Termins.`,
+ inst:`Bekommt eine vorausgefüllte Begehung mit Geräteliste, Material und offenen Punkten – und weiß, ob es ein Halbtagesjob oder ein Projekt ist.`,
+ tmh:`Offline-fähige Begehungs-App, Vision-Modelle, Geräte- und Zugangsdatenregister, Materiallisten-Generator.`,
+ ad:[`Geführter Foto-Flow mit Overlays`,`Automatisch erzeugter Standortbericht`,`Geräte- und Zugangs-Checkliste`],
+ ap:[`Gedruckte Anleitung „Sechs Fotos, zehn Minuten“`],
+ ai:{create:`Erstellt Standortbericht, Materialliste und einen Entwurf des Installationsplans.`,answer:`„Ist das der richtige Kasten?“ – Live-Feedback beim Fotografieren.`,consult:`Markiert Risiken (alter Wechselrichter, kein LAN, Absicherung) und die schnellste Lösung.`,agent:[`Survey Vision`,`Macht aus Fotos eine strukturierte Begehung und prüft die Kompatibilität vor.`]},
+ kpi:[`% Begehungen remote`,`Eingesparte Vor-Ort-Termine`,`Zeit Begehung → Angebot`],
+ voice:[[`Die haben mich mit dem Smartphone losgeschickt, um Bilder zu machen. Genau so muss es funktionieren. Nur die App ging im Keller nicht.`,`Herbert Diess`],[`Zugänge zu den Bestandsgeräten – Installateur- oder Admin-Passwort, Modbus – sind immer das Hindernis. Das vorqualifizieren.`,`Installateur Lars`]]},
+{s:`Küchentisch-Beratung`, t:`Küchentisch-Beratung`, lead:[1,2,1], conf:.78,
+ lanes:[`spielt mit Schiebereglern`,`Drei-Satz-Pitch`,`Pitch-Kit · Rechner`,`Installer Copilot`],
+ one:`Der Installateur erklärt es in drei Sätzen und lässt die Kundin mit den Zahlen spielen.`,
+ what:`Persönliche Beratung, vor Ort oder per Video. Der Installateur nutzt ein Tablet-Kit: den Home Passport der Kundin, einen Schieberegler-Rechner (angesteckte Stunden, PV, Speicher, Wärmepumpe), die Drei-Satz-Story und den garantierten Kompatibilitäts-Check. Der Energieteil dauert unter 10 Minuten – der Installateur bleibt Techniker, nicht Energieverkäufer. Optional: Probefahrt mit einem Vorführgerät im Showroom des Installateurs.`,
+ cust:`Bewegt die Regler und sieht, wie sich die eigene Ersparnis ändert. Vertraut der Person, die sie kennt. Kann es an einer Teststation ausprobieren.`,
+ inst:`Hat Pitch-Karte, Rechner und Antworten zur Hand: keine Hausaufgaben, kein Vortrag über den Energiemarkt.`,
+ tmh:`Installer-Copilot-App, Pitch-Karten, Rechenlogik, Kompatibilitätsgarantie, Vorführgeräte für Showrooms.`,
+ ad:[`Installer Copilot (Tablet / Handy) mit Schieberegler-Rechner`,`Digitale Pitch-Karte`,`Live-Kompatibilitäts-Check`],
+ ap:[`Laminierte Pitch-Karte (3 Sätze + 3 Zahlen)`,`Gedrucktes Ersparnisblatt aus der Sitzung`,`Teststation im Showroom`],
+ ai:{create:`Erstellt direkt nach dem Gespräch ein persönliches Ersparnisblatt.`,answer:`Der Copilot liefert in Echtzeit Antworten auf unerwartete Fragen (Leasing, Steuern, Netzbetreiber).`,consult:`Empfiehlt das passende Paket und die passende Ansprache für diesen Kundentyp.`,agent:[`Installer Copilot`,`Bereitet das Gespräch aus dem Home Passport vor, macht Notizen (Opt-in) und entwirft das Follow-up.`]},
+ kpi:[`Quote Beratung → Angebot`,`Energiegespräch < 10 Min.`,`Tarif-Attach-Rate`],
+ voice:[[`Ein Amortisationsrechner mit Schiebereglern, den ich am Küchentisch der Kunden nutzen kann – das macht mir das Leben leichter.`,`Installateur Leif`],[`Alles, was länger als zehn Minuten dauert, erhöht die Abschlusswahrscheinlichkeit nicht.`,`Installateur Lars`]]},
+{s:`Angebot & Ready-Pfad`, t:`Angebot & Readiness-Pfad`, lead:[1,2,2], conf:.76,
+ lanes:[`sieht jetzt & später`,`eigenes Angebot mit Einzelpreisen`,`Readiness-Pfad · Tarif`,`Offer Builder`],
+ one:`Ein Angebot, zwei Horizonte: was heute geht und was später freigeschaltet wird. Niemand wird abgewiesen.`,
+ what:`Das Angebot kombiniert das Hardware- und Installationsangebot des Installateurs mit Einzelpreisen mit dem EYONDhome-Kern (HEMS + einfacher Tarif) und modularen Flex-Add-ons. Der Flex-Bonus wird in der Sprache des Marktes ausgedrückt: pro angesteckter Stunde oder als ct/kWh-Rabatt. Der Readiness-Pfad zeigt die Stufe heute und die nächsten Freischaltungen (bidi-fähiges Auto, Smart Meter, Netzbetreiber bereit für MiSpeL). Wer noch nicht ganz bereit ist, bekommt den Ready-Pass: mit dem starten, was funktioniert, später automatisch upgraden.`,
+ cust:`Bekommt ein ehrliches Bild: „Das bekommst du ab Tag 1, und das kommt, sobald dein neues Auto, dein Zähler oder dein Netzbetreiber bereit ist.“ Keine Sackgasse.`,
+ inst:`Behält seine eigenen Preise und seine Marge auf Hardware und Installation und fügt den EYONDhome-Kern mit einem Klick hinzu.`,
+ tmh:`Angebots-Builder, Readiness-Logik, Tarif- und Bonusmodell, Ready-Pass, Berechtigungsprüfung, transparente Behandlung von Förderungen.`,
+ ad:[`Interaktives Angebot mit Readiness-Pfad`,`Ready-Pass in App / Wallet`,`Vergleich „heute vs. freigeschaltet“`],
+ ap:[`Gedrucktes Angebot mit Readiness-Grafik`,`Ready-Pass-Karte`],
+ ai:{create:`Erstellt das Angebotsdokument aus Installateur-Angebot + Home Passport in Sekunden.`,answer:`Erklärt jede Position und die Bedingungen hinter Förderungen.`,consult:`Berechnet die beste Reihenfolge der Investitionen (z. B. Speicher jetzt, Bidi-Box, wenn das Auto kommt).`,agent:[`Offer & Readiness Builder`,`Prüft jede Voraussetzung und hält den Readiness-Pfad aktuell.`]},
+ kpi:[`Angebotsannahme`,`Anteil Ready-Pass vs. voll`,`Zeit bis zum Angebot`],
+ voice:[[`H2G ist unsere Flagship-Story, aber noch nicht überall möglich. Gut verpacken: was jetzt geht, wann H2G kommt und was es zusätzlich bringt.`,`Frank`],[`Entbündeln: ein einfacher, normaler Tarif – und modulare Flex-Produkte obendrauf.`,`Daniel (sonnen)`]],
+ fact:`<b>Recherche:</b> Mercedes × TMH zahlt <b>11,75 ct pro angesteckter Stunde</b>; VW/Elli bis zu <b>720 €/Jahr</b> je nach Ansteckzeit. Kund:innen lernen gerade „pro angesteckter Stunde“ – dieselbe Einheit nutzen.`},
+{s:`Vertrag & Wechsel`, t:`Unterschreiben & wechseln`, lead:[2,1,2], conf:.72,
+ lanes:[`eine Unterschrift`,`kein Energie-Papierkram`,`Wechsel · Zähler · NB · §14a`,`Switch Orchestrator`],
+ one:`Eine Unterschrift für Vertrag, Lieferantenwechsel, Smart Meter, §14a und Netzanmeldung – alles wird für dich erledigt.`,
+ what:`Ein einziger digitaler Signaturprozess deckt ab: Hardware-Bestellung (über den Installateur), EYOND-Tarif, Lieferantenwechsel, Smart-Meter-Bestellung, Wahl des §14a-Moduls und Anmeldung beim Netzbetreiber. MaLo-IDs, Kündigungsfristen und Zählertermine laufen im Hintergrund. Läuft der aktuelle Vertrag noch, wird der Wechsel zum richtigen Datum geplant und nachverfolgt. Nur ein Energieangebot, nie zwei.`,
+ cust:`Unterschreibt einmal, am Tablet oder später zu Hause, und bekommt eine klare Zeitleiste statt eines Stapels Briefe.`,
+ inst:`Kein Energie-Papierkram und kein Zählereinbau, wenn er nicht will; Bestätigung und seine Vergütung kommen automatisch.`,
+ tmh:`E-Signatur, Lieferantenwechsel und Marktkommunikation, Zählerpartner (z. B. metrify), Netzbetreiber- und §14a-Anmeldung, Überwachung der Vertragsfenster.`,
+ ad:[`E-Signatur-Strecke`,`Zeitleiste „Was als Nächstes passiert“`,`Buchung des Zählertermins`],
+ ap:[`Gedruckte Vertragszusammenfassung und Zeitleiste für den Kundenordner`],
+ ai:{create:`Füllt alle Formulare aus Home Passport und Fotos vor (Zählernummer, MaLo-ID).`,answer:`Erklärt Kündigungsfristen, §14a-Module und was mit dem alten Lieferanten passiert.`,consult:`Wählt Wechseldatum und Zählerweg mit der kürzesten Gesamtdauer und empfiehlt ein §14a-Modul.`,agent:[`Switch & Meter Orchestrator`,`Führt Marktkommunikation und Anmeldungen durch und räumt Blocker aus dem Weg.`]},
+ kpi:[`Unterschrift → Lieferbeginn`,`Formularfehler`,`% Zähler in < 6 Wochen eingebaut`],
+ voice:[[`Marktlokations-IDs, Tage an Marktkommunikation, Ablehnungen in letzter Minute: Der Energieprozess hat unsere Baustellenplanung gesprengt. Nie zwei Energieangebote.`,`Installateur Leif`],[`Ich brauche keine Incentives – ich brauche den einfachsten möglichen Liefervertrag.`,`Installateur Lars`]],
+ fact:`<b>Recherche:</b> Seit 6. Juni 2025 läuft der technische Lieferantenwechsel an Werktagen innerhalb von <b>24 h</b> – Kündigungsfristen bleiben aber bestehen. §14a: Steuerbare Geräte > 4,2 kW erhalten reduzierte Netzentgelte (Modul 1 pauschal, Modul 2 prozentual, Modul 3 zeitvariabel in Kombination mit Modul 1).`},
+{s:`Bestellung & Termin`, t:`Bestellung & Termin`, lead:[1,2,2], conf:.64,
+ lanes:[`Live-Status-Tracker`,`bekommt Material + Termin`,`Logistik · Zählersync`,`Ops-Agent`],
+ one:`Alle sehen denselben Live-Status: Hardware, Zähler, Termin.`,
+ what:`Die Hardware geht an den Installateur (oder direkt zur Baustelle). Der Installationstermin wird mit dem Smart-Meter-Termin abgestimmt, sodass möglichst ein Besuch alles erledigt. Ein gemeinsamer Tracker zeigt jeden Schritt für Kundin, Installateur und TMH-Operations. Verzögerungen werden erklärt, bevor jemand fragen muss.`,
+ cust:`Weiß genau, was wann passiert – wie eine Paketverfolgung für das eigene Energie-Upgrade.`,
+ inst:`Bekommt Material und einen bestätigten Termin, ohne TMH oder dem Messstellenbetreiber hinterherzulaufen.`,
+ tmh:`Auftragsmanagement, Logistik, Zählerkoordination, gemeinsamer Status-Tracker, proaktive Kommunikation bei Verzögerungen.`,
+ ad:[`Live-Tracker (App, SMS, E-Mail)`,`Terminbuchung`,`Vorbereitungs-Checkliste (WLAN/LAN, Zugang, Parken)`],
+ ap:[`Kühlschrank-Blatt „Bereit für den Installationstag“`],
+ ai:{create:`Schreibt proaktive Statusnachrichten im Ton des jeweiligen Partners.`,answer:`„Wann kommt mein Zähler?“ – beantwortet aus Live-Daten.`,consult:`Plant Termine um, wenn Zähler oder Hardware sich verzögern.`,agent:[`Ops-Agent`,`Überwacht jeden Auftrag, sagt Verzögerungen voraus und eskaliert an Menschen.`]},
+ kpi:[`Installation termingerecht`,`„Wo ist mein …“-Kontakte je Auftrag`,`NPS in der Wartezeit`],
+ voice:[[`Einem Kunden wurde ein Smart Meter in sechs Wochen versprochen, er hat anderthalb Jahre gewartet. Transparenz ist alles.`,`Agent Briefing (Support-Logs)`],[`Mein eigener Smart Meter: angefragt, drei Wochen später eingebaut.`,`Niklas`]],
+ fact:`<b>Recherche:</b> Wettbewerbliche Messstellenbetreiber (z. B. metrify) nennen ~6 Wochen im Schnitt, keine Einbaukosten, ~99 €/Jahr. Bei manchen grundzuständigen Betreibern kann es weiterhin Monate dauern.`},
+{s:`Installation`, t:`Installation & Inbetriebnahme`, lead:[1,2,1], conf:.8,
+ lanes:[`Haus geht live`,`geführte Feld-App`,`Remote-2nd-Level-Support`,`Commissioning Assist`],
+ one:`Geführte Installation: Die Feld-App leitet den Installateur, Remote-Expert:innen sind einen Fingertipp entfernt.`,
+ what:`Installation und Inbetriebnahme in einem Besuch: ChargeLine BD montieren, HEMS anschließen (idealerweise auf der Box integriert), Netzwerkscan, Geräte hinzufügen, bidirektionalen Betrieb mit dem Auto der Kundin testen, Tarifanbindung prüfen. Die Feld-App führt Schritt für Schritt mit 2-Minuten-Videos; der TMH-Second-Level-Support kann remote auf die Anlage schauen.`,
+ cust:`Sieht ihre Anlage live gehen und die App aufleuchten, bevor der Installateur geht.`,
+ inst:`Ist schneller fertig als erwartet, ohne Handbücher zu lesen; Probleme werden remote gelöst statt mit einem zweiten Termin.`,
+ tmh:`Feld-App, Remote-Diagnose, Second-Level-Support, garantierte Kompatibilitätsliste (inkl. Softwarestand der Autos).`,
+ ad:[`Feld-App mit Schritt-Videos`,`Remote-Diagnose`,`Automatisches Inbetriebnahmeprotokoll`],
+ ap:[`Quick-Install-Karte in der Box`,`Übergabezertifikat`],
+ ai:{create:`Schreibt Inbetriebnahmeprotokoll und Kundenübergabe automatisch.`,answer:`Beantwortet „Fehler 0x…“ mit der Lösung aus Handbüchern und früheren Fällen.`,consult:`Erkennt Fehlkonfigurationen beim Netzwerkscan.`,agent:[`Commissioning Assistant`,`Führt durch die Installation, prüft den Bidi-Test, dokumentiert.`]},
+ kpi:[`First-Time-Right-Inbetriebnahme`,`Minuten vor Ort`,`Zweitbesuche`],
+ voice:[[`Eine Wallbox muss so einfach sein, dass ich keine Produktschulung brauche – Zwei-Minuten-Videos in der App, wie bei unserem Zählerpartner.`,`Installateur Leif`],[`Garantiert die Kompatibilität – inklusive der Softwarestände auf den Autos.`,`Installateur Leif`]]},
+{s:`Go-live-Moment`, t:`Go-live: der Magic Moment`, lead:[2,1,2], conf:.95,
+ lanes:[`erste Nacht, erste €`,`zufriedene Übergabe`,`Nutzen-Report`,`Value Reporter`],
+ one:`Der Magic Moment: der Beweis, dass es funktioniert – und dass es sich gelohnt hat.`,
+ what:`Die erste Nacht und die erste Woche sind gestaltet: ein „Dein Zuhause ist live“-Willkommen, die erste Story über Nacht (Auto mit Solarstrom geladen, abends das Haus versorgt), die ersten gesparten Euro und kWh. Das ist die Nachkaufsbestätigung: die Gewissheit, die richtige Entscheidung getroffen zu haben.`,
+ cust:`Fühlt sich clever und stolz – und hat etwas, das sie den Nachbarn zeigen kann.`,
+ inst:`Schließt den Auftrag mit einer zufriedenen Kundin ab und hat eine neue Referenz.`,
+ tmh:`Nutzen-Reporting, Autarkie- und Ersparniskennzahlen, teilbare Karten, Bewertungsanfragen.`,
+ ad:[`Willkommensstrecke in der App`,`Story „Die erste Nacht“`,`Teilbare Ersparniskarte`,`Bewertungsanfrage für den Installateur`],
+ ap:[`Willkommensbrief mit QR zum Live-Dashboard`,`Garagen-Aufkleber`],
+ ai:{create:`Schreibt aus echten Daten die persönliche Story der ersten Woche.`,answer:`„Warum hat sich das Auto letzte Nacht entladen?“ – in einfachen Worten erklärt.`,consult:`Schlägt erste Feinjustierungen vor (Mobilitätsreserve, Abfahrtszeiten).`,agent:[`Value Reporter`,`Macht aus Anlagendaten Momente, die den Nutzen beweisen.`]},
+ kpi:[`Aktivierung nach 7 Tagen`,`App-Öffnungen in Woche 1`,`Shares / Bewertungen`],
+ voice:[[`Menschen kaufen emotional. Wir können den Kauf immer wieder bestätigen: „Es hat sich gelohnt.“`,`Team, Tag 1`],[`„Wow, heute habe ich so viel verdient“ – und ein Foto von meinem Auto in der Garage. Dann mache ich Werbung für euch.`,`Herbert Diess`]]},
+{s:`Nutzen im Alltag`, t:`Nutzen im Alltag`, lead:[2,1,2], conf:.88,
+ lanes:[`einrichten & vergessen, Override`,`Flotten-Dashboard`,`Flex-Vermarktung · Abrechnung`,`Concierge + Ops`],
+ one:`Einrichten und vergessen – mit voller Kontrolle und monatlichem Nachweis.`,
+ what:`Das System optimiert automatisch (PV, Speicher, Auto, Wärmepumpe, Preise, Flex-Märkte). Die Kundin legt nur Mobilitätsreserve und Abfahrtszeiten fest und kann per Fingertipp übersteuern. Monatlicher Nutzen-Report, einfache und transparente Abrechnung. Der Installateur sieht den Zustand aller Anlagen seiner Kund:innen; der TMH-Support löst die meisten Fragen, bevor sie beim Installateur landen.`,
+ cust:`Muss nicht darüber nachdenken – sieht aber, was es bringt, und behält die Kontrolle.`,
+ inst:`Hat ein Monitoring-Dashboard, das die Funktion belegt (verbunden, geladen/entladen), und beantwortet Kundenanrufe in Sekunden – oder bekommt sie gar nicht erst.`,
+ tmh:`Flex-Vermarktung, Tarif- und Bonusabrechnung, App, First- und Second-Level-Support, Installateur-Dashboard.`,
+ ad:[`EYOND-App (Steuerung, Reports)`,`Flotten-Dashboard für Installateure`,`Monatlicher Nutzen-Report`],
+ ap:[`Optionale gedruckte Jahresübersicht`],
+ ai:{create:`Monats- und Jahresreport je Kundin; Reports für das Backoffice des Installateurs.`,answer:`Der Concierge löst „Warum …?“-Fragen mit Live-Daten.`,consult:`Erkennt ungenutztes Potenzial (z. B. Auto selten angesteckt) und gibt Hinweise.`,agent:[`Concierge + Ops-Agent`,`Vorausschauende Wartung und Warnungen vor Ausfällen.`]},
+ kpi:[`Angesteckte Stunden`,`Supportkontakte je Kundin`,`Gelieferter vs. versprochener Nutzen`],
+ voice:[[`Der beste Supportprozess ist der, den wir nicht brauchen.`,`Installateur Leif`],[`Hohe Autarkie-Erwartungen kollidieren mit der Flex-Vermarktung. Erwartungsmanagement ist entscheidend.`,`Daniel (sonnen)`]]},
+{s:`Level-up`, t:`Level-up`, lead:[1,2,2], conf:.9,
+ lanes:[`neues Auto? Freischalten!`,`bekommt den Upgrade-Auftrag`,`Trigger-Watch · Angebot`,`Upgrade Scout`],
+ one:`Das Leben ändert sich, das Zuhause wächst: Ein neues Auto, ein Speicher oder ein Zähler schaltet die nächste Stufe frei.`,
+ what:`Für jeden Home Passport werden Upgrade-Trigger beobachtet: ein neues bidi-fähiges Auto, Wärmepumpe oder Speicher, ein eingebauter Smart Meter, der Netzbetreiber bereit für MiSpeL-Einspeisung, ein auslaufender Energievertrag. Die Kundin bekommt zur richtigen Zeit ein persönliches Angebot, der Installateur den Auftrag. Hier werden Ready-Pass-Kund:innen zu Vollkund:innen.`,
+ cust:`Bekommt das richtige Angebot im richtigen Moment, keinen Spam.`,
+ inst:`Bekommt wiederkehrende Aufträge von seinen eigenen Kund:innen (Box, Speicher, Wärmepumpe) – die Hardware-Marge fließt weiter.`,
+ tmh:`Trigger-Monitoring, Upgrade-Angebote, Überwachung der Vertragsfenster, Retro-Sell-Strecken in App und E-Mail.`,
+ ad:[`Freischalt-Benachrichtigung in der App`,`Upgrade per Klick`,`Upgrade-Lead an den Installateur`],
+ ap:[`Persönlicher Upgrade-Brief für Kund:innen, die Papier bevorzugen`],
+ ai:{create:`Persönliches Upgrade-Angebot mit neu berechnetem Nutzen.`,answer:`„Ist mein neues Auto kompatibel?“ – sofort beantwortet.`,consult:`Rät, wann sich ein Upgrade lohnt (z. B. Tarifwechsel zum Vertragsende).`,agent:[`Upgrade Scout`,`Beobachtet Trigger über alle Home Passports und startet die nächste Journey.`]},
+ kpi:[`Conversion Ready-Pass → voll`,`Upgrades je Kundin`,`Anteil Retro-Sell`],
+ voice:[[`Der Installateur sitzt einmal am Küchentisch. Retro-Selling über App und online macht inzwischen rund 70 % unserer neuen Tarifverträge aus.`,`Daniel (sonnen)`],[`Jetzt hat er das Auto gekauft, später kauft er die Heizung. Der Kundenkontakt ist unser eigentliches Asset.`,`Installateur Lars`]],
+ fact:`<b>Recherche:</b> MiSpeL wurde am 1. Okt. 2026 beschlossen; Netz- und Messstellenbetreiber haben <b>bis Ende Sept. 2027</b> Zeit zur Umsetzung – Einspeise-Freischaltungen kommen also Netzbetreiber für Netzbetreiber.`},
+{s:`Empfehlung`, t:`Empfehlung & Community`, lead:[2,1,1], conf:.97,
+ lanes:[`teilt, empfiehlt`,`Referenzkundin`,`Community · Bonus für Empfehlung`,`Content Studio`],
+ one:`Zufriedene Kund:innen bringen die nächsten – und die Journey beginnt von vorn.`,
+ what:`Kund:innen teilen ihre Ersparnis, werden Teil einer Community ähnlicher Haushalte, vergleichen sich und werden belohnt (Empfehlungsbonus, Anteil an den Flex-Erlösen, Badges). Installateure zeigen Referenzkund:innen und Teststationen. Jede Empfehlung startet bei Touchpoint 1 – mit bereits aufgebautem Vertrauen.`,
+ cust:`Erzählt stolz die Geschichte, gehört zu einer Community, verdient an Empfehlungen.`,
+ inst:`Bekommt Empfehlungen und Referenzgeschichten in seiner Region.`,
+ tmh:`Community-Plattform, Empfehlungs- und Bonusmodell, Gamification, Story-Pipeline.`,
+ ad:[`Empfehlungslink`,`Vergleich „Häuser wie deins“`,`Badges / Streaks`,`Story einreichen`],
+ ap:[`Einladungskarten für Nachbarn`,`Referenztafel beim Installateur`],
+ ai:{create:`Macht aus Opt-in-Daten anonymisierte Benchmarks und Geschichten „Häuser wie deins“.`,answer:`Ein Community-Bot beantwortet Fragen unter Nutzer:innen mit geprüften Fakten.`,consult:`Schlägt vor, wer in der Community helfen kann (gleiches Auto, gleiches Setup).`,agent:[`Content Studio`,`Speist Empfehlungen zurück in den ersten Impuls.`]},
+ kpi:[`Empfehlungsquote`,`Community-Aktivität`,`Kundenbindung (Ziel ≥ 5 Jahre)`],
+ voice:[[`Community und eine echte Beteiligung an den Erlösen geben Kund:innen das Gefühl, Teil des Ganzen zu sein. Die durchschnittliche Kundenbindung liegt bei rund fünf Jahren.`,`Daniel (sonnen)`],[`Wenn Kund:innen anfangen, in Foren und bei den Nachbarn Werbung für dich zu machen, hast du gewonnen.`,`Team, Tag 1`]]}
+];
+
+const ENTRIES=[
+ {k:'E1',c:'#0E9F6E',l:'#E6F6EF',t:`Installateur trifft interessierte Kundin`,s:`Installateur-geführt`,
+  p:`Der Installateur ist für PV, Wärmepumpe oder Wallbox vor Ort – oder reaktiviert seinen Kundenbestand – und erkennt den Bedarf.`,
+  steps:[`Installateur öffnet den Copilot: 60-Sek.-Fit-Check`,`Übergibt einen co-gebrandeten, vorausgefüllten Home-Check-Link / QR`,`Kundin schließt ihn zu Hause ab`,`Foto-Begehung → Beratung`],
+  joins:`Mündet bei <b>2 Home Check</b>; Match entfällt (Installateur ist schon dabei).`, route:[0,1,2,4,5,6,7,8,9,10,11,12,13]},
+ {k:'E2',c:'#FF6B2C',l:'#FFF0E8',t:`Kundin fragt ihren Partner-Installateur`,s:`Kundin → Partner`,
+  p:`Die Kundin hat davon gelesen (OEM, Presse, Social, KI-Suche) und fragt ihren Installateur, der bereits EYOND-Partner ist.`,
+  steps:[`Kundin fragt; Installateur schickt seinen persönlichen Home-Check-Link`,`Oder die Kundin findet ihn auf der Partnerkarte`,`Home Passport wird automatisch geteilt`,`Foto-Begehung → Beratung`],
+  joins:`Mündet bei <b>2 Home Check</b> → Handshake bei <b>4</b>.`, route:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]},
+ {k:'E3',c:'#7C4DFF',l:'#F0EAFF',t:`Installateur der Kundin ist noch kein Partner`,s:`Doppeltes Onboarding`,
+  p:`Die Kundin ist interessiert und hat einen Installateur ihres Vertrauens – der TMH aber noch nicht kennt. Beide brauchen ein Onboarding.`,
+  steps:[`Kundin startet den Home Check und nennt ihren Installateur`,`Installateur erhält „Deine Kundin möchte EYONDhome“`,`Partner-Fast-Track: 15 Min. digital, Buddy beim ersten Auftrag`,`Lehnt der Installateur ab: Kundin wählt einen vermittelten Partner`],
+  joins:`Mündet bei <b>4 Installateur-Match</b> (Fast-Track), dann <b>5</b>.`, route:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]},
+ {k:'E4',c:'#0066FF',l:'#E6F0FF',t:`Kein Installateur: digital zuerst`,s:`Web · App · OEM`,
+  p:`Die Kundin landet auf der EYOND-Website, in der App, über KI-Suche oder durch eine OEM-Empfehlung (z. B. ~2.000 Mercedes-Leads).`,
+  steps:[`Concierge führt den Home Check (Chat oder Sprache)`,`Lead Router schlägt 2–3 Partner-Installateure in der Nähe vor`,`Kundin wählt; der Lead kommt vorqualifiziert als „Geschenk“ an`,`Foto-Begehung → Beratung`],
+  joins:`Mündet bei <b>2</b> → Match bei <b>4</b>.`, route:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}
+];
+
+const CONCEPTS=[
+ {ic:'🤝',t:`Installateur ist das Gesicht, TMH der Motor`,p:`B2B2C by Design. Vertrauen, Baustelle und Hardware-Marge bleiben beim Installateur; Energiemarkt, Tarif, Flex, Software, Papierkram und Second-Level-Support liegen bei TMH.`,tps:[3,5,9]},
+ {ic:'🚪',t:`Viele Türen, eine Journey`,p:`Vier Einstiegspunkte (plus OEMs, Systempartner und Asset-Käufe) münden in einen Home Check. Jede Tür ist markiert, damit wir lernen, was funktioniert.`,tps:[0,1,3]},
+ {ic:'🪪',t:`Home Passport`,p:`Ein lebendiger Datensatz des Hauses auf Basis von Einwilligung (Geräte, Fotos, Zähler, Verträge, Entscheidungen). Geteilt von Kundin, Installateur und TMH. Die Arbeitsgrundlage jedes Agenten: ein digitaler Zwilling des Zuhauses. → Details auf dem nächsten Screen.`,tps:[1,4,12]},
+ {ic:'🪜',t:`Readiness-Pfad & Ready-Pass`,p:`Niemand wird abgewiesen. Nutzen heute, Freischaltungen später (bidi-Auto, Smart Meter, MiSpeL-bereiter Netzbetreiber) – automatisch beobachtet und ausgelöst.`,tps:[6,12]},
+ {ic:'🧩',t:`Einfacher Kern, modularer Mehrwert`,p:`HEMS + ein einfacher Tarif, der in ein 10-Minuten-Gespräch passt. Der Flex-Bonus ist ein modulares Add-on, bezahlt pro angesteckter Stunde oder als ct/kWh-Rabatt (offene Entscheidung).`,tps:[6,7]},
+ {ic:'📸',t:`Foto zuerst, ein Termin`,p:`Remote-Vorqualifizierung per geführter Fotos; ein Besuch installiert, nimmt in Betrieb und fällt möglichst mit dem Zählertermin zusammen.`,tps:[4,8,9]},
+ {ic:'✨',t:`Nachweisbarer Nutzen`,p:`Ein gestalteter Magic Moment und die Nachkaufsbestätigung, immer wieder: erste Nacht, erste Euro, Monatsnutzen, Installateur-Dashboard.`,tps:[10,11]},
+ {ic:'🧭',t:`Journey-Agent, immer dabei`,p:`Ein Agent begleitet jeden Haushalt und schlägt die Next Best Action vor – für Kundin und Installateur. Menschen bleiben für Vertrauen und Entscheidungen zuständig.`,tps:[1,2,12]},
+ {ic:'🖨️',t:`Digital zuerst, Print-freundlich`,p:`Jeder Touchpoint funktioniert digital und auf Papier bzw. persönlich. Digital ist die Überholspur, nie eine Schranke.`,tps:[0,4,5]},
+ {ic:'🔁',t:`Selbstverbessernder Loop`,p:`Kanalanalyse, Einwand-Radar und Absprungdaten speisen wöchentliche Verbesserungen – vorgeschlagen von Agenten, freigegeben von Menschen. Die Journey lernt.`,tps:[0,2,13]}
+];
+
+const AGENTS=[
+ {n:`EYOND Concierge`,f:`Hausbesitzer:in`,c:'var(--c-cust)',p:`Gesprächsführung auf Website, App, Messenger, Sprache. Führt den Home Check, beantwortet, erklärt und merkt sich alles.`,tps:[1,2,11]},
+ {n:`Content Studio`,f:`Marketing · Installateur`,c:'var(--c-cust)',p:`Erzeugt co-gebrandete Landingpages, Flyer, Posts und Videos je Installateur und Kanal; testet gegen synthetische Skeptiker:innen.`,tps:[0,13]},
+ {n:`Einwand-Radar`,f:`Produkt · Marketing`,c:'var(--c-tmh)',p:`Clustert jede Frage und jeden Absprung je Kanal und versorgt Content, Pitch und Produkt.`,tps:[2]},
+ {n:`Lead Router`,f:`TMH · Installateur`,c:'var(--c-inst)',p:`Bringt Kund:innen und Installateure nach Region, Kapazität und Kompetenz zusammen; gleicht Auslastung aus und eskaliert nach 48 h.`,tps:[3]},
+ {n:`Survey Vision`,f:`Installateur`,c:'var(--c-inst)',p:`Macht aus geführten Fotos eine Begehung: Geräte, Beschriftungen, Kabelweg, Zugangsdaten, Materialliste.`,tps:[4]},
+ {n:`Installer Copilot`,f:`Installateur`,c:'var(--c-inst)',p:`Bereitet die Beratung vor, Schieberegler-Rechner, Live-Antworten (Leasing, §14a, Netzbetreiber), entwirft das Follow-up.`,tps:[5]},
+ {n:`Offer & Readiness Builder`,f:`Installateur · TMH`,c:'var(--c-tmh)',p:`Baut Angebot + Readiness-Pfad aus Installateur-Angebot und Home Passport; prüft Voraussetzungen.`,tps:[6]},
+ {n:`Switch & Meter Orchestrator`,f:`TMH Operations`,c:'var(--c-tmh)',p:`Erledigt den Papierkram: Lieferantenwechsel, Zählerbestellung, Netzbetreiber- und §14a-Anmeldung, Vertragsfenster. Schafft die „Prozesse aus der Hölle“ ab.`,tps:[7,8]},
+ {n:`Commissioning Assistant`,f:`Installateur`,c:'var(--c-inst)',p:`Führt durch die Installation, prüft den Bidi-Test, schreibt Protokoll und Übergabe.`,tps:[9]},
+ {n:`Value Reporter & Upgrade Scout`,f:`Hausbesitzer:in · Installateur`,c:'var(--c-ai)',p:`Macht aus Daten Nachweise (erste Nacht, Monatsnutzen) und beobachtet Trigger, um die nächste Stufe zu starten.`,tps:[10,11,12]}
+];
+
+const AIROLES=[
+ {ic:'🎨',t:`Assets erstellen`,q:`KI produziert das Material – co-gebrandet und persönlich`,items:[[0,`Landingpages, Flyer, Posts im Installateur-Branding in Minuten`],[5,`Persönliches Ersparnisblatt direkt nach der Beratung`],[6,`Angebotsdokument mit Readiness-Pfad`],[10,`Story „Die erste Nacht“ aus echten Daten`]]},
+ {ic:'💬',t:`Fragen beantworten`,q:`Sofortige, geprüfte Antworten für alle drei Partner`,items:[[1,`„Ist mein Zähler wirklich smart?“ per Foto`],[2,`Batterie, Leasing, Garantie – rund um die Uhr`],[8,`„Wann kommt mein Zähler?“ aus Live-Daten`],[9,`Fehlercodes → Lösung, für den Installateur`]]},
+ {ic:'🧭',t:`Beraten`,q:`Empfiehlt den nächsten sinnvollen Schritt`,items:[[1,`Wertvollster erster Schritt für dieses Haus`],[6,`Beste Reihenfolge der Investitionen`],[7,`Wechseldatum, Zählerweg und §14a-Modul`],[11,`Hinweise auf ungenutztes Potenzial`]]},
+ {ic:'🤖',t:`Mini-Agenten`,q:`Kleine Programme, die einen Teil der Journey übernehmen`,items:[[3,`Lead Router`],[4,`Survey Vision`],[7,`Switch & Meter Orchestrator`],[12,`Upgrade Scout`]]}
+];
+
+const FACTS=[
+ {b:`1. Okt. 2026`,h:`MiSpeL beschlossen, Umsetzung bis Sept. 2027`,p:`BNetzA-Festlegung zur Marktintegration von Speichern und Ladepunkten: Bidirektionale Ladepunkte werden weitgehend wie Speicher behandelt; für zurückgespeisten Strom entfallen Umlagen und Netzentgelte. Netz- und Messstellenbetreiber haben bis Ende Sept. 2027 Zeit. Nicht nutzbar mit fester EEG-Einspeisevergütung.`,so:`Ready-Pass für H2G; Upgrade Scout beobachtet die Bereitschaft der Netzbetreiber; EEG-Modell im Home Check erfassen.`,u:'https://www.pv-magazine.de/2026/10/01/bundesnetzagentur-beschliesst-mispel-regeln-fuer-speicher-und-bidirektionales-laden/'},
+ {b:`24 h`,h:`Lieferantenwechsel seit 6. Juni 2025`,p:`Der technische Wechsel muss an Werktagen innerhalb von 24 h abgeschlossen sein. Kündigungsfristen bleiben; ein rückwirkender Wechsel ist nicht mehr möglich. Die MaLo-ID ist das zentrale Datum.`,so:`Rechnungsfoto erfasst MaLo + Kündigungsfrist; Wechsel wird zum Vertragsende geplant.`,u:'https://www.bundesnetzagentur.de/DE/Vportal/Energie/KuendigungLieferantenwechsel/Lieferantenwechsel/artikel.html'},
+ {b:`§14a`,h:`Steuerbare Geräte > 4,2 kW`,p:`Seit 2024 eingebaute Wallboxen, Wärmepumpen und Speicher müssen durch den Netzbetreiber steuerbar sein und erhalten reduzierte Netzentgelte: Modul 1 (pauschal), Modul 2 (prozentual, eigener Zähler), Modul 3 (zeitvariabel, mit Modul 1).`,so:`Modulwahl und Anmeldung innerhalb von „Unterschreiben & wechseln“; Teil der Ersparnisrechnung.`,u:'https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/Netzentgelt_table.html'},
+ {b:`~6 Wochen`,h:`Smart Meter über wettbewerblichen MSB`,p:`metrify nennt ~6 Wochen im Schnitt, keine Einbaukosten, ~99 €/Jahr; grundzuständige Betreiber können Monate brauchen. Der Rollout ist ungleich: ~26 % der Pflichteinbaufälle ausgestattet (Mitte 2026).`,so:`Zähler wird bei Unterschrift bestellt; Tracker zeigt das Datum; Ready-Pass überbrückt die Wartezeit.`,u:'https://www.pv-magazine.de/2025/10/22/metrify-bietet-ab-sofort-smart-meter-einbau-fuer-privathaushalte-an/'},
+ {b:`11,75 ct/h`,h:`Mercedes × TMH live (Okt. 2026)`,p:`MB.CHARGE Home Pro Intelligent: ChargeLine BiDi 11 kW (Liste 2.990 €; erste 500 für 1.990 €), App und Tarif; 11,75 ct pro angesteckter Stunde; Smart Meter erforderlich; zuerst GLC und neue C-Klasse, Freischaltung per Over-the-Air-Update.`,so:`Preiskommunikation muss OEM-Kanal vs. Installateurkanal erklären; Bonuseinheit = pro angesteckter Stunde.`,u:'https://www.pv-magazine.de/2026/10/14/mercedes-benz-startet-bidirektionales-laden-in-deutschland/'},
+ {b:`≤ 720 €/Jahr`,h:`V2G-Angebot von VW / Elli`,p:`Elli BiDi Charger (DC, 11 kW) + Tarif „Naturstrom V2G“; Bonus nach V2G-Ansteckzeit; Smart Meter erforderlich; MEB-Fahrzeuge ab ID. Software 3.5; Bestellung ab Ende 2026 geplant. BMW × E.ON V2G läuft seit Feb. 2026.`,so:`Wettbewerber prägen den Referenzrahmen der Kund:innen; Vorsicht bei Elli (Partner); der Home-Blick (PV, Speicher, Wärmepumpe) ist unser Vorteil.`,u:'https://www.electrive.com/2026/06/23/vw-and-elli-launch-v2g-offer-with-up-to-e720-euros-annual-bonus'},
+ {b:`55 / 27 / 18 %`,h:`Warum Menschen bei V2G zögern`,p:`Studien: Verlust an Flexibilität ist die Haupthürde (≈55 %), dann Batteriealterung (≈27 %) und Datenschutzbedenken (≈18 %). Einstellbarer Mindestladestand, Live-SoC, klare Vergütung und transparente Info zur Alterung erhöhen die Akzeptanz.`,so:`„Verstehen & Vertrauen“ beginnt mit Kontrolle (Reserve, Abfahrt, Override), dann Batterie.`,u:'https://arxiv.org/pdf/2603.10880'},
+ {b:`ISO 15118-20`,h:`Offener Standard, wachsende Fahrzeugliste`,p:`ChargeLine BiDi unterstützt ISO 15118-20 / OCPP 2.1; jedes E-Auto mit ISO 15118-20 kann sich verbinden. Die Kompatibilität hängt von Softwareständen der Autos ab; eine verbindliche Gesamtliste gibt es noch nicht.`,so:`Garantierte Kompatibilitätsliste inkl. Softwarestand; „Ist mein Auto kompatibel?“ im Home Check und beim Level-up.`,u:'https://electrive.com/2026/06/18/the-mobility-house-ecog-and-ev-tech-unveil-bidi-wallbox'},
+ {b:`~70 %`,h:`Retro-Sell schlägt den einmaligen Termin`,p:`sonnen (Interview Tag 1): Der Installateur sitzt einmal am Küchentisch; Retro-Selling über App und online macht inzwischen ~70 % der neuen Tarifverträge aus. Durchschnittliche Kundenbindung ~5 Jahre mit Community und Dividende.`,so:`Level-up und Empfehlung sind Teil der Journey, nicht After-Sales.`,u:''}
+];
+
+const DECISIONS=[
+ {t:`Immer über den Installateur oder auch direkt online?`,p:`These aus Tag 1: zum Start immer über einen Installateur (außer OEM-Kanal); One-Click online später, sobald die Installationskapazität nachgewiesen ist.`,r:`Vorschlag: B2C-Launch nur über Installateure; online = Lead + Vermittlung.`},
+ {t:`HEMS auf der Box oder als separates Modul?`,p:`Installateure bevorzugen die Integration auf der ChargeLine BD (weniger Platz im Schrank, kein zusätzliches LAN, schnellere Installation). Für Häuser ohne BD braucht es ein separates Gerät.`,r:`Vorschlag: beides, mit On-Box als Standard, sobald verfügbar.`},
+ {t:`Bonuseinheit: pro angesteckter Stunde oder ct/kWh-Rabatt?`,p:`Der Markt spricht „pro angesteckter Stunde“ (Mercedes, Elli). sonnen empfiehlt der Einfachheit halber den kWh-Rabatt; Installateure wollen eine pauschale Zahl.`,r:`Beides am Freitag mit Installateuren und Kund:innen testen.`},
+ {t:`H1G jetzt, H2G als Flagship-Story?`,p:`H2G braucht MiSpeL beim Netzbetreiber (bis Sept. 2027). Der Ready-Pass macht das Warten zum Teil der Story.`,r:`Vorschlag: H1G + V2H heute verkaufen, H2G als automatische Freischaltung.`},
+ {t:`Wirtschaftlichkeit für Installateure`,p:`Marge auf Hardware + Installation; Provision auf den Tarif vs. „Prozess statt Ausschüttung“; wer baut den Zähler ein (Partner, wie bei Spot My Energy)?`,r:`Vorschlag: Marge + Prozess + optionaler Wartungsvertrag.`},
+ {t:`Die 2.000 Mercedes-Leads`,p:`Direkt selbst bedienen (viel Arbeit) oder als Geschenk an Partner-Installateure geben, um Loyalität aufzubauen?`,r:`Vorschlag: als Launch-Programm an die ersten Partner routen.`},
+ {t:`Produktname & Marke`,p:`HEMS-Name noch offen; in der Kundenkommunikation nie „Solar Manager“. EYONDhome als Dachmarke.`,r:`Am Mittwoch mit dem Offering-Stream entscheiden.`},
+ {t:`Human Line vs. Agent Line`,p:`Welche Agenten handeln autonom (Wechsel, Routing, Reports) und welche schlagen nur vor (Angebote, Journey-Änderungen)?`,r:`Für Mittwoch geplant.`},
+ {t:`OEM-Förderungen vs. Installateurpreise`,p:`Mercedes-/Elli-Preise unterscheiden sich vom Installateurkanal; Kund:innen und Installateure werden vergleichen.`,r:`Eine transparente Erklärung in „Verstehen & Vertrauen“.`}
+];
+
+/* =====================================================================
+   HELPER
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function wrap(str,max){const toks=[];str.split(' ').forEach(w=>{if(w.length>max-2&&w.includes('-')){w.split(/(?<=-)/).forEach((q,j)=>toks.push([q,j>0]));}else toks.push([w,false]);});const L=[];let cur='';toks.forEach(([t,g])=>{const c=cur?(g?cur+t:cur+' '+t):t;if(c.length>max&&cur){L.push(cur);cur=t;}else cur=c;});if(cur)L.push(cur);return L;}
+function tspans(lines,x,dy){return lines.map((l,i)=>`<tspan x="${x}" dy="${i?dy:0}">${esc(l)}</tspan>`).join('');}
+function chip(i){return `<span class="tpchip" data-tp="${i}">${i+1} ${esc(TP[i].s)}</span>`;}
+
+/* =====================================================================
+   SHELL / NAVIGATION
+   ===================================================================== */
+const chapters=$$('.chapter'); let ci=0, si=0;
+function buildNav(){
+  const nav=$('#nav'); nav.innerHTML='';
+  chapters.forEach((ch,c)=>{
+    const a=document.createElement('a'); a.className='ch'; a.innerHTML=`<span class="num">${ch.dataset.num}</span><span class="lbl">${ch.dataset.title}</span>`;
+    a.onclick=()=>goTo(c,0); nav.appendChild(a);
+    const sub=document.createElement('div'); sub.className='sub';
+    ch.querySelectorAll('.screen').forEach((s,k)=>{const b=document.createElement('a'); b.textContent=s.dataset.title; b.onclick=()=>goTo(c,k); sub.appendChild(b);});
+    nav.appendChild(sub);
+  });
+  let n=0; $$('.screen').forEach(s=>{n++; const p=s.querySelector('.pageno'); if(p) p.textContent=String(n).padStart(2,'0');});
+}
+function screensOf(c){return chapters[c].querySelectorAll('.screen');}
+function goTo(c,s,instant){
+  closeDrawer();
+  c=Math.max(0,Math.min(chapters.length-1,c)); const sc=screensOf(c); s=Math.max(0,Math.min(sc.length-1,s));
+  ci=c; si=s; $('#track').style.transform=`translateX(${-c*100}%)`;
+  const cont=chapters[c].querySelector('.screens');
+  cont.scrollTo({top:sc[s].offsetTop, behavior:instant?'auto':'smooth'});
+  mark(); sc[s].classList.add('in');
+  onScreen(sc[s]);
+}
+function mark(){
+  $$('#nav a.ch').forEach((a,k)=>a.classList.toggle('active',k===ci));
+  $$('#nav .sub').forEach((sub,k)=>sub.querySelectorAll('a').forEach((a,j)=>a.classList.toggle('active',k===ci&&j===si)));
+  try{history.replaceState(null,'',`#${ci}.${si}`);}catch(e){}
+}
+function step(d){const sc=screensOf(ci); if(si+d>=0&&si+d<sc.length) goTo(ci,si+d); else if(d>0&&ci<chapters.length-1) goTo(ci+1,0); else if(d<0&&ci>0) goTo(ci-1,screensOf(ci-1).length-1);}
+chapters.forEach((ch,c)=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); if(c===ci){const k=[...screensOf(c)].indexOf(e.target); if(k!==si){si=k; mark(); onScreen(e.target);}}}}),{root:ch.querySelector('.screens'),threshold:.55});
+  ch.querySelectorAll('.screen').forEach(s=>io.observe(s));
+});
+function onScreen(s){ const circ=s.querySelector('#circSvg'); circRunning=!!circ; }
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const k=e.key;
+  if($('#help').classList.contains('on')){ $('#help').classList.remove('on'); e.preventDefault(); return; }
+  if(drawerOpen){
+    if(k==='Escape'){closeDrawer(); e.preventDefault(); return;}
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){drawerStep(1); e.preventDefault(); return;}
+    if(k==='ArrowLeft'||k==='PageUp'){drawerStep(-1); e.preventDefault(); return;}
+    return;
+  }
+  if(k==='ArrowRight'){goTo(ci+1,0); e.preventDefault();}
+  else if(k==='ArrowLeft'){goTo(ci-1,0); e.preventDefault();}
+  else if(k==='ArrowDown'||k==='PageDown'||k===' '){step(1); e.preventDefault();}
+  else if(k==='ArrowUp'||k==='PageUp'){step(-1); e.preventDefault();}
+  else if(k==='f'||k==='F'){toggleFull();}
+  else if(k==='m'||k==='M'){$('#app').classList.toggle('collapsed');}
+  else if(k==='?'){$('#help').classList.add('on');}
+});
+function toggleFull(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen&&document.exitFullscreen(); }
+$('#sideToggle').onclick=()=>$('#app').classList.toggle('collapsed');
+$$('.side-tools button').forEach(b=>b.onclick=()=>{const t=b.dataset.tool; if(t==='full')toggleFull(); if(t==='menu')$('#app').classList.toggle('collapsed'); if(t==='help')$('#help').classList.add('on');});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+
+/* =====================================================================
+   DREIECK
+   ===================================================================== */
+function renderTri(){
+  const P={c:[380,70],i:[95,520],t:[665,520]};
+  const node=(k,label,sub,col)=>{const [x,y]=P[k];return `<g><circle cx="${x}" cy="${y}" r="62" fill="#fff" stroke="${col}" stroke-width="5"/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="${label.length>12?15:19}" font-weight="800" fill="${col}">${label}</text><text x="${x}" y="${y+18}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#646880">${sub}</text></g>`;};
+  const edge=(a,b,l1,l2,off)=>{const [x1,y1]=P[a],[x2,y2]=P[b];const mx=(x1+x2)/2,my=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d3d7e6" stroke-width="3"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0066FF" stroke-width="3" stroke-dasharray="6 14" style="animation:flow 1.4s linear infinite" opacity=".5"/>
+    <g transform="translate(${mx+off[0]},${my+off[1]})"><rect x="-128" y="-30" width="256" height="60" rx="12" fill="#fff" stroke="#E3E5EC"/><text text-anchor="middle" font-size="12.5" font-weight="700" fill="#000022" y="-8">${l1}</text><text text-anchor="middle" font-size="12" font-weight="600" fill="#646880" y="12">${l2}</text></g>`;};
+  $('#triSvg').innerHTML=
+    edge('c','i','Vertrauen · Zugang · Entscheidung','Leads, Fotos ⇄ Beratung, Angebot',[-70,-10])+
+    edge('c','t','Flex & Daten (mit Einwilligung) ⇄','Ersparnis, Kontrolle, App, Support',[70,-10])+
+    edge('i','t','Installiert, verkauft, 1st-Level ⇄','Leads, Tools, Marge, 2nd-Level',[0,40])+
+    `<circle cx="380" cy="372" r="86" fill="#000022"/><text x="380" y="356" text-anchor="middle" font-size="12" font-weight="800" fill="#9fc2ff" letter-spacing="2">GEMEINSAM</text><text x="380" y="380" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Home Passport</text><text x="380" y="402" text-anchor="middle" font-size="12" fill="#c9cde0">+ KI-Agenten für alle drei</text>`+
+    node('c','Hausbesitzer:in','Ersparnis · Kontrolle','#FF6B2C')+node('i','Installateur','Vertrauen · Marge','#0E9F6E')+node('t','TMH','Motor · Flex','#0066FF');
+}
+
+/* =====================================================================
+   EINSTIEGSKARTEN
+   ===================================================================== */
+function renderEntries(){
+  $('#entryCards').innerHTML=ENTRIES.map((e,k)=>`<div class="entry-card rv d${k+1}" style="--ec:${e.c}" data-e="${k}"><div class="tag">${e.k} · ${esc(e.s)}</div><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p><ol>${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="joins">${e.joins}</div></div>`).join('');
+  $$('.entry-card').forEach(c=>c.onclick=()=>{goTo(1,1); setTimeout(()=>selectEntry(+c.dataset.e),650);});
+}
+
+/* =====================================================================
+   JOURNEY MAP
+   ===================================================================== */
+const X0=338, DX=93.5, NY=172;
+const nx=i=>X0+i*DX;
+const LANES=[{k:'c',y:282,n:'Hausbesitzer:in',s:'B2C-Haushalt'},{k:'i',y:358,n:'Installateur',s:'Elektro · PV · Wärme'},{k:'t',y:434,n:'The Mobility House',s:'Motor · Ops · Support'},{k:'a',y:510,n:'KI-Agent',s:'arbeitet für alle drei'}];
+const LH=68;
+let selEntry=-1;
+function renderMap(){
+  let h=`<defs><linearGradient id="confGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF6B2C" stop-opacity=".22"/><stop offset="1" stop-color="#FF6B2C" stop-opacity="0"/></linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00A3B4"/></marker>
+    <marker id="arrv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C4DFF"/></marker></defs>`;
+  PHASES.forEach(p=>{const x1=nx(p.from)-DX/2+3,x2=nx(p.to)+DX/2-3;h+=`<rect x="${x1}" y="10" width="${x2-x1}" height="30" rx="9" fill="${p.c}"/><text x="${(x1+x2)/2}" y="30" text-anchor="middle" font-size="${p.from===p.to?11:13}" font-weight="800" fill="#fff" letter-spacing=".04em">${p.n.toUpperCase()}</text>`;});
+  LANES.forEach(L=>{const R=ROLES[L.k];h+=`<rect x="10" y="${L.y}" width="1580" height="${LH-6}" rx="12" fill="${R.l}" opacity=".55"/>
+    <g class="lane-lbl"><rect x="18" y="${L.y+8}" width="6" height="${LH-22}" rx="3" fill="${R.c}"/><text x="34" y="${L.y+28}" fill="${R.c}">${L.n}</text><text class="s" x="34" y="${L.y+46}">${L.s}</text></g>`;});
+  TP.forEach((t,i)=>{h+=`<line x1="${nx(i)}" y1="${NY+30}" x2="${nx(i)}" y2="${LANES[3].y+LH-6}" stroke="#E3E5EC" stroke-width="1.2" stroke-dasharray="3 4"/>`;});
+  TP.forEach((t,i)=>{LANES.forEach((L,li)=>{const lvl=li<3?t.lead[li]:2;const R=ROLES[L.k];
+    const lines=wrap(t.lanes[li],13).slice(0,3);const cy=L.y+(LH-6)/2-((lines.length-1)*7);
+    h+=`<g class="cell" data-tp="${i}"><rect x="${nx(i)-44}" y="${L.y+5}" width="88" height="${LH-16}" rx="9" fill="#fff" stroke="${R.c}" stroke-width="${lvl===2?2:1.2}" stroke-opacity="${lvl?1:.35}" opacity="${lvl?1:.6}" ${lvl===0?'stroke-dasharray="3 3"':''}/>
+      ${lvl===2?`<circle cx="${nx(i)+36}" cy="${L.y+13}" r="3.5" fill="${R.c}"/>`:''}
+      <text x="${nx(i)}" y="${cy+4}" style="${li===3?'fill:#7C4DFF;font-weight:700':''}">${tspans(lines,nx(i),14)}</text></g>`;});});
+  h+=`<path class="spine" d="M${nx(0)},${NY} L${nx(13)},${NY}"/><path class="spine flow" d="M${nx(0)},${NY} L${nx(13)},${NY}"/>`;
+  ENTRIES.forEach((e,k)=>{const y=62+k*48;const tl=wrap(e.t,30);
+    h+=`<path class="conv" id="conv${k}" style="--ec:${e.c}" d="M238,${y+20} C285,${y+20} 280,${NY} ${nx(0)-30},${NY}"/>
+    <g class="entry-chip" data-e="${k}" style="--ec:${e.c};--ecl:${e.l}"><rect x="12" y="${y}" width="226" height="40" rx="10"/><text class="k" x="24" y="${y+16}">${e.k} · ${esc(e.s.toUpperCase())}</text><text x="24" y="${y+32}">${esc(tl[0])}${tl.length>1?'…':''}</text></g>`;});
+  const a1=nx(6),a2=nx(12);
+  h+=`<path class="ready-arc" d="M${a1},${NY-30} C${a1+60},${NY-100} ${a2-60},${NY-100} ${a2},${NY-30}" marker-end="url(#arrv)"/>
+    <rect x="${(a1+a2)/2-210}" y="${NY-110}" width="420" height="26" rx="13" fill="#F0EAFF" stroke="#DCCBFF"/>
+    <text x="${(a1+a2)/2}" y="${NY-92}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7C4DFF">READY-PASS · mit dem starten, was geht – den Rest später freischalten</text>`;
+  TP.forEach((t,i)=>{const p=phaseOf(i);const lines=wrap(t.s,13);
+    h+=`<g class="tp" data-tp="${i}"><circle class="o" cx="${nx(i)}" cy="${NY}" r="27" stroke="${p.c}"/><text class="num" x="${nx(i)}" y="${NY}" fill="${p.c}">${i+1}</text>
+      <circle cx="${nx(i)+21}" cy="${NY-21}" r="8" fill="#7C4DFF"/><text x="${nx(i)+21}" y="${NY-17.5}" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">✦</text>
+      <text class="lab" x="${nx(i)}" y="${NY+48}">${tspans(lines,nx(i),16)}</text></g>`;});
+  const cy0=700, ch=110; const pts=TP.map((t,i)=>[nx(i),cy0-t.conf*ch]);
+  let d=`M${pts[0][0]},${pts[0][1]}`; for(let k=0;k<pts.length-1;k++){const [x1,y1]=pts[k],[x2,y2]=pts[k+1];const mx=(x1+x2)/2;d+=` C${mx},${y1} ${mx},${y2} ${x2},${y2}`;}
+  h+=`<g class="lane-lbl"><rect x="18" y="${cy0-ch+8}" width="6" height="${ch-20}" rx="3" fill="#FF6B2C"/><text x="34" y="${cy0-ch+28}" fill="#FF6B2C">Kundenvertrauen</text><text class="s" x="34" y="${cy0-ch+46}">gestaltete Emotionskurve</text></g>`;
+  h+=`<path class="conf-area" d="${d} L${pts[13][0]},${cy0} L${pts[0][0]},${cy0} Z"/><path class="conf-line" d="${d}"/>`;
+  pts.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="#FF6B2C" stroke-width="2.5"/>`);
+  const ann=(i,txt,dy)=>{const [x,y]=pts[i];return `<text x="${x}" y="${y+dy}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b3471a">${txt}</text>`;};
+  h+=ann(2,'Sorgen → Kontrolle',22)+ann(8,'Wartedelle → Live-Tracker',22)+ann(10,'Magic Moment',-12);
+  h+=`<path class="loop-arc" d="M${nx(13)},${cy0+8} C${nx(13)},${cy0+80} ${nx(0)},${cy0+80} ${nx(0)},${cy0+12}" marker-end="url(#arr)"/>
+    <rect x="${(nx(0)+nx(13))/2-220}" y="${cy0+52}" width="440" height="26" rx="13" fill="#E3F6F8" stroke="#b5e6ec"/>
+    <text x="${(nx(0)+nx(13))/2}" y="${cy0+70}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00808e">EMPFEHLER:INNEN STARTEN DIE NÄCHSTE JOURNEY ↺  (siehe Kapitel F)</text>`;
+  h+=`<circle id="mapToken" class="token" r="10" cx="${nx(0)}" cy="${NY}" opacity="0"/>`;
+  $('#mapSvg').innerHTML=h;
+  $$('#mapSvg .tp, #mapSvg .cell').forEach(g=>{const i=+g.dataset.tp;
+    g.addEventListener('mouseenter',e=>showTip(e,i)); g.addEventListener('mousemove',moveTip); g.addEventListener('mouseleave',hideTip);
+    g.addEventListener('click',()=>{hideTip(); openTP(i);});});
+  $$('#mapSvg .entry-chip').forEach(g=>{g.addEventListener('click',()=>selectEntry(+g.dataset.e));});
+}
+function selectEntry(k){
+  selEntry=(selEntry===k?-1:k);
+  $$('#mapSvg .entry-chip').forEach(g=>g.classList.toggle('sel',+g.dataset.e===selEntry));
+  $$('#mapSvg .conv').forEach((p,j)=>p.classList.toggle('on',j===selEntry));
+  const route=selEntry>=0?ENTRIES[selEntry].route:null;
+  $$('#mapSvg .tp, #mapSvg .cell').forEach(g=>g.classList.toggle('dim',!!route&&!route.includes(+g.dataset.tp)));
+  if(selEntry>=0) openEntry(selEntry); else closeDrawer();
+}
+const tip=$('#tip');
+function showTip(e,i){const t=TP[i],p=phaseOf(i);tip.innerHTML=`<div class="ph">${i+1} · ${p.n}</div><b>${esc(t.t)}</b>${esc(t.one)}<div class="roles">${['c','i','t'].map((r,k)=>`<span><i style="background:${ROLES[r].c};opacity:${t.lead[k]===2?1:t.lead[k]?.5:.15}"></i>${['Kundin','Installateur','TMH'][k]}${t.lead[k]===2?' führt':''}</span>`).join('')}</div>`;tip.classList.add('on');moveTip(e);}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-10)x=e.clientX-w-16;if(y+h>innerHeight-10)y=e.clientY-h-16;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.classList.remove('on');}
+
+/* =====================================================================
+   DRAWER
+   ===================================================================== */
+let drawerOpen=false, curTP=-1;
+function openTP(i){
+  curTP=i; const t=TP[i], p=phaseOf(i);
+  $$('#mapSvg .tp').forEach(g=>g.classList.toggle('sel',+g.dataset.tp===i));
+  const tok=$('#mapToken'); if(tok){tok.setAttribute('cx',nx(i));tok.setAttribute('opacity',0);}
+  const r3=['c','i','t'].map((r,k)=>`<div class="r" style="--rc:${ROLES[r].c};--rl:${ROLES[r].l}"><h6>${ROLES[r].n}${t.lead[k]===2?' · führt':''}</h6><p>${esc([t.cust,t.inst,t.tmh][k])}</p></div>`).join('');
+  $('#drawer').innerHTML=`<div class="dr-top" style="--phc:${p.c}"><span class="ph">${p.n}</span>
+    <div class="dr-nav"><button title="Zurück (←)" onclick="drawerStep(-1)">‹</button><button title="Weiter (→)" onclick="drawerStep(1)">›</button><button title="Schließen (Esc)" onclick="closeDrawer()">✕</button></div>
+    <h3><span class="no">${i+1}</span>${esc(t.t)}</h3><div class="one">${esc(t.one)}</div></div>
+    <div class="dr-body">
+      <div class="dr-sec"><h5>Was passiert</h5><p>${esc(t.what)}</p></div>
+      <div class="dr-sec"><h5>Erlebnis je Partner</h5><div class="roles3">${r3}</div></div>
+      <div class="dr-sec"><h5>Assets: digital zuerst, Print immer</h5><div class="assets"><div class="col"><h6>📱 Digital</h6><ul>${t.ad.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div><div class="col p"><h6>🖨️ Print / persönlich</h6><ul>${t.ap.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div></div>
+      <div class="dr-sec"><h5>Wie KI hilft</h5><div class="ai-grid">
+        <div class="a"><h6>🎨 Assets erstellen</h6><p>${esc(t.ai.create)}</p></div>
+        <div class="a"><h6>💬 Fragen beantworten</h6><p>${esc(t.ai.answer)}</p></div>
+        <div class="a"><h6>🧭 Beraten</h6><p>${esc(t.ai.consult)}</p></div>
+        <div class="a agent"><h6>🤖 Mini-Agent: ${esc(t.ai.agent[0])}</h6><p>${esc(t.ai.agent[1])}</p></div></div></div>
+      ${t.fact?`<div class="dr-sec"><h5>Marktfakt</h5><div class="fact">${t.fact}</div></div>`:''}
+      <div class="dr-sec"><h5>KPIs</h5><div class="kpi">${t.kpi.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div>
+      <div class="dr-sec"><h5>Gehört an Tag 1 (sinngemäß)</h5><div class="voices">${t.voice.map(v=>`<div class="quote">${esc(v[0])}<small>${esc(v[1])}</small></div>`).join('')}</div></div>
+    </div>`;
+  showDrawer();
+}
+function openEntry(k){
+  curTP=-1; const e=ENTRIES[k];
+  $('#drawer').innerHTML=`<div class="dr-top" style="--phc:${e.c}"><span class="ph">Einstiegspunkt ${e.k}</span>
+    <div class="dr-nav"><button title="Schließen (Esc)" onclick="selectEntry(${k})">✕</button></div>
+    <h3>${esc(e.t)}</h3><div class="one">${esc(e.p)}</div></div>
+    <div class="dr-body">
+      <div class="dr-sec"><h5>Wie dieser Einstieg in die Journey mündet</h5><ol style="padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p style="margin-top:10px;font-size:14px">${e.joins}</p></div>
+      <div class="dr-sec"><h5>Touchpoints auf dieser Route</h5><div style="display:flex;gap:5px;flex-wrap:wrap">${e.route.map(chip).join('')}</div></div>
+      <div class="dr-sec"><h5>Was diesen Einstieg erfolgreich macht</h5><p>${[
+        `Der Installateur genießt bereits Vertrauen und ist vor Ort. Der Copilot macht aus einer beiläufigen Bemerkung in 60 Sekunden einen qualifizierten Lead – und der Lead bleibt seiner. TMH bleibt als Motor unsichtbar.`,
+        `Die Recherche der Kundin und das Vertrauen in den Installateur treffen sich: Der co-gebrandete Home-Check-Link verbindet beides, sodass der Installateur einen qualifizierten Lead bekommt statt eines vagen Anrufs.`,
+        `Beide Seiten brauchen gleichzeitig ein Onboarding. Die Nachfrage der Kundin ist das beste Argument für den Installateur, mitzumachen. Der Partner-Fast-Track (15 Min. digital, Buddy beim ersten Auftrag, Testgerät) nimmt das Risiko. Fallback: ein vermittelter Partner.`,
+        `Digital-affine Kund:innen erwarten Tempo. Der Concierge qualifiziert; der Lead Router übergibt den Lead als Geschenk an einen Partner (z. B. die ~2.000 Mercedes-Leads) – das baut Loyalität bei Installateuren auf und hält die Journey installateurgeführt.`][k]}</p></div>
+    </div>`;
+  showDrawer();
+  $$('#drawer .tpchip').forEach(c=>c.onclick=()=>openTP(+c.dataset.tp));
+}
+function showDrawer(){drawerOpen=true; $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#drawer .dr-body').scrollTop=0;}
+function closeDrawer(){if(!drawerOpen)return; drawerOpen=false; $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $$('#mapSvg .tp').forEach(g=>g.classList.remove('sel')); stopWalk();}
+function drawerStep(d){ if(curTP<0) return; const n=curTP+d; if(n<0||n>=TP.length) return; animateToken(curTP,n); openTP(n); }
+$('#scrim').onclick=()=>{ if(selEntry>=0) selectEntry(selEntry); else closeDrawer(); };
+function animateToken(a,b){const tok=$('#mapToken'); if(!tok) return; tok.setAttribute('opacity',1); const t0=performance.now(),D=450;
+  (function f(now){const k=Math.min(1,(now-t0)/D);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tok.setAttribute('cx',nx(a)+(nx(b)-nx(a))*e);tok.setAttribute('cy',NY);if(k<1)requestAnimationFrame(f);})(t0);}
+let walkTimer=null;
+function stopWalk(){if(walkTimer){clearInterval(walkTimer);walkTimer=null;$('#mapPlay').textContent='▶ Journey durchgehen';}}
+$('#mapPlay').onclick=()=>{ if(walkTimer){stopWalk();return;} openTP(0); $('#mapPlay').textContent='❚❚ Stopp'; walkTimer=setInterval(()=>{ if(curTP>=TP.length-1){stopWalk();return;} drawerStep(1); },6500); };
+$('#mapOpen1').onclick=()=>openTP(0);
+document.addEventListener('click',e=>{const c=e.target.closest('.tpchip'); if(c&&!c.closest('#drawer')){ goTo(1,1); setTimeout(()=>openTP(+c.dataset.tp),700);} });
+
+/* =====================================================================
+   KONZEPTE / READINESS / KI / FAKTEN / ENTSCHEIDUNGEN
+   ===================================================================== */
+const HP_LAYERS=[
+ {t:'Haus & Haushalt',s:'Stammdaten',c:'#7FB2FF',
+  in:'Adresse / PLZ, Netzbetreiber, Hausart, Haushaltsgröße, bevorzugte Kontaktkanäle, Einstiegstür (z. B. Installateur, OEM).',
+  who:'Kundin im Home Check (oder der Concierge im Gespräch); Installateur ergänzt, was er kennt.',
+  see:'Alle drei Partner.',
+  use:'Installateur-Matching, Status des Netzbetreibers (MiSpeL-bereit?), passende Ansprache.',
+  ex:'PLZ 81375 · Netzbetreiber SWM · Einfamilienhaus · 4 Personen · Kontakt per App'},
+ {t:'Geräte & Anlagen',s:'der digitale Zwilling',c:'#3D8BFF',
+  in:'PV (kWp, Wechselrichter-Typ), Speicher, Wärmepumpe, Wallbox, Auto (Modell, Softwarestand, bidi-fähig?), Zählerschrank, Netzwerk/LAN, Status der Zugangsdaten (Passwörter, Modbus).',
+  who:'Home Check (grob) → Foto-Check mit Survey Vision (Typenschilder) → Installateur bestätigt bei der Inbetriebnahme.',
+  see:'Kundin, Installateur, TMH.',
+  use:'Kompatibilitäts-Check, Materialliste, Readiness-Stufe, Remote-Support.',
+  ex:'PV 9,8 kWp · WR Fronius Gen24 · Speicher 10 kWh · Mercedes GLC (SW 4.2, bidi ✓) · LAN im Keller ✗'},
+ {t:'Zähler & Verträge',s:'Energie-Stammdaten',c:'#0066FF',
+  in:'Zählertyp (iMSys ja/nein), MaLo/MeLo-ID, aktueller Lieferant und Kündigungsfrist, EEG-Vergütungsmodell, §14a-Modul, EYOND-Tarif und Bonusmodell.',
+  who:'Rechnungs- und Zählerfoto, Switch & Meter Orchestrator, TMH Operations.',
+  see:'Kundin und TMH; der Installateur sieht nur den Status (z. B. „Zähler kommt am 12. März“).',
+  use:'Lieferantenwechsel, Anmeldungen (Netzbetreiber, §14a), Abrechnung, Vertragsfenster für Upgrades.',
+  ex:'Digitales Display, kein iMSys · Lieferant bis 31.03. gebunden · feste EEG-Vergütung → MiSpeL erst nach Wechsel'},
+ {t:'Wünsche & Einwilligungen',s:'die Hoheit der Kundin',c:'#0049B6',
+  in:'Mobilitätsreserve, Abfahrtszeiten, Priorität (Autarkie vs. Erlös), digital oder Papier, Freigaben je Partner, Opt-ins (Community, Gesprächsnotizen, Referenz).',
+  who:'Die Kundin selbst – in App, Home Check oder bei der Beratung.',
+  see:'Kundin und TMH; der Installateur, soweit freigegeben.',
+  use:'Steuerung der Anlage, Ansprache, DSGVO-konforme Datennutzung.',
+  ex:'Mobilitätsreserve 60 % · Abfahrt Mo–Fr 7:30 · Installateur darf Geräte & Anlagenstatus sehen'},
+ {t:'Journey & Verlauf',s:'wer hat wann was gemacht',c:'#00327C',
+  in:'Touchpoint-Status, Readiness-Stufe und Ready-Pass, Angebote, Gesprächsnotizen, Termine, Tickets, Agentenaktionen mit Protokoll.',
+  who:'Alle Partner und Agenten – automatisch bei jedem Schritt.',
+  see:'Kundin (eigene Timeline), Installateur (seine Aufträge), TMH (alles).',
+  use:'Next Best Action, Übergaben ohne Informationsverlust, niemand fragt doppelt.',
+  ex:'T7 Angebot angenommen · Ready-Pass: V2H wartet auf Auto · Zählertermin bestätigt'},
+ {t:'Live-Daten & Nutzen',s:'was die Anlage leistet',c:'#00A3B4',
+  in:'Erzeugung, Verbrauch, Ladestand (SoC), angesteckte Stunden, Flex-Erlöse, Ersparnis, Anlagenzustand und Störungen.',
+  who:'HEMS und Wallbox automatisch, ab der Inbetriebnahme.',
+  see:'Kundin (App), Installateur (Flotten-Dashboard, Funktionsnachweis), TMH.',
+  use:'Value Reports, Magic Moment, Support, Upgrade Scout, Weiterentwicklung der Journey.',
+  ex:'Mai: 212 angesteckte Stunden · Autarkie 78 % · Anlage ok seit 41 Tagen (Beispielwerte)'}
+];
+const HP_GROW=[
+ [1,'Home Check',30,'Basis: PLZ, Auto, Geräte grob, Zählerstatus'],
+ [4,'Foto-Check',55,'Geräte mit Typenschild, Zugänge, Kabelweg'],
+ [7,'Angebot & Vertrag',75,'MaLo, Lieferant, §14a, Tarif, Readiness'],
+ [9,'Installation',90,'vom Installateur bestätigt, live verbunden'],
+ [11,'Nutzung',100,'Live-Daten, Nutzen, Wünsche'],
+ [12,'Level-up',100,'neue Geräte & Trigger – wächst weiter']
+];
+let hpSel=1;
+function renderHP(){
+  $('#hpLayers').innerHTML=HP_LAYERS.map((l,k)=>`<button class="hl ${k===hpSel?'on':''}" style="--lc:${l.c}" data-k="${k}"><span class="no">${k+1}</span><span><b>${l.t}</b><small>${l.s}</small></span></button>`).join('');
+  $$('#hpLayers .hl').forEach(b=>b.onclick=()=>{hpSel=+b.dataset.k;renderHP();});
+  const l=HP_LAYERS[hpSel];
+  $('#hpDetail').innerHTML=`<div class="hp-detail" style="--lc:${l.c}"><div class="lh" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gray)">Schicht ${hpSel+1} von 6</div><h4>${l.t} · <span style="color:${l.c}">${l.s}</span></h4>
+    <div class="q4"><div><h6>Was steht drin</h6><p>${l.in}</p></div><div><h6>Wer füllt es</h6><p>${l.who}</p></div><div><h6>Wer sieht es</h6><p>${l.see}</p></div><div><h6>Wofür</h6><p>${l.use}</p></div></div>
+    <div class="ex"><b>Beispiel:</b> ${l.ex}</div></div>`;
+  $('#hpGrow').innerHTML=HP_GROW.map(g=>`<div class="g"><div class="t"><span>${g[0]+1} · ${g[1]}</span><em>${g[3].startsWith('neue')?'∞':g[2]+' %'}</em></div><div class="bar"><i style="--w:${g[2]}%"></i></div><p>${g[3]}</p></div>`).join('');
+}
+function renderConcepts(){
+  $('#conceptGrid').innerHTML=CONCEPTS.map((c,k)=>`<div class="concept rv d${(k%5)+1}"><div class="ic">${c.ic}</div><h4>${esc(c.t)}</h4><p>${esc(c.p)}</p><div class="tps">${c.tps.map(chip).join('')}</div></div>`).join('');
+}
+const ASSETS=[
+ {k:'pv',n:'PV-Anlage',s:'auf dem Dach'},{k:'bat',n:'Heimspeicher',s:'stationärer Speicher'},{k:'hp',n:'Wärmepumpe',s:'steuerbare Last'},
+ {k:'ev',n:'Elektroauto',s:'beliebiges E-Auto'},{k:'bidi',n:'Bidi-fähiges Auto',s:'ISO 15118-20 (z. B. GLC, neue C-Klasse, MEB 3.5+)'},
+ {k:'sm',n:'Smart Meter (iMSys)',s:'nicht nur ein digitales Display'},{k:'dso',n:'Netzbetreiber MiSpeL-bereit',s:'Umsetzung bis Sept. 2027'}];
+const UNLOCKS=[
+ {t:'Smart-Home-Optimierung',v:'Mehr Eigenverbrauch und Autarkie: PV, Speicher, Wärmepumpe und Auto im Zusammenspiel.',req:[['PV / Speicher / Wärmepumpe / E-Auto (eins davon)',s=>s.pv||s.bat||s.hp||s.ev]]},
+ {t:'Flex-Tarif-Bonus (H1G)',v:'Erlöse aus flexiblem Netzbezug: Bonus pro angesteckter Stunde oder ct/kWh-Rabatt.',req:[['Smart Meter',s=>s.sm],['Ein flexibles Asset (E-Auto / Speicher / Wärmepumpe)',s=>s.ev||s.bat||s.hp]]},
+ {t:'Vehicle-to-Home',v:'Das Auto versorgt abends das Haus: Autarkie-Boost. ChargeLine BD im Angebot.',req:[['Elektroauto',s=>s.ev],['Bidi-fähiges Auto',s=>s.bidi]]},
+ {t:'Vehicle/Home-to-Grid (H2G)',v:'Volle Flex-Vermarktung inkl. Einspeisung: der Flagship-Nutzen.',req:[['Smart Meter',s=>s.sm],['Bidi-Auto oder Heimspeicher',s=>(s.ev&&s.bidi)||s.bat],['Netzbetreiber MiSpeL-bereit',s=>s.dso],['Keine feste EEG-Vergütung (Direktvermarktung)',s=>true]]}];
+let RS={pv:true,bat:false,hp:false,ev:true,bidi:false,sm:false,dso:false};
+const PRESETS=[['Mercedes-Lead',{pv:true,bat:false,hp:false,ev:true,bidi:true,sm:false,dso:false}],['PV-Bestand, kein E-Auto',{pv:true,bat:true,hp:false,ev:false,bidi:false,sm:true,dso:false}],['Wärmepumpen-Haus',{pv:true,bat:false,hp:true,ev:false,bidi:false,sm:false,dso:false}],['Voll ausgestattet 2027',{pv:true,bat:true,hp:true,ev:true,bidi:true,sm:true,dso:true}]];
+function renderReady(){
+  $('#presets').innerHTML='<span style="font-size:12px;font-weight:700;color:var(--gray);align-self:center;margin-right:4px">Beispiele:</span>'+PRESETS.map((p,k)=>`<button data-p="${k}">${p[0]}</button>`).join('');
+  $$('#presets button').forEach(b=>b.onclick=()=>{RS={...PRESETS[+b.dataset.p][1]};drawReady();});
+  drawReady();
+}
+function drawReady(){
+  if(!RS.ev) RS.bidi=false;
+  $('#assetToggles').innerHTML=ASSETS.map(a=>`<div class="tg ${RS[a.k]?'on':''}" data-k="${a.k}"><span class="sw"></span><span class="tx">${a.n}<small>${a.s}</small></span></div>`).join('');
+  $$('#assetToggles .tg').forEach(t=>t.onclick=()=>{const k=t.dataset.k;RS[k]=!RS[k];if(k==='bidi'&&RS.bidi)RS.ev=true;drawReady();});
+  let on=0; const pending=[];
+  $('#unlocks').innerHTML=UNLOCKS.map(u=>{const ok=u.req.map(r=>r[1](RS));const all=ok.every(Boolean);if(all)on++;else pending.push([u.t,u.req.filter((r,j)=>!ok[j]).map(r=>r[0])]);
+    return `<div class="unl ${all?'on':''}"><span class="st">${all?'Frei':'Ready-Pass'}</span><h4>${u.t}</h4><div class="val">${u.v}</div><ul>${u.req.map((r,j)=>`<li class="${ok[j]?'ok':''}"><i>${ok[j]?'✓':''}</i>${r[0]}</li>`).join('')}</ul></div>`;}).join('');
+  const next=pending.length?pending.sort((a,b)=>a[1].length-b[1].length)[0]:null;
+  $('#readySum').innerHTML=`<b>${on} von 4 freigeschaltet</b> zusätzlich zum EYONDhome-Kern. ${pending.length?`Der Ready-Pass hält <b>${pending.length}</b> ${pending.length>1?'Freischaltungen':'Freischaltung'}. Nächste sinnvolle Freischaltung: <b>${next[0]}</b> – dafür fehlt: ${next[1].join(' + ')}. Der Upgrade Scout beobachtet das und informiert Kundin und Installateur.`:'Alles freigeschaltet: maximaler Nutzen. Die Journey geht jetzt mit Community und Empfehlungen weiter.'}`;
+}
+function renderAI(){
+  $('#aiRoles').innerHTML=AIROLES.map((r,k)=>`<div class="role4 rv d${k+1}"><h3>${r.ic} ${r.t}</h3><div class="q">${r.q}</div><ul>${r.items.map(it=>`<li><span class="tpchip" data-tp="${it[0]}">${it[0]+1}</span><span>${esc(it[1])}</span></li>`).join('')}</ul></div>`).join('');
+  $('#agentGrid').innerHTML=AGENTS.map((a,k)=>`<div class="agent rv d${(k%5)+1}" style="--ac:${a.c}"><div class="for">${a.f}</div><h4>✦ ${esc(a.n)}</h4><p>${esc(a.p)}</p><div class="tps">${a.tps.map(chip).join('')}</div></div>`).join('');
+}
+function renderFacts(){
+  $('#factGrid').innerHTML=FACTS.map((f,k)=>`<div class="factc rv d${(k%3)+1}"><div class="big">${f.b}</div><h4>${esc(f.h)}</h4><p>${esc(f.p)}</p><div class="so">${esc(f.so)}</div>${f.u?`<a href="${f.u}" target="_blank" rel="noopener">Quelle ↗</a>`:'<a>Interview Tag 1</a>'}</div>`).join('');
+}
+function renderDec(){
+  $('#decGrid').innerHTML=DECISIONS.map((d,k)=>`<div class="card rv d${(k%3)+1}"><h4><span>E${k+1}</span>${esc(d.t)}</h4><p>${esc(d.p)}</p><div class="rec">${esc(d.r)}</div></div>`).join('');
+}
+
+/* =====================================================================
+   ZIRKULÄRE, LEBENDIGE JOURNEY
+   ===================================================================== */
+const CX=500,CY=500,R1=292,R2=372,RM=332;
+const CPH=[{n:'Awareness',c:'#7FB2FF'},{n:'Consideration',c:'#3D8BFF'},{n:'Entscheidung',c:'#0066FF'},{n:'Umsetzung',c:'#0049B6'},{n:'Nutzung',c:'#00327C'},{n:'Empfehlung',c:'#00A3B4'}];
+const angC=i=>-90+60*i; const rad=a=>a*Math.PI/180;
+const pt=(a,r)=>[CX+r*Math.cos(rad(a)),CY+r*Math.sin(rad(a))];
+const DOORS=[{n:'Freunde / Community',ph:0,a:-112,c:'#00A3B4'},{n:'Web · Suche · KI',ph:0,a:-70,c:'#7FB2FF'},{n:'OEM-Empfehlung',ph:1,a:-42,c:'#0066FF'},{n:'Installateur',ph:1,a:-12,c:'#0E9F6E'},{n:'Systempartner',ph:2,a:32,c:'#7C4DFF'},{n:'Kauft zuerst ein Asset',ph:4,a:148,c:'#FF6B2C'}];
+function arcPath(a1,a2,r1,r2){const [x1,y1]=pt(a1,r2),[x2,y2]=pt(a2,r2),[x3,y3]=pt(a2,r1),[x4,y4]=pt(a1,r1);return `M${x1},${y1} A${r2},${r2} 0 0 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 0 0 ${x4},${y4} Z`;}
+function renderCirc(){
+  let h=`<defs>${CPH.map((p,i)=>{const a1=angC(i)-27,a2=angC(i)+27;const [x1,y1]=pt(a1,RM),[x2,y2]=pt(a2,RM);const flip=i>=2&&i<=4;return flip?`<path id="tp${i}" d="M${x2},${y2} A${RM},${RM} 0 0 0 ${x1},${y1}"/>`:`<path id="tp${i}" d="M${x1},${y1} A${RM},${RM} 0 0 1 ${x2},${y2}"/>`;}).join('')}
+    <marker id="carr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8bfd6"/></marker>
+    <radialGradient id="cg"><stop offset="0" stop-color="#EAF1FF"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+  h+=`<circle cx="${CX}" cy="${CY}" r="${R1-4}" fill="url(#cg)"/>`;
+  CPH.forEach((p,i)=>{h+=`<path d="${arcPath(angC(i)-29.2,angC(i)+29.2,R1,R2)}" fill="${p.c}"/><text class="seg-lbl" dy="7"><textPath href="#tp${i}" startOffset="50%" text-anchor="middle">${p.n.toUpperCase()}</textPath></text>`;});
+  const J=[[2,0,'noch nicht bereit → Ready-Pass / Nurturing',-0.15],[4,1,'neues Asset → Level-up',0.12],[5,0,'Empfehlung → nächster Haushalt',0.25],[1,0,'braucht mehr Vertrauen',0.0],[3,2,'Zähler-/NB-Verzug → neu planen',0.1]];
+  J.forEach(([a,b,l,bend])=>{const [x1,y1]=pt(angC(a),R1-10),[x2,y2]=pt(angC(b),R1-10);const mx=CX+(x1+x2-2*CX)*(0.18+bend),my=CY+(y1+y2-2*CY)*(0.18+bend);
+    h+=`<path class="jump" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" marker-end="url(#carr)"/>`;
+    const lx=(x1+x2)/4+mx/2,ly=(y1+y2)/4+my/2; h+=`<text class="jump-lbl" x="${lx}" y="${ly}" text-anchor="middle">${l}</text>`;});
+  h+=`<circle cx="${CX}" cy="${CY}" r="112" fill="#000022"/><text x="${CX}" y="${CY-24}" text-anchor="middle" font-size="11" font-weight="800" fill="#9fc2ff" letter-spacing="1">GEMEINSAMES GEDÄCHTNIS</text>
+    <text x="${CX}" y="${CY+4}" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">Home Passport</text>
+    <text x="${CX}" y="${CY+28}" text-anchor="middle" font-size="11.5" fill="#c9cde0">jeder Sprung behält seine Historie</text>
+    <text x="${CX}" y="${CY+48}" text-anchor="middle" font-size="11.5" fill="#c9cde0">Kundin · Installateur · TMH · Agenten</text>`;
+  DOORS.forEach(d=>{const [x,y]=pt(d.a,R2+70);const [ax,ay]=pt(d.a,R2+38);const [bx,by]=pt(d.a,R2+6);const w=d.n.length*7.4+26;
+    h+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${d.c}" stroke-width="3" marker-end="url(#carr)"/><g class="door"><rect x="${x-w/2}" y="${y-16}" width="${w}" height="32" rx="16" style="stroke:${d.c}"/><circle cx="${x-w/2+14}" cy="${y}" r="5" fill="${d.c}"/><text x="${x+6}" y="${y+4.5}" text-anchor="middle">${d.n}</text></g>`;});
+  h+=`<g id="parts"></g><g id="story"></g>`;
+  $('#circSvg').innerHTML=h;
+}
+let parts=[], circRunning=false, lastT=0, ambient=true;
+function newPlan(ph){const plan=[ph];let cur=ph,usedBack=false,usedUp=false,guard=0;
+  while(cur!==5&&guard++<12){let nxt=cur+1;
+    if(cur===2&&!usedBack&&Math.random()<.32){nxt=0;usedBack=true;}
+    else if(cur===1&&!usedBack&&Math.random()<.14){nxt=0;usedBack=true;}
+    else if(cur===4&&!usedUp&&Math.random()<.42){nxt=1;usedUp=true;}
+    plan.push(nxt);cur=nxt;}
+  return plan;}
+function spawn(door){const d=door!=null?DOORS[door]:DOORS[Math.floor(Math.random()*DOORS.length)];
+  const p={c:d.c,plan:newPlan(d.ph),k:0,a:d.a,state:'enter',t:0,from:pt(d.a,R2+50),r:4+Math.random()*2.5,el:null,dwell:0};
+  p.el=document.createElementNS('http://www.w3.org/2000/svg','circle');p.el.setAttribute('r',p.r);p.el.setAttribute('fill',p.c);p.el.setAttribute('stroke','#fff');p.el.setAttribute('stroke-width','1.5');
+  $('#parts').appendChild(p.el);parts.push(p);}
+function angTo(a,b){let d=b-a;while(d<0)d+=360;while(d>=360)d-=360;return d;}
+function tick(now){
+  const dt=Math.min(60,now-(lastT||now));lastT=now;
+  if(circRunning&&ambient){
+    if(parts.length<34&&Math.random()<.05)spawn();
+    parts.forEach(p=>{
+      if(p.state==='enter'){p.t+=dt/900;const tg=pt(angC(p.plan[0]),RM);const e=Math.min(1,p.t);const x=p.from[0]+(tg[0]-p.from[0])*e,y=p.from[1]+(tg[1]-p.from[1])*e;p.el.setAttribute('cx',x);p.el.setAttribute('cy',y);if(e>=1){p.state='dwell';p.a=angC(p.plan[0]);p.dwell=300+Math.random()*900;}}
+      else if(p.state==='dwell'){p.dwell-=dt;if(p.dwell<=0){if(p.k>=p.plan.length-1){p.state='fade';p.t=0;if(Math.random()<.6)spawn(0);}else{const nx2=p.plan[p.k+1];const cur=p.plan[p.k];if(nx2===(cur+1)%6){p.state='arc';p.a0=angC(cur);p.span=angTo(angC(cur),angC(nx2));p.t=0;}else{p.state='jump';p.t=0;p.j0=pt(angC(cur),RM);p.j1=pt(angC(nx2),RM);}}}}
+      else if(p.state==='arc'){p.t+=dt/1500;const e=Math.min(1,p.t);const a=p.a0+p.span*e;const [x,y]=pt(a,RM+Math.sin(e*Math.PI)*6);p.el.setAttribute('cx',x);p.el.setAttribute('cy',y);if(e>=1){p.k++;p.state='dwell';p.dwell=300+Math.random()*1100;}}
+      else if(p.state==='jump'){p.t+=dt/1600;const e=Math.min(1,p.t);const cx=CX+((p.j0[0]+p.j1[0])/2-CX)*.25,cy=CY+((p.j0[1]+p.j1[1])/2-CY)*.25;const x=(1-e)*(1-e)*p.j0[0]+2*(1-e)*e*cx+e*e*p.j1[0],y=(1-e)*(1-e)*p.j0[1]+2*(1-e)*e*cy+e*e*p.j1[1];p.el.setAttribute('cx',x);p.el.setAttribute('cy',y);if(e>=1){p.k++;p.state='dwell';p.dwell=400+Math.random()*900;}}
+      else if(p.state==='fade'){p.t+=dt/900;p.el.setAttribute('opacity',Math.max(0,1-p.t));if(p.t>=1){p.dead=true;p.el.remove();}}
+    });
+    parts=parts.filter(p=>!p.dead);
+  }
+  storyTick(dt);
+  requestAnimationFrame(tick);
+}
+const SCEN=[
+ {n:'Petra',d:'PV-Bestand über ihren Installateur',c:'#0E9F6E',door:3,steps:[
+  [1,'i','Ihr Installateur, der 2023 ihre PV gebaut hat, schreibt seinen Kundenbestand an: „Deine PV kann jetzt dein Auto versorgen. 2-Minuten-Home-Check.“'],
+  [1,'a','Home Check: PV + Speicher, noch kein E-Auto. Concierge: Smart Home und Flex-Tarif sind heute schon möglich.'],
+  [2,'c','Nimmt jetzt HEMS + EYOND-Tarif. Ready-Pass für V2H reserviert, sobald das Auto kommt.'],
+  [3,'t','Smart Meter zusammen mit der Installation gebucht: ein Termin.'],
+  [4,'a','Der erste Monatsreport zeigt mehr Eigenverbrauch. Nachweis erbracht.'],
+  [1,'a','Acht Monate später bestellt sie ein bidi-fähiges Auto. Der Upgrade Scout erkennt das und schickt ein persönliches Freischalt-Angebot.',true],
+  [2,'i','Nimmt in der App an; ihr Installateur bekommt den Auftrag.'],
+  [3,'i','ChargeLine BD installiert und mit der geführten Feld-App in Betrieb genommen.'],
+  [4,'c','Das Auto versorgt abends das Haus. Die Karte „Die erste Nacht“ kommt an.'],
+  [5,'c','Teilt die Karte in der Nachbarschaftsgruppe. Zwei Nachbarn starten einen Home Check.']]},
+ {n:'Markus',d:'Mercedes-Lead, kein Installateur',c:'#0066FF',door:2,steps:[
+  [1,'t','Kauft einen GLC; Mercedes vermittelt Home-Kund:innen mit PV an TMH.'],
+  [1,'a','Concierge-Home-Check: PV ja, Smart Meter? Foto-Check: ein digitales Display, kein iMSys.'],
+  [1,'t','Der Lead Router schlägt 3 Partner-Installateure in der Nähe vor; er wählt einen. Der Lead kommt als Geschenk an.'],
+  [2,'i','Video-Beratung auf Basis seiner Foto-Begehung; Angebot mit Readiness-Pfad.'],
+  [3,'t','Zähler bei Unterschrift bestellt; der Live-Tracker zeigt das Datum. Box + HEMS in einem Termin installiert.'],
+  [4,'c','Smartes Laden + V2H live. H2G wartet auf den Netzbetreiber (Ready-Pass).'],
+  [2,'a','Sein Netzbetreiber setzt MiSpeL um: Bestätigung per Fingertipp schaltet den Einspeise-Bonus frei.',true],
+  [4,'c','Verdient pro angesteckter Stunde, mit Mobilitätsreserve bei 60 %.'],
+  [5,'c','Postet ein Foto seines Autos: „Es verdient Geld, während es parkt.“']]},
+ {n:'Jana',d:'Die gründliche Rechercheurin',c:'#7C4DFF',door:1,steps:[
+  [0,'a','Fragt einen KI-Assistenten: „Kann mein Auto mein Haus versorgen?“ und bekommt die EYOND-FAQ-Antwort.'],
+  [1,'c','Startet den Home Check, sorgt sich aber um Batterieverschleiß und ihren Leasingvertrag.'],
+  [0,'a','Steigt aus. Nurturing: ein 90-Sek.-Erklärvideo zur Kontrolle + die Geschichte einer Familie wie ihrer.',true],
+  [1,'c','Kommt zurück, schließt den Check ab und nennt ihren eigenen Elektriker, der noch kein Partner ist.'],
+  [1,'i','Partner-Fast-Track: Ihr Elektriker ist in 15 Minuten onboardet, mit TMH-Buddy beim ersten Auftrag.'],
+  [2,'i','Küchentisch-Beratung mit Schiebereglern; sie unterschreibt einmal.'],
+  [3,'i','Geführte Inbetriebnahme; der Remote-Second-Level-Support löst ein LAN-Problem live.'],
+  [4,'c','Stellt 70 % Mobilitätsreserve ein und macht sich keine Sorgen mehr.'],
+  [5,'c','Schreibt eine Bewertung; wird Referenz für ihren Elektriker.']]},
+ {n:'Familie Okafor',d:'Asset zuerst: Wärmepumpe',c:'#FF6B2C',door:5,steps:[
+  [4,'i','Kauft eine Wärmepumpe beim Heizungsinstallateur; das EYOND-HEMS ist dabei.'],
+  [4,'c','Die App zeigt die Wärmepumpe im PV-Überschussbetrieb.'],
+  [1,'a','Der alte Energievertrag endet in 3 Monaten: Der Upgrade Scout bietet den EYOND-Tarif zum richtigen Zeitpunkt an.',true],
+  [2,'c','Wechsel per Fingertipp; Smart Meter und §14a-Modul gebucht.'],
+  [3,'t','Zähler eingebaut; Flex-Bonus aktiv.'],
+  [4,'a','Monatsreport: Wärmepumpe + Speicher verdienen Flex-Bonus.'],
+  [1,'a','Denkt über ein E-Auto nach: Der Concierge zeigt, welche Autos bidi-fähig sind.',true],
+  [2,'c','Ready-Pass reserviert: V2H wird bei Auslieferung des Autos freigeschaltet.']]}
+];
+let sc=-1, sk=0, sPlaying=true, sTimer=0, sTok=null, sMove=null;
+function renderScen(){
+  $('#scenList').innerHTML=SCEN.map((s,k)=>`<button data-s="${k}"><span class="dot" style="background:${s.c}"></span><span>${s.n}<small>${s.d}</small></span></button>`).join('');
+  $$('#scenList button').forEach(b=>b.onclick=()=>startScen(+b.dataset.s));
+}
+function startScen(k){
+  sc=k; sk=-1; sPlaying=true; ambient=false; $('#scPlay').textContent='❚❚ Pause';
+  $$('#scenList button').forEach(b=>b.classList.toggle('on',+b.dataset.s===k));
+  parts.forEach(p=>p.el.setAttribute('opacity',.12));
+  $('#scLog').innerHTML='';
+  const s=SCEN[k]; const d=DOORS[s.door]; const [x,y]=pt(d.a,R2+50);
+  $('#story').innerHTML=`<circle id="sTok" r="15" cx="${x}" cy="${y}" fill="${s.c}" stroke="#000022" stroke-width="4" style="filter:drop-shadow(0 4px 10px rgba(0,0,34,.45))"/><text id="sLbl" x="${x}" y="${y-22}" text-anchor="middle" font-size="17" font-weight="800" fill="#000022" stroke="#fff" stroke-width="5" paint-order="stroke">${s.n}</text>`;
+  sTok={x,y}; sTimer=0; scenStep(1);
+}
+function scenStep(d){
+  if(sc<0)return; const s=SCEN[sc]; const n=sk+d; if(n<0||n>=s.steps.length)return;
+  const prev=sk>=0?s.steps[sk]:null; sk=n; const [ph,who,txt,jump]=s.steps[n];
+  const target=pt(angC(ph)+((n%3)-1)*9,RM);
+  const from=[sTok.x,sTok.y];
+  let ctrl=null;
+  if(prev){ if(jump||((prev[0]+1)%6!==ph&&prev[0]!==ph)) ctrl=[CX+((from[0]+target[0])/2-CX)*.2,CY+((from[1]+target[1])/2-CY)*.2]; else { const m=pt((angC(prev[0])+angTo(angC(prev[0]),angC(ph)+((n%3)-1)*9)/2),RM+40); ctrl=m; } }
+  sMove={from,to:target,ctrl,t:0};
+  const R={c:['Hausbesitzer:in','#FF6B2C'],i:['Installateur','#0E9F6E'],t:['The Mobility House','#0066FF'],a:['KI-Agent','#7C4DFF']}[who];
+  const m=document.createElement('div'); m.className='msg'; m.style.setProperty('--mc',R[1]);
+  m.innerHTML=`<div class="who"><b>${R[0]}</b><span>${CPH[ph].n}${jump?' · Sprung ↺':''}</span></div>${esc(txt)}`;
+  const log=$('#scLog'); log.appendChild(m); while(log.children.length>7) log.removeChild(log.firstChild);
+  sTimer=0;
+}
+function storyTick(dt){
+  if(sMove){sMove.t+=dt/1100;const e=Math.min(1,sMove.t);const k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;let x,y;
+    if(sMove.ctrl){const c=sMove.ctrl;x=(1-k)*(1-k)*sMove.from[0]+2*(1-k)*k*c[0]+k*k*sMove.to[0];y=(1-k)*(1-k)*sMove.from[1]+2*(1-k)*k*c[1]+k*k*sMove.to[1];}
+    else{x=sMove.from[0]+(sMove.to[0]-sMove.from[0])*k;y=sMove.from[1]+(sMove.to[1]-sMove.from[1])*k;}
+    const t=$('#sTok'),l=$('#sLbl'); if(t){t.setAttribute('cx',x);t.setAttribute('cy',y);l.setAttribute('x',x);l.setAttribute('y',y-22);} sTok={x,y}; if(e>=1)sMove=null;}
+  if(sc>=0&&sPlaying&&circRunning){sTimer+=dt;if(sTimer>3400){if(sk<SCEN[sc].steps.length-1)scenStep(1);else{sPlaying=false;$('#scPlay').textContent='↻ Nochmal';}}}
+}
+$('#scPlay').onclick=()=>{ if(sc<0){startScen(0);return;} if(!sPlaying&&sk>=SCEN[sc].steps.length-1){startScen(sc);return;} sPlaying=!sPlaying; $('#scPlay').textContent=sPlaying?'❚❚ Pause':'▶ Abspielen'; };
+$('#scNext').onclick=()=>{ if(sc<0)startScen(0); else scenStep(1); };
+$('#scPrev').onclick=()=>{ if(sc>=0&&sk>0){ sk-=2; scenStep(1);} };
+$('#scAll').onclick=()=>{ sc=-1; ambient=true; $('#story').innerHTML=''; $('#scLog').innerHTML='<div class="msg" style="--mc:#00A3B4"><div class="who"><b>Alle Haushalte</b><span>Übersicht</span></div>Punkte kommen durch verschiedene Türen herein, bewegen sich im Uhrzeigersinn und springen manchmal zurück (noch nicht bereit, neues Asset, braucht mehr Vertrauen). Empfehler:innen erzeugen neue Haushalte bei Awareness.</div>'; $$('#scenList button').forEach(b=>b.classList.remove('on')); parts.forEach(p=>p.el.setAttribute('opacity',1)); };
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+renderTri(); renderEntries(); renderMap(); renderConcepts(); renderHP(); renderReady(); renderAI(); renderFacts(); renderDec(); renderCirc(); renderScen();
+buildNav();
+for(let k=0;k<14;k++) spawn();
+$('#scAll').click();
+requestAnimationFrame(tick);
+const hm=(location.hash||'').match(/^#(\d+)\.(\d+)$/);
+if(hm) goTo(+hm[1],+hm[2],true); else goTo(0,0,true);
+</script>
+</body>
+</html>

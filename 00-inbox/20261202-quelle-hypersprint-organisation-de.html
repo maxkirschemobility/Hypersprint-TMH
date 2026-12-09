@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hyperSPRINT Organisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   hyperSPRINT · KI-native Organisation — The Mobility House × iteratec
+   Rev 1 · Design & Mechanik wie EYONDhome Integrierte Journey
+   ========================================================================== */
+:root{
+  --ink:#000022; --ink-2:#1d2140; --navy:#002254; --blue:#0066FF; --blue-d:#0049B6; --blue-dd:#00327C;
+  --blue-l:#E6F0FF; --bg:#F3F3F3; --paper:#FFFFFF; --line:#E3E5EC; --gray:#646880; --gray-l:#9A9DB0;
+  --c-cust:#FF6B2C; --c-cust-l:#FFF0E8;
+  --c-inst:#0E9F6E; --c-inst-l:#E6F6EF;
+  --c-ai:#7C4DFF;   --c-ai-l:#F0EAFF;
+  --c-red:#E5484D;  --c-red-l:#FDECEC;
+  --theme:var(--blue); --theme-l:var(--blue-l);
+  --side-w:290px; --side-rail:64px;
+  --f:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%; overflow:hidden;}
+body{background:#F5F6F8; background-image:linear-gradient(135deg,#FFFFFF 0%,#F5F6F8 50%,#EAF1FF 100%);
+  color:var(--ink); font-family:var(--f); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{color:var(--ink); line-height:1.08; font-weight:800; letter-spacing:-.015em;}
+button{font:inherit; cursor:pointer;}
+.theme-aw{--theme:#3D8BFF; --theme-l:#EAF2FF;}
+.theme-or{--theme:var(--c-cust); --theme-l:var(--c-cust-l);}
+.theme-gr{--theme:var(--c-inst); --theme-l:var(--c-inst-l);}
+.theme-ai{--theme:var(--c-ai); --theme-l:var(--c-ai-l);}
+.theme-tl{--theme:#00A3B4; --theme-l:#E3F6F8;}
+
+/* ---------- App shell ---------- */
+#app{position:fixed; inset:0; display:flex;}
+#side{width:var(--side-w); flex:none; height:100%; padding:24px 18px 16px; background:rgba(255,255,255,.95);
+  border-right:1px solid var(--line); box-shadow:10px 0 28px rgba(0,0,34,.05); position:relative; z-index:30;
+  display:flex; flex-direction:column; transition:width .22s ease, padding .22s ease; overflow:hidden;}
+#side:before{content:""; position:absolute; top:0; left:0; right:0; height:5px;
+  background:linear-gradient(90deg,var(--c-cust),var(--c-inst),var(--blue),var(--c-ai));}
+.brand{display:flex; flex-direction:column; gap:10px; margin:6px 0 22px; color:var(--ink);}
+.brand .logo{width:178px; height:auto; display:block;}
+.brand .logo-mini{display:none; width:34px; height:auto; color:var(--blue);}
+.brand .t{font-size:12px; color:var(--gray); font-weight:600; line-height:1.35; white-space:nowrap;}
+.brand .t b{display:block; color:var(--ink); font-size:15px; font-weight:800; margin-bottom:1px;}
+#nav{flex:1; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:1px; margin:0 -6px; padding:0 6px;}
+#nav a.ch{display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:10px; color:var(--ink);
+  font-weight:600; font-size:14px; text-decoration:none; white-space:nowrap; cursor:pointer;}
+#nav a.ch .num{width:26px; height:26px; flex:none; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:12.5px; font-weight:800; color:var(--gray); background:var(--bg);}
+#nav a.ch .lbl{overflow:hidden; text-overflow:ellipsis;}
+#nav a.ch:hover{background:var(--bg);}
+#nav a.ch.active{background:#fff; box-shadow:0 6px 18px rgba(0,0,34,.08);}
+#nav a.ch.active .num{background:var(--blue); color:#fff;}
+#nav .sub{display:none; flex-direction:column; gap:1px; margin:2px 0 6px 37px;}
+#nav a.ch.active + .sub{display:flex;}
+#nav .sub a{display:block; padding:5px 9px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--gray);
+  text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;}
+#nav .sub a:hover{background:var(--bg); color:var(--ink);}
+#nav .sub a.active{color:var(--blue); background:var(--blue-l);}
+.side-foot{border-top:1px solid var(--line); padding-top:12px; margin-top:10px; display:flex; flex-direction:column; gap:8px;}
+.side-tools{display:flex; gap:6px; flex-wrap:wrap;}
+.side-tools button{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:6px 9px;
+  font-size:12px; font-weight:600; display:inline-flex; gap:6px; align-items:center; white-space:nowrap;}
+.side-tools button:hover{border-color:#c7cbe0;}
+.side-tools kbd{font-family:var(--f); font-size:10px; color:var(--gray); border:1px solid var(--line); border-radius:4px; padding:0 4px;}
+.side-note{font-size:10.5px; color:var(--gray); white-space:nowrap;}
+#sideToggle{position:absolute; top:22px; right:12px; width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:#fff;
+  color:var(--gray); font-weight:700; display:flex; align-items:center; justify-content:center; z-index:2;}
+#app.collapsed #side{width:var(--side-rail); padding-left:10px; padding-right:10px;}
+#app.collapsed .brand .logo, #app.collapsed .brand .t, #app.collapsed #nav .lbl, #app.collapsed #nav .sub, #app.collapsed .side-foot{display:none;}
+#app.collapsed .brand .logo-mini{display:block; margin:34px auto 0;}
+#app.collapsed #sideToggle{right:auto; left:17px; top:12px;}
+#app.collapsed #nav a.ch{justify-content:center; padding:7px 0;}
+
+/* ---------- Stage ---------- */
+#stage{flex:1; min-width:0; position:relative; overflow:hidden;}
+#track{position:absolute; inset:0; display:flex; transition:transform .7s cubic-bezier(.65,.05,.25,1); will-change:transform;}
+.chapter{flex:none; width:100%; height:100%; position:relative;}
+.screens{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; scroll-snap-type:y mandatory; scroll-behavior:smooth; scrollbar-width:none;}
+.screens::-webkit-scrollbar{display:none;}
+.screen{position:relative; height:100%; scroll-snap-align:start; scroll-snap-stop:always; padding:6vh 5.5vw 7vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden;}
+.screen.tight{padding:3.2vh 2.4vw 2.6vh; justify-content:flex-start;}
+.screen.compact{padding-top:3vh; padding-bottom:3vh; justify-content:safe center; overflow-y:auto; scrollbar-width:none;}
+.screen.compact::-webkit-scrollbar{display:none;}
+.screen.compact .h-l{font-size:clamp(24px,2.6vw,40px);}
+.pageno{position:absolute; right:2.2vw; bottom:2vh; font-size:11px; color:var(--gray-l); font-variant-numeric:tabular-nums; letter-spacing:.04em;}
+
+.kick{font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:800; color:var(--theme); margin-bottom:1.8vh; display:flex; align-items:center; gap:10px;}
+.kick:before{content:""; width:28px; height:3px; border-radius:2px; background:var(--theme);}
+.h-xxl{font-size:clamp(42px,6.6vw,108px); letter-spacing:-.03em;}
+.h-l{font-size:clamp(26px,3vw,46px); letter-spacing:-.02em;}
+.lead{font-size:clamp(16px,1.45vw,22px); color:var(--ink-2); max-width:60ch; margin-top:2vh; line-height:1.5;}
+.rv{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+.screen.in .rv{opacity:1; transform:none;}
+.screen.in .rv.d1{transition-delay:.15s;} .screen.in .rv.d2{transition-delay:.3s;} .screen.in .rv.d3{transition-delay:.45s;}
+.screen.in .rv.d4{transition-delay:.6s;} .screen.in .rv.d5{transition-delay:.75s;} .screen.in .rv.d6{transition-delay:.9s;}
+
+/* ---------- Cover ---------- */
+.cover .h-xxl{max-width:none; font-size:clamp(36px,4.6vw,78px); position:relative; z-index:1;}
+.cover .h-xxl .pre{color:var(--c-ai);}
+.cover .lead,.cover .kick,.cover .trio,.cover .meta{position:relative; z-index:1;}
+.cover .lead{max-width:44ch;}
+.cover .bar{width:140px; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c-cust),var(--c-inst),var(--blue),var(--c-ai)); margin:4vh 0 0;}
+.cover .meta{margin-top:4vh; font-size:13px; color:var(--gray); letter-spacing:.03em; display:flex; gap:18px; align-items:center; flex-wrap:wrap;}
+.cover .meta svg{height:16px; width:auto; color:var(--ink);}
+.hex-bg{position:absolute; right:1vw; top:50%; transform:translateY(-50%); width:48vw; max-width:760px; opacity:.6; pointer-events:none;}
+.trio{display:flex; gap:10px; margin-top:3vh; flex-wrap:wrap;}
+.pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; background:#fff; border:1px solid var(--line);}
+.pill i{width:10px; height:12px; display:inline-block; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+
+/* ---------- Summary ---------- */
+.sum-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:4vw; align-items:start; margin-top:3vh;}
+.sum-list{list-style:none; display:flex; flex-direction:column; gap:1.1vh;}
+.sum-list li{display:grid; grid-template-columns:34px 1fr; gap:14px; font-size:clamp(13px,.98vw,16px); line-height:1.4;}
+.sum-list .n{width:30px; height:30px; border-radius:9px; background:var(--blue); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:1px;}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; box-shadow:0 8px 24px rgba(0,0,34,.05);}
+.card h4{font-size:16px; margin-bottom:6px;}
+.card p{font-size:14px; color:var(--ink-2); line-height:1.45;}
+.quote{border-left:4px solid var(--blue); padding:6px 0 6px 16px; font-size:clamp(15px,1.2vw,19px); line-height:1.45; color:var(--ink-2);}
+.quote small{display:block; font-size:12px; color:var(--gray); margin-top:6px; font-weight:600;}
+.goal{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;}
+.goal div{background:var(--bg); border-radius:12px; padding:10px 12px;}
+.goal b{display:block; font-size:clamp(20px,1.7vw,28px); color:var(--blue); letter-spacing:-.02em; line-height:1.05;}
+.goal span{font-size:12px; color:var(--ink-2); font-weight:600;}
+.princ{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:3vh;}
+.princ .card{padding:16px 18px;}
+.princ .card .ic{font-size:22px; margin-bottom:6px;}
+
+/* ---------- Hex map ---------- */
+.map-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:.6vh;}
+.map-head h2{font-size:clamp(22px,2.1vw,34px);}
+.map-head .hint{font-size:12.5px; color:var(--gray); display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+.map-head .hint kbd{font-family:var(--f); font-size:10.5px; border:1px solid var(--line); border-radius:4px; padding:1px 5px; background:#fff; color:var(--ink);}
+.btn{border:1px solid var(--line); background:#fff; border-radius:10px; height:34px; padding:0 13px; color:var(--ink); font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:7px; box-shadow:0 2px 6px rgba(0,0,34,.05);}
+.btn:hover{border-color:#c7cbe0;}
+.btn.primary{background:var(--ink); color:#fff; border-color:var(--ink);}
+.btn.on{background:var(--blue); color:#fff; border-color:var(--blue);}
+.hexgrid{display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:22px; flex:1; min-height:0; margin-top:1vh;}
+.hexcanvas{min-height:0; position:relative; display:flex; align-items:center; justify-content:center;}
+.hexcanvas svg{width:100%; height:100%; display:block;}
+.hexcanvas svg text{font-family:var(--f);}
+.hx{cursor:pointer; transition:opacity .25s;}
+.hx .shape{transition:transform .2s; transform-box:fill-box; transform-origin:center;}
+.hx:hover .shape{transform:scale(1.045);}
+.hx.dim{opacity:.22;}
+.hx.sel .ring{opacity:1;}
+.hx .ring{opacity:0; fill:none; stroke:var(--ink); stroke-width:4; transition:opacity .2s;}
+.hx text.nm{font-weight:800; font-size:16px; fill:#fff; text-anchor:middle; pointer-events:none; letter-spacing:-.01em;}
+.hx text.sb{font-weight:600; font-size:11px; fill:#fff; opacity:.82; text-anchor:middle; pointer-events:none;}
+.hx text.ld{font-weight:800; font-size:12.5px; fill:#fff; text-anchor:middle; pointer-events:none;}
+.hx text.star{font-weight:800; font-size:10px; letter-spacing:.1em; fill:#fff; text-anchor:middle; pointer-events:none;}
+.lane text.t{font-size:14px; font-weight:800; fill:var(--ink);}
+.lane text.s{font-size:11px; font-weight:600; fill:var(--gray);}
+.halo{fill:none; stroke:#fff; stroke-width:9; stroke-linecap:round; opacity:.9;}
+.edge{fill:none; stroke-width:3.5; stroke-dasharray:7 6; animation:flow 1.1s linear infinite;}
+.edge.all{stroke-width:2; opacity:.55; animation:none; stroke-dasharray:none;}
+@keyframes flow{to{stroke-dashoffset:-13;}}
+.elbl rect{fill:#fff; stroke-width:1.5;}
+.elbl text{font-size:11.5px; font-weight:800; text-anchor:middle; dominant-baseline:central;}
+.hexside{display:flex; flex-direction:column; gap:12px; min-height:0; overflow-y:auto; scrollbar-width:none;}
+.hexside::-webkit-scrollbar{display:none;}
+.hexside .card{padding:14px 16px;}
+.hexside .card p{font-size:13px;}
+.hexside h5, .dr-sec h5{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--gray); margin-bottom:8px;}
+.dchips{display:flex; flex-direction:column; gap:5px;}
+.dchip{text-align:left; border:1px solid var(--line); background:#fff; border-radius:10px; padding:6px 10px; font-size:12.5px; font-weight:700; display:grid; grid-template-columns:24px 1fr; gap:8px; align-items:center; color:var(--ink);}
+.dchip span{width:22px; height:22px; border-radius:7px; background:var(--bg); color:var(--gray); font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+.dchip:hover{border-color:#c7cbe0;}
+.dchip.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+.dchip.on span{background:var(--blue); color:#fff;}
+.legend{display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--ink-2);}
+.legend div{display:flex; gap:8px; align-items:center;}
+.legend i{width:14px; height:16px; flex:none; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+
+/* Flow log */
+.log{flex:1; min-height:140px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:7px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%); mask-image:linear-gradient(to bottom,transparent 0,#000 30%);}
+.msg{background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:13.5px; line-height:1.42; box-shadow:0 4px 12px rgba(0,0,34,.05);
+  animation:msgin .4s ease both; opacity:.5; border-left:4px solid var(--mc);}
+.msg:last-child{opacity:1; box-shadow:0 8px 22px rgba(0,0,34,.10);}
+.msg .who{display:flex; justify-content:space-between; gap:8px; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--gray); margin-bottom:2px; text-transform:uppercase;}
+.msg .who b{color:var(--mc);}
+@keyframes msgin{from{opacity:0; transform:translateY(10px);} to{transform:none;}}
+.ctrl{display:flex; gap:6px; flex-wrap:wrap;}
+.steps{display:flex; gap:3px; flex-wrap:wrap;}
+.steps button{width:24px; height:26px; padding:0; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:11.5px; font-weight:800; color:var(--gray);}
+.steps button.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+.steps button.done{background:var(--blue-l); color:var(--blue); border-color:#cfe0ff;}
+
+/* Tooltip */
+#tip{position:fixed; z-index:80; pointer-events:none; background:var(--ink); color:#fff; border-radius:12px; padding:11px 14px; max-width:320px;
+  font-size:13px; line-height:1.4; box-shadow:0 14px 34px rgba(0,0,34,.3); opacity:0; transform:translateY(6px); transition:opacity .15s, transform .15s;}
+#tip.on{opacity:1; transform:none;}
+#tip b{display:block; font-size:14px; margin-bottom:3px;}
+#tip .ph{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#9fb8ff; font-weight:800; margin-bottom:4px;}
+#tip .meta{margin-top:7px; font-size:11px; color:#c9cde0;}
+
+/* Drawer */
+#scrim{position:absolute; inset:0; background:rgba(0,0,34,.18); opacity:0; pointer-events:none; transition:opacity .25s; z-index:40;}
+#scrim.on{opacity:1; pointer-events:auto;}
+#drawer{position:absolute; top:0; right:0; bottom:0; width:min(700px,56%); background:#fff; z-index:50; box-shadow:-20px 0 50px rgba(0,0,34,.16);
+  transform:translateX(104%); transition:transform .35s cubic-bezier(.4,.1,.2,1); display:flex; flex-direction:column;}
+#drawer.on{transform:none;}
+.dr-top{padding:20px 26px 14px; border-bottom:1px solid var(--line); position:relative; border-top:6px solid var(--phc);}
+.dr-top .ph{display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:#fff; background:var(--phc); border-radius:999px; padding:4px 11px;}
+.dr-top h3{font-size:clamp(22px,2vw,30px); margin-top:10px; display:flex; gap:12px; align-items:center;}
+.dr-top h3 .no{width:40px; height:44px; background:var(--phc); flex:none; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.dr-top .one{font-size:15.5px; color:var(--ink-2); margin-top:8px; line-height:1.45; padding-right:40px;}
+.dr-nav{position:absolute; top:18px; right:18px; display:flex; gap:6px;}
+.dr-nav button{width:34px; height:34px; border-radius:9px; border:1px solid var(--line); background:#fff; font-weight:800; color:var(--ink);}
+.dr-nav button:hover{border-color:#c7cbe0;}
+.dr-body{flex:1; overflow-y:auto; padding:18px 26px 30px; display:flex; flex-direction:column; gap:18px;}
+.dr-sec p{font-size:14.5px; line-height:1.55; color:var(--ink-2);}
+.rights{border-radius:12px; background:#FFF8E6; border:1px solid #F5DFA5; padding:11px 13px; font-size:13.5px; line-height:1.5;}
+.rights b{color:#8a5a00;}
+.lead-card{display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:center; border-radius:12px; padding:11px 13px; background:var(--bg);}
+.lead-card .av{width:44px; height:44px; border-radius:50%; background:#fff; border:2px dashed var(--gray-l); display:flex; align-items:center; justify-content:center; font-size:18px;}
+.lead-card b{font-size:14px;} .lead-card p{font-size:13px; margin-top:2px;}
+.ai-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;}
+.ai-grid .a{border-radius:12px; padding:11px 13px; background:var(--c-ai-l);}
+.ai-grid .a h6{font-size:12px; font-weight:800; color:var(--c-ai); margin-bottom:4px;}
+.ai-grid .a p{font-size:12.8px; line-height:1.42; color:var(--ink);}
+.io{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.io .col{border:1px solid var(--line); border-radius:12px; padding:11px 13px;}
+.io .col h6{font-size:12px; font-weight:800; margin-bottom:6px;}
+.io ul{list-style:none; display:flex; flex-direction:column; gap:5px;}
+.io li{font-size:13px; line-height:1.4; padding-left:14px; position:relative; color:var(--ink-2);}
+.io li:before{content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:2px; background:var(--gray-l);}
+.io .col.out li:before{background:var(--blue);}
+.days3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.days3 .r{border-radius:12px; padding:11px 12px; background:var(--bg); border-top:4px solid var(--gray-l);}
+.days3 .r.today{background:var(--blue-l); border-top-color:var(--blue);}
+.days3 .r h6{font-size:12px; font-weight:800; margin-bottom:4px; color:var(--ink);}
+.days3 .r p{font-size:13px; line-height:1.42;}
+.cchips{display:flex; gap:5px; flex-wrap:wrap;}
+.cchip{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; border-radius:7px; padding:3px 8px 3px 6px; background:#fff; color:var(--ink); border:1px solid var(--line); cursor:pointer; white-space:nowrap;}
+.cchip i{width:10px; height:12px; flex:none; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.cchip:hover{border-color:var(--ink);}
+.dnum{display:inline-flex; font-size:11.5px; font-weight:800; border-radius:7px; padding:3px 8px; background:var(--blue-l); color:var(--blue-d);}
+
+/* ---------- Decision table ---------- */
+.dtab{width:100%; border-collapse:separate; border-spacing:0; margin-top:2.4vh; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,34,.05);}
+.dtab th{font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--gray); text-align:left; padding:10px 14px; background:var(--bg);}
+.dtab td{font-size:13.5px; padding:7px 12px; border-top:1px solid var(--line); vertical-align:middle; line-height:1.35;}
+.dtab td:first-child{font-weight:700;}
+.dtab tr.hl td{background:#FFFBF0;}
+#decA td,#decB td{font-size:12.5px; padding:5px 10px;}
+#decA,#decB{margin-top:1.4vh;}
+.tfgrid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:20px; margin-top:2.4vh; align-items:start;}
+.tfgrid h5{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--gray); margin-bottom:8px;}
+.tftasks{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.tftasks .card{position:relative; padding:14px 16px 14px 56px; border-left:5px solid #7A5230;}
+.tftasks .card .k{position:absolute; left:14px; top:14px; width:30px; height:34px; background:#7A5230; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.tftasks .card h4{font-size:15px;} .tftasks .card p{font-size:13px;}
+.amp{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px; font-size:12.5px; font-weight:800;}
+.amp span{padding:5px 11px; border-radius:999px; color:#fff;}
+.amp .g{background:#0E9F6E;} .amp .y{background:#D99A00;} .amp .r{background:#E5484D;}
+.amp em{font-style:normal; font-weight:600; color:var(--ink-2); margin-left:4px;}
+.tfgood{border-top:5px solid #7A5230;}
+.tfgood ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+.tfgood li{font-size:13.5px; line-height:1.45; color:var(--ink-2); padding-left:16px; position:relative;}
+.tfgood li:before{content:""; position:absolute; left:0; top:7px; width:7px; height:8px; background:#7A5230; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.tfgood li b{color:var(--ink);}
+.mode{font-size:11px; font-weight:800; border-radius:6px; padding:3px 8px; white-space:nowrap;}
+.m-Übergabe{background:var(--bg); color:var(--gray);}
+.m-Gemeinsam{background:#FCE7F3; color:#B02A74;}
+.m-Abnahme{background:var(--c-inst-l); color:var(--c-inst);}
+.chain{display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr) 34px minmax(0,1fr) 34px minmax(0,.9fr); grid-template-rows:auto auto; gap:12px 0; margin-top:2.6vh; align-items:stretch;}
+.chain .ar{display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:var(--gray-l);}
+.hc{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; border-top:5px solid var(--ac); display:flex; flex-direction:column; gap:8px; box-shadow:0 8px 24px rgba(0,0,34,.05);}
+.hc .tag{font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ac);}
+.hc ul{list-style:none; display:flex; flex-direction:column; gap:4px;}
+.hc li{font-size:12.8px; line-height:1.38; padding-left:13px; position:relative; color:var(--ink-2);}
+.hc li:before{content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:2px; background:var(--ac);}
+.hc.pair{background:linear-gradient(135deg,#fff 0%,#FDF0F7 100%);}
+.hc.span2{grid-row:1 / span 2;}
+.loop{margin-top:12px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;}
+.loop .card{padding:12px 14px;}
+.loop .card h4{font-size:14px;}
+.loop .card p{font-size:12.8px;}
+
+/* ---------- Week ---------- */
+.dayline{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:1vh 0 1.2vh;}
+.dayline div{border-radius:10px; padding:7px 11px; background:#fff; border:1px solid var(--line); font-size:12.5px; font-weight:700; color:var(--gray);}
+.dayline div b{display:block; color:var(--ink); font-size:13.5px;}
+.dayline div.done{background:var(--bg);}
+.dayline div.done b:after{content:" ✓"; color:var(--c-inst);}
+.dayline div.today{background:var(--blue); border-color:var(--blue); color:#dbe7ff;}
+.dayline div.today b{color:#fff;}
+.week{flex:1; min-height:0; display:grid; grid-template-columns:190px repeat(3,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:4px; overflow:hidden;}
+.week .hd{font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--gray); padding:4px 10px; align-self:end;}
+.week .hd.today{color:var(--blue);}
+.week .cap{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; padding:0 10px; background:#fff; border-radius:9px; border:1px solid var(--line); cursor:pointer;}
+.week .cap:hover{border-color:var(--ink);}
+.week .cap i{width:13px; height:15px; flex:none; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.week .cell{font-size:12px; line-height:1.3; padding:5px 10px; background:#fff; border-radius:9px; border:1px solid var(--line); color:var(--ink-2); display:flex; align-items:center; overflow:hidden;}
+.week .cell.today{background:var(--blue-l); border-color:#cfe0ff; color:var(--ink);}
+
+/* Rhythm */
+.tl{position:relative; height:110px; margin-top:3vh; border-radius:16px; background:#fff; border:1px solid var(--line);}
+.tl .tick{position:absolute; top:0; bottom:0; border-left:1px dashed var(--line); font-size:11px; color:var(--gray-l); padding:6px 0 0 5px; font-weight:700;}
+.tl .blk{position:absolute; top:34px; height:58px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; font-weight:800; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,34,.12);}
+.tl .blk small{display:block; font-weight:600; opacity:.85; font-size:10.5px;}
+.tl .blk.all{top:26px; height:74px; outline:3px solid var(--ink); outline-offset:2px;}
+.tl .blk.all:after{content:"ALLE"; position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:9.5px; letter-spacing:.12em; color:var(--ink);}
+.tl .blk{overflow:visible;}
+.allb{font-size:10px; font-weight:800; letter-spacing:.1em; background:var(--ink); color:#fff; border-radius:5px; padding:2px 6px; margin-left:6px; vertical-align:middle;}
+.tl .work{position:absolute; top:100px; height:8px; border-radius:4px; background:var(--bg);}
+.rit{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:2vh;}
+.rit .card{padding:13px 15px; border-top:5px solid var(--rc);}
+.rit .card h4{font-size:15px; display:flex; justify-content:space-between; gap:8px;}
+.rit .card h4 span{font-size:12px; color:var(--gray); font-weight:700;}
+.rit .card p{font-size:12.8px; margin-top:4px;}
+.rit .card .o{font-size:12px; margin-top:6px; color:var(--blue-d); font-weight:700;}
+.fri{margin-top:12px; border-radius:14px; background:var(--ink); color:#fff; padding:12px 18px; font-size:14px; line-height:1.5;}
+.fri b{color:#9fc2ff;}
+
+/* Deliverables */
+.dels{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:2.4vh;}
+.del{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px; display:flex; flex-direction:column; gap:7px; border-top:4px solid var(--ac);}
+.del .no{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--gray); text-transform:uppercase;}
+.del h4{font-size:14.5px; line-height:1.2;}
+.del p{font-size:12px; line-height:1.38; color:var(--ink-2);}
+.del .by{font-size:11px; color:var(--gray); font-weight:700; margin-top:auto;}
+.del .due{font-size:12px; font-weight:800; color:var(--blue-d);}
+
+/* Agents chapter */
+.agents{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:2vh;}
+.agc{background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 13px; display:flex; flex-direction:column; gap:6px; border-top:4px solid var(--ac); cursor:pointer; transition:transform .2s, box-shadow .2s;}
+.agc:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,0,34,.08);}
+.agc h4{font-size:14.5px;}
+.agc .hu{font-size:12px; color:var(--ink-2); line-height:1.38;}
+.agc .hu b{color:var(--ink);}
+.agc .bots{display:flex; flex-wrap:wrap; gap:4px; margin-top:auto;}
+.agc .bots span{font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px; background:var(--c-ai-l); color:#5a32d6;}
+.svc{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:3vh;}
+.svc .card{position:relative; padding-top:22px;}
+.svc .card .k{position:absolute; top:-14px; left:18px; width:30px; height:34px; background:var(--c-ai); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+.svc .card .ex{margin-top:10px; font-size:12.5px; background:var(--c-ai-l); border-radius:10px; padding:9px 11px; color:var(--ink);}
+.svc .card .ex b{color:#5a32d6;}
+
+/* Open points */
+.dec{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:2.4vh;}
+.dec .card h4{font-size:15px; display:flex; gap:8px; align-items:flex-start;}
+.dec .card h4 span{flex:none; font-size:11px; font-weight:800; background:var(--c-cust-l); color:var(--c-cust); border-radius:6px; padding:2px 7px; margin-top:1px;}
+.dec .card p{font-size:13px; margin-top:4px;}
+.dec .card ul{list-style:none; margin-top:6px; display:flex; flex-direction:column; gap:5px;}
+.dec .card li{font-size:12.8px; line-height:1.4; color:var(--ink-2);}
+.dec .card .rec{font-size:12.5px; margin-top:8px; color:var(--blue-d); font-weight:700;}
+
+/* Help */
+#help{position:fixed; inset:0; background:rgba(0,0,34,.5); z-index:90; display:none; align-items:center; justify-content:center;}
+#help.on{display:flex;}
+#help .box{background:#fff; border-radius:18px; padding:26px 30px; min-width:380px; box-shadow:0 30px 60px rgba(0,0,0,.3);}
+#help h3{font-size:20px; margin-bottom:12px;}
+#help table{border-collapse:collapse; font-size:14px;}
+#help td{padding:5px 12px 5px 0;}
+#help kbd{font-family:var(--f); font-size:12px; border:1px solid var(--line); border-radius:5px; padding:2px 7px; background:var(--bg);}
+
+@media (max-width:1100px){
+  .princ,.svc{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .dels{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .agents{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .hexgrid{grid-template-columns:1fr;}
+  .screen{height:auto; min-height:100%;}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="tmhLogo" viewBox="0 0 180 18"><path fill="currentColor" d="M15.963 13.265h-1.67V9.631h-3.83v3.634H8.755V4.44h1.696v3.415h3.803V4.44h1.696v8.825h.014zm2.913-7.035V4.44h5.882v1.79h-5.882zm0 3.524V7.951h3.775v1.803h-3.775zm5.882 3.511h-5.882v-1.803h5.882v1.803zM51.02 8.866c0 .615-.11 1.202-.329 1.722-.218.532-.52.997-.889 1.393a4.13 4.13 0 0 1-1.313.943 3.864 3.864 0 0 1-1.627.341c-.575 0-1.122-.11-1.628-.341a3.832 3.832 0 0 1-1.313-.957 4.215 4.215 0 0 1-.903-1.393 4.586 4.586 0 0 1-.328-1.722c0-.6.11-1.174.328-1.707.205-.52.506-.997.903-1.42.37-.397.807-.725 1.313-.957a3.865 3.865 0 0 1 1.628-.342 3.83 3.83 0 0 1 1.627.355c.506.233.944.56 1.327.957.37.396.657.86.89 1.42.204.52.314 1.093.314 1.708zm-1.696 0c0-.205-.028-.45-.096-.71a2.424 2.424 0 0 0-.287-.71 2.395 2.395 0 0 0-.52-.615c-.547-.492-1.409-.71-2.12-.533a3.64 3.64 0 0 0-.561.218c-.192.11-.37.246-.533.397a3.22 3.22 0 0 0-.452.573c-.164.287-.26.56-.3.82 0 .041-.014.082-.028.137 0 .04-.014.082-.014.136-.013.082-.013.164-.013.273 0 .356.068.697.191.998.123.314.301.6.533.833.22.246.48.437.78.574.301.136.616.218.958.218.342 0 .642-.068.943-.204.288-.123.548-.315.78-.56.219-.233.397-.506.533-.82.124-.314.192-.656.206-1.025zM61.839 4.44h1.696v8.839H61.84v-8.84zm10.3 8.825h-5.882V4.44h1.697v7.035h4.185v1.79zM74.56 4.44h1.696v8.839H74.56v-8.84zm10.915 1.79h-2.694v7.035h-1.696V6.23h-2.709V4.44h7.113l-.014 1.79zm9.247-1.79l-3.146 5.628v3.197H89.88v-3.183L86.72 4.44h1.97l2.01 3.606 2.038-3.606h1.984zm13.911 8.825h-1.683V9.631h-3.83v3.634h-1.696V4.426h1.696v3.416h3.803V4.426h1.696l.014 8.84zm28.108-7.035V4.44h5.882v1.79h-5.882zm0 3.524V7.951h3.776v1.803h-3.776zm5.882 3.511h-5.882v-1.803h5.882v1.803zM40.98 4.44v8.839h-1.641v-7.09h-1.437v7.076h-1.641V6.19h-1.436v7.076h-1.642V4.44h7.797zM7.113 6.23H4.418v7.035h-1.71V6.23H0V4.44h7.113v1.79zm119.999-1.804V9.59c0 2.036-1.559 3.675-3.488 3.675s-3.488-1.64-3.488-3.675V4.426h1.71V9.59c.013 1.025.807 1.845 1.778 1.845s1.751-.82 1.778-1.845V4.426h1.71zm5.02.041c.779.123 1.532.533 1.997 1.175.123.164.246.355.314.56l-1.45.765c-.232-.56-.889-.874-1.477-.82-.67.055-1.067.697-.656 1.285.273.41.793.546 1.203.765.698.396 1.409.67 1.82 1.407.519.929.369 2.09-.356 2.869-1.081 1.147-3.146 1.01-4.227-.082a3.626 3.626 0 0 1-.615-.902l1.422-.765c.288.656 1.272 1.08 1.929.697a.808.808 0 0 0 .342-.97c-.151-.396-.602-.56-.944-.752-.875-.491-1.942-.915-2.325-1.912-.41-1.066-.027-2.432 1.026-2.992.629-.328 1.327-.437 1.997-.328zM58.748 8.852c.424.465.684 1.093.684 1.763 0 1.461-1.19 2.65-2.654 2.65h-4.13V11.49h4.226a.837.837 0 0 0 .834-.833.846.846 0 0 0-.834-.834h-4.227V7.91h4.227a.837.837 0 0 0 .834-.833.846.846 0 0 0-.834-.834h-4.227V4.44h4.186a2.652 2.652 0 0 1 2.599 2.65c0 .67-.26 1.298-.684 1.762zm55.739-4.426c-2.298 0-4.158 1.981-4.158 4.426 0 2.446 1.86 4.427 4.158 4.427s4.158-1.981 4.158-4.427c0-2.445-1.86-4.426-4.158-4.426zm0 7.05c-1.368 0-2.462-1.175-2.462-2.624 0-1.448 1.108-2.622 2.462-2.622s2.462 1.174 2.462 2.622c0 1.449-1.094 2.623-2.462 2.623z"/><path fill="var(--blue)" d="M162.504 10.344a1.64 1.64 0 0 0 0-2.306L154.483 0l-1.857 1.86a1.64 1.64 0 0 0 0 2.307l5.052 4.985-6.203 6.216 1.858 1.862a1.63 1.63 0 0 0 2.301 0l6.87-6.886zM171.015 10.344a1.638 1.638 0 0 0 0-2.306L162.994 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885h.001zM179.525 8.038L171.505 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885a1.636 1.636 0 0 0 0-2.306v-.001z"/></symbol>
+    <symbol id="chev" viewBox="150 0 30 18"><path fill="currentColor" d="M162.504 10.344a1.64 1.64 0 0 0 0-2.306L154.483 0l-1.857 1.86a1.64 1.64 0 0 0 0 2.307l5.052 4.985-6.203 6.216 1.858 1.862a1.63 1.63 0 0 0 2.301 0l6.87-6.886zM171.015 10.344a1.638 1.638 0 0 0 0-2.306L162.994 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885h.001zM179.525 8.038L171.505 0l-1.857 1.86a1.638 1.638 0 0 0 0 2.307l5.051 4.985-6.202 6.216 1.857 1.862a1.63 1.63 0 0 0 2.302 0l6.869-6.885a1.636 1.636 0 0 0 0-2.306v-.001z"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <aside id="side">
+    <button id="sideToggle" title="Menü (M)">«</button>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 180 18" aria-label="The Mobility House"><use href="#tmhLogo"/></svg>
+      <svg class="logo-mini" viewBox="150 0 30 18"><use href="#chev"/></svg>
+      <div class="t"><b>EYOND Home hyperSPRINT</b>Organisation</div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="side-tools">
+        <button data-tool="full">Vollbild <kbd>F</kbd></button>
+        <button data-tool="menu">Menü <kbd>M</kbd></button>
+        <button data-tool="help">Tasten <kbd>?</kbd></button>
+      </div>
+      <div class="side-note">→ Kapitel · ↓ Screen · Capability anklicken</div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="track">
+
+<!-- ================= A · ZUSAMMENFASSUNG ================= -->
+<section class="chapter" data-num="A" data-title="Zusammenfassung" data-short="Zusammenfassung">
+ <div class="screens">
+  <article class="screen cover" data-title="Titel">
+    <div class="kick rv">EYOND Home hyperSPRINT · Organisation</div>
+    <h1 class="h-xxl rv d1"><span class="pre">KI-native Arbeitsweise:</span><br>12 Capabilities.<br>Ein Team.<br><span style="color:var(--blue)">Ein Ergebnis<br>am Freitag.</span></h1>
+    <p class="lead rv d2">Wie wir diese Woche als kleine Teams aus Menschen und Agenten arbeiten, schnell entscheiden und dafür sorgen, dass alles zusammenpasst – von der Entscheidung heute bis zur Management-Präsentation am Freitag um 14:00.</p>
+    <div class="trio rv d3">
+      <span class="pill"><i style="background:var(--navy)"></i>Steuern</span>
+      <span class="pill"><i style="background:var(--blue)"></i>Gestalten</span>
+      <span class="pill"><i style="background:#475569"></i>Umsetzen</span>
+      <span class="pill"><i style="background:var(--c-ai)"></i>Befähigen</span>
+    </div>
+    <div class="bar rv d4"></div>
+    <div class="meta rv d4"><svg viewBox="0 0 180 18"><use href="#tmhLogo"/></svg><span>hyperSPRINT · Organisation dieser Woche · Rev 1 zur Diskussion im Team · 2. Dez. 2026</span></div>
+  </article>
+
+  <article class="screen tight" data-title="Das Capability-Modell">
+    <div class="map-head"><div><div class="kick rv" style="margin-bottom:.6vh">Das Capability-Modell</div><h2 class="rv d1">Vier Ebenen, zwölf Capabilities – Klick öffnet den Steckbrief</h2></div></div>
+    <div class="hexcanvas rv d2" style="flex:1; min-height:0; margin-top:1vh"><svg id="coverMapSvg" viewBox="0 0 880 680" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Management Summary">
+    <div class="kick rv">Management Summary</div>
+    <h2 class="h-l rv d1" style="max-width:30ch">Jede Capability ist ein Team aus Menschen und Agenten – mit genau einem Lead.</h2>
+    <div class="sum-grid">
+      <ul class="sum-list rv d2">
+        <li><span class="n">1</span><span><b>Zwölf Capabilities statt Abteilungen.</b> Jede Capability ist ein kleines Team aus Menschen und Agenten mit <b>einem menschlichen Lead</b>, der für Ergebnis und Entscheidungen innerhalb seines Rahmens steht.</span></li>
+        <li><span class="n">2</span><span><b>Offering Studio führt diese Woche.</b> Das Angebot ist der Anker: Customer journey und Installer journey übersetzen es, Creative studio gestaltet es, Asset Factory baut es, Validation lab testet es.</span></li>
+        <li><span class="n">3</span><span><b>Business Steering entscheidet, Challenge Board berät.</b> Das Challenge Board hat kein Veto, aber ein festes Fenster vor jedem Decision Gate. Mehr Ressourcen gibt es nur gegen mehr Ergebnis.</span></li>
+        <li><span class="n">4</span><span><b>Ohne Spec kein Build.</b> Journeys und Creative studio spezifizieren, die Asset Factory baut echte Artefakte, Service and operations prüft, ob wir sie auch betreiben können.</span></li>
+        <li><span class="n">5</span><span><b>Orchestration erzwingt Entscheidungen.</b> Zwei Decision Gates pro Tag, ein gemeinsames Gedächtnis (Sprint Context, Knowledge Ledger), keine offene Frage länger als bis zum nächsten Gate.</span></li>
+        <li><span class="n">6</span><span><b>Zwei Capabilities befähigen alle.</b> Agentic enablement hilft jeder Capability, agentisch zu arbeiten. Die Tech Foundation stellt Systeme und Daten bereit und prüft, ob das Gebaute umsetzbar ist.</span></li>
+      </ul>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card rv d3"><h4>Woran wir uns am Freitag messen</h4><p>Die Organisation ist kein Selbstzweck. Sie existiert, damit die zehn Deliverables bis Freitag stehen und das Management das Launch-Budget freigibt.</p>
+          <div class="goal"><div><b>10</b><span>Deliverables bis Fr 13:30</span></div><div><b>80 %</b><span>Zustimmung in der Validierung</span></div><div><b>14:00</b><span>Management-Präsentation, Budget-Entscheidung</span></div></div></div>
+        <div class="quote rv d4">In fünf Tagen bauen wir, wie EYONDhome aussieht und funktioniert, testen es mit echten Menschen und sichern damit das Launch-Budget.<small>Sprint-Ziel aus der Agenda (sinngemäß)</small></div>
+      </div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen" data-title="Spielregeln">
+    <div class="kick rv">Spielregeln der hyperSPRINT-Organisation</div>
+    <h2 class="h-l rv d1">Acht Regeln, nach denen wir zusammenarbeiten.</h2>
+    <div class="princ">
+      <div class="card rv d1"><div class="ic">👤</div><h4>Ein Lead pro Capability</h4><p>Eine Person spricht für die Capability, sagt zu und entscheidet im eigenen Rahmen. Keine geteilten Leads.</p></div>
+      <div class="card rv d1"><div class="ic">🧭</div><h4>Business Steering entscheidet</h4><p>Business Case, Prioritäten, Budget und alles außerhalb des Rahmens einer Capability landen am Decision Gate.</p></div>
+      <div class="card rv d2"><div class="ic">🥊</div><h4>Challenge berät, ohne Veto</h4><p>Das Challenge Board stellt die unbequemen Fragen und gibt eine Empfehlung ab. Ob sie übernommen wird, entscheidet Business Steering.</p></div>
+      <div class="card rv d2"><div class="ic">⚖️</div><h4>Ressourcen gegen Ergebnis</h4><p>Wer mehr Leute, Zeit oder Budget will, sagt, welches zusätzliche Ergebnis dafür kommt. Sonst bleibt der Rahmen.</p></div>
+      <div class="card rv d3"><div class="ic">📐</div><h4>Ohne Spec kein Build</h4><p>Die Asset Factory baut nur nach Spezifikation. Die Spec kommt von den Journeys, vom Creative studio und vom Offering Studio.</p></div>
+      <div class="card rv d3"><div class="ic">⏱️</div><h4>Entscheiden bis zum nächsten Gate</h4><p>Offene Fragen bleiben höchstens bis zum nächsten Decision Gate offen. Orchestration fragt nach und legt sie vor.</p></div>
+      <div class="card rv d4"><div class="ic">🧠</div><h4>Ein gemeinsames Gedächtnis</h4><p>Sprint Context und Knowledge Ledger sind die eine Quelle. Menschen und Agenten lesen und schreiben dort, nicht in Seitenkanälen.</p></div>
+      <div class="card rv d4"><div class="ic">✨</div><h4>Human-Agent-Teams</h4><p>Mensch und Agenten arbeiten immer zusammen. Der Mensch entscheidet, was er selbst macht und was der Agent übernimmt.</p></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= B · CAPABILITY MAP ================= -->
+<section class="chapter theme-aw" data-num="B" data-title="Capability Map" data-short="Capability Map">
+ <div class="screens">
+  <article class="screen tight" data-title="Die Capability Map">
+    <div class="map-head">
+      <div><div class="kick" style="margin-bottom:.6vh">hyperSPRINT Capability Map · 12 Capabilities</div><h2>Zwölf Teams aus Menschen und Agenten, jedes mit einem Lead</h2></div>
+      <div class="hint"><span>Hover = Kurzinfo · Klick = Steckbrief · <kbd>←</kbd><kbd>→</kbd> blättern · <kbd>Esc</kbd> schließen</span>
+        <button class="btn primary" id="mapOpen1">Steckbriefe öffnen</button></div>
+    </div>
+    <div class="hexgrid">
+      <div class="hexcanvas"><svg id="mapSvg" viewBox="0 0 880 680" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="hexside">
+        <div class="card"><h5>So liest du die Map</h5><p>Jedes Hexagon ist eine Capability: ein kleines Team aus Menschen und Agenten mit genau einem menschlichen Lead. Die vier Ebenen zeigen, wofür sie da sind: <b>steuern</b>, <b>gestalten</b>, <b>umsetzen</b> und, als Fundament, <b>befähigen</b>.</p></div>
+        <div class="card legend"><div><i style="background:var(--blue)"></i><span><b>★ Führt diese Woche:</b> Offering Studio</span></div><div><i style="background:var(--c-red)"></i><span><b>Berät ohne Veto:</b> Challenge Board</span></div><div><i style="background:var(--navy)"></i><span><b>Entscheidet:</b> Business Steering</span></div><div><i style="background:#7A5230"></i><span><b>Befähigen:</b> Agentic enablement & Tech Foundation</span></div></div>
+        <div><h5>Wer liefert welches Deliverable?</h5><div class="dchips" id="delChips"></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="screen compact" data-title="Tech Foundation">
+    <div class="kick rv" style="--theme:#7A5230">Befähigen · Tech Foundation</div>
+    <h2 class="h-l rv d1">Die Tech Foundation sorgt dafür, dass das, was wir bauen, auch läuft.</h2>
+    <p class="lead rv d1" style="max-width:86ch">Wie Agentic enablement arbeitet sie für alle anderen Capabilities: Sie stellt Systeme und Daten bereit und prüft, ob Assets und Service-Prozesse später in der Organisation mit den echten Systemen umsetzbar sind.</p>
+    <div class="tfgrid">
+      <div class="rv d2"><h5>Aufgaben</h5>
+        <div class="tftasks">
+          <div class="card"><div class="k">1</div><h4>Bereitstellen</h4><p>Systeme, Daten, Schnittstellen und Testdaten für Asset Factory, Service and operations und den KI-Prototyp.</p></div>
+          <div class="card"><div class="k">2</div><h4>Landkarte führen</h4><p>Welche Systeme es gibt (HEMS, ChargeLine BiDi, Flex-Vermarktung, Tarif und Abrechnung, Kundendaten), was sie heute können und wen man fragt.</p></div>
+          <div class="card"><div class="k">3</div><h4>Umsetzbarkeit prüfen</h4><p>Klick-Dummy, Rechner und Aftersales-Prozesse gegen die echten Systeme prüfen – Schritt für Schritt.</p></div>
+          <div class="card"><div class="k">4</div><h4>Abhängigkeiten zeigen</h4><p>Was Roadmap (D7) und Entscheidungsvorlage (D8) technisch voraussetzen, mit grobem Aufwand.</p></div>
+        </div>
+        <div class="amp"><span class="g">Machbar</span><span class="y">Mit Workaround</span><span class="r">Lücke</span><em>Jede Funktion und jeder Prozessschritt bekommt eine Ampel – in Minuten, nicht in Tagen.</em></div>
+      </div>
+      <div class="card rv d3 tfgood"><h5>So machen wir es gut</h5><ul>
+        <li><b>Früh dabei, nicht am Ende.</b> Beim Kickoff um 14:00 sitzt die Tech Foundation mit am Tisch, wenn die Specs an die Asset Factory gehen.</li>
+        <li><b>Ampel statt Gutachten.</b> Eine schnelle Einschätzung je Funktion reicht für diese Woche, Details folgen nach dem Sprint.</li>
+        <li><b>Realistische Daten.</b> Dummy und KI-Prototyp laufen mit echten oder realistischen Beispieldaten, nicht mit Platzhaltern. Klar markiert, was simuliert ist.</li>
+        <li><b>Jedes Rot wird ein Roadmap-Punkt.</b> Lücken gehen mit Aufwandsschätzung an Offering Studio (D7) und Business Steering (D8).</li>
+        <li><b>Ein Name pro System.</b> Auf der Systemlandkarte steht für jedes System eine Ansprechperson.</li>
+        <li><b>Gemeinsam mit Agentic enablement.</b> Agenten brauchen Zugang zu Daten und Systemen – beide planen das zusammen.</li>
+      </ul></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Wer entscheidet was">
+    <div class="kick rv">Entscheidungsrechte</div>
+    <h2 class="h-l rv d1">Im eigenen Rahmen entscheidet die Capability, darüber hinaus Business Steering.</h2>
+    <table class="dtab rv d2" id="decTab"></table>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= C · ZUSAMMENSPIEL ================= -->
+<section class="chapter theme-gr" data-num="C" data-title="Zusammenspiel" data-short="Zusammenspiel">
+ <div class="screens">
+  <article class="screen tight" data-title="Ein Zyklus, Schritt für Schritt">
+    <div class="map-head">
+      <div><div class="kick" style="margin-bottom:.6vh">Zusammenspiel · Offering Studio führt</div><h2>Wie die Capabilities einander zuarbeiten – ein Zyklus in 13 Übergaben</h2></div>
+      <div class="hint"><button class="btn" id="flAll">Alle Verbindungen</button><button class="btn primary" id="flPlay">▶ Zyklus abspielen</button></div>
+    </div>
+    <div class="hexgrid">
+      <div class="hexcanvas"><svg id="flowSvg" viewBox="0 0 880 680" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="hexside" style="overflow:hidden">
+        <div class="ctrl"><button class="btn" id="flPrev">‹ Zurück</button><button class="btn" id="flNext">Weiter ›</button></div>
+        <div class="steps" id="flSteps"></div>
+        <div class="log" id="flLog"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="screen compact" data-title="Von der Journey in die Umsetzung">
+    <div class="kick rv">Von der Journey in die Umsetzung</div>
+    <h2 class="h-l rv d1">Journeys und Creative studio übergeben gemeinsam – die Asset Factory baut.</h2>
+    <div class="chain rv d2">
+      <div class="hc" style="--ac:#FF6B2C;grid-column:1;grid-row:1"><div class="tag">1 · Journey</div><div class="cchips"><span class="cchip" data-cap="cj"><i style="background:#FF6B2C"></i>Customer journey</span></div><ul><li>Journey Endkund:in, Schritt für Schritt</li><li>Touchpoint-Specs für Website, App, Flyer</li><li>Fragen und Einwände je Schritt</li></ul></div>
+      <div class="ar" style="grid-column:2;grid-row:1">→</div>
+      <div class="hc pair" style="--ac:#D63C8F;grid-column:3;grid-row:1"><div class="tag">2 · Pairing</div><div class="cchips"><span class="cchip" data-cap="cj"><i style="background:#FF6B2C"></i>Customer journey</span><span class="cchip" data-cap="cs"><i style="background:#D63C8F"></i>Creative studio</span></div><ul><li>Klickpfade und Screens für Website und App</li><li>Texte und Ton für Endkund:innen, Flyer</li><li>Bildwelt und UI-Spec</li></ul></div>
+      <div class="ar" style="grid-column:4;grid-row:1">→</div>
+      <div class="hc span2" style="--ac:#475569;grid-column:5"><div class="tag">3 · Bauen</div><div class="cchips"><span class="cchip" data-cap="af"><i style="background:#475569"></i>Asset Factory</span></div><ul><li>Baut beide Umsetzungspakete in einen Klick-Dummy</li><li>Bekommt die Preislogik vom Offering Studio</li><li>Gibt den gebauten Stand zur Abnahme an Journey-Owner und Creative studio</li></ul></div>
+      <div class="ar" style="grid-column:6;grid-row:1 / span 2">→</div>
+      <div class="hc span2" style="--ac:#C77700;grid-column:7"><div class="tag">4 · Testen</div><div class="cchips"><span class="cchip" data-cap="vl"><i style="background:#C77700"></i>Validation lab</span></div><ul><li>Testet mit Endkund:innen und Installateuren</li><li>Gibt den Insight-Report zurück an beide Journeys und das Offering Studio</li></ul></div>
+      <div class="hc" style="--ac:#0E9F6E;grid-column:1;grid-row:2"><div class="tag">1 · Journey</div><div class="cchips"><span class="cchip" data-cap="ij"><i style="background:#0E9F6E"></i>Installer journey</span></div><ul><li>Journey Installateur, Schritt für Schritt</li><li>Touchpoint-Specs für Installateursbereich und Verkaufsunterlagen</li><li>Übergaben an Kund:in und TMH</li></ul></div>
+      <div class="ar" style="grid-column:2;grid-row:2">→</div>
+      <div class="hc pair" style="--ac:#D63C8F;grid-column:3;grid-row:2"><div class="tag">2 · Pairing</div><div class="cchips"><span class="cchip" data-cap="ij"><i style="background:#0E9F6E"></i>Installer journey</span><span class="cchip" data-cap="cs"><i style="background:#D63C8F"></i>Creative studio</span></div><ul><li>Klickpfade und Screens für den Installateursbereich</li><li>Texte und Ton für Installateure, Verkaufsunterlagen</li><li>UI-Spec im gleichen Look wie Endkund:in</li></ul></div>
+      <div class="ar" style="grid-column:4;grid-row:2">→</div>
+    </div>
+    <div class="loop">
+      <div class="card rv d3"><h4>Owner bleibt Owner</h4><p>Die Journey-Owner bleiben bis zum Test verantwortlich, dass ihre Journey richtig umgesetzt wird.</p></div>
+      <div class="card rv d3"><h4>Gemeinsam übergeben</h4><p>Journey und Creative studio übergeben das Umsetzungspaket zusammen in einer kurzen Pairing-Session (direkt nach dem Kickoff um 14:00).</p></div>
+      <div class="card rv d4"><h4>Nur vollständige Pakete</h4><p>Die Asset Factory baut, wenn Klickpfade, Screens und Texte vollständig sind. Fehlt etwas, geht es zurück ins Pairing.</p></div>
+      <div class="card rv d4"><h4>Abnahme vor dem Test</h4><p>Bevor das Validation lab testet, nehmen Journey-Owner und Creative studio den gebauten Stand ab.</p></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Übergaben im Überblick">
+    <div class="kick rv">Übergaben</div>
+    <h2 class="h-l rv d1">Wer wem was liefert – und woran man sieht, dass es fertig ist.</h2>
+    <table class="dtab rv d2" id="hoTab"></table>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= D · DIESE WOCHE ================= -->
+<section class="chapter theme-tl" data-num="D" data-title="Diese Woche" data-short="Diese Woche">
+ <div class="screens">
+  <article class="screen tight" data-title="Wochenplan je Capability">
+    <div class="map-head">
+      <div><div class="kick" style="margin-bottom:.6vh">Orchestration · Mittwoch bis Freitag</div><h2>Was jede Capability bis Freitag liefert</h2></div>
+      <div class="hint"><span>Capability anklicken = Steckbrief</span></div>
+    </div>
+    <div class="dayline">
+      <div class="done"><b>Mo 30.11.</b>Map</div>
+      <div class="done"><b>Di 01.12.</b>Sketch</div>
+      <div class="today"><b>Mi 02.12. · heute</b>Decide</div>
+      <div><b>Do 03.12.</b>Build · Deliverables v1</div>
+      <div><b>Fr 04.12.</b>Validate · 14:00 Management</div>
+    </div>
+    <div class="week" id="weekGrid"></div>
+  </article>
+
+  <article class="screen compact" data-title="Donnerstag: Deliverable-Plan">
+    <div class="kick rv">Donnerstag 03.12. · Deliverable-Tag</div>
+    <h2 class="h-l rv d1">Am Donnerstag wird jedes Deliverable konkret – in zwei Etappen.</h2>
+    <table class="dtab rv d2" id="thuTab"></table>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Tagesrhythmus">
+    <div class="kick rv">Tagesrhythmus · 10–13 und 14–17 Uhr</div>
+    <h2 class="h-l rv d1">Drei Termine für alle, dazwischen arbeiten die Teams.</h2>
+    <div class="tl rv d2" id="timeline"></div>
+    <div class="rit" id="rituals"></div>
+    <div class="fri rv d4" style="background:#0E9F6E"><b style="color:#fff">Donnerstag ist Deliverable-Tag:</b> Jede Capability macht ihre Deliverables konkret. Bis 16:15 liegt für alle zehn eine v1 vor, im Decision Gate II gehen sie einzeln durch und bekommen ihre Restpunkte für Freitag.</div>
+    <div class="fri rv d5"><b>Freitag läuft anders:</b> 10:00–13:00 vier Validierungsinterviews (Validation lab) · 12:00 Pre-Mortem der Präsentation (Challenge Board) · 13:00 Insight-Report · 13:30 letztes Decision Gate · <b>14:00 Management-Präsentation und Budget-Entscheidung</b>.</div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Deliverables & Owner">
+    <div class="kick rv">Die zehn Deliverables</div>
+    <h2 class="h-l rv d1">Zehn Deliverables: v1 am Donnerstag, final am Freitag.</h2>
+    <div class="dels" id="dels"></div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= E · MENSCH & AGENT ================= -->
+<section class="chapter theme-ai" data-num="E" data-title="Mensch & Agent" data-short="Mensch & Agent">
+ <div class="screens">
+  <article class="screen compact" data-title="Agenten je Capability">
+    <div class="kick rv">Mensch & Agent je Capability</div>
+    <h2 class="h-l rv d1">Zwölf Human-Agent-Teams: Mensch und Agenten arbeiten immer zusammen.</h2>
+    <div class="agents rv d2" id="agentCards"></div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen" data-title="Agentic enablement als Service">
+    <div class="kick rv">Agentic enablement · So läuft eine Anfrage</div>
+    <h2 class="h-l rv d1">Wer etwas agentisch lösen will, ist in 30 Minuten startklar.</h2>
+    <p class="lead rv d1" style="max-width:80ch">Agentic enablement ist keine eigene Baustelle, sondern ein Service für alle anderen Capabilities. Beispiel: Das Challenge Board will den Business Case challengen.</p>
+    <div class="svc">
+      <div class="card rv d2"><div class="k">1</div><h4>Anfrage</h4><p>Eine Capability beschreibt in zwei Sätzen, was sie erreichen will und bis wann.</p><div class="ex"><b>Challenge Board:</b> „Wir wollen den Business Case vor dem Gate um 12:40 aus Sicht von CFO, Installateur und Kundin prüfen.“</div></div>
+      <div class="card rv d3"><div class="k">2</div><h4>Setup in 30 Minuten</h4><p>Agentic enablement baut Agenten, Kontext und Workflow aus der Skill Library oder neu.</p><div class="ex"><b>Persona Panel:</b> drei Persona-Agenten, geladen mit Sprint Context, Business Case v2 und Research zu Kund:innen und Installateuren.</div></div>
+      <div class="card rv d4"><div class="k">3</div><h4>Durchführung</h4><p>Mensch und Agenten arbeiten zusammen, der Mensch verteilt die Aufgaben. Das Ergebnis landet im gemeinsamen Gedächtnis.</p><div class="ex"><b>Challenge-Session:</b> 20 Minuten, Devil’s Advocate und Persona Panel liefern Einwände, das Challenge Board verdichtet sie zum Protokoll.</div></div>
+      <div class="card rv d5"><div class="k">4</div><h4>Wiederverwenden</h4><p>Was funktioniert, wandert in die Skill Library und fließt in den KI-Plan (Deliverable 10).</p><div class="ex"><b>Weiter nutzbar:</b> Die Installateur-Persona hilft danach Installer journey und Validation lab beim Testdesign.</div></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= F · OFFENE PUNKTE ================= -->
+<section class="chapter" data-num="F" data-title="Offene Punkte" data-short="Offene Punkte">
+ <div class="screens">
+  <article class="screen compact" data-title="Zu klären">
+    <div class="kick rv">Rev 1 · Zu klären</div>
+    <h2 class="h-l rv d1">Was wir vor dem nächsten Gate festzurren sollten.</h2>
+    <div class="dec">
+      <div class="card rv d1"><h4><span>Leads</span>Leads stehen</h4><p>Alle zwölf Capabilities haben einen Lead und ein Team (siehe Map). Max arbeitet in drei Capabilities, David, Daniel, Claudia, Nico und Fabi in zwei.</p><div class="rec">→ Doppelrollen im Takt berücksichtigen, damit niemand zwei Gates gleichzeitig hat</div></div>
+      <div class="card rv d2"><h4><span>Zuschnitt</span>Ergänzungen eingeordnet</h4><p>Vier Aufgaben, die keine eigene Capability bekommen haben, sind so verteilt:</p>
+        <ul><li><b>Markt & Regulatorik</b> (MiSpeL, Tarife, Wettbewerb) → Offering Studio</li><li><b>Insight-Synthese</b> (Tests → Änderungen) → Validation lab</li><li><b>Sprint-Gedächtnis</b> (Context, Ledger) → Orchestration</li><li><b>Rollen & KI-Plan</b> → Orchestration bzw. Agentic enablement</li></ul><div class="rec">→ bestätigen oder eigene Capability schneiden</div></div>
+      <div class="card rv d3"><h4><span>Takt</span>Gate-Zeiten bestätigen</h4><p>Termine für alle um 10:00, 14:00 und 16:45; Decision Gates um 12:40 und 16:15, Challenge-Fenster um 11:45. Wenn Leads mehrere Rollen haben, dürfen Gates nicht kollidieren.</p><div class="rec">→ Orchestration legt den finalen Takt fest</div></div>
+      <div class="card rv d4"><h4><span>Doppelrollen</span>Wer hält zwei Hüte?</h4><p>Bei zwölf Capabilities und kleinem Team werden manche Personen zwei Capabilities leiten. Business Steering und Challenge Board sollten nie dieselbe Person haben.</p><div class="rec">→ Regel: Entscheiden und Challengen bleiben getrennt</div></div>
+      <div class="card rv d5"><h4><span>Agenten</span>Welche Agenten laufen wirklich?</h4><p>Die 36 Agenten sind ein Vorschlag. Agentic enablement priorisiert, welche bis Donnerstag tatsächlich im Einsatz sind.</p><div class="rec">→ Vorschlag: zuerst Persona Panel, Insight Synthesizer, Code Builder</div></div>
+      <div class="card rv d6"><h4><span>Scope</span>Nur diese Woche</h4><p>Das Deck zeigt bewusst nur die Organisation bis Freitag. Wie es ab Montag weitergeht (Deliverable 9), kommt in einer eigenen Version.</p><div class="rec">→ Folgeversion nach dem Decision Gate am Donnerstag</div></div>
+    </div>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Entscheidungen: Angebot & Kanäle">
+    <div class="kick rv">Welche Entscheidungen wir treffen müssen · 1/2</div>
+    <h2 class="h-l rv d1">Angebot, Kanäle, Partner: 9 Entscheidungen</h2>
+    <table class="dtab rv d2" id="decA"></table>
+    <div class="pageno"></div>
+  </article>
+
+  <article class="screen compact" data-title="Entscheidungen: Organisation, KI & Freitag">
+    <div class="kick rv">Welche Entscheidungen wir treffen müssen · 2/2</div>
+    <h2 class="h-l rv d1">Organisation, KI, Freitag: 7 Entscheidungen</h2>
+    <table class="dtab rv d2" id="decB"></table>
+    <div class="pageno"></div>
+  </article>
+ </div>
+</section>
+
+    </div>
+    <div id="scrim"></div>
+    <aside id="drawer" aria-hidden="true"></aside>
+  </main>
+</div>
+<div id="tip"></div>
+<div id="help"><div class="box"><h3>Tastatur</h3><table>
+  <tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>Nächstes / vorheriges Kapitel (bei geöffnetem Steckbrief: nächste / vorherige Capability)</td></tr>
+  <tr><td><kbd>↓</kbd> <kbd>↑</kbd></td><td>Nächster / vorheriger Screen</td></tr>
+  <tr><td><kbd>Leertaste</kbd> <kbd>Bild↓</kbd></td><td>Vorwärts (Presenter)</td></tr>
+  <tr><td><kbd>F</kbd></td><td>Vollbild</td></tr>
+  <tr><td><kbd>M</kbd></td><td>Menü einklappen</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Panel schließen</td></tr>
+</table></div></div>
+
+<script>
+/* =====================================================================
+   DATEN
+   ===================================================================== */
+const LANES=[
+  {n:'Steuern',s:'entscheiden · takten · challengen',c:'#002254'},
+  {n:'Gestalten',s:'Angebot · Journeys · Kreation',c:'#0066FF'},
+  {n:'Umsetzen',s:'bauen · testen · betreiben',c:'#475569'},
+  {n:'Befähigen',s:'Agenten, Systeme & Daten',c:'#7C4DFF'}
+];
+const POS={cb:[360,110],bs:[519,110],or:[678,110],cj:[280,248],os:[439,248],ij:[599,248],cs:[758,248],so:[360,386],vl:[519,386],af:[678,386],ae:[519,532],tf:[519,622]};
+const BARS=['ae','tf'];
+const TEAM={cb:['Claudia',['Nico']],bs:['Valentin',['Frank']],or:['Niklas',['Chris']],os:['Lars',['David','Michi']],cj:['Tabea',['Fabi']],ij:['Matthias',['Sabrina','André']],cs:['Fabi',[]],af:['Daniel',['Max']],vl:['Nico',['Claudia']],so:['Katharina',['Emma']],ae:['Max',['Daniel']],tf:['David',['Max','Stefan']]};
+const ld=id=>TEAM[id][0], tm=id=>TEAM[id][1];
+const teamTxt=id=>tm(id).length?'mit '+tm(id).join(', '):'';
+const ORDER=['bs','cb','or','os','cj','ij','cs','af','vl','so','ae','tf'];
+const CAPS={
+ bs:{n:'Business Steering',lane:0,c:'#002254',
+  one:'Besitzt den Business Case: was wann geliefert wird und wofür Ressourcen fließen.',
+  mandat:'Legt Ziel, Prioritäten und Ressourcen fest und trifft die Entscheidungen an den Decision Gates. Hört auf Vorschläge aus dem Team. Wer mehr Ressourcen will, muss sagen, welches zusätzliche Ergebnis dafür kommt.',
+  rights:'<b>Entscheidet:</b> Business Case, Prioritäten, Budget und Ressourcen, Übernahme von Challenges. Eskalationsinstanz für alles, was den Rahmen einer Capability sprengt.',
+  human:'Wägt ab, entscheidet am Gate und vertritt die Entscheidung gegenüber dem Management.',
+  inp:['Challenge-Protokolle vom Challenge Board','Ressourcen-Anfragen aller Capabilities','Evidenz aus dem Validation lab','Angebot & Roadmap vom Offering Studio'],
+  out:['Rahmen (Budget, Zielgruppe, Scope) an Offering Studio','Tagesprioritäten an Orchestration','Entscheidungen im Decision Log','Budget-Entscheidungspapier'],
+  agents:[['Business-Case-Modell','rechnet Szenarien: Absatz, Marge, Flex-Erlös, Akquisekosten'],['Priority Ledger','führt den Backlog mit Wert, Aufwand und Ressourcen'],['Decision Log','protokolliert jede Entscheidung mit Begründung im Knowledge Ledger']],
+  del:[8],week:['Decision Gate: Angebotskern und Zielgruppen-Fokus festlegen','D8 Entscheidungsvorlage v1: Kosten, Nutzen, Begründung · Ressourcen für den Build freigeben','D8 final, Management-Präsentation 14:00']},
+ cb:{n:'Challenge Board',lane:0,c:'#E5484D',
+  one:'Stellt alles infrage, bevor es teuer wird – berät, entscheidet aber nicht.',
+  mandat:'Challenged Business Case, Customer und Installer Journey, Operating Model und Offering aus der Gegenperspektive: Annahmen, Risiken, blinde Flecken. Arbeitet immer als Team aus Menschen und Agenten und übergibt vor jedem Decision Gate ein Challenge-Protokoll.',
+  rights:'<b>Berät, ohne Veto.</b> Business Steering entscheidet, ob und wie ein Einwand übernommen wird. Das Challenge-Fenster vor jedem Gate ist Pflicht.',
+  human:'Wählt die Fragen, die wirklich wehtun, und vertritt sie gegenüber Business Steering.',
+  inp:['Angebot v-next aus dem Offering Studio','Business Case aus Business Steering','Journeys aus Customer journey & Installer journey','Testergebnisse aus dem Validation lab'],
+  out:['Challenge-Protokoll (Einwand · Evidenz · Empfehlung) an Business Steering','Top-5-Risiken für die Management-Präsentation'],
+  agents:[['Devil’s Advocate','erzeugt die stärksten Gegenargumente zu jeder Vorlage'],['Persona Panel','simuliert CFO, Installateur, skeptische Kundin und Netzbetreiber'],['Assumption Tracker','führt die Annahmenliste und markiert, was durch Tests belegt ist']],
+  del:[],delNote:'Kein eigenes Deliverable – berät bei 1, 7 und 8',week:['Angebot v2 und Business Case vor dem Gate challengen','Deliverables 1, 7 und 8 im Challenge-Fenster prüfen','12:00 Pre-Mortem der Management-Präsentation']},
+ or:{n:'Orchestration',lane:0,c:'#0049B6',
+  one:'Taktet die Woche, hält die Capabilities zusammen und erzwingt Entscheidungen.',
+  mandat:'Plant den Tag, führt die Rituale, macht Abhängigkeiten sichtbar und sorgt dafür, dass offene Fragen bis zum nächsten Gate entschieden sind. Pflegt das gemeinsame Gedächtnis: Sprint Context und Knowledge Ledger.',
+  rights:'<b>Entscheidet:</b> Takt, Agenda, Reihenfolge und Deadlines. Eskaliert an Business Steering, wenn eine Entscheidung nicht kommt.',
+  human:'Hält den Takt, moderiert die Gates und sagt laut, wenn etwas hängt.',
+  inp:['Tagesprioritäten von Business Steering','Status und Blocker aller Capabilities','Entscheidungen aus dem Decision Log'],
+  out:['Tagesplan & Agenda','Abhängigkeitskarte','aktualisierter Sprint Context','Eskalationen an Business Steering'],
+  agents:[['Sprint Memory','hält Sprint Context und Knowledge Ledger aus den Transkripten aktuell'],['Dependency Radar','erkennt, wer auf wen wartet, und meldet kritische Pfade'],['Decision Chaser','sammelt offene Entscheidungen ein und legt sie am Gate vor']],
+  del:[6,9],week:['Rituale einführen, offene Entscheidungen bis 12:40 einsammeln','D6 Rollen v1 · D9 Arbeitsmodus-Entwurf · Deliverable-Board führen','D6 + D9 final, Ablauf Validierung und Präsentation']},
+ os:{n:'Offering Studio',lane:1,c:'#0066FF',lead:true,
+  one:'Definiert, was wir verkaufen: Angebot, Preis, Story, USP, Partner und Schnittstellen.',
+  mandat:'Führende Capability dieser Woche. Übersetzt den Rahmen von Business Steering in ein konkretes EYONDhome-Angebot (ChargeLine BiDi, HEMS, Tarif) und hält es aktuell, wenn Markt, Regulatorik oder Tests etwas Neues zeigen. Beobachtet dafür auch MiSpeL, Tarife und Wettbewerb.',
+  rights:'<b>Entscheidet</b> im Rahmen über Paketierung, Story und Partner. Preis- und Scope-Änderungen außerhalb des Rahmens gehen an Business Steering.',
+  human:'Hält das Angebot zusammen und erklärt es in drei Sätzen.',
+  inp:['Rahmen von Business Steering','Insights aus dem Validation lab','Bedürfnisse aus beiden Journeys','Betreibbarkeit aus Service and operations'],
+  out:['Angebotssteckbrief an Journeys, Creative studio, Service and operations','Preislogik & Rechner-Spec an Asset Factory','12-Monats-Roadmap + GTM'],
+  agents:[['Pricing & Savings','rechnet Preise und Ersparnis mit den Werten der Kund:innen'],['Market & Regulatory Scout','verfolgt MiSpeL, Tarife, Wettbewerb und Netzbetreiber'],['USP & Story','formuliert die Drei-Satz-Story je Zielgruppe']],
+  del:[7],week:['Angebot v2 (einfacher Kern + Flex-Bonus) zur Entscheidung bringen','D7 Roadmap + GTM v1: was, wann, für wen, über welchen Kanal · Preislogik für den Rechner','D7 final mit Testergebnissen']},
+ cj:{n:'Customer journey',lane:1,c:'#FF6B2C',
+  one:'Versteht die Kund:in und gestaltet ihre Journey Schritt für Schritt.',
+  mandat:'Definiert die Customer Journey vom ersten Impuls bis zur Empfehlung: was in jeder Phase passiert, welche Fragen und Einwände kommen, welcher Touchpoint was leisten muss. Spricht in jeder Diskussion für die Kund:in.',
+  rights:'<b>Entscheidet</b> über Ablauf und Touchpoints der Customer Journey. Übergaben zum Installateur gemeinsam mit Installer journey.',
+  human:'Bringt die Stimme der Kund:in in jede Entscheidung und prüft jeden Touchpoint auf Verständlichkeit.',
+  inp:['Angebot vom Offering Studio','Personas & Research','Insights aus dem Validation lab'],
+  out:['Touchpoint-Specs an Creative studio','Journey-Specs an Service and operations','Übergaben an Installer journey','Testhypothesen an Validation lab'],
+  agents:[['Kunden-Persona','antwortet als Hausbesitzer:in auf Basis der Research'],['Journey Mapper','pflegt Journey und Touchpoint-Specs'],['Einwand-Sammler','sammelt Fragen und Einwände und baut daraus das FAQ']],
+  del:[1],week:['Touchpoints festzurren, die am Freitag getestet werden','D1 Journey Endkund:in v1 · Touchpoint-Specs für Dummy und Flyer','D1 final mit Testergebnissen']},
+ ij:{n:'Installer journey',lane:1,c:'#0E9F6E',
+  one:'Versteht und unterstützt den Installateur – und seine Übergaben an Kund:in und TMH.',
+  mandat:'Definiert die Installer Journey: gewinnen, onboarden, verkaufen, installieren, Service. Legt fest, wie der Installateur mit Kund:in und The Mobility House zusammenarbeitet, und sorgt dafür, dass das Angebot am Küchentisch erklärbar ist.',
+  rights:'<b>Entscheidet</b> über Ablauf und Touchpoints der Installer Journey und das Partner-Onboarding. Übergaben zur Kund:in gemeinsam mit Customer journey.',
+  human:'Spricht für den Installateur und prüft, ob er das Angebot in drei Sätzen verkaufen kann.',
+  inp:['Angebot vom Offering Studio','Installateur-Research und Mails','Insights aus dem Validation lab'],
+  out:['Touchpoint-Specs für Installer-Bereich und Verkaufsunterlagen','Übergaben an Customer journey','Service-Anforderungen an Service and operations'],
+  agents:[['Installateur-Persona','antwortet als Elektriker auf Basis von Interviews und Mails'],['Handover Checker','prüft jede Übergabe Kund:in ↔ Installateur ↔ TMH'],['Copilot-Spec','beschreibt, was der Installer-Copilot können muss']],
+  del:[1],week:['Partner-Modell und Übergaben entscheiden','D1 Journey Installateur v1 · Specs für den Installateursbereich','D1 final nach Installateur-Test']},
+ cs:{n:'Creative studio',lane:1,c:'#D63C8F',
+  one:'Gestaltet, wie EYONDhome aussieht, klingt und sich anfühlt.',
+  mandat:'UI, Bildwelt, Texte und Tonalität. Definiert, wie alles zusammenkommt, und schreibt die kreative Spezifikation, nach der die Asset Factory baut – auf Basis des TMH Brand & Design Skill.',
+  rights:'<b>Entscheidet</b> über Gestaltung und Tonalität im Rahmen der Marke.',
+  human:'Hat das Auge für das Ganze und gibt Look, Copy und Bildwelt frei.',
+  inp:['Touchpoint-Specs aus beiden Journeys','Angebot & Story vom Offering Studio','TMH Brand & Design Skill'],
+  out:['UI-Spec, Copy-Deck und Bildwelt an Asset Factory','Präsentationsdesign für Freitag'],
+  agents:[['Copy Agent','schreibt in TMH-Tonalität für Kund:innen und Installateure'],['Bildwelt-Generator','erzeugt Bildwelten und Varianten für Web und Print'],['UI-Spec Agent','macht aus Skizzen baubare Specs für die Asset Factory']],
+  del:[3],week:['Look & Tone festlegen, Copy-Rahmen','D3 Texte für Website, App und Flyer · UI-Specs für den Dummy','D3 Feinschliff nach Tests, Präsentationsdesign']},
+ af:{n:'Asset Factory',lane:2,c:'#475569',
+  one:'Baut, was spezifiziert ist: Code, digitale und Print-Assets, Tools und Dashboards.',
+  mandat:'Produziert echte Artefakte: Click-Dummy (Website, App, Installer-Bereich), Landingpage, Rechner, Dashboards und Print. Bekommt eine Spezifikation und baut sie. Ohne Spec kein Build.',
+  rights:'<b>Entscheidet</b> über Technik und Bauweise. Meldet Aufwand und Engpässe an Orchestration.',
+  human:'Schneidet die Arbeit, prüft Qualität und sagt früh, was bis wann geht.',
+  inp:['UI-Spec & Copy vom Creative studio','Preislogik vom Offering Studio','Touchpoint-Specs aus den Journeys'],
+  out:['Testbarer Click-Dummy und Print an Validation lab','Demo-Version für die Präsentation'],
+  agents:[['Code Builder','baut Click-Dummy, Landingpage und Rechner nach Spec'],['Print Composer','setzt Flyer, Angebotsblatt und Leitfäden als PDF'],['QA Agent','prüft gegen Spec, Texte und Barrierefreiheit']],
+  del:[2],week:['Build-Setup, Komponenten und Gerüst vorbereiten','D2 Klick-Dummy bauen: Website, App-Screens, Installateursbereich','D2 Fixes nach Testrunde 1, Demo-Version']},
+ vl:{n:'Validation lab',lane:2,c:'#C77700',
+  one:'Bringt echte Menschen ins Spiel: gewinnt, bereitet vor, interviewt, wertet aus.',
+  mandat:'Gewinnt Testpersonen (Kund:innen, Installateure), organisiert Termine und Infrastruktur, schreibt Leitfäden, führt Interviews und übersetzt Ergebnisse in konkrete Änderungen.',
+  rights:'<b>Entscheidet</b> über Testdesign und Auswahl der Testpersonen.',
+  human:'Führt die Interviews und hört hin, wo Agenten nur Text sehen.',
+  inp:['Testhypothesen aus Journeys und Offering Studio','Artefakte aus der Asset Factory'],
+  out:['Testplan und Termine','Insight-Report mit Änderungsvorschlägen an Offering Studio & Journeys','Evidenz an Business Steering'],
+  agents:[['Recruiting Agent','findet und terminiert Testpersonen, verschickt Briefings'],['Leitfaden Agent','baut Interviewleitfäden aus den Hypothesen'],['Insight Synthesizer','macht aus Transkripten Erkenntnisse und Änderungen']],
+  del:[4],week:['Vier Testpersonen bestätigen, Hypothesen sammeln','D4 vorbereiten: Leitfäden, Probelauf mit dem Dummy, Doku-Vorlage','Vier Interviews · D4 Testergebnisse & Änderungen bis 13:00']},
+ so:{n:'Service and operations',lane:2,c:'#00A3B4',
+  one:'Betreibt EYONDhome: Prozesse und Service – auf den Systemen der Tech Foundation.',
+  mandat:'Sorgt dafür, dass alles, was versprochen wird, im Betrieb funktioniert: Prozesse, Service und Zuständigkeiten. Prüft jede Journey auf Betreibbarkeit und definiert den After-Sales-Prozess je Kanal (direkt, Installateur, OEM). Ob die Systeme das tragen, klärt sie mit der Tech Foundation.',
+  rights:'<b>Entscheidet</b> über Prozesse und Service-Level. Betreibbarkeit ist Freigabekriterium für jedes Angebot.',
+  human:'Kennt den Betrieb und sagt ehrlich, wer heute was leisten kann und wo es hakt.',
+  inp:['Journey-Specs aus beiden Journeys','Angebotssteckbrief vom Offering Studio'],
+  out:['Betreibbarkeits-Check an Offering Studio','After-Sales-Prozess je Kanal','Service-Prozesse zum Umsetzbarkeits-Check an Tech Foundation'],
+  agents:[['Process Modeler','modelliert Prozesse und Übergaben je Kanal'],['Service-Level Check','prüft Zuständigkeiten und Reaktionszeiten je Kanal'],['Service-Bot','Prototyp für First-Level-Fragen von Kund:innen und Installateuren']],
+  del:[5],week:['Betreibbarkeits-Check für Angebot v2','D5 Aftersales-Prozesse je Vertriebsweg: direkt, Installateur, OEM','D5 final, Service-Story für die Präsentation']},
+ ae:{n:'Agentic enablement',lane:3,c:'#7C4DFF',bar:'Fundament: hilft jeder Capability, agentisch zu arbeiten',icon:'✦',
+  one:'Die Anlaufstelle für alle, die etwas agentisch lösen wollen.',
+  mandat:'Hilft jeder Capability, ihre Arbeit mit Agenten zu machen: baut Agenten, Skills und Workflows, zum Beispiel das Persona Panel für das Challenge Board. Sammelt, was wiederverwendbar ist, und leitet daraus den KI-Plan ab.',
+  rights:'<b>Entscheidet</b> über Tools, Agenten-Standards und Wiederverwendung.',
+  human:'Übersetzt Anliegen in Agenten-Setups und coacht die Leads.',
+  inp:['Anfragen aller Capabilities','Sprint Context und Knowledge Ledger'],
+  out:['Agenten-Setups für jede Capability','Skill Library','KI-Plan: Top-3-Use-Cases + Prototyp'],
+  agents:[['Agent Builder','baut Agenten mit Kontext in 30 Minuten'],['Skill Library','sammelt wiederverwendbare Agenten, Prompts und Workflows'],['Workflow Coach','zeigt Leads, wie sie ihre Arbeit agentisch aufsetzen']],
+  del:[10],week:['Agenten-Setup für Challenge Board und Validation lab','D10 Top-3-Einsatzfelder festlegen, Prototyp bauen','D10 final: Prototyp zeigen']}
+ ,tf:{n:'Tech Foundation',lane:3,c:'#7A5230',bar:'Fundament: stellt Systeme und Daten bereit und prüft die Umsetzbarkeit',icon:'⚙',
+  one:'Stellt Systeme und Daten bereit und prüft, ob das, was wir bauen, mit den echten Systemen umsetzbar ist.',
+  mandat:'Kennt die Systemlandschaft rund um EYONDhome – HEMS, ChargeLine BiDi, Flex-Vermarktung, Tarif und Abrechnung, Kundendaten – und stellt Systeme, Daten und Schnittstellen bereit. Validiert, dass die Assets der Asset Factory und die Service-Prozesse von Service and operations später in der Organisation mit diesen Systemen umsetzbar sind. Wie Agentic enablement befähigt sie alle anderen Capabilities.',
+  rights:'<b>Entscheidet</b> über Systeme, Datenquellen und Schnittstellen. Ihr Umsetzbarkeits-Check ist Voraussetzung, bevor etwas als „so bauen wir es“ in Roadmap und Entscheidungsvorlage geht.',
+  human:'Kennt die Systeme und sagt früh und ehrlich, was heute geht, was mit Workaround geht und was fehlt.',
+  inp:['Klick-Dummy und Asset-Specs aus der Asset Factory','Service-Prozesse aus Service and operations','Daten- und Systemfragen aller Capabilities'],
+  out:['Systemlandkarte mit Ansprechpartnern','Schnittstellen und Testdaten für Asset Factory und KI-Prototyp','Umsetzbarkeits-Check: machbar · mit Workaround · Lücke','Technische Abhängigkeiten für Roadmap und Budget'],
+  agents:[['System Mapper','baut aus Doku und Gesprächen die Systemlandkarte'],['Feasibility Checker','prüft Screens und Prozessschritte gegen Systeme und Daten'],['Data Provider','liefert realistische Test- und Beispieldaten']],
+  del:[],delNote:'Kein eigenes Deliverable – liefert zu D2, D5, D7 und D10 zu',week:['Systemlandkarte: welche Systeme und Daten EYONDhome heute nutzen kann','Umsetzbarkeits-Check für Klick-Dummy (D2) und Aftersales-Prozesse (D5), Daten für den KI-Prototyp (D10)','Technische Abhängigkeiten in Roadmap (D7) und Entscheidungsvorlage (D8)']}
+};
+const DELS=[
+ {n:1,t:'Customer Journeys (Endkund:in und Installateur)',d:'Wir beschreiben Schritt für Schritt den Weg von Endkund:innen und Installateuren vom ersten Kontakt bis zum Service nach dem Kauf.',o:['cj','ij'],h:['os','so'],due:'v1 Do 17:00 · final Fr 12:00'},
+ {n:2,t:'Klick-Dummy (Website, App-Screens, Installateursbereich)',d:'Wir zeigen als klickbaren Prototyp, wie EYONDhome mit Website, App-Screens und Installateursbereich aussieht und sich anfühlt.',o:['af'],h:['cs','cj','ij','tf'],due:'v1 Do 17:00 · Demo Fr 12:00'},
+ {n:3,t:'Texte und Inhalte (Website, App, Flyer)',d:'Wir formulieren, was wir Endkund:innen und Installateuren in Website, App und Flyern sagen und in welchem Ton.',o:['cs'],h:['os','cj','ij'],due:'v1 Do 17:00 · final Fr 12:00'},
+ {n:4,t:'Testergebnisse mit Endkund:innen und Installateuren',d:'Wir dokumentieren, was echte Endkund:innen und Installateure zu unseren Entwürfen sagen und was wir daraufhin geändert haben.',o:['vl'],h:['cj','ij','os'],due:'Setup Do · final Fr 13:00'},
+ {n:5,t:'Aftersales-Prozesse je Vertriebsweg (direkt, Installateur, OEM)',d:'Wir legen für Direktvertrieb, Installateure und OEM fest, wer bei Fragen und Problemen wann weiterhilft.',o:['so'],h:['cj','ij','tf'],due:'v1 Do 17:00 · final Fr 12:00'},
+ {n:6,t:'Rollen und Verantwortlichkeiten',d:'Wir klären, wer im Team und bei den Partnern ab sofort welche Aufgabe übernimmt.',o:['or'],h:['bs','ij','ae'],due:'v1 Do 17:00 · final Fr 12:00'},
+ {n:7,t:'Produkt- und Offering-Roadmap mit Go-to-Market (12 Monate)',d:'Wir planen für die nächsten 12 Monate, was wir wann, für wen und über welchen Kanal auf den Markt bringen.',o:['os'],h:['bs','cb','tf'],due:'v1 Do 17:00 · final Fr 12:00'},
+ {n:8,t:'Entscheidungsvorlage zur Budgetfreigabe',d:'Wir zeigen, was der Launch kostet, was er bringt und warum wir uns bei der Budgetfreigabe sicher sind.',o:['bs'],h:['cb','os'],due:'v1 Do 17:00 · final Fr 13:30'},
+ {n:9,t:'Unser Arbeitsmodus',d:'Wir legen fest, wie wir nach dem Sprint zusammenarbeiten, mit Rhythmus, Runden und Entscheidungswegen.',o:['or'],h:['bs','ae'],due:'v1 Do 17:00 · final Fr 12:00'},
+ {n:10,t:'KI-Einsatzplan (Top-3-Anwendungsfälle, ein Prototyp)',d:'Wir bestimmen die drei wichtigsten Einsatzfelder für KI und bauen einen Prototyp, der uns beim Wachstum konkret Arbeit abnimmt.',o:['ae'],h:['af','tf','or'],due:'v1 Do 17:00 · final Fr 12:00'}
+];
+const THU={
+ 1:['Phasen und Touchpoints beider Journeys fix','Beide Journeys Schritt für Schritt bis zum Service, mit Übergaben','Testergebnisse eingearbeitet'],
+ 2:['Screen-Liste und Klickpfade fix','Website, App-Screens und Installateursbereich klickbar','Fixes nach Test, Demo'],
+ 3:['Kernbotschaften und Ton je Zielgruppe','Texte für Website, App und Flyer im Dummy','Feinschliff nach Tests'],
+ 4:['Testpersonen bestätigt, Hypothesen fix','Leitfaden, Probelauf, Dokumentationsvorlage','Ergebnisse und Änderungen bis 13:00'],
+ 5:['Vertriebswege und Fallarten fix','Wer hilft wann – direkt, Installateur, OEM','Final, mit Service-Story'],
+ 6:['Rollenliste für Team und Partner','Wer macht was ab sofort, mit Namen','Final, bestätigt'],
+ 7:['Phasen und Kanäle der 12 Monate','Was, wann, für wen, über welchen Kanal','Final, mit Testergebnissen'],
+ 8:['Gliederung und Kostenrahmen','Kosten, Nutzen, Begründung – challenged','Final bis 13:30'],
+ 9:['Rhythmus und Runden skizziert','Entscheidungswege und Termine','Final'],
+ 10:['Longlist → Top-3 entschieden','Prototyp läuft im Grundgerüst','Prototyp-Demo']
+};
+const DECIDE=[
+ {g:'A',t:'Produktumfang zum Launch',c:'Ein Paket aus HEMS, Tarif und ChargeLine BiDi oder modular? Kund:innen verstehen das Bündel heute nicht.',r:'Einfacher Kern aus HEMS + Tarif, am Küchentisch in 10 Minuten erklärbar. BiDi und Flex-Bonus als Modul.',d:'bs',v:'os',w:'Mi 12:40'},
+ {g:'A',t:'BiDi-Zeitplan: jetzt oder Pilot?',c:'MiSpeL braucht bis 30.09.2027 je Fall die Zustimmung von Netz- und Messstellenbetreiber.',r:'H1G + V2H heute verkaufen. V2G als Pilot und automatische Freischaltung per Ready-Pass.',d:'bs',v:'os',w:'Mi 12:40'},
+ {g:'A',t:'Einheit für den Flex-Bonus',c:'Der Markt rechnet „pro angesteckter Stunde“, Installateure wollen eine feste Zahl, sonnen nutzt einen kWh-Rabatt.',r:'Im Dummy pro angesteckter Stunde. Am Freitag beide Varianten testen.',d:'os',v:'os',w:'Do 12:40'},
+ {g:'A',t:'Einmalzahlung oder Abo für die Hardware',c:'Research spricht für Einmalzahlung, laufende Erlöse kommen aus Tarif und Flex.',r:'Einmalzahlung als Standard, laufend nur Tarif und Flex-Bonus.',d:'os',v:'os',w:'Do 12:40'},
+ {g:'A',t:'Produktname und Marke',c:'EYONDhome als Dachmarke, HEMS-Name offen, in der Kundenkommunikation nie „Solar Manager“.',r:'EYONDhome überall. Das HEMS bekommt für den Test keinen eigenen Namen.',d:'os',v:'cs',w:'Mi 16:15'},
+ {g:'A',t:'Immer über Installateur oder auch direkt online?',c:'These aus Tag 1: zum Start immer mit Installateur, außer im OEM-Kanal.',r:'Launch immer mit Installateur. Online heißt Lead + Vermittlung an einen Partner.',d:'bs',v:'ij',w:'Mi 12:40'},
+ {g:'A',t:'Was der Installateur verdient',c:'Marge auf Hardware und Installation, Provision auf den Tarif oder „Prozess statt Ausschüttung“?',r:'Marge auf Hardware und Installation, TMH nimmt ihm den Papierkram ab, optional Wartungsvertrag.',d:'bs',v:'ij',w:'Do 12:40'},
+ {g:'A',t:'Die ~2.000 Mercedes-Leads',c:'Selbst bedienen (viel Arbeit) oder an Partner-Installateure geben?',r:'Als Launch-Programm an die ersten Partner-Installateure geben, um Loyalität aufzubauen.',d:'bs',v:'ij',w:'Do 16:15'},
+ {g:'A',t:'OEM-Kanal ohne eigenen Stream',c:'Lars nennt OEM als Priorität, im Sprint gibt es aber nur B2C und Installateur.',r:'OEM im Aftersales-Prozess (D5) und in der Roadmap (D7) abbilden, kein eigener Klick-Dummy.',d:'bs',v:'so',w:'Mi 16:15'},
+ {g:'B',t:'Doppelrollen in den Teams',c:'Leads stehen. Max ist in drei Capabilities, David, Daniel, Claudia, Nico und Fabi in zwei.',r:'Je Person eine Haupt-Capability festlegen. Business Steering und Challenge Board bleiben getrennt (ist erfüllt).',d:'bs',v:'or',w:'Do 10:00'},
+ {g:'B',t:'Wo Organisation und KI hängen (D6, D9, D10)',c:'Bisher offen: dritter Stream oder querschnittlich?',r:'Querschnittlich: D6 und D9 bei Orchestration, D10 bei Agentic enablement.',d:'bs',v:'or',w:'Mi 16:15'},
+ {g:'B',t:'Was Agenten allein entscheiden dürfen',c:'Welche Agenten handeln selbst (z. B. Routing, Reports), welche schlagen nur vor?',r:'Im Sprint schlagen alle Agenten nur vor, der Mensch im Human-Agent-Team entscheidet. Autonomie danach je Use Case.',d:'ae',v:'ae',w:'Mi 16:15'},
+ {g:'B',t:'Welcher KI-Prototyp für D10',c:'Er soll beim Wachstum konkret Arbeit abnehmen und zu den Top-3 gehören.',r:'Installateur-Copilot: macht aus einem Gespräch beim Kunden in 60 Sekunden einen qualifizierten Lead.',d:'ae',v:'ae',w:'Do 12:40'},
+ {g:'B',t:'Wer am Freitag getestet wird',c:'Vier Validierungsinterviews, Ziel 80 % Zustimmung.',r:'2 Endkund:innen + 2 Installateure, mindestens ein Installateur, der noch kein Partner ist.',d:'vl',v:'vl',w:'Mi 16:15'},
+ {g:'B',t:'Was wir für das Budget fragen',c:'Entscheidungsvorlage zur Budgetfreigabe (D8) für Freitag 14:00.',r:'Eine erste Tranche bis zum ersten Review mit klaren Meilensteinen statt des vollen Jahresbudgets.',d:'bs',v:'bs',w:'Do 16:15'},
+ {g:'B',t:'Aufbau der Management-Präsentation',c:'Wer präsentiert was, in welcher Reihenfolge?',r:'Journey zuerst, dann Testergebnisse, dann Roadmap und Budget. Business Steering stellt die Entscheidung vor.',d:'bs',v:'or',w:'Fr 12:00'}
+];
+const FLOW=[
+ {t:'Rahmen setzen',e:[['bs','os','Rahmen']],m:'Business Steering setzt Ziel, Budgetrahmen und die Prioritäten des Tages, zum Beispiel: „Heute entscheiden wir den Angebotskern.“'},
+ {t:'Angebot übergeben',e:[['os','cj','Angebot v2'],['os','ij','']],m:'Offering Studio führt. Es übergibt das Angebot – Kern, Preislogik, USP, Partner, Schnittstellen – an beide Journeys.'},
+ {t:'Übergaben abgleichen',e:[['cj','ij','Übergaben'],['ij','cj','']],m:'Customer journey und Installer journey legen fest, wer wann was an wen übergibt: Kund:in, Installateur, The Mobility House.'},
+ {t:'Betreibbarkeit prüfen',e:[['cj','so','Journey-Specs'],['so','os','Betreibbarkeit']],m:'Service and operations prüft jeden Schritt: Gibt es System, Prozess, Daten und Service dafür? Lücken gehen zurück ans Offering Studio.'},
+ {t:'Spezifizieren',e:[['ij','cs','Touchpoints'],['cj','cs','']],m:'Die Journeys liefern Touchpoints mit Botschaften und Inhalten an das Creative studio.'},
+ {t:'Bauen',e:[['cs','af','Umsetzungspaket'],['cj','af',''],['ij','af',''],['os','af','Preislogik'],['tf','af','Daten']],m:'Journeys und Creative studio übergeben gemeinsam ein Umsetzungspaket je Journey, das Offering Studio die Preislogik, die Tech Foundation Schnittstellen und Testdaten. Die Asset Factory baut – ohne Spec kein Build.'},
+ {t:'Umsetzbarkeit prüfen',e:[['af','tf','Build-Check'],['so','tf','Service-Prozesse'],['tf','os','Abhängigkeiten']],m:'Die Tech Foundation prüft, ob Klick-Dummy und Service-Prozesse mit den echten Systemen und Daten umsetzbar sind. Lücken gehen als Abhängigkeiten an das Offering Studio für Roadmap und Budget.'},
+ {t:'Testen',e:[['af','vl','Click-Dummy']],m:'Die Asset Factory liefert testbare Artefakte. Das Validation lab testet sie mit echten Kund:innen und Installateuren.'},
+ {t:'Lernen',e:[['vl','os','Insights'],['vl','ij','']],m:'Das Validation lab übersetzt Interviews in konkrete Änderungen – zurück an Offering Studio und die Journeys.'},
+ {t:'Challenge vorbereiten',e:[['ae','cb','Persona Panel']],m:'Agentic enablement baut dem Challenge Board in 30 Minuten ein Persona Panel (CFO, Installateur, skeptische Kundin) mit Sprint Context und Business Case.'},
+ {t:'Challengen',e:[['cb','bs','Challenge-Protokoll']],m:'Das Challenge Board challenged Angebot und Business Case und übergibt ein Protokoll mit Empfehlung. Es berät – entscheiden tut Business Steering.'},
+ {t:'Entscheiden',e:[['vl','bs','Evidenz'],['bs','or','Entscheidung']],m:'Business Steering entscheidet am Decision Gate: übernehmen, verwerfen oder mehr Ressourcen gegen mehr Ergebnis.'},
+ {t:'Takt halten',e:[['or','os','nächste Runde'],['or','af','Build-Plan']],m:'Orchestration nimmt die Entscheidung in den Takt, aktualisiert das gemeinsame Gedächtnis und startet die nächste Runde. Der Zyklus beginnt neu.'}
+];
+const DECS=[
+ ['Business Case, Budget, Ressourcen','bs',['cb'],'bs',1],
+ ['Prioritäten des Tages','bs',['or'],'or',0],
+ ['Angebot im Rahmen (Paket, Story, Partner)','os',['cb','cj','ij'],'os',0],
+ ['Preis & Scope außerhalb des Rahmens','bs',['cb','os'],'os',1],
+ ['Ablauf Customer Journey','cj',['so','vl'],'cj',0],
+ ['Ablauf Installer Journey & Partner-Onboarding','ij',['so','vl'],'ij',0],
+ ['Gestaltung & Tonalität','cs',['cj','ij'],'cs',0],
+ ['Technik & Bauweise','af',['ae'],'af',0],
+ ['Testdesign & Testpersonen','vl',['cj','ij'],'vl',0],
+ ['Prozesse, Systeme, Betreibbarkeit','so',['os'],'so',0],
+ ['Takt, Agenda, Deadlines','or',['bs'],'or',0],
+ ['Agenten-Setups & Standards','ae',['af','tf'],'ae',0],
+ ['Systeme, Daten & Umsetzbarkeit','tf',['so','af'],'tf',0]
+];
+const HANDOFFS=[
+ [['bs'],['os'],'Übergabe','Rahmen: Budget, Zielgruppe, Scope','Steht im Decision Log, Offering Studio hat bestätigt'],
+ [['os'],['cj','ij'],'Übergabe','Angebotssteckbrief v2','Kern, Preislogik, USP, Partner auf einer Seite'],
+ [['cj','ij'],['cj','ij'],'Gemeinsam','Übergaben Kund:in ↔ Installateur ↔ TMH','Jede Übergabe hat Auslöser, Inhalt und Verantwortliche'],
+ [['cj','ij'],['so'],'Übergabe','Journey-Specs beider Journeys','Jeder Schritt ist als „betreibbar“ oder „Lücke“ markiert'],
+ [['cj'],['cs'],'Übergabe','Touchpoint-Specs Endkund:in (Website, App, Flyer)','Ziel, Botschaft, Inhalte und Kanal je Touchpoint'],
+ [['ij'],['cs'],'Übergabe','Touchpoint-Specs Installateur (Installateursbereich, Verkaufsunterlagen)','Ziel, Botschaft, Inhalte und Kanal je Touchpoint'],
+ [['cj','cs'],['af'],'Gemeinsam','Umsetzungspaket Endkund:in: Klickpfade, Screens, Texte, Bildwelt','Pairing-Übergabe, Asset Factory kann ohne Rückfrage bauen'],
+ [['ij','cs'],['af'],'Gemeinsam','Umsetzungspaket Installateur: Klickpfade, Screens, Texte','Pairing-Übergabe, Asset Factory kann ohne Rückfrage bauen'],
+ [['os'],['af'],'Übergabe','Preislogik & Rechner-Spec','Formeln und Beispielwerte geprüft'],
+ [['af'],['cj','ij','cs'],'Abnahme','Gebauter Stand zur Abnahme','Journey-Owner und Creative studio haben abgenommen'],
+ [['tf'],['af'],'Übergabe','Schnittstellen, Testdaten, Systemlandkarte','Asset Factory weiß, welche Daten echt sind und welche simuliert'],
+ [['af','so'],['tf'],'Abnahme','Umsetzbarkeits-Check: Assets und Service-Prozesse','Jede Funktion ist „machbar“, „mit Workaround“ oder „Lücke“'],
+ [['af'],['vl'],'Übergabe','Klick-Dummy & Flyer','Läuft auf dem Testgerät, QA bestanden'],
+ [['vl'],['os','cj','ij'],'Übergabe','Insight-Report','Erkenntnis · Beleg · vorgeschlagene Änderung'],
+ [['ae'],['cb'],'Übergabe','Agenten-Setup (z. B. Persona Panel)','Läuft mit Sprint Context, in 30 Minuten'],
+ [['cb'],['bs'],'Übergabe','Challenge-Protokoll','Einwand · Evidenz · Empfehlung, vor dem Gate'],
+ [['bs'],['or'],'Übergabe','Entscheidung','Im Decision Log, Sprint Context aktualisiert']
+];
+const RITS=[
+ {t:'Kickoff',all:1,from:10,to:10.25,o:'or',p:'Alle',x:'Tagesziel, Blocker und welche Entscheidungen bis zum Gate fallen müssen',out:'→ Tagesplan'},
+ {t:'Challenge-Fenster',from:11.75,to:12.1,o:'cb',p:'Owner der Vorlagen',x:'Vorlagen für das Gate werden challenged, Persona Panel inklusive',out:'→ Challenge-Protokoll'},
+ {t:'Decision Gate I',from:12.66,to:13,o:'bs',p:'Leads mit Vorlage, Challenge Board',x:'Entscheiden, was auf dem Tisch liegt. Kein „vertagen“ ohne Datum.',out:'→ Decision Log'},
+ {t:'Kickoff Nachmittag',all:1,from:14,to:14.25,o:'or',p:'Alle',x:'Entscheidungen aus Gate I teilen, danach starten die Spec-Übergaben an die Asset Factory',out:'→ Build-Aufträge'},
+ {t:'Decision Gate II',from:16.25,to:16.66,o:'bs',p:'Leads mit Vorlage, Challenge Board',x:'Zweite Entscheidungsrunde: was heute gebaut und gelernt wurde',out:'→ Decision Log'},
+ {t:'Tagesabschluss',all:1,from:16.75,to:17,o:'or',p:'Alle',x:'Kurz zeigen, was steht, Entscheidungen teilen, Sprint Context aktualisieren, Plan für morgen',out:'→ Sprint Context, Plan'}
+];
+
+/* =====================================================================
+   HELPER
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function wrap(str,max){const w=str.split(' ');const L=[];let cur='';w.forEach(t=>{const c=cur?cur+' '+t:t;if(c.length>max&&cur){L.push(cur);cur=t;}else cur=c;});if(cur)L.push(cur);return L;}
+function cchip(id){const c=CAPS[id];return `<span class="cchip" data-cap="${id}"><i style="background:${c.c}"></i>${esc(c.n)}</span>`;}
+const R=92, RD=86;
+function hexPts(cx,cy,r){const p=[];for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-90);p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1));}return p.join(' ');}
+
+/* =====================================================================
+   SHELL / NAVIGATION
+   ===================================================================== */
+const chapters=$$('.chapter'); let ci=0, si=0;
+function buildNav(){
+  const nav=$('#nav'); nav.innerHTML='';
+  chapters.forEach((ch,c)=>{
+    const a=document.createElement('a'); a.className='ch'; a.innerHTML=`<span class="num">${ch.dataset.num}</span><span class="lbl">${ch.dataset.title}</span>`;
+    a.onclick=()=>goTo(c,0); nav.appendChild(a);
+    const sub=document.createElement('div'); sub.className='sub';
+    ch.querySelectorAll('.screen').forEach((s,k)=>{const b=document.createElement('a'); b.textContent=s.dataset.title; b.onclick=()=>goTo(c,k); sub.appendChild(b);});
+    nav.appendChild(sub);
+  });
+  let n=0; $$('.screen').forEach(s=>{n++; const p=s.querySelector('.pageno'); if(p) p.textContent=String(n).padStart(2,'0');});
+}
+function screensOf(c){return chapters[c].querySelectorAll('.screen');}
+function goTo(c,s,instant){
+  closeDrawer();
+  c=Math.max(0,Math.min(chapters.length-1,c)); const sc=screensOf(c); s=Math.max(0,Math.min(sc.length-1,s));
+  ci=c; si=s; $('#track').style.transform=`translateX(${-c*100}%)`;
+  const cont=chapters[c].querySelector('.screens');
+  cont.scrollTo({top:sc[s].offsetTop, behavior:instant?'auto':'smooth'});
+  mark(); sc[s].classList.add('in');
+}
+function mark(){
+  $$('#nav a.ch').forEach((a,k)=>a.classList.toggle('active',k===ci));
+  $$('#nav .sub').forEach((sub,k)=>sub.querySelectorAll('a').forEach((a,j)=>a.classList.toggle('active',k===ci&&j===si)));
+  try{history.replaceState(null,'',`#${ci}.${si}`);}catch(e){}
+}
+function step(d){const sc=screensOf(ci); if(si+d>=0&&si+d<sc.length) goTo(ci,si+d); else if(d>0&&ci<chapters.length-1) goTo(ci+1,0); else if(d<0&&ci>0) goTo(ci-1,screensOf(ci-1).length-1);}
+chapters.forEach((ch,c)=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); if(c===ci){const k=[...screensOf(c)].indexOf(e.target); if(k!==si){si=k; mark();}}}}),{root:ch.querySelector('.screens'),threshold:.55});
+  ch.querySelectorAll('.screen').forEach(s=>io.observe(s));
+});
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const k=e.key;
+  if($('#help').classList.contains('on')){ $('#help').classList.remove('on'); e.preventDefault(); return; }
+  if(drawerOpen){
+    if(k==='Escape'){closeDrawer(); e.preventDefault(); return;}
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){drawerStep(1); e.preventDefault(); return;}
+    if(k==='ArrowLeft'||k==='PageUp'){drawerStep(-1); e.preventDefault(); return;}
+    return;
+  }
+  if(k==='ArrowRight'){goTo(ci+1,0); e.preventDefault();}
+  else if(k==='ArrowLeft'){goTo(ci-1,0); e.preventDefault();}
+  else if(k==='ArrowDown'||k==='PageDown'||k===' '){step(1); e.preventDefault();}
+  else if(k==='ArrowUp'||k==='PageUp'){step(-1); e.preventDefault();}
+  else if(k==='f'||k==='F'){toggleFull();}
+  else if(k==='m'||k==='M'){$('#app').classList.toggle('collapsed');}
+  else if(k==='?'){$('#help').classList.add('on');}
+});
+function toggleFull(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen&&document.exitFullscreen(); }
+$('#sideToggle').onclick=()=>$('#app').classList.toggle('collapsed');
+$$('.side-tools button').forEach(b=>b.onclick=()=>{const t=b.dataset.tool; if(t==='full')toggleFull(); if(t==='menu')$('#app').classList.toggle('collapsed'); if(t==='help')$('#help').classList.add('on');});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+
+/* =====================================================================
+   HEX MAP
+   ===================================================================== */
+function hexMarkup(withLanes){
+  let s='';
+  if(withLanes){
+    const ly=[110,248,386,577];
+    LANES.forEach((l,k)=>{s+=`<g class="lane"><rect x="12" y="${ly[k]-22}" width="4" height="44" rx="2" fill="${l.c}"/><text class="t" x="26" y="${ly[k]-4}">${l.n}</text><text class="s" x="26" y="${ly[k]+14}">${esc(l.s)}</text></g>`;});
+  }
+  ORDER.filter(id=>!BARS.includes(id)).forEach(id=>{
+    const c=CAPS[id],[x,y]=POS[id]; const L=wrap(c.n,11); const top=y-(L.length-1)*9-(c.lead?4:0)-9;
+    s+=`<g class="hx" data-cap="${id}"><g class="shape"><polygon points="${hexPts(x,y,RD)}" fill="${c.c}"/><polygon class="ring" points="${hexPts(x,y,RD+5)}"/></g>`;
+    if(c.lead) s+=`<text class="star" x="${x}" y="${top-20}">★ FÜHRT</text>`;
+    L.forEach((ln,i)=>{s+=`<text class="nm" x="${x}" y="${top+i*19}">${esc(ln)}</text>`;});
+    s+=`<text class="ld" x="${x}" y="${top+L.length*19+6}">Lead: ${esc(ld(id))}</text>`+(teamTxt(id)?`<text class="sb" x="${x}" y="${top+L.length*19+21}">${esc(teamTxt(id))}</text>`:'')+`</g>`;
+  });
+  BARS.forEach(id=>{const c=CAPS[id],[x,y]=POS[id];
+  s+=`<g class="hx" data-cap="${id}"><g class="shape"><rect x="200" y="${y-36}" width="638" height="72" rx="20" fill="${c.c}"/><rect class="ring" x="195" y="${y-41}" width="648" height="82" rx="24"/></g>
+     <polygon points="${hexPts(246,y,24)}" fill="#fff" opacity=".9"/><text x="246" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="${c.c}">${c.icon}</text>
+     <text class="nm" x="282" y="${y-3}" style="text-anchor:start">${esc(c.n)}</text><text class="sb" x="282" y="${y+16}" style="text-anchor:start">${esc(c.bar)}</text><text class="ld" x="826" y="${y-3}" style="text-anchor:end">Lead: ${esc(ld(id))}</text><text class="sb" x="826" y="${y+16}" style="text-anchor:end">${esc(teamTxt(id))}</text></g>`;});
+  return s;
+}
+function bindHex(svg){
+  svg.querySelectorAll('.hx').forEach(g=>{const id=g.dataset.cap;
+    g.addEventListener('mouseenter',e=>showTip(e,id)); g.addEventListener('mousemove',moveTip); g.addEventListener('mouseleave',hideTip);
+    g.addEventListener('click',()=>{hideTip(); openCap(id);});});
+}
+function renderMap(){
+  const svg=$('#mapSvg'); svg.innerHTML=hexMarkup(true); bindHex(svg);
+  const cm=$('#coverMapSvg'); cm.innerHTML=hexMarkup(true); bindHex(cm);
+  $('#delChips').innerHTML=DELS.map(d=>`<button class="dchip" data-d="${d.n}"><span>${d.n}</span>${esc(d.t)}</button>`).join('');
+  $$('#delChips .dchip').forEach(b=>b.onclick=()=>{
+    const on=!b.classList.contains('on'); $$('#delChips .dchip').forEach(x=>x.classList.remove('on'));
+    const d=DELS.find(x=>x.n===+b.dataset.d);
+    $$('#mapSvg .hx').forEach(g=>g.classList.toggle('dim',on&&!d.o.includes(g.dataset.cap)&&!d.h.includes(g.dataset.cap)));
+    $$('#mapSvg .hx').forEach(g=>g.classList.toggle('sel',on&&d.o.includes(g.dataset.cap)));
+    if(on) b.classList.add('on');
+  });
+  $('#mapOpen1').onclick=()=>openCap(ORDER[0]);
+}
+
+/* Tooltip */
+const tip=$('#tip');
+function showTip(e,id){const c=CAPS[id];tip.innerHTML=`<div class="ph">${LANES[c.lane].n}</div><b>${esc(c.n)}</b>${esc(c.one)}<div class="meta">Lead: ${esc(ld(id))}${tm(id).length?' · '+esc(teamTxt(id)):''}<br>Agenten: ${c.agents.map(a=>esc(a[0])).join(', ')}</div>`;tip.classList.add('on');moveTip(e);}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-10)x=e.clientX-w-16;if(y+h>innerHeight-10)y=e.clientY-h-16;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.classList.remove('on');}
+
+/* =====================================================================
+   DRAWER
+   ===================================================================== */
+let drawerOpen=false, curCap=null;
+function neighbours(id){const s=new Set();FLOW.forEach(f=>f.e.forEach(([a,b])=>{if(a===id)s.add(b);if(b===id)s.add(a);}));return [...s];}
+function openCap(id){
+  curCap=id; const c=CAPS[id];
+  $$('#mapSvg .hx').forEach(g=>{g.classList.toggle('sel',g.dataset.cap===id); g.classList.remove('dim');});
+  $$('#delChips .dchip').forEach(x=>x.classList.remove('on'));
+  const dl=c.del.length?c.del.map(n=>`<span class="dnum">${n} · ${esc(DELS[n-1].t)}</span>`).join(' '):`<span class="dnum" style="background:var(--bg);color:var(--gray)">${esc(c.delNote||'')}</span>`;
+  $('#drawer').innerHTML=`<div class="dr-top" style="--phc:${c.c}"><span class="ph">${LANES[c.lane].n}${c.lead?' · führt diese Woche':''}</span>
+    <div class="dr-nav"><button title="Zurück (←)" onclick="drawerStep(-1)">‹</button><button title="Weiter (→)" onclick="drawerStep(1)">›</button><button title="Schließen (Esc)" onclick="closeDrawer()">✕</button></div>
+    <h3><span class="no"></span>${esc(c.n)}</h3><div class="one">${esc(c.one)}</div></div>
+    <div class="dr-body">
+      <div class="dr-sec"><h5>Mandat</h5><p>${esc(c.mandat)}</p></div>
+      <div class="dr-sec"><h5>Entscheidungsrecht</h5><div class="rights">${c.rights}</div></div>
+      <div class="dr-sec"><h5>Human-Agent-Team: der Mensch verteilt die Arbeit</h5>
+        <div class="lead-card"><div class="av" style="border:none;background:${c.c};color:#fff;font-weight:800;font-size:15px">${esc(ld(id).slice(0,2))}</div><div><b>Lead: ${esc(ld(id))}</b>${tm(id).length?` <span style="color:var(--gray);font-weight:600;font-size:13px">· Team: ${esc(tm(id).join(', '))}</span>`:''}<p>${esc(c.human)}</p></div></div>
+        <div class="ai-grid">${c.agents.map(a=>`<div class="a"><h6>🤖 ${esc(a[0])}</h6><p>${esc(a[1])}</p></div>`).join('')}</div></div>
+      <div class="dr-sec"><h5>Bekommt und liefert</h5><div class="io"><div class="col"><h6>⬇ Input</h6><ul>${c.inp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="col out"><h6>⬆ Output</h6><ul>${c.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
+      <div class="dr-sec"><h5>Verantwortet</h5><div style="display:flex;gap:6px;flex-wrap:wrap">${dl}</div></div>
+      <div class="dr-sec"><h5>Diese Woche</h5><div class="days3">${['Mi 02.12. · heute','Do 03.12.','Fr 04.12.'].map((d,k)=>`<div class="r${k===0?' today':''}"><h6>${d}</h6><p>${esc(c.week[k])}</p></div>`).join('')}</div></div>
+      <div class="dr-sec"><h5>Direkte Schnittstellen</h5><div class="cchips">${neighbours(id).map(cchip).join('')}</div></div>
+    </div>`;
+  showDrawer();
+}
+function showDrawer(){drawerOpen=true; $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#drawer .dr-body').scrollTop=0;}
+function closeDrawer(){if(!drawerOpen)return; drawerOpen=false; $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $$('#mapSvg .hx').forEach(g=>g.classList.remove('sel'));}
+function drawerStep(d){ if(!curCap) return; const i=ORDER.indexOf(curCap)+d; if(i<0||i>=ORDER.length) return; openCap(ORDER[i]); }
+$('#scrim').onclick=closeDrawer;
+document.addEventListener('click',e=>{const c=e.target.closest('.cchip,[data-open]'); if(c){openCap(c.dataset.cap||c.dataset.open);} });
+
+/* =====================================================================
+   DECISIONS / HANDOFFS
+   ===================================================================== */
+function renderTables(){
+  $('#decTab').innerHTML=`<tr><th>Thema</th><th>Entscheidet</th><th>Berät / challenged</th><th>Bereitet die Vorlage vor</th></tr>`+
+    DECS.map(d=>`<tr class="${d[4]?'hl':''}"><td>${esc(d[0])}</td><td>${cchip(d[1])}</td><td><div class="cchips">${d[2].map(cchip).join('')}</div></td><td>${cchip(d[3])}</td></tr>`).join('');
+  $('#hoTab').innerHTML=`<tr><th>Von</th><th>An</th><th>Modus</th><th>Übergabe</th><th>Fertig, wenn …</th></tr>`+
+    HANDOFFS.map(h=>`<tr><td><div class="cchips">${h[0].map(cchip).join('')}</div></td><td><div class="cchips">${h[1].map(cchip).join('')}</div></td><td><span class="mode m-${h[2]}">${esc(h[2])}</span></td><td>${esc(h[3])}</td><td style="font-weight:500;color:var(--ink-2)">${esc(h[4])}</td></tr>`).join('');
+}
+
+/* =====================================================================
+   FLOW
+   ===================================================================== */
+let fk=-1, fTimer=null, fAll=false;
+function renderFlow(){
+  const svg=$('#flowSvg');
+  const marks=ORDER.map(id=>`<marker id="ar-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${CAPS[id].c}"/></marker>`).join('');
+  svg.innerHTML=`<defs>${marks}</defs>${hexMarkup(true)}<g id="edges"></g>`;
+  bindHex(svg);
+  $('#flSteps').innerHTML=FLOW.map((f,k)=>`<button data-k="${k}" title="${esc(f.t)}">${k+1}</button>`).join('');
+  $$('#flSteps button').forEach(b=>b.onclick=()=>{stopFlow(); flowGo(+b.dataset.k);});
+  $('#flLog').innerHTML=`<div class="msg" style="--mc:#0066FF"><div class="who"><b>Ein Zyklus</b><span>Start</span></div>Ein Zyklus läuft mindestens zweimal am Tag – einmal je Decision Gate. Klick auf ▶ oder eine Nummer, um die Übergaben zu sehen.</div>`;
+  $('#flPlay').onclick=()=>{ if(fTimer){stopFlow();return;} if(fk>=FLOW.length-1) fk=-1; $('#flPlay').textContent='❚❚ Pause'; flowGo(fk+1); fTimer=setInterval(()=>{ if(fk>=FLOW.length-1){stopFlow(); $('#flPlay').textContent='↻ Nochmal'; return;} flowGo(fk+1);},3600); };
+  $('#flNext').onclick=()=>{stopFlow(); if(fk<FLOW.length-1) flowGo(fk+1);};
+  $('#flPrev').onclick=()=>{stopFlow(); if(fk>0) flowGo(fk-1);};
+  $('#flAll').onclick=()=>{stopFlow(); fAll=!fAll; $('#flAll').classList.toggle('on',fAll); if(fAll) drawAll(); else flowGo(Math.max(fk,0));};
+}
+function stopFlow(){ if(fTimer){clearInterval(fTimer); fTimer=null;} $('#flPlay').textContent='▶ Zyklus abspielen'; }
+function edgePath(a,b,i){
+  let [x1,y1]=POS[a],[x2,y2]=POS[b]; const cl=v=>Math.max(250,Math.min(800,v));
+  if(BARS.includes(a)){x1=cl(x2); y1=POS[a][1]-36+R*.5;} if(BARS.includes(b)){x2=cl(x1); y2=POS[b][1]-36+R*.5;}
+  const dx=x2-x1, dy=y2-y1, d=Math.hypot(dx,dy)||1, ux=dx/d, uy=dy/d;
+  const ra=R*.62, rb=R*.66;
+  const sx=x1+ux*ra, sy=y1+uy*ra, ex=x2-ux*rb, ey=y2-uy*rb;
+  const bend=Math.min(60,d*.18)*(i%2?-1:1); const mx=(sx+ex)/2-uy*bend, my=(sy+ey)/2+ux*bend;
+  return {d:`M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`, lx:.25*sx+.5*mx+.25*ex, ly:.25*sy+.5*my+.25*ey};
+}
+function drawEdges(list,all){
+  let s='';
+  list.forEach(([a,b,l],i)=>{const p=edgePath(a,b,all?0:i);const col=CAPS[a].c;
+    if(!all) s+=`<path class="halo" d="${p.d}"/>`;
+    s+=`<path class="edge${all?' all':''}" d="${p.d}" stroke="${col}" marker-end="url(#ar-${a})"/>`;
+    if(l&&!all){const w=l.length*6.6+18; s+=`<g class="elbl"><rect x="${(p.lx-w/2).toFixed(1)}" y="${(p.ly-12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12" stroke="${col}"/><text x="${p.lx.toFixed(1)}" y="${p.ly.toFixed(1)}" fill="${col}">${esc(l)}</text></g>`;}
+  });
+  $('#edges').innerHTML=s;
+}
+function drawAll(){
+  const seen=new Set(), list=[]; FLOW.forEach(f=>f.e.forEach(([a,b])=>{const k=a+b; if(!seen.has(k)){seen.add(k); list.push([a,b,'']);}}));
+  drawEdges(list,true); $$('#flowSvg .hx').forEach(g=>g.classList.remove('dim'));
+  $$('#flSteps button').forEach(b=>b.classList.remove('on','done'));
+  addMsg('#0066FF','Alle Verbindungen','Überblick','Jede Linie ist eine Übergabe aus dem Zyklus. Offering Studio und Business Steering haben die meisten Verbindungen – das eine liefert den Inhalt, das andere die Entscheidung.');
+}
+function addMsg(col,who,tag,txt){const log=$('#flLog'); const m=document.createElement('div'); m.className='msg'; m.style.setProperty('--mc',col); m.innerHTML=`<div class="who"><b>${esc(who)}</b><span>${esc(tag)}</span></div>${esc(txt)}`; log.appendChild(m); while(log.children.length>6) log.removeChild(log.firstChild);}
+function flowGo(k){
+  fk=k; fAll=false; $('#flAll').classList.remove('on'); const f=FLOW[k];
+  drawEdges(f.e,false);
+  const inv=new Set(); f.e.forEach(([a,b])=>{inv.add(a);inv.add(b);});
+  $$('#flowSvg .hx').forEach(g=>g.classList.toggle('dim',!inv.has(g.dataset.cap)));
+  $$('#flSteps button').forEach((b,j)=>{b.classList.toggle('on',j===k); b.classList.toggle('done',j<k);});
+  const a=f.e[0][0]; addMsg(CAPS[a].c,`${k+1} · ${f.t}`,CAPS[a].n,f.m);
+}
+
+/* =====================================================================
+   WEEK / RHYTHM / DELIVERABLES / AGENTS
+   ===================================================================== */
+function renderWeek(){
+  let s=`<div class="hd">Capability</div><div class="hd today">Mi · Decide · heute</div><div class="hd">Do · Build & Deliverables</div><div class="hd">Fr · Validate</div>`;
+  ORDER.forEach(id=>{const c=CAPS[id]; s+=`<div class="cap" data-open="${id}"><i style="background:${c.c}"></i><span>${esc(c.n)}<small style="display:block;font-size:10.5px;color:var(--gray);font-weight:600">${esc(ld(id))}</small></span></div>`+c.week.map((w,k)=>`<div class="cell${k===0?' today':''}">${esc(w)}</div>`).join('');});
+  $('#weekGrid').innerHTML=s; $('#weekGrid').style.gridTemplateRows=`auto repeat(${ORDER.length},minmax(0,1fr))`;
+}
+function renderRhythm(){
+  const pct=h=>((h-10)/7*100);
+  let s=''; for(let h=10;h<=17;h++) s+=`<div class="tick" style="left:${pct(h)}%">${h}:00</div>`;
+  s+=`<div class="work" style="left:${pct(10)}%;width:${pct(13)}%"></div><div class="work" style="left:${pct(14)}%;width:${pct(17)-pct(14)}%"></div>`;
+  RITS.forEach((r,k)=>{s+=`<div class="blk${r.all?' all':''}" style="left:${pct(r.from)}%;width:calc(${pct(r.to)-pct(r.from)}% - 3px);background:${CAPS[r.o].c}" title="${esc(r.t)}">${k+1}</div>`;});
+  $('#timeline').innerHTML=s;
+  const t=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return `${H}:${String(M).padStart(2,'0')}`;};
+  $('#rituals').innerHTML=RITS.map((r,k)=>`<div class="card rv d${Math.min(6,k+2)}" style="--rc:${CAPS[r.o].c}"><h4><em style="font-style:normal"><b style="display:inline-flex;width:22px;height:22px;border-radius:7px;background:${CAPS[r.o].c};color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:8px">${k+1}</b>${esc(r.t)}${r.all?'<span class="allb">ALLE</span>':''}</em><span>${t(r.from)}–${t(r.to)}</span></h4><p><b>${esc(CAPS[r.o].n)}</b> · mit ${esc(r.p)}</p><p>${esc(r.x)}</p><div class="o">${esc(r.out)}</div></div>`).join('');
+}
+function renderThu(){
+  $('#thuTab').innerHTML=`<tr><th>Deliverable</th><th>Owner</th><th>bis 12:40 · Gate I: Zuschnitt</th><th>bis 16:15 · Gate II: v1</th><th>Freitag</th></tr>`+
+    DELS.map(d=>`<tr><td><span class="dnum" style="margin-right:6px">${d.n}</span>${esc(d.t)}</td><td><div class="cchips">${d.o.map(cchip).join('')}</div></td><td>${esc(THU[d.n][0])}</td><td style="background:#EEF8F3">${esc(THU[d.n][1])}</td><td style="color:var(--gray)">${esc(THU[d.n][2])}</td></tr>`).join('');
+}
+function renderDecide(){
+  const head=`<tr><th style="width:24%">Entscheidung</th><th>Vorschlag</th><th>Entscheidet</th><th>Vorlage</th><th>Bis</th></tr>`;
+  const row=(d,k)=>`<tr><td><span class="dnum" style="margin-right:6px">${k}</span>${esc(d.t)}<div style="font-weight:500;font-size:11.5px;color:var(--gray);margin-top:2px;line-height:1.3">${esc(d.c)}</div></td><td style="color:var(--blue-d);font-weight:600">${esc(d.r)}</td><td>${cchip(d.d)}</td><td>${cchip(d.v)}</td><td style="white-space:nowrap;font-weight:800">${esc(d.w)}</td></tr>`;
+  let n=0; $('#decA').innerHTML=head+DECIDE.filter(d=>d.g==='A').map(d=>row(d,++n)).join('');
+  $('#decB').innerHTML=head+DECIDE.filter(d=>d.g==='B').map(d=>row(d,++n)).join('');
+}
+function renderDels(){
+  $('#dels').innerHTML=DELS.map((d,k)=>`<div class="del rv d${Math.min(6,1+Math.floor(k/2))}" style="--ac:${CAPS[d.o[0]].c}"><div class="no">Deliverable ${d.n}</div><h4>${esc(d.t)}</h4><p>${esc(d.d)}</p><div class="cchips">${d.o.map(cchip).join('')}</div><div class="by">Zuarbeit: ${d.h.map(h=>esc(CAPS[h].n)).join(', ')}</div><div class="due">fertig: ${esc(d.due)}</div></div>`).join('');
+}
+function renderAgents(){
+  $('#agentCards').innerHTML=ORDER.map(id=>{const c=CAPS[id];return `<div class="agc" data-open="${id}" style="--ac:${c.c}"><h4>${esc(c.n)}</h4><div class="hu"><b>👤 ${esc(ld(id))}${tm(id).length?' · '+esc(tm(id).join(', ')):''}:</b> ${esc(c.human)}</div><div class="bots">${c.agents.map(a=>`<span>🤖 ${esc(a[0])}</span>`).join('')}</div></div>`;}).join('')+
+   `<div class="agc" style="--ac:var(--ink);background:var(--ink);cursor:default"><h4 style="color:#fff">Human-Agent-Teams</h4><div class="hu" style="color:#d5d9ea">Mensch und Agenten arbeiten in jeder Capability zusammen. <b style="color:#9fc2ff">Der Mensch entscheidet</b>, was er selbst macht und was der Agent übernimmt.</div></div>`;
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+renderMap(); renderTables(); renderFlow(); renderWeek(); renderRhythm(); renderDels(); renderThu(); renderDecide(); renderAgents();
+buildNav();
+const hm=(location.hash||'').match(/^#(\d+)\.(\d+)$/);
+if(hm) goTo(+hm[1],+hm[2],true); else goTo(0,0,true);
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+/* Ergänzungen zum Offering-Design für /eyond-home/installateur/ (offering.css bleibt unverändert). */
+.of.ins {
+  /* Keine Meta-Leiste über der Kopfzeile (wie /eyond-home/). */
+  --mb: 0px;
+  overflow-x: hidden;
+
+  /* Abschnitte nicht auf Bildschirmhöhe strecken: die Seite hat weniger Inhalt je Abschnitt als das Original. */
+  .screen {
+    min-height: 0;
+    padding: clamp(72px, 11vh, 128px) 0;
+  }
+
+  .ins-kick {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .ins-lead {
+    margin-top: 20px;
+    max-width: 640px;
+  }
+
+  /* Vorteile: Überschrift auf Navy, vier Karten statt drei */
+  .ins-vorteile {
+    padding-top: clamp(56px, 9vh, 96px);
+  }
+  .ins-vorteile .ins-kick {
+    color: var(--mint);
+  }
+  .ins-vorteile .h2 {
+    color: #fff;
+    margin-bottom: clamp(28px, 5vh, 48px);
+  }
+  /* Sechs Karten in zwei Reihen. */
+  .ins-usp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Portal: Asset-Karten als Raster statt Karussell (kein Blättern nötig) */
+  .ins-karten {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .ins-karten .slide.asset {
+    height: auto;
+    min-height: 260px;
+  }
+  .ins-karten .a-ic {
+    margin-bottom: 18px;
+  }
+  .ins-karten .link-more {
+    margin-top: auto;
+    min-height: 44px;
+  }
+
+  .link-more {
+    min-height: 44px;
+  }
+
+  #i-technik .lead {
+    margin: 20px 0 0;
+  }
+
+  .ins-grau {
+    background: var(--grey);
+  }
+  .ins-grau .i-list {
+    margin-top: 0;
+  }
+
+  /* Partnershop */
+  .ins-shop-karte {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    border-radius: 32px;
+    padding: clamp(28px, 5vw, 56px);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .ins-shop-karte .btn {
+    color: var(--navy);
+  }
+
+  .ins-abschluss-cta {
+    justify-self: end;
+  }
+
+  @media (max-width: 1100px) {
+    .ins-usp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ins-karten {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .k-grid,
+    .inst-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ins-abschluss-cta {
+      justify-self: start;
+    }
+    .i-vis {
+      height: 340px;
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ins-usp-grid,
+    .ins-karten {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .usp {
+      padding: 28px 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 11vw, 44px);
+      overflow-wrap: anywhere;
+    }
+    .teaser {
+      flex-basis: 100%;
+    }
+    .btn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
+  /* Kompatibilität: Live-Check statt Mock, Text oben bündig (Check ist höher als der Mock) */
+  .ins-kompat {
+    align-items: start;
+  }
+  #i-kompat .i-ticks svg {
+    color: #0E7A43;
+    flex: none;
+  }
+}
+
+/* „Zwei Apps. Ein System.“ – zwei gleichwertige Karten */
+.of.ins .ins-apps__kopf { max-width: 760px; margin-bottom: 32px; }
+.of.ins .ins-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+.of.ins .ins-app { display: flex; flex-direction: column; gap: 24px; background: var(--grey); border-radius: 28px; padding: 32px 32px 0; overflow: hidden; }
+.of.ins .ins-app h3 { font-family: var(--head); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--navy); margin: 0 0 14px; }
+.of.ins .ins-app p { margin: 0; color: var(--text); line-height: 1.6; }
+.of.ins .ins-app p.ins-app__label, .of.ins .ins-app__label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 600; color: var(--navy); margin: 0 0 18px; }
+.of.ins .ins-app__label span { background: var(--blue); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.of.ins .ins-app__punkte { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--text); line-height: 1.5; }
+.of.ins .ins-app__punkte b { color: var(--navy); }
+.of.ins .ins-app__bild { margin-top: auto; display: flex; justify-content: center; }
+.of.ins .ins-app__bild img { display: block; max-width: 100%; max-height: 380px; width: auto; height: auto; }
+.of.ins .ins-handy { margin: auto auto 0; width: min(270px, 100%); background: var(--navy); color: #fff; border-radius: 32px 32px 0 0; padding: 18px 14px 0; border: 6px solid #0b0b2e; border-bottom: 0; min-height: 320px; }
+.of.ins .ins-handy__kopf { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 6px 12px; }
+.of.ins .ins-handy__kopf b { font-family: var(--head); font-size: 1.05rem; }
+.of.ins .ins-handy__kopf small { color: var(--muted); }
+.of.ins .ins-handy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.of.ins .ins-handy li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 10px 12px; }
+.of.ins .ins-handy li span { display: grid; min-width: 0; }
+.of.ins .ins-handy li b { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.of.ins .ins-handy li small { color: var(--muted); font-size: .72rem; }
+.of.ins .ins-status { font-style: normal; font-size: .7rem; font-weight: 600; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.of.ins .ins-status--ok { background: var(--mint); color: #0b3d24; }
+.of.ins .ins-status--achtung { background: #FFD98A; color: #5a3d00; }
+.of.ins .ins-status--neu { background: #CFE0FF; color: #002b80; }
+@media (max-width: 860px) {
+  .of.ins .ins-apps { grid-template-columns: 1fr; }
+  .of.ins .ins-app { padding: 24px 20px 0; }
+}
+
+
+/* Kompatibilität: Hinweis auf den Partnerbereich und Aktionen */
+.of.ins .ins-kompat__hinweis { margin: 18px 0 14px; color: var(--text); font-weight: 600; }
+.of.ins .ins-kompat__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+
+/* Kompatibilität ohne Beispielkarte: Text in lesbarer Breite statt zweispaltig. */
+.of.ins .ins-kompat--solo .k-txt { max-width: 720px; }
+
+/* Aufklappbarer Ablauf in einer Portal-Karte (VNB- und Smart-Meter-Prozess) */
+.of.ins .ins-ablauf { margin-top: 14px; }
+.of.ins .ins-ablauf summary { cursor: pointer; color: var(--blue); font-weight: 600; font-size: 15px; list-style-position: inside; }
+.of.ins .ins-ablauf ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--text); }
+
+/* „Stromspeicher fürs Haus“: Komponenten-Karten mit Bild aus dem Offering */
+.of.ins .ins-system__karte { overflow: hidden; }
+.of.ins .ins-system__bild { display: block; width: 100%; height: 200px; object-fit: contain; margin: -8px 0 18px; background: var(--grey, #F3F3F6); border-radius: 18px; padding: 16px; box-sizing: border-box; }
+
+/* Portal-Karte über die ganze Breite (VNB- und Smart-Meter-Prozess) */
+.of.ins .ins-karten .ins-karte--breit { grid-column: 1 / -1; }

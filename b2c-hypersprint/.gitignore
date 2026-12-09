@@ -1,0 +1,29 @@
+node_modules/
+.next/
+apps/web/out/
+infra/cdk.out/
+.npm/
+.idea/
+.DS_Store
+*.tsbuildinfo
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Feedback-Sync: Zugangsdaten und gezogene Karten (Screenshots, Namen) bleiben lokal
+.env.feedback
+.claude/plans/feedback/
+
+# Abgebrochener Landingpage-Sync
+apps/web/public/.tmp-*
+
+# Feedback-Widget für Landingpages: wird vor next build gebaut
+apps/web/public/_feedback/
+apps/web/public/version.json
+
+# Playwright-Ergebnisse (apps/web/e2e)
+apps/web/test-results/
+apps/web/playwright-report/
+
+# Worktrees der Subagenten
+.claude/worktrees/

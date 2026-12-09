@@ -34,7 +34,7 @@ Author or update an existing landing page in `pages/` through a **guided** flow 
      _Done when_: every new reusable asset and component lives in `design-system/` and is registered in `design-system/llms.txt`.
 
 4. **Apply the page edits.**
-   - Update the page while preserving required platform elements (`/_design-system/consent.js`, `data-lp-footer` with legal markers, single `<meta name="robots">`, full white TMH logo in header and footer).
+   - Update the page while preserving required platform elements (`/_design-system/consent.js`, `data-lp-footer` with legal markers, single `<meta name="robots">`, full white logo in header and footer: eyond logo `/_design-system/media/eyond-logo-weiss.svg` on eyond / EYONDhome pages, TMH logo `/_design-system/tmh-logo-white.svg` on all others).
    - Enforce `docs/design/tmh-design-guideline.md` across every edited section (section surface alternation, card contrast, pill Sculpin buttons, concise benefit-first copy, restrained TMH Blue 50).
      _Done when_: all requested changes are in place with zero inline scripts, forbidden elements, or unstyled overrides.
 

@@ -1,0 +1,32 @@
+/* Kunden-Link im Zeitraffer: Dialog mit QR-Code (Installateur) und Kundenansicht fürs Handy. */
+
+.kl-oeffnen { width: 100%; min-height: 48px; }
+
+.kl-qr { width: min(260px, 100%); height: auto; align-self: center; border-radius: 12px; background: var(--white); }
+.kl-link input { width: 100%; min-height: 44px; border: 0; border-radius: 999px; background: var(--neutral-10); padding: 10px 18px; font: inherit; font-size: .85rem; color: var(--blue-0); text-overflow: ellipsis; }
+.kl-chip { min-height: 44px; background: var(--neutral-10); }
+.kl-dialog .ui-dialog__aktionen { justify-content: stretch; }
+.kl-dialog .ui-dialog__aktionen .btn { flex: 1 1 auto; min-height: 44px; }
+.kl-kopiert { min-height: 1.2em; font-size: .85rem; color: #0f8a55; }
+
+/* Kundenansicht */
+.kl-zahlen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
+.kl-zahl { display: grid; gap: 2px; background: var(--blue-0); color: var(--white); border-radius: 24px; padding: 16px 20px; }
+.kl-zahl span { font-size: .9rem; color: var(--neutral-10); }
+.kl-zahl b { font-family: var(--font-head); font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kl-zahl:last-child { background: var(--blue-50); }
+
+.kl-werte { background: var(--white); border-radius: 24px; }
+.kl-werte summary { min-height: 44px; display: flex; align-items: center; padding: 10px 20px; cursor: pointer; font-family: var(--font-head); font-weight: 700; }
+.kl-werte .zr-regler { padding-top: 4px; }
+
+.kl-cta { margin-top: 24px; background: var(--neutral-10); border-radius: 24px; padding: 24px; display: grid; gap: 12px; justify-items: start; }
+.kl-cta h2 { margin: 0; }
+.kl-cta p { margin: 0; max-width: 640px; }
+.kl-cta .btn { min-height: 48px; }
+
+@media (max-width: 480px) {
+  .kl-zahlen { grid-template-columns: 1fr; }
+  .kl-cta { padding: 20px 16px; }
+  .kl-cta .btn { width: 100%; text-align: center; }
+}

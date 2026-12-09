@@ -1,0 +1,16 @@
+/* Offene Themen aus Anfragen auf /service/ (components/service/OffeneThemen.tsx) */
+.ot { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ot-intro { margin: 0; max-width: 60ch; }
+.ot-hinweis { margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--neutral-10); color: var(--neutral-80); font-size: .9rem; }
+.ot-leer { margin: 0; padding: 18px 20px; border-radius: 24px; background: var(--white); color: var(--neutral-80); }
+.ot-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ot-zeile { display: flex; align-items: flex-start; gap: 16px; min-height: 44px; padding: 16px 20px; border-radius: 24px; background: var(--white); min-width: 0; }
+.ot-anzahl { flex: none; min-width: 3.2em; padding: 6px 10px; border-radius: 999px; background: #FFF4CC; color: #6b5200; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.ot-inhalt { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.ot-frage { margin: 0; font-weight: 600; }
+.ot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ot-datum { color: var(--neutral-80); font-size: .8rem; }
+
+@media (max-width: 480px) {
+  .ot-zeile { flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 20px; }
+}

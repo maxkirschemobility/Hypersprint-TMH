@@ -1,0 +1,2 @@
+/* Zeitraffer im Portal: Farben aus .zr (globals.css), aber ohne die Seitenmaße der Vollbild-Vorführung. */
+.pa-zr.zr { min-height: 0; padding: 0; max-width: none; margin: 0; background: none; }

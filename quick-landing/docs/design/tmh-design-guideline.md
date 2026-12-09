@@ -49,6 +49,8 @@ Vermeide visuelle Dichte ohne funktionalen Grund. Dashboards und Webapps dürfen
 
 Nutze das The Mobility House Logo white (siehe unten als .svg) oben links in der Navigationsleiste sowie unten im Footer. Nutze immer die vollständige .svg keine Vereinfachung oder Abwandlung.
 
+Ausnahme: Seiten für eyond bzw. EYONDhome nutzen an diesen beiden Stellen das weiße eyond Logo (`design-system/assets/media/eyond-logo-weiss.svg`), ebenfalls vollständig und unverändert.
+
 ## Farbe
 
 Verwende diese definierten Markenfarben, sofern keine semantische Produktfarbe aus einem bestehenden System erforderlich ist.

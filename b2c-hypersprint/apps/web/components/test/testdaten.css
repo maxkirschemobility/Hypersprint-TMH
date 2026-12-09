@@ -1,0 +1,7 @@
+/* Zurücksetzen vor jedem Interview (Test-Hub, nur Moderation) */
+.td { display: grid; gap: 12px; justify-items: start; }
+.td__ergebnis, .td__fehler { border-radius: 12px; padding: 12px 16px; }
+.td__ergebnis p, .td__fehler p { margin: 0; }
+.td__ergebnis p + p, .td__fehler p + p { margin-top: 4px; }
+.td__ergebnis { background: #E8F6EE; color: #11522F; }
+.td__fehler { background: #FDECEC; color: #8A1C1C; }

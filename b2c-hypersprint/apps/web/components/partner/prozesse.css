@@ -1,0 +1,46 @@
+/* „So läuft’s“ im Installateur-Portal: Karten der Übersicht und Schrittfolge als vertikale Timeline. */
+
+/* ---------- Übersicht ---------- */
+.pz-karten { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: stretch; }
+.pz-karte > p { color: var(--neutral-80); }
+.pz-karte .pa-btn { margin-top: auto; }
+.pz-karte__kopf { display: flex; gap: 12px; align-items: flex-start; }
+.pz-karte__titel { font-size: 1.15rem; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- „Wie wirst du informiert?“ ---------- */
+.pz-info { display: flex; gap: 10px; align-items: flex-start; background: #F3F6FD; border-radius: 14px; padding: 12px 14px; font-size: .9rem; line-height: 1.4; }
+.pz-info b { color: var(--blue-0); }
+.pz-info__glocke { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--white); color: var(--blue-50); }
+.pz-info__prototyp { display: block; margin-top: 4px; font-size: .8rem; color: var(--neutral-80); font-style: italic; }
+
+/* ---------- Prozessansicht ---------- */
+.pz-ansicht { display: flex; flex-direction: column; gap: 18px; max-width: 760px; width: 100%; }
+.pz-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pz-schritt { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; padding-bottom: 14px; }
+/* Linie zwischen den Nummern */
+.pz-schritt::before { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: #D6DEEE; }
+.pz-schritt:last-child::before { display: none; }
+.pz-schritt__nr { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #E5EFFF; color: var(--blue-50); font-family: var(--font-head); font-weight: 700; position: relative; z-index: 1; }
+.pz-schritt--eyond .pz-schritt__nr { background: #FFF4CC; color: #6b5200; }
+.pz-schritt--kunde .pz-schritt__nr { background: #EEEEF2; color: var(--neutral-80); }
+.pz-schritt__inhalt { background: var(--white); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pz-schritt.is-meldung .pz-schritt__inhalt { box-shadow: inset 0 0 0 2px #FFD84D; }
+.pz-schritt__kopf { display: flex; gap: 8px; align-items: center; }
+.pz-schritt__glocke { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #FFF4CC; color: #6b5200; }
+.pz-schritt__titel { font-size: 1.05rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+.pz-schritt__inhalt p { color: var(--neutral-80); font-size: .92rem; }
+.pz-schritt__inhalt .pa-btn { margin-top: 6px; }
+
+/* Blättern zwischen den Abläufen */
+.pz-blaettern { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #D6DEEE; padding-top: 14px; }
+.pz-blaettern a { display: flex; flex-direction: column; gap: 2px; color: var(--blue-50); font-weight: 600; text-decoration: none; }
+.pz-blaettern a:hover { text-decoration: underline; }
+.pz-blaettern__weiter { text-align: right; margin-left: auto; }
+
+@media (max-width: 480px) {
+  .pz-schritt { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+  .pz-schritt__nr { width: 30px; height: 30px; font-size: .9rem; }
+  .pz-schritt::before { left: 14px; top: 30px; }
+  .pz-schritt__inhalt { padding: 12px; }
+  .pz-schritt__inhalt .pa-btn, .pz-karte .pa-btn { align-self: stretch; text-align: center; }
+}

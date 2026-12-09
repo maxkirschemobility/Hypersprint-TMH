@@ -1,0 +1,36 @@
+/* Grundbausteine (components/ui). Nur Tokens aus :root bzw. widget-basis.css verwenden. */
+
+/* Segmente: Einzelauswahl als Pill-Reihe */
+.ui-segmente { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-segmente__option { display: inline-flex; align-items: center; gap: 4px; border: 0; border-radius: 999px; min-height: 44px; padding: 8px 18px; background: var(--white); color: var(--neutral-80); font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+.ui-segmente--grau .ui-segmente__option { background: var(--neutral-10); color: var(--blue-0); }
+.ui-segmente__option[aria-checked='true'], .ui-segmente__option[aria-pressed='true'] { background: var(--blue-50); color: var(--white); }
+.ui-segmente__option:disabled { opacity: .4; cursor: default; }
+.ui-segmente__option small { opacity: .7; margin-left: 2px; font-variant-numeric: tabular-nums; }
+.ui-segmente--leiste { display: inline-flex; gap: 0; background: var(--white); border-radius: 999px; padding: 4px; box-shadow: 0 4px 16px rgba(0, 0, 34, .08); }
+.ui-segmente--leiste .ui-segmente__option { background: none; font-weight: 600; min-height: 40px; padding: 8px 20px; }
+.ui-segmente--leiste .ui-segmente__option[aria-checked='true'] { background: var(--blue-0); color: var(--white); }
+
+/* Badge: kleine Status-Pille */
+.ui-badge { display: inline-block; flex: none; border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.ui-badge--erfolg { background: #E3F6EC; color: #0f6b3f; }
+.ui-badge--neutral { background: #EEEEF2; color: var(--neutral-80); }
+.ui-badge--fehler { background: #FDE7EA; color: #B00020; }
+.ui-badge--info { background: #E5EFFF; color: var(--blue-50); }
+.ui-badge--hinweis { background: #FFF4CC; color: #6b5200; }
+
+/* Toast: Meldung am Rand */
+.ui-toast { position: fixed; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); width: max-content; background: var(--blue-0); color: var(--white); border-radius: 999px; padding: 10px 20px; font-size: .9rem; box-shadow: 0 8px 24px rgba(0, 0, 34, .35); }
+.ui-toast--oben { top: 16px; }
+.ui-toast--unten { bottom: 96px; }
+.ui-toast--aktion { padding: 8px 8px 8px 20px; }
+.ui-toast .btn { padding: 8px 18px; font-size: .9rem; white-space: nowrap; }
+.ui-toast[role='alert'] { border-radius: 20px; }
+
+/* Dialog: modal auf <dialog> */
+.ui-dialog { border: 0; border-radius: 24px; padding: 0; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); color: var(--blue-0); background: var(--white); box-shadow: 0 24px 60px rgba(0, 0, 34, .35); }
+.ui-dialog::backdrop { background: rgba(0, 0, 34, .6); }
+.ui-dialog__inhalt { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.ui-dialog__titel { font-size: 1.35rem; margin: 0; }
+.ui-dialog__inhalt p { margin: 0; }
+.ui-dialog__aktionen { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }

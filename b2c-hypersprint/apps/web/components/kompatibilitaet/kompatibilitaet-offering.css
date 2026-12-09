@@ -1,0 +1,60 @@
+/* /kompatibilitaet/ im Offering-Design (offering.css bleibt unverändert, globale Listenstile aus globals.css bleiben die Basis). */
+.of.kp {
+  --mb: 0px;
+  overflow-x: clip;
+
+  & section[id] { scroll-margin-top: 76px; }
+
+  /* Fuß der Landingpage (eyond-home/Abschluss → Fuss) nutzt diese Breite. */
+  & .eh-schmal { max-width: 1080px; padding: 0 24px; }
+
+  /* Check: Kopfzeile ist fixiert, daher Abstand oben */
+  & .kp-check { padding: clamp(120px, 16vh, 160px) 0 clamp(56px, 9vh, 96px); }
+  & .kp-check .k-grid { align-items: start; }
+  & .kp-check h1 { font-size: clamp(36px, 4.6vw, 60px); overflow-wrap: anywhere; }
+  & .kp-check .i-ticks { color: var(--text); margin-bottom: 28px; }
+  & .kp-check .i-ticks svg { color: #0E7A43; flex: none; }
+  & .kp-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  & .link-more { min-height: 44px; }
+
+  /* Alle Geräte durchsuchen */
+  & .kp-liste { background: var(--grey); padding: clamp(64px, 10vh, 112px) 0; }
+  & .kp-liste .h2 { margin-bottom: 24px; }
+  & .compat { font-size: 17px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  & .compat > p:first-of-type { max-width: 720px; }
+  & .field span { color: var(--navy); font-weight: 600; font-size: 15px; }
+  & .input { background: #fff; border: 1.5px solid var(--line); border-radius: 999px; min-height: 52px; color: var(--navy); }
+  & .input:focus-visible { border-color: var(--blue); }
+  & .compat-result { background: #fff; border-radius: 18px; }
+  & .compat-result--kompatibel { border-left-color: #0E7A43; }
+  & .notice { color: var(--text); font-size: 15px; }
+
+  & .kl-liste { gap: 12px; }
+  & .kl-geraet { background: #fff; border: 1px solid #E4E7EE; border-radius: 22px; padding: 18px 22px; min-width: 0; }
+  & .kl-geraet__kopf { flex-wrap: wrap; }
+  & .kl-geraet__kopf b { color: var(--navy); font-family: var(--head); font-weight: 600; font-size: 18px; overflow-wrap: anywhere; }
+  & .kl-geraet small { color: var(--text); font-size: 14px; overflow-wrap: anywhere; }
+  & .kl-chips span { background: var(--grey); color: var(--navy); padding: 4px 12px; font-size: 13px; }
+
+  & .kl-seiten .chip { min-width: 44px; min-height: 44px; padding: 0 14px; justify-content: center; background: #fff; }
+  & .kl-seiten .chip[aria-current='page'] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  & .kl-seiten__info { color: var(--text); }
+
+  & .internal { background: #fff; border-radius: 24px; padding: 28px; margin-top: 20px; }
+  & .internal h2 { font-size: 24px; margin-bottom: 12px; }
+  & .internal li { color: var(--text); font-size: 16px; }
+
+  @media (max-width: 900px) {
+    & .k-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    & .wrap { padding: 0 16px; }
+    & .hdr .wrap { gap: 12px; }
+    & .hdr .btn { white-space: nowrap; padding: 0 16px; }
+    & .btn { max-width: 100%; white-space: normal; text-align: center; }
+    & .kl-geraet { padding: 16px; }
+    & .internal { padding: 20px; }
+    & .kl-seiten__info { margin-left: 0; flex-basis: 100%; }
+  }
+}

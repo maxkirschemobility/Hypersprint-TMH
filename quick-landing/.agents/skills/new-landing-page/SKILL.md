@@ -40,6 +40,7 @@ Build a new public static landing page under `pages/` through a **guided** flow 
    - Default to a **Single Page** (`pages/<name>.html`, copied from `design-system/templates/single-page.html`) whenever all media comes from `/_design-system/`. Use a **Folder Page** (`pages/<name>/index.html`, copied from `design-system/templates/folder-page/`) only when strictly one-off page CSS or non-reusable page assets are required.
    - Keep `/_design-system/tokens.css`, `base.css`, `components.css`, and `consent.js`; add `<script type="module" src="https://ui-sdk.dev/web@0.js"></script>` in `<head>` when `<ui-*>` widgets are used.
    - Apply every rule in `docs/design/tmh-design-guideline.md` (TMH Blue 0 only in header/hero/footer, full white logo top-left and footer, alternating White/Neutral 10 sections, restrained TMH Blue 50, calm whitespace, German "Du" benefit-first copy).
+   - **Logo by brand:** eyond / EYONDhome pages (page name starts with `eyond`, or the offer is an eyond product) use the white eyond logo `/_design-system/media/eyond-logo-weiss.svg` in header and footer (`alt="eyond"`, header `width="99" height="32"`, footer `width="87" height="28"`). All other pages keep the full white TMH logo `/_design-system/tmh-logo-white.svg`.
      _Done when_: the page file(s) exist, use shared stylesheets and partials cleanly, and carry zero inline scripts or copy-pasted component CSS.
 
 5. **Verify quality until green.**

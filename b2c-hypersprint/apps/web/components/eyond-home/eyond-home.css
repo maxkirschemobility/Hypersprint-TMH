@@ -1,0 +1,72 @@
+/* Ergänzungen zur Endkunden-Landingpage /eyond-home/ (offering.css bleibt unverändert). */
+.of.eh {
+  --mb: 0px;
+  overflow-x: clip;
+
+  & section[id] { scroll-margin-top: 76px; }
+
+  /* Schaubild „So funktioniert's“ wird als HTML eingesetzt; der Wrapper darf das Layout nicht ändern. */
+  & .eh-svg { display: contents; }
+
+  & .eh-hinweis { font-size: 17px; margin-top: 12px; }
+  & .eh-schmal { max-width: 1080px; padding: 0 24px; }
+  & .eh-abstand { margin: 0 0 28px; }
+  & .eh-navy { color: var(--navy); }
+  & .eh-klein { font-size: 14px; margin: 16px 0 0; }
+  & .d-img.eh-links { object-position: 30% center; }
+  /* Zwischenbild im Tarif-Popup (Feedback 20261203T203533-a4582b): im Textraster, beschnitten im Format 3:2.
+     Das ChargeLine-Popup zeigt oben nur ein Wallbox-Bild, ohne Galerie (Feedback 20261204T091703-02ee1b). */
+  & .d-img2 { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; display: block; }
+  @media (max-width: 600px) {
+    & .d-img2 { border-radius: 14px; }
+  }
+  & .eh-specs { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 15px; }
+  & .eh-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+  & .slide.press .plogo img[alt="electrive"] { max-height: 26px; }
+
+  /* Wissensbasis-FAQ im Offering-Look: eigene Überschrift kommt aus dem Abschnitt. */
+  & .eh-faq .faq { margin: 0; background: none; }
+  & .eh-faq .faq__titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  & .eh-faq .faq__quelle { margin: 0 0 16px; font-size: 14px; color: var(--text); }
+  & .eh-faq .faq__liste { display: block; }
+  & .eh-faq .faq__eintrag { background: none; border-radius: 0; padding: 0; margin: 0; }
+  /* Kompakt (Feedback 20261203T200737-a99370): weniger Luft zwischen den Fragen, vor allem eingeklappt. */
+  & .eh-faq .faq__eintrag summary { min-height: 44px; padding: 10px 4px; font-size: 17px; line-height: 1.35; gap: 16px; }
+  & .eh-faq .faq__eintrag summary::after { color: var(--navy); margin-left: 0; font-size: 24px; }
+  & .eh-faq .faq__eintrag[open] summary::after { content: '+'; } /* dreht sich per offering.css zum × */
+  & .eh-faq .faq__eintrag p { padding: 0 4px 14px; font-size: 16px; line-height: 1.5; }
+
+  & .eh-konfigurator { background: var(--grey); }
+  & .eh-konfigurator .h2 { margin-bottom: 32px; }
+
+  & .map-dots { object-fit: contain; }
+
+  /* Partnerkarte (Feedback 20261203T162426-bedd19): Landpunkte der SVG (#2E2D63) heben sich auf Navy
+     kaum ab und verschwinden in Screenshots/Beamern; aufhellen, darauf leuchtende Standorte in Markenblau. */
+  & .eh-karte .map-dots { filter: brightness(1.5); }
+  & .eh-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--blue);
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, .35), 0 0 14px 3px rgba(0, 102, 255, .75); pointer-events: none; }
+  & .eh-pin::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--blue); opacity: 0;
+    animation: ping 3.2s var(--ease) infinite; animation-delay: var(--d, 0s); }
+  & .eh-pin.aktiv { z-index: 1; background: #fff; transform: scale(1.35); box-shadow: 0 0 0 4px var(--blue), 0 0 22px 6px rgba(0, 102, 255, .9); }
+  & .eh-pin-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 4px 10px; border-radius: 8px;
+    background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  & .eh-karte .map-note { bottom: -22px; }
+  @media (prefers-reduced-motion: reduce) { & .eh-pin::after { animation: none; } }
+
+  & .hero-text { min-width: 0; }
+
+  /* Hero ohne Rechner: CTA zum Home-Check unter dem Text (Feedback 20261203T160520-7cf18e). */
+  & .eh-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 36px; }
+  & .eh-hero-cta span { color: #E6E5F0; font-size: 15px; max-width: 320px; }
+
+  /* Eigene Home-Check-Seite: fester, dunkler Kopf über hellem Inhalt. */
+  &.eh-homecheck .eh-konfigurator { padding-top: 140px; min-height: 100svh; }
+
+  @media (max-width: 480px) {
+    & .hero h1 { font-size: clamp(32px, 10.5vw, 44px); hyphens: auto; overflow-wrap: break-word; }
+    & .eh-specs { grid-template-columns: 1fr; }
+    & .plz input { width: 100%; }
+    & .plz label { flex: 1 1 100%; }
+  }
+}

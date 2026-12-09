@@ -43,12 +43,12 @@ Store reusable brand graphics, photos, and PDFs in `design-system/assets/` (serv
 
 | URL path | File | Use |
 | --- | --- | --- |
-| `/_design-system/tmh-logo-white.svg` | `design-system/assets/tmh-logo-white.svg` | Full white TMH logo (required in `.lp-header` and `.lp-footer`) |
+| `/_design-system/tmh-logo-white.svg` | `design-system/assets/tmh-logo-white.svg` | Full white TMH logo (required in `.lp-header` and `.lp-footer`, except on eyond pages) |
 | `/_design-system/favicon.ico` | `design-system/assets/favicon.ico` | Site favicon |
 | `/_design-system/media/hero-landschaft.webp` | `design-system/assets/media/hero-landschaft.webp` | Hero landscape photo (eyond / EV charging context) |
 | `/_design-system/media/tmh-windraeder.webp` | `design-system/assets/media/tmh-windraeder.webp` | Brand photography with wind turbines |
 | `/_design-system/media/eyond-app-mockup.webp` | `design-system/assets/media/eyond-app-mockup.webp` | eyond app smartphone mockup |
-| `/_design-system/media/eyond-logo-weiss.svg` | `design-system/assets/media/eyond-logo-weiss.svg` | White eyond wordmark (product contexts only; header/footer stay TMH) |
+| `/_design-system/media/eyond-logo-weiss.svg` | `design-system/assets/media/eyond-logo-weiss.svg` | White eyond logo (814 × 263). On eyond / EYONDhome pages it replaces the TMH logo in `.lp-header` and `.lp-footer` |
 | `/_design-system/media/go-e-charger-pro.webp` | `design-system/assets/media/go-e-charger-pro.webp` | go-e Charger PRO product photo |
 | `/_design-system/media/go-e-charger-gemini-flex-2.webp` | `design-system/assets/media/go-e-charger-gemini-flex-2.webp` | go-e Charger Gemini flex product photo |
 | `/_design-system/media/ladefenster-grafik.svg` | `design-system/assets/media/ladefenster-grafik.svg` | Smart-charging window explanation graphic |
@@ -99,7 +99,7 @@ Ready-to-copy partials live in `design-system/components/`.
 
 ### Header (`design-system/components/header.html`)
 
-Always render `/_design-system/tmh-logo-white.svg` top-left inside `.lp-header`:
+Always render the full white brand logo top-left inside `.lp-header` and in `.lp-footer`: `/_design-system/tmh-logo-white.svg` by default, `/_design-system/media/eyond-logo-weiss.svg` (`alt="eyond"`, header `width="99" height="32"`, footer `width="87" height="28"`) on eyond / EYONDhome pages:
 
 ```html
 <header class="lp-header" id="top" data-lp-header>
@@ -147,6 +147,14 @@ Use `.lp-hero` for single-column or `.lp-hero.lp-hero--split` for text beside a 
 ### KM Savings Slider (`design-system/components/km-slider.html`)
 
 Draggable yearly-km → euro savings calculator built on ui-sdk `<ui-slider>` (`min`/`max`/`step`, default 0–30.000 / 1.000). Styles live in `/_design-system/components.css`. Load `/_design-system/km-slider.js` to keep the km pill, euro readout (`data-lp-km-euro`), and CTA `?km=` (`data-lp-km-cta`) in sync while dragging. Tune the formula with `data-kwh-per-km` and `data-euro-per-kwh` on `[data-lp-km-slider]`.
+
+### Mail Preview (`design-system/components/mail-preview.html`)
+
+Shows an e-mailing as a card for reviews and journey previews: `.lp-mail` with `.lp-mail__meta` (Betreff A/B, Preheader as `<p><b>Label</b><span>Text</span></p>`), `.lp-mail__brand` (Blue 0 band with the white eyond logo), `.lp-mail__body` (headline, paragraphs, exactly one primary CTA) and `.lp-mail__footer` (consent and unsubscribe note). Place it in a `.lp-section--neutral`.
+
+### Choice Card
+
+A `.lp-card.lp-choice` lists one target group with its variants as links in `.lp-actions` (one primary, one secondary). Secondary facts go in `.lp-choice__meta`. Used by the target-group selection in `pages/eyondhome-waerme/`.
 
 ### Footer (`design-system/components/footer.html`)
 
@@ -266,6 +274,14 @@ Use `side="right"` (or `left`, `bottom`) on `<ui-drawer>`. Inside `.lp-header`, 
     </ui-drawer-content>
   </ui-drawer-viewport>
 </ui-drawer>
+```
+
+### Status Pill (`design-system/components/status-pill.html`)
+
+Shows an active system state (e.g. "Energy Manager aktiv"). Use sparingly: at most once per page, inside `.lp-hero`, directly below the lead or price line. The green dot pulses slowly and stops under `prefers-reduced-motion`. State is carried by the text, the dot is `aria-hidden`.
+
+```html
+<p class="lp-status"><span class="lp-status__punkt" aria-hidden="true"></span><b>Energy Manager aktiv</b> · plant Speicher, Auto und Haus gemeinsam</p>
 ```
 
 ### Carousel — Stories & Testimonials (`design-system/components/carousel.html`)

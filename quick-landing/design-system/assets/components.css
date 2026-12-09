@@ -114,6 +114,38 @@
   color: var(--lp-color-tmh-neutral-60);
 }
 
+/* Status pill: shows an active system state, once per page, in the hero */
+.lp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lp-space-1);
+  margin: 0 0 var(--lp-space-3);
+  padding: 0.375rem var(--lp-space-2);
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-color-tmh-blue-hero-card);
+  color: var(--lp-color-white);
+  font-size: var(--lp-font-size-xs);
+  line-height: 1.4;
+}
+
+.lp-status__punkt {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #19c37d; /* semantic status color */
+  animation: lp-status-puls 2s ease-in-out infinite;
+}
+
+@keyframes lp-status-puls {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-status__punkt { animation: none; }
+}
+
 /* Dark-surface button states so primary hover stays distinct on #000022 */
 .lp-hero .lp-button--primary:hover,
 .lp-header .lp-button--primary:hover {
@@ -1123,4 +1155,107 @@
 .lp-calc-cta {
   display: flex;
   justify-content: center;
+}
+
+/* Mail-Vorschau: zeigt ein E-Mailing (Betreff, Preheader, Inhalt, ein CTA) als Karte. Partial: components/mail-preview.html */
+.lp-mail {
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: var(--lp-radius-lg);
+  overflow: hidden;
+  background: var(--lp-color-white);
+  box-shadow: var(--lp-shadow-sm);
+}
+
+.lp-mail__meta {
+  display: grid;
+  gap: var(--lp-space-1);
+  padding: var(--lp-space-2) var(--lp-space-3);
+  background: var(--lp-color-tmh-neutral-10);
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+.lp-mail__meta p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--lp-space-1);
+}
+
+.lp-mail__meta b {
+  font-weight: 600;
+  color: var(--lp-color-tmh-blue-0);
+}
+
+.lp-mail__brand {
+  background: var(--lp-color-tmh-blue-0);
+  padding: var(--lp-space-2) var(--lp-space-3);
+}
+
+.lp-mail__brand img {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+}
+
+.lp-mail__body {
+  display: grid;
+  gap: var(--lp-space-2);
+  padding: var(--lp-space-3);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+.lp-mail__body h2 {
+  margin: 0;
+  color: var(--lp-color-black);
+}
+
+.lp-mail__body p {
+  margin: 0;
+}
+
+.lp-mail__footer {
+  padding: var(--lp-space-2) var(--lp-space-3) var(--lp-space-3);
+  font-size: var(--lp-font-size-xs);
+  color: var(--lp-color-tmh-neutral-80);
+}
+
+/* Auswahlkarte: eine Zielgruppe mit mehreren Varianten als Links. */
+.lp-choice {
+  display: grid;
+  gap: var(--lp-space-2);
+  align-content: start;
+}
+
+.lp-choice h3,
+.lp-choice p {
+  margin: 0;
+}
+
+.lp-choice__meta {
+  font-size: var(--lp-font-size-xs);
+}
+
+/* Status-Pille bricht auf schmalen Bildschirmen als Fließtext um */
+.lp-status {
+  display: inline-block;
+  border-radius: var(--lp-radius-lg);
+}
+
+.lp-status b {
+  white-space: nowrap;
+}
+
+.lp-status__punkt {
+  display: inline-block;
+  margin-right: var(--lp-space-1);
+  vertical-align: middle;
+}
+
+/* Kopfzeile auf dem Handy: nur Logo und primärer CTA, Ankerlinks entfallen */
+@media (max-width: 720px) {
+  .lp-header__nav .lp-header__link {
+    display: none;
+  }
 }

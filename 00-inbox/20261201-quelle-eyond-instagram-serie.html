@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram-Vorschau · Serie „6 Wochen, 1 Haus“</title>
+<style>
+:root{--navy:#000022;--blue:#0066FF;--b2:#0049B6;--b3:#00327C;--b4:#002254;--viol:#10064B;--green:#003D2E;--grey:#F3F3F3;--al:#4D94FF}
+*{box-sizing:border-box}
+body{margin:0;background:#E6E7EC;font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111}
+.wrap{max-width:470px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(0,0,34,.12)}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #DBDBDB}
+.bar .t{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.bar .t b{font-size:16px;letter-spacing:-.01em}
+.bar .t small{color:#737373;font-size:11px}
+.tabs{display:flex;border-top:1px solid #EFEFEF}
+.tabs button{flex:1;padding:10px;background:none;border:0;border-bottom:2px solid transparent;font:600 12px Inter,sans-serif;color:#737373;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+.tabs button.on{color:#000;border-color:#000}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 14px;scrollbar-width:none;border-bottom:1px solid #EFEFEF}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:0 0 auto;text-align:center;width:64px;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.ring{width:62px;height:62px;border-radius:50%;padding:2.5px;background:conic-gradient(#0066FF,#4D94FF,#00327C,#0066FF);margin:0 auto}
+.ring i{display:flex;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;background:var(--navy);color:#fff;align-items:center;justify-content:center;font:800 15px Inter,sans-serif;font-style:normal}
+.st span{display:block;font-size:11px;margin-top:4px;color:#262626}
+.post{border-bottom:1px solid #DBDBDB;padding-bottom:6px;scroll-margin-top:150px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:800 13px Inter,sans-serif;padding:2px;border:2px solid var(--blue)}
+.ph .n{font-size:13px;font-weight:700;line-height:1.2}
+.ph .s{font-size:11px;color:#737373}
+.ph .dots{margin-left:auto;font-weight:800;letter-spacing:1px;color:#262626}
+.carw{position:relative}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car .slide{flex:0 0 100%;scroll-snap-align:start}
+.cnt{position:absolute;top:3%;right:3%;background:rgba(18,18,18,.72);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:12px;z-index:5}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 5px rgba(0,0,0,.3);cursor:pointer;z-index:5;font-size:15px;line-height:1}
+.arr.l{left:8px}.arr.r{right:8px}
+.act{display:flex;align-items:center;padding:8px 12px 2px;gap:14px;position:relative}
+.act svg{width:24px;height:24px;stroke:#111;fill:none;stroke-width:1.8;cursor:pointer}
+.act .sp{margin-left:auto}
+.pd{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.pd i{width:6px;height:6px;border-radius:50%;background:#C7C7C7}
+.pd i.on{background:var(--blue)}
+.lk{padding:4px 12px 0;font-size:13px;font-weight:700}
+.cap{padding:3px 12px;font-size:13.5px;line-height:1.4;white-space:pre-line}
+.cap b{font-weight:700}
+.cap .tag{color:#00376B}
+.dt{padding:2px 12px 6px;font-size:10.5px;color:#737373;text-transform:uppercase;letter-spacing:.04em}
+details.notes{margin:4px 12px 8px;background:#F4F6FB;border:1px dashed #9FB4D8;border-radius:10px;font-size:12px}
+details.notes summary{padding:8px 10px;cursor:pointer;font-weight:700;color:#00327C}
+details.notes div{padding:0 12px 10px;line-height:1.45}
+details.notes h5{margin:8px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#00327C}
+details.notes .flag{background:#FFF1F0;border:1px solid #EE0908;color:#8a0605;padding:6px 8px;border-radius:6px;margin-top:6px}
+.hide-notes details.notes{display:none}
+.grid{display:none;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}
+.cell{cursor:pointer;position:relative}
+.cell .slide{pointer-events:none}
+.mode-grid .grid{display:grid}
+.mode-grid .feed{display:none}
+.foot{padding:16px;font-size:11px;color:#737373;text-align:center;line-height:1.5}
+
+/* ---------- SLIDE (4:5) ---------- */
+.slide{position:relative;aspect-ratio:4/5;container-type:inline-size;overflow:hidden;font-family:Inter,sans-serif}
+.slide *{box-sizing:border-box}
+.dark{background:var(--navy);color:#fff}
+.blue{background:linear-gradient(160deg,#0066FF,#0049B6 70%,#00327C);color:#fff}
+.light{background:var(--grey);color:var(--navy)}
+.violet{background:linear-gradient(160deg,#10064B,#000022);color:#fff}
+.green{background:linear-gradient(160deg,#003D2E,#000022 135%);color:#fff}
+.scn{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;inset:0;background:linear-gradient(to top,#000022 6%,rgba(0,0,34,.9) 34%,rgba(0,0,34,.15) 64%,rgba(0,0,34,.35) 100%)}
+.top{position:absolute;left:6cqw;right:16cqw;top:4.2cqw;z-index:3}
+.tr1{display:flex;align-items:center;gap:2.4cqw}
+.badge{background:var(--blue);color:#fff;font-weight:800;font-size:2.7cqw;padding:.9cqw 2.4cqw;border-radius:5cqw;letter-spacing:.04em;white-space:nowrap}
+.light .badge{background:var(--navy)}
+.phase{font-size:2.5cqw;font-weight:600;opacity:.85;white-space:nowrap}
+.jb{display:flex;gap:.7cqw;margin-top:2.2cqw}
+.jb i{flex:1;height:1cqw;border-radius:1cqw;background:currentColor;opacity:.2}
+.jb i.d{opacity:.5}
+.jb i.on{opacity:1;background:var(--al)}
+.light .jb i.on{background:var(--blue)}
+.blue .jb i.on{background:#fff}
+.disc{position:absolute;left:6cqw;right:6cqw;bottom:10.6cqw;font-size:1.9cqw;line-height:1.3;opacity:.6;z-index:3}
+.bot{position:absolute;left:6cqw;right:6cqw;bottom:3.6cqw;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.cob{display:flex;align-items:center;gap:1.6cqw;font-size:2.4cqw;font-weight:700}
+.cob em{font-style:normal;border:.25cqw dashed currentColor;border-radius:1cqw;padding:.6cqw 1.6cqw;opacity:.8;font-weight:500}
+.cob b{letter-spacing:.02em}
+.cd{background:rgba(255,255,255,.14);border:.25cqw solid rgba(255,255,255,.35);border-radius:5cqw;font-size:2.5cqw;font-weight:700;padding:1cqw 2.6cqw;white-space:nowrap}
+.light .cd{background:#fff;border-color:#C9C9C9}
+.phl{position:absolute;left:6cqw;top:17cqw;z-index:3;font-size:2.2cqw;background:rgba(0,0,34,.55);color:#fff;border-radius:1.4cqw;padding:1cqw 2cqw;max-width:62cqw;line-height:1.3;backdrop-filter:blur(2px)}
+.body{position:absolute;left:6cqw;right:6cqw;top:17cqw;bottom:17.5cqw;display:flex;flex-direction:column;gap:3cqw;z-index:2}
+.body.end{justify-content:flex-end}
+.body.mid{justify-content:center}
+.kick{font-size:2.9cqw;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--al)}
+.light .kick{color:var(--blue)}
+.blue .kick{color:#fff;opacity:.85}
+h2{font-family:Sculpin,Inter,sans-serif;font-weight:800;font-size:8cqw;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2.s{font-size:6.6cqw}
+.p{font-size:3.7cqw;line-height:1.36;opacity:.9;margin:0}
+.p.sm{font-size:3.1cqw}
+.big{font-weight:800;font-size:27cqw;line-height:.88;letter-spacing:-.04em}
+.big.m{font-size:19cqw}
+.big small{font-size:.38em;letter-spacing:0;font-weight:700;margin-left:1cqw}
+.q{display:inline-block;align-self:flex-start;border:.3cqw solid var(--al);color:var(--al);border-radius:5cqw;padding:1.1cqw 3cqw;font-size:2.8cqw;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.q2{font-family:Sculpin,Inter,sans-serif;font-size:5cqw;font-weight:700;line-height:1.15;font-style:italic;color:#fff}
+.card{background:rgba(255,255,255,.09);border-radius:3cqw;padding:3.2cqw}
+.light .card{background:#fff;box-shadow:0 .4cqw 2cqw rgba(0,0,34,.07)}
+.row{display:flex;gap:2.4cqw}
+.row>*{flex:1}
+.fact{text-align:center}
+.fact b{display:block;font-size:6.6cqw;font-weight:800;color:var(--blue);line-height:1}
+.fact span{font-size:2.6cqw;opacity:.75}
+.ck{display:flex;gap:2.6cqw;align-items:flex-start;font-size:3.5cqw;line-height:1.3}
+.ck u{flex:0 0 5.4cqw;height:5.4cqw;border-radius:50%;background:#fff;color:var(--b2);display:flex;align-items:center;justify-content:center;font-size:3.2cqw;font-weight:800;text-decoration:none}
+.dark .ck u,.violet .ck u,.green .ck u{background:var(--blue);color:#fff}
+.num{flex:0 0 6cqw;height:6cqw;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:3.2cqw;display:flex;align-items:center;justify-content:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.2cqw}
+.t3{font-size:3.1cqw;font-weight:700;line-height:1.25}
+.t4{font-size:2.6cqw;opacity:.75;line-height:1.3;margin-top:.8cqw;font-weight:400}
+.tile{background:rgba(255,255,255,.14);border-radius:2.4cqw;padding:3cqw 2cqw;text-align:center;font-size:2.8cqw;font-weight:600;line-height:1.2}
+.tile i{display:block;font-style:normal;width:9cqw;height:9cqw;border-radius:2cqw;margin:0 auto 1.8cqw;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:4.4cqw}
+.phone{background:#fff;color:var(--navy);border-radius:5cqw;padding:3cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.45);border:.6cqw solid #1a1a3a}
+.phone .hd{font-weight:800;font-size:3.3cqw;display:flex;justify-content:space-between;margin-bottom:2cqw}
+.phone .hd span{color:var(--blue);font-weight:700;font-size:2.6cqw}
+.li{display:flex;align-items:center;gap:2.4cqw;padding:2cqw 0;border-top:.25cqw solid #E5E7EE;font-size:3.1cqw}
+.li b{margin-left:auto;font-weight:700;color:var(--b2)}
+.li .dot{flex:0 0 4.6cqw;height:4.6cqw;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.7cqw;font-weight:800}
+.li .dot.o{background:#fff;border:.4cqw solid #C9C9C9;color:transparent}
+.li .dot.c{background:#fff;border:.7cqw solid var(--blue)}
+.btn{background:var(--blue);color:#fff;text-align:center;font-weight:800;font-size:3.4cqw;border-radius:6cqw;padding:2.6cqw 3cqw}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.o{background:transparent;border:.3cqw solid #fff}
+.sl{height:1.8cqw;border-radius:2cqw;background:#D6DAE8;position:relative;margin:2cqw 0 1cqw}
+.sl i{position:absolute;left:0;top:0;bottom:0;border-radius:2cqw;background:var(--blue)}
+.sl u{position:absolute;top:-1.2cqw;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#fff;border:.6cqw solid var(--blue)}
+.agent{background:var(--viol);border:.3cqw solid var(--al);border-radius:3cqw;padding:2.8cqw 3.2cqw;display:flex;gap:2.8cqw;align-items:flex-start}
+.agent i{flex:0 0 7cqw;height:7cqw;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:3.6cqw}
+.agent b{display:block;font-size:2.4cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--al);margin-bottom:.6cqw}
+.agent span{font-size:3.2cqw;line-height:1.3}
+.agent small{display:block;font-size:2.2cqw;opacity:.65;margin-top:.8cqw}
+.trk{background:rgba(255,255,255,.08);border:.25cqw solid rgba(255,255,255,.2);border-radius:3cqw;padding:2.8cqw 3.2cqw}
+.trk .th{font-size:2.3cqw;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-weight:700;margin-bottom:1.6cqw}
+.trk .tr{display:flex;gap:2cqw}
+.trk .tr div{flex:1}
+.trk b{display:block;font-size:6.2cqw;font-weight:800;line-height:1}
+.trk span{font-size:2.3cqw;opacity:.75}
+.tb{height:1.8cqw;border-radius:2cqw;background:rgba(255,255,255,.18);position:relative;margin:2.2cqw 0 .8cqw}
+.tb i{position:absolute;left:0;top:0;bottom:0;border-radius:2cqw;background:var(--al)}
+.tb u{position:absolute;left:95%;top:-.8cqw;bottom:-.8cqw;width:.5cqw;background:#fff}
+.tf{display:flex;justify-content:space-between;font-size:2.1cqw;opacity:.65}
+.lv{display:flex;gap:1.4cqw}
+.lv div{flex:1;text-align:center;font-size:2.1cqw;padding:1.4cqw .4cqw;border-radius:1.6cqw;background:rgba(255,255,255,.1);line-height:1.15;opacity:.65}
+.lv div.on{background:var(--blue);opacity:1;font-weight:800}
+.lv div b{display:block;font-size:3.2cqw}
+.bars .br{display:flex;align-items:center;gap:2.4cqw;margin:1.8cqw 0;font-size:3cqw}
+.bars .br span{flex:0 0 18cqw}
+.bars .br div{flex:1;height:7cqw;border-radius:2cqw;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.bars .br div i{position:absolute;left:0;top:0;bottom:0;border-radius:2cqw;background:var(--blue);display:flex;align-items:center;padding-left:2.4cqw;font-weight:800;font-size:3.2cqw}
+.bars .br div i.al{background:var(--al);color:var(--navy)}
+.rng{margin:2.6cqw 0}
+.rng .rl{display:flex;justify-content:space-between;font-size:3cqw;margin-bottom:1.2cqw}
+.rng .rl b{font-weight:800}
+.rng .rt{height:2.4cqw;border-radius:2cqw;background:rgba(255,255,255,.16);position:relative}
+.rng .rt i{position:absolute;top:0;bottom:0;border-radius:2cqw;background:var(--al)}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:1.6cqw}
+.flow .n{flex:1;text-align:center;background:rgba(255,255,255,.12);border-radius:2.4cqw;padding:2.2cqw 1cqw;font-size:2.7cqw;font-weight:600;line-height:1.2}
+.flow .n i{display:block;font-style:normal;font-size:5cqw;margin-bottom:.6cqw}
+.flow .a{font-size:4cqw;opacity:.7}
+.light .flow .n{background:#fff;box-shadow:0 .4cqw 2cqw rgba(0,0,34,.07)}
+.soc{display:flex;align-items:flex-end;justify-content:space-between;margin:2cqw 0}
+.soc div{text-align:center}
+.soc b{display:block;font-size:11cqw;font-weight:800;line-height:1}
+.soc span{font-size:2.8cqw;opacity:.8}
+.arrow{font-size:9cqw;opacity:.6;align-self:center}
+.pill{display:inline-block;background:var(--blue);color:#fff;border-radius:5cqw;font-size:2.6cqw;font-weight:700;padding:.9cqw 2.4cqw;margin:.4cqw .8cqw .4cqw 0}
+.pill.l{background:rgba(255,255,255,.14)}
+.pill.lock{background:transparent;border:.25cqw dashed rgba(255,255,255,.5);color:rgba(255,255,255,.6)}
+.note{font-size:2.5cqw;opacity:.7;line-height:1.3}
+.dash{background:#fff;color:var(--navy);border-radius:3cqw;padding:3cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.35)}
+.dash .dh{font-size:2.5cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:flex;justify-content:space-between;margin-bottom:2cqw}
+.dash .kp{display:flex;gap:2cqw;margin-bottom:2cqw}
+.dash .kp div{flex:1;background:#EEF3F0;border-radius:2cqw;padding:2cqw;text-align:center}
+.dash .kp b{display:block;font-size:5.4cqw;color:var(--green);font-weight:800;line-height:1}
+.dash .kp span{font-size:2.2cqw;opacity:.75}
+.dash .cl{display:flex;align-items:center;gap:2cqw;font-size:2.8cqw;padding:1.6cqw 0;border-top:.25cqw solid #E2E8E4}
+.dash .cl b{margin-left:auto;color:var(--green)}
+.dash .cl.hi{background:#E6F2EC;border-radius:1.6cqw;padding:1.6cqw 1.4cqw}
+.tl{position:relative;padding-left:7.4cqw}
+.tl:before{content:"";position:absolute;left:2.8cqw;top:2cqw;bottom:2cqw;width:.5cqw;background:rgba(255,255,255,.3)}
+.tl .st2{position:relative;margin-bottom:3cqw;font-size:3.3cqw;line-height:1.25}
+.tl .st2:before{content:"";position:absolute;left:-6.3cqw;top:.4cqw;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--al)}
+.tl .st2 b{display:block;font-size:2.4cqw;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:.3cqw}
+.light .tl:before{background:#B9C4DB}
+.light .tl .st2:before{background:var(--blue)}
+.qt{font-family:Sculpin,Inter,sans-serif;font-style:italic;font-size:4.6cqw;line-height:1.25;border-left:.9cqw solid var(--blue);padding-left:3.4cqw}
+.qt small{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:2.6cqw;opacity:.7;margin-top:1.2cqw}
+.sep{height:.25cqw;background:currentColor;opacity:.15}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="bar">
+    <div class="t"><b>eyond.home</b><small>Mockup · Instagram-Vorschau · Platzhalter-Account</small></div>
+    <div class="stories" id="stories"></div>
+    <div class="tabs">
+      <button class="on" data-m="feed">Feed</button>
+      <button data-m="grid">Profil-Raster</button>
+      <button data-m="notes">Interne Notizen: an</button>
+    </div>
+  </div>
+  <div class="feed" id="feed"></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">Illustratives Kundenszenario (Familie Keller, fiktiv) · alle Zahlen sind Beispielwerte und vor Veröffentlichung zu verifizieren · Fotos sind Platzhalter · Likes/Kommentare sind Dummy-Werte</div>
+</div>
+
+<script>
+/* ---------- Helpers ---------- */
+const LV=['Starter','Sonnenfänger','Nachtstromer','Autarkie-Profi','Netz-Unabhängig'];
+const DISC='Beispielwerte, illustratives Szenario. Ergebnisse hängen von Haushalt, Tarif, Fahrzeug und Verbrauch ab. Netzeinspeisung ist nicht in allen Märkten und Konstellationen möglich.';
+
+let SC=0;
+function scene(kind){
+  const uid='g'+(SC++);
+  const dusk=kind==='dusk';
+  const sky=dusk?['#10064B','#00327C','#E9A25B']:['#6FA8FF','#BFD9FF','#F3F3F3'];
+  const wall=dusk?'#B9BDC9':'#F3F3F3';
+  const gr=dusk?'#2B3350':'#9FB0C7';
+  if(kind==='kitchen') return `<svg class="scn" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${uid}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EBDD"/><stop offset="1" stop-color="#D9C3A8"/></linearGradient></defs><rect width="400" height="500" fill="url(#${uid}k)"/><rect x="250" y="40" width="120" height="150" rx="6" fill="#FFF6D9" stroke="#C9B08F" stroke-width="5"/><line x1="310" y1="40" x2="310" y2="190" stroke="#C9B08F" stroke-width="4"/><circle cx="130" cy="150" r="22" fill="#E8B796"/><rect x="98" y="172" width="64" height="100" rx="26" fill="#0066FF"/><circle cx="215" cy="160" r="20" fill="#D9A27F"/><rect x="185" y="180" width="62" height="95" rx="26" fill="#F3F3F3"/><rect x="0" y="260" width="400" height="240" fill="#8C6A4F"/><rect x="0" y="260" width="400" height="12" fill="#A58364"/><g transform="rotate(-6 200 330)"><rect x="140" y="300" width="120" height="76" rx="8" fill="#000022"/><rect x="146" y="306" width="108" height="64" rx="4" fill="#0066FF" opacity=".75"/></g><rect x="290" y="300" width="22" height="26" rx="4" fill="#F3F3F3"/><rect x="60" y="305" width="22" height="26" rx="4" fill="#F3F3F3"/></svg>`;
+  if(kind==='installer') return `<svg class="scn" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#C9CCD3"/><rect x="95" y="40" width="210" height="250" rx="8" fill="#F3F3F3" stroke="#8A8F9C" stroke-width="4"/><rect x="115" y="62" width="170" height="44" rx="4" fill="#000022"/><rect x="123" y="70" width="154" height="28" fill="#0066FF" opacity=".55"/>${[0,1,2,3,4,5].map(i=>`<rect x="${118+i*28}" y="128" width="20" height="62" rx="3" fill="#000022"/><rect x="${122+i*28}" y="138" width="12" height="14" fill="#F3F3F3"/>`).join('')}<rect x="115" y="212" width="170" height="52" rx="4" fill="#E1E3E8"/><g transform="rotate(-5 250 400)"><rect x="165" y="270" width="150" height="250" rx="22" fill="#000022"/><rect x="175" y="288" width="130" height="214" rx="10" fill="#0066FF" opacity=".28"/><g stroke="#fff" stroke-width="4" fill="none"><path d="M190 320v-16h16"/><path d="M290 304h16v16"/><path d="M190 470v16h16"/><path d="M306 470v16h-16"/></g></g></svg>`;
+  const people = kind==='family' ? `<circle cx="52" cy="352" r="9" fill="#E8B796"/><rect x="41" y="361" width="22" height="46" rx="10" fill="#0066FF"/><circle cx="82" cy="358" r="8" fill="#D9A27F"/><rect x="72" y="366" width="20" height="40" rx="9" fill="#F3F3F3"/><circle cx="106" cy="376" r="6" fill="#E8B796"/><rect x="99" y="383" width="14" height="26" rx="7" fill="#4D94FF"/>` : '';
+  return `<svg class="scn" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#${uid})"/>${dusk?[[40,30],[90,70],[150,20],[230,55],[300,25],[350,80],[190,95]].map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="1.6" fill="#fff" opacity=".8"/>`).join(''):`<circle cx="330" cy="60" r="26" fill="#FFE9A8" opacity=".9"/>`}<g transform="translate(0,-60)"><rect y="300" width="400" height="300" fill="${gr}"/><rect x="70" y="250" width="200" height="112" fill="${wall}"/><polygon points="52,252 170,182 288,252" fill="#002254"/><g transform="rotate(-31 170 182)">${[0,1,2].map(i=>`<rect x="${58+i*31}" y="190" width="28" height="15" fill="#00327C" stroke="#4D94FF" stroke-width="1.2"/>`).join('')}</g><rect x="150" y="296" width="36" height="66" fill="#0066FF"/><rect x="204" y="286" width="48" height="34" fill="${dusk?'#FFD27A':'#BFD9FF'}" stroke="#002254" stroke-width="2"/><rect x="86" y="286" width="48" height="34" fill="${dusk?'#FFD27A':'#BFD9FF'}" stroke="#002254" stroke-width="2"/><rect x="254" y="304" width="14" height="24" rx="3" fill="#000022" stroke="#fff" stroke-width="1"/><circle cx="261" cy="316" r="2.4" fill="#4D94FF"/><path d="M261 328 C 270 372, 300 372, 322 352" stroke="#000022" stroke-width="3" fill="none"/><rect x="290" y="332" width="104" height="30" rx="13" fill="#000022"/><path d="M304 334 q16 -26 44 -26 q24 0 36 26z" fill="#00327C"/><circle cx="314" cy="364" r="10" fill="#111"/><circle cx="372" cy="364" r="10" fill="#111"/>${people}</g></svg>`;
+}
+
+function chrome(ep,s,i){
+  const jb=Array.from({length:14},(_,k)=>{const n=k+1;const on=ep.tps.includes(n);const d=n<Math.min(...ep.tps);return `<i class="${on?'on':d?'d':''}"></i>`}).join('');
+  const lbl=s.cover&&ep.id==='T'?'':'';
+  return `<div class="top"><div class="tr1"><span class="badge">${ep.badge}</span><span class="phase">${ep.phase} · ${ep.tpl}/14</span></div><div class="jb">${jb}</div></div>
+  <div class="disc">${DISC}${s.photo?' · Bild: KI-generiert (Platzhalter)':''}</div>
+  <div class="bot"><div class="cob"><em>Installateur-Logo</em>×<b>eyond</b></div><div class="cd">${ep.cd}</div></div>`;
+}
+function slideHTML(ep,i,s,thumb){
+  return `<div class="slide ${s.cls}">${s.photo?scene(s.photo)+'<div class="ov"></div>':''}${s.photo?`<div class="phl">FOTO: ${s.label}</div>`:''}${chrome(ep,s,i)}<div class="body ${s.pos||''}">${s.html}</div></div>`;
+}
+const trk=t=>`<div class="trk"><div class="th">Haushalts-Tracker · Familie Keller</div><div class="tr"><div><b>${t.ev} %</b><span>Eigenverbrauch</span></div><div><b>${t.euro}</b><span>gespart</span></div><div><b>Lv ${t.lvl}</b><span>${LV[t.lvl-1]}</span></div></div><div class="tb"><i style="width:${t.ev}%"></i><u></u></div><div class="tf"><span>Start 50 %</span><span>Ziel: bis zu 95 %</span></div></div>`;
+const agent=(txt)=>`<div class="agent"><i>◆</i><div><b>Journey-Agent · Dein nächster Schritt</b><span>${txt}</span><small>Der Agent schlägt vor. Du und dein Installateur entscheidet.</small></div></div>`;
+const cover=(photo,label,q,h,sub)=>({cls:'dark',cover:true,photo,label,pos:'end',html:`${q?`<div class="q">Frage der Folge</div><div class="q2">„${q}“</div>`:'<div class="q">Serie · Staffel 1</div>'}<h2>${h}</h2><p class="p">${sub}</p>`});
+const cta=(ep,h,ag,btn,extra)=>({cls:'dark',html:`<div class="kick">Weiter geht’s</div><h2 class="s">${h}</h2>${extra||''}%%TRK%%${agent(ag)}<div class="btn">${btn}</div>`});
+
+/* ---------- Episoden ---------- */
+const EPS=[];
+EPS.push({id:'T',badge:'Trailer',phase:'Awareness',tps:[1],tpl:'TP 1',cd:'Noch 55 Tage bis Marktstart',date:'Di 08.12.2026',tr:{ev:50,euro:'0 €',lvl:1},
+caption:`<b>eyond.home</b> Ein Haus. 6 Wochen. Ein Ziel. 🏠\nWir begleiten Familie Keller (illustratives Szenario) von der ersten Beratung bis zur ersten Nacht, in der das Haus aus dem Auto läuft. Heute nutzt die Familie nur 50 % ihres Solarstroms selbst. Wie viel geht? Wir zeigen es ehrlich: erst die Spannbreite, dann echte Zahlen.\nMarktstart: 01.02.2027. Sichere dir jetzt deinen Platz auf der Warteliste – Link in Bio.\n<span class="tag">#eyond #BidirektionalesLaden #Eigenverbrauch</span>`,
+alt:'Familie vor einem Einfamilienhaus mit Solardach und E-Auto an der Wallbox, Text: Ein Haus. 6 Wochen. Ein Ziel.',
+story:['Haus in der Dämmerung, Text „Ein Haus.“','Familie Keller tritt aus der Tür, Einblendung „6 Wochen.“','Tracker 50 % → „Ein Ziel.“ + Countdown 55 Tage'],
+flag:'Serienname, Haushaltsname und Co-Branding-Partner sind Platzhalter. Warteliste-Vorteile noch offen.',
+slides:[
+ cover('family','Familie Keller (fiktiv) vor Haus mit PV-Dach, E-Auto an Wallbox, warmes Licht',null,'Ein Haus. 6 Wochen. Ein Ziel.','Wir begleiten Familie Keller von der Beratung bis zur ersten Nacht.'),
+ {cls:'light',html:`<div class="kick">Das ist Familie Keller</div><h2>Ein Haus wie viele. Mit Sonne auf dem Dach.</h2><div class="qt">„Tagsüber produzieren wir Strom. Abends brauchen wir ihn. Und dazwischen steht das Auto.“<small>Familie Keller · Illustratives Kundenszenario · KI-generiert</small></div><div class="row"><div class="card fact"><b>7 kWp</b><span>PV-Anlage</span></div><div class="card fact"><b>10 kWh</b><span>Heimspeicher</span></div><div class="card fact"><b>77 kWh</b><span>E-Auto-Akku</span></div></div>`},
+ {cls:'dark',pos:'mid',html:`<div class="kick">Der Startwert</div><div class="big">50<small>%</small></div><h2 class="s">Eigenverbrauch heute</h2><p class="p">Die Hälfte ihres Solarstroms nutzt Familie Keller selbst. Die andere Hälfte geht für nur 8 ct/kWh ins Netz.</p>`},
+ {cls:'blue',html:`<div class="kick">Das Ziel</div><div class="big m">bis 95<small>%</small></div><p class="p">Ehrlich vorab: Die Spannbreite liegt bei 70–95 %. Danach zeigen wir echte Zahlen, Woche für Woche.</p><div class="card"><div class="t3">6 Folgen</div><div style="margin-top:1.6cqw"><span class="pill l">1 Home Check</span><span class="pill l">2 Foto-Check</span><span class="pill l">3 Küchentisch</span><span class="pill l">4 Installation</span><span class="pill l">5 Erste Nacht</span><span class="pill l">6 Bilanz</span></div></div>`},
+ cta(null,'Sei ab Folge 1 dabei.','Trag dich auf die Warteliste ein. Dann verpasst du keine Folge und keinen Starttermin.','Platz auf der Warteliste sichern')
+]});
+EPS.push({id:'1',badge:'Folge 1/6',phase:'Consideration',tps:[1,2],tpl:'TP 1–2',cd:'Noch 48 Tage bis Marktstart',date:'Di 15.12.2026',tr:{ev:50,euro:'0 €',lvl:1},
+caption:`<b>eyond.home</b> Lohnt sich das für unser Haus? Der erste Schritt dauert 2 Minuten: der Home Check am Handy.\nEgal, ob dein Installateur dich anspricht oder du ihn fragst: Du startest immer an derselben Stelle. Und du behältst die Kontrolle: Mobilitätsreserve, Abfahrtszeit und Override legst du fest.\nNoch 48 Tage bis zum Marktstart. Warteliste: Link in Bio.\n<span class="tag">#eyond #HomeCheck #Wallbox</span>`,
+alt:'Titelbild Folge 1: Haus mit Solardach, Frage „Lohnt sich das für unser Haus?“',
+story:['Herr Keller liest Flyer vom Installateur','Handy: Home Check, 3 Haken erscheinen','Mobilitätsreserve-Regler auf 40 %'],
+flag:'Prinzip P1 (Kontrolle). Home-Check-Start zum Marktstart noch bestätigen, bevor Termin zugesagt wird.',
+slides:[
+ cover('house','Haus der Familie Keller am Tag, PV-Dach, Auto in Einfahrt',"Lohnt sich das für unser Haus?",'Der erste Impuls.','Folge 1: Der Home Check in 2 Minuten.'),
+ {cls:'light',html:`<div class="kick">Vier Wege rein</div><h2 class="s">Vier Wege rein. Ein erster Schritt.</h2><div class="g2"><div class="card"><div class="row" style="align-items:center"><span class="num" style="flex:0 0 6cqw;background:var(--green)">1</span></div><div class="t3" style="margin-top:1.6cqw">Dein Installateur spricht dich an</div><div class="t4">Er zeigt dir den Home Check vor Ort.</div></div><div class="card"><span class="num">2</span><div class="t3" style="margin-top:1.6cqw">Du fragst deinen Installateur</div><div class="t4">Er schickt dir seinen Home-Check-Link.</div></div><div class="card"><span class="num" style="background:var(--b3)">3</span><div class="t3" style="margin-top:1.6cqw">Dein Installateur ist neu dabei</div><div class="t4">Er wird in 15 Minuten digital Partner.</div></div><div class="card"><span class="num" style="background:var(--viol)">4</span><div class="t3" style="margin-top:1.6cqw">Du startest digital</div><div class="t4">Wir führen dich per Chat und schlagen Partner vor.</div></div></div><p class="p">Egal, wie du ankommst: Der Home Check ist der Start.</p>`},
+ {cls:'dark',html:`<div class="kick">Home Check</div><h2 class="s">2 Minuten am Handy. Mehr nicht.</h2><div class="phone"><div class="hd">Home Check<span>Schritt 3 von 3</span></div><div class="li"><span class="dot">✓</span>Fahrzeug<b>E-Auto · 77 kWh</b></div><div class="li"><span class="dot">✓</span>PV &amp; Speicher<b>7 kWp · 10 kWh</b></div><div class="li"><span class="dot">✓</span>Stromzähler<b>Smart Meter</b></div><div class="btn" style="margin-top:2cqw">Home Passport ansehen</div></div><p class="p sm">Ergebnis ist dein Home Passport. Du teilst ihn mit deinem Installateur.</p>`},
+ {cls:'blue',html:`<div class="kick">Deine Sorge, beantwortet</div><h2>Du behältst die Kontrolle.</h2><div class="phone"><div class="hd">Deine Regeln<span>Auto · 77 kWh</span></div><div style="font-size:3.1cqw;font-weight:600">Mobilitätsreserve <b style="float:right;color:var(--blue)">40 %</b></div><div class="sl"><i style="width:40%"></i><u style="left:38%"></u></div><div class="li" style="margin-top:1cqw"><span style="font-weight:600">Abfahrtszeit</span><b>07:00 Uhr</b></div><div class="btn o" style="margin-top:1.4cqw;background:var(--navy);border:0">Override: jetzt voll laden</div></div><p class="p sm">Reserve, Abfahrt, Override: alles per Fingertipp.</p>`},
+ cta(null,'Starte mit dem Home Check.','Trag dich auf die Warteliste ein. Wir melden uns, sobald dein Home Check startklar ist. [Wartelisten-Vorteil: offen]','Platz auf der Warteliste sichern')
+]});
+EPS.push({id:'2',badge:'Folge 2/6',phase:'Consideration',tps:[3,4,5],tpl:'TP 3–5',cd:'Noch 20 Tage bis Marktstart',date:'Di 12.01.2027',tr:{ev:50,euro:'0 €',lvl:1},
+caption:`<b>eyond.home</b> Was, wenn mein Haus nicht passt? Genau dafür gibt es den Foto-Check: 6 geführte Fotos mit dem Handy, dein Installateur prüft remote.\nEhrlich dazu: Letzte Details klärt er vor Ort. So braucht es später nur einen Termin.\nNoch 20 Tage bis zum Marktstart.\n<span class="tag">#eyond #Installateur #FotoCheck</span>`,
+alt:'Installateur hält Handy vor einen Zählerschrank und macht ein geführtes Foto.',
+story:['Frau Keller fotografiert den Zählerschrank','App-Rahmen führt durch 6 Motive','Installateur prüft am Tablet, „Passt.“'],
+flag:'Prinzip P4 (Foto zuerst). Installateur-Namen im Match sind Platzhalter.',
+slides:[
+ cover('installer','Hand mit Handy vor Zählerschrank, App-Rahmen zum Foto-Check',"Was, wenn mein Haus nicht passt?",'Der Foto-Check.','Folge 2: 6 Fotos statt Vor-Ort-Termin.'),
+ {cls:'light',html:`<div class="kick">Kurz erklärt</div><h2 class="s">Dein Auto wird zum Heimspeicher.</h2><div class="flow"><div class="n"><i>☀</i>PV-Anlage</div><span class="a">→</span><div class="n"><i>⌂</i>Haus</div><span class="a">⇄</span><div class="n"><i>▭</i>Auto</div></div><div class="card"><div class="t3">V2H · Vehicle-to-Home</div><div class="t4" style="opacity:.85">Abends versorgt dein Auto das Haus mit Solarstrom vom Tag.</div></div><div class="card"><div class="t3">V2G · Vehicle-to-Grid</div><div class="t4" style="opacity:.85">Überschuss geht ins Netz. Nur mit eyond-Stromvertrag und wo zulässig.</div></div>`},
+ {cls:'dark',html:`<div class="kick">Installateur-Match</div><h2 class="s">Der richtige Installateur. In deiner Nähe.</h2><div class="card" style="background:var(--green)"><div class="t3">[Installateur A] · 3 km</div><div class="t4">eyond-Partner · Elektro &amp; PV</div></div><div class="card"><div class="t3">[Installateur B] · 7 km</div><div class="t4">eyond-Partner · Elektro, PV &amp; Wärme</div></div><div class="card"><div class="t3">[Installateur C] · 12 km</div><div class="t4">eyond-Partner · Elektro</div></div><p class="p sm">Du hast schon einen Betrieb deines Vertrauens? Wir holen ihn per Fast-Track in 15 Minuten ins Boot.</p>`},
+ {cls:'blue',html:`<div class="kick">Foto-Check</div><h2 class="s">6 geführte Fotos. Ein Termin.</h2><div class="g3"><div class="tile"><i>1</i>Zählerschrank</div><div class="tile"><i>2</i>Hausanschluss</div><div class="tile"><i>3</i>Wechselrichter</div><div class="tile"><i>4</i>Speicher</div><div class="tile"><i>5</i>Stellplatz</div><div class="tile"><i>6</i>Kabelweg</div></div><div class="card"><div class="t3">Ehrlich dazu</div><div class="t4" style="opacity:.9">Letzte Details klärt dein Installateur vor Ort. Dafür kommt er nur einmal.</div></div>`},
+ cta(null,'Prüfe dein Haus. Ohne Termin.','Trag dich auf die Warteliste ein. Dein Foto-Check liegt dann bereit, sobald es losgeht. [Wartelisten-Vorteil: offen]','Platz auf der Warteliste sichern')
+]});
+EPS.push({id:'3',badge:'Folge 3/6',phase:'Entscheidung',tps:[6,7,8],tpl:'TP 6–8',cd:'Noch 13 Tage bis Marktstart',date:'Di 19.01.2027',tr:{ev:50,euro:'0 €',lvl:1},
+caption:`<b>eyond.home</b> Wird das nicht kompliziert? Nein. Am Küchentisch reichen 10 Minuten: HEMS und eyond-Stromvertrag als einfacher Kern, der Flex-Bonus optional.\nEhrlich vorab (Beispiel Familie Keller): Eigenverbrauch 70–95 %, ca. 25–60 € pro Monat. Einspeisung aus Speicher und Auto geht nur mit dem eyond-Stromvertrag.\nNoch 13 Tage bis zum Marktstart.\n<span class="tag">#eyond #Stromvertrag #Energiemanagement</span>`,
+alt:'Installateur und Ehepaar am Küchentisch mit Tablet, Angebot wird besprochen.',
+story:['Küchentisch, Tablet zeigt Angebot','Installateur zeichnet 2 Bausteine auf Zettel','Unterschrift per Finger auf dem Tablet'],
+flag:'Prinzipien P2 und P3. Flex-Bonus-Modell (A: pro Stunde / B: ct/kWh) ist OFFEN. Einzelpreise nur nach Freigabe auf Social zeigen.',
+slides:[
+ cover('kitchen','Familie Keller und Installateur am Küchentisch, Tablet in der Mitte',"Wird das nicht kompliziert?",'Das 10-Minuten-Gespräch.','Folge 3: Am Küchentisch.'),
+ {cls:'light',html:`<div class="kick">Der einfache Kern</div><h2 class="s">Zwei Bausteine. Optional ein Bonus.</h2><div class="card"><div class="row" style="align-items:center;gap:3cqw"><span class="num" style="flex:0 0 6cqw">1</span><div><div class="t3">HEMS [Name TBD]</div><div class="t4" style="opacity:.85">Steuert Haus, PV, Speicher und Auto.</div></div></div></div><div class="card"><div class="row" style="align-items:center;gap:3cqw"><span class="num" style="flex:0 0 6cqw">2</span><div><div class="t3">eyond-Stromvertrag</div><div class="t4" style="opacity:.85">Einspeisung und bessere Vermarktung.</div></div></div></div><div class="card" style="border:.35cqw dashed var(--blue)"><div class="t3">+ Flex-Bonus (optional Add-on)</div><div class="t4" style="opacity:.85">Option A: Bonus pro angesteckter Stunde · Option B: ct/kWh-Rabatt <b>[Modell offen]</b></div></div><p class="note">Voraussetzung: bidirektionale Wallbox und kompatibles Auto. Jeder Baustein steht einzeln im Angebot.</p>`},
+ {cls:'dark',html:`<div class="kick">Ehrlich vorab</div><h2 class="s">Spannbreite statt Versprechen.</h2><div class="rng"><div class="rl"><span>Eigenverbrauch PV</span><b>70–95 %</b></div><div class="rt"><i style="left:70%;width:25%"></i></div></div><div class="rng"><div class="rl"><span>Ersparnis pro Monat</span><b>ca. 25–60 €</b></div><div class="rt"><i style="left:42%;width:58%"></i></div></div><div class="rng"><div class="rl"><span>Flex-Bonus (Add-on)</span><b>ca. 18–20 €</b></div><div class="rt"><i style="left:30%;width:33%"></i></div></div><p class="note">Beispielwerte für Haushalt Keller (7 kWp, 10 kWh, 77-kWh-Auto). Dein Haus kann abweichen. Danach zeigen wir echte Zahlen.</p>`},
+ {cls:'blue',html:`<div class="kick">Der Stromvertrag</div><h2 class="s">Warum der eyond-Stromvertrag?</h2><div class="card"><div class="ck"><u>✓</u><span><b>Einspeisung aus Speicher und Auto</b> geht nur mit diesem Vertrag.</span></div></div><div class="card"><div class="ck"><u>✓</u><span><b>Nicht genutzter PV-Strom</b> wird am Energiemarkt gewinnbringender vermarktet.</span></div></div><div class="card"><div class="ck"><u>✓</u><span><b>Hilfe bei der Anmeldung</b> beim Netzbetreiber (Deutschland).</span></div></div><p class="note">Netzeinspeisung ist nicht in allen Märkten und Konstellationen möglich.</p>`},
+ cta(null,'Frag nach dem 10-Minuten-Gespräch.','Auf der Warteliste bekommst du Bescheid, sobald dein Installateur das Angebot erstellen kann. [Wartelisten-Vorteil: offen]','Platz auf der Warteliste sichern')
+]});
+EPS.push({id:'4',badge:'Folge 4/6',phase:'Umsetzung',tps:[9,10],tpl:'TP 9–10',cd:'Noch 6 Tage bis Marktstart',date:'Di 26.01.2027',tr:{ev:50,euro:'0 €',lvl:1},
+caption:`<b>eyond.home</b> Ein Termin. Ein Haus. Fertig.\nInstallation und Inbetriebnahme in einem Besuch, wenn möglich am selben Tag wie der Zählertermin. Im Live-Status-Tracker siehst du jederzeit, wo es steht.\nNoch 6 Tage bis zum Marktstart.\n<span class="tag">#eyond #Installation #SmartHome</span>`,
+alt:'Installateur montiert eine Wallbox an der Hauswand, Familie schaut zu.',
+story:['Lieferung: Karton an der Haustür','Installateur montiert Wallbox, Zeitraffer','Handy: Status springt auf „Go-live“'],
+flag:'Prinzip P4. VERFÜGBARKEIT PRÜFEN: Laut Produktpräsentation ist das integrierte HEMS erst ca. März verfügbar, Bidi-Charging ab Januar 2027. Erst nach Klärung als Fakt kommunizieren.',
+slides:[
+ cover('house','Installateurs-Transporter vor Haus der Familie Keller, Wallbox an Wand',"Wie viele Termine brauche ich?",'Ein Termin. Ein Haus. Fertig.','Folge 4: Bestellung, Installation, Inbetriebnahme.'),
+ {cls:'light',html:`<div class="kick">Bestellung &amp; Termin</div><h2 class="s">Unterschrift. Bestellung. Termin.</h2><div class="tl"><div class="st2"><b>Schritt 1</b>Du unterschreibst Angebot und Stromvertrag. Digital, ohne Papierkram.</div><div class="st2"><b>Schritt 2</b>Wir bestellen alles und melden uns mit einem Terminvorschlag.</div><div class="st2"><b>Schritt 3</b>Ein Besuch: installieren, einrichten, in Betrieb nehmen.</div></div><div class="card"><div class="t3">Wenn möglich: am selben Tag wie dein Zählertermin.</div></div>`},
+ {cls:'dark',html:`<div class="kick">Live-Status-Tracker</div><h2 class="s">Du siehst jederzeit, wo es steht.</h2><div class="phone"><div class="hd">Dein Projekt<span>Beispielansicht</span></div><div class="li"><span class="dot">✓</span>Vertrag unterschrieben</div><div class="li"><span class="dot">✓</span>Bestellung bestätigt</div><div class="li"><span class="dot">✓</span>Material unterwegs</div><div class="li"><span class="dot c"></span><span style="font-weight:800">Installationstermin</span><b>in 2 Tagen</b></div><div class="li"><span class="dot o"></span>Go-live</div></div><p class="p sm">Kein Nachfragen. Kein Warten im Ungewissen.</p>`},
+ {cls:'green',html:`<div class="kick">Installationstag · Sicht Installateur</div><h2 class="s">Ein Besuch. Installieren, einrichten, übergeben.</h2><div class="tl"><div class="st2"><b>Ankunft</b>Der Foto-Check liegt vor, alles ist vorbereitet.</div><div class="st2"><b>Montage</b>Wallbox und HEMS werden installiert.</div><div class="st2"><b>Inbetriebnahme</b>App einrichten, Regeln gemeinsam festlegen.</div><div class="st2"><b>Übergabe</b>Persönlich, mit Erklärung. Vertrauen bleibt Menschensache.</div></div><p class="note">Beispielablauf</p>`},
+ cta(null,'Noch 6 Tage bis zum Start.','Sichere dir deinen Platz auf der Warteliste. Nächste Woche zeigen wir die erste Nacht.','Platz auf der Warteliste sichern')
+]});
+EPS.push({id:'5',badge:'Folge 5/6',phase:'Umsetzung · Nutzung',tps:[11],tpl:'TP 11',cd:'Heute: Marktstart!',date:'Mo 01.02.2027 · Marktstart',tr:{ev:62,euro:'2,83 €',lvl:2},
+caption:`<b>eyond.home</b> Die erste Nacht. Heute ist Marktstart!\nFamilie Keller steckt um 17:00 Uhr ein: Akku 60 %, Ziel 80 % um 07:00. Abends läuft das Haus aus dem Auto (2,08 € Netzbezug vermieden), zur Abendspitze gehen 3 kWh ins Netz (+0,75 €), nachts lädt das Auto günstig. Morgens: 80 % und der erste Euro, 2,83 €.\nBeispielwerte, illustratives Szenario.\n<span class="tag">#eyond #ErsteNacht #V2H</span>`,
+alt:'Haus in der Dämmerung mit beleuchteten Fenstern, E-Auto an der Wallbox.',
+story:['17:00: Stecker rein, App zeigt 60 %','Nachtszene, Haus leuchtet, Akku sinkt auf 48 %','07:00: 80 % und „Erster Euro“-Badge'],
+flag:'Prinzipien P1 und P5 (Magic Moment). Beispielrechnung: 2,08 € + 0,75 € = 2,83 € = vermiedene Netzbezugskosten plus Einspeiseerlös VOR Ladekosten der Nacht. Vor Veröffentlichung Netto-Rechnung prüfen. Einspeisung nur mit eyond-Stromvertrag und wo zulässig. HEMS-Verfügbarkeit klären.',
+slides:[
+ cover('dusk','Haus in der Dämmerung, Fenster leuchten, E-Auto an der Wallbox',"Was passiert, wenn die Sonne weg ist?",'Die erste Nacht.','Marktstart. Folge 5: Das Haus läuft aus dem Auto.'),
+ {cls:'dark',html:`<div class="kick">17:00 Uhr · Familie Keller kommt heim</div><div class="big">60<small>%</small></div><p class="p">Akkustand beim Einstecken.</p><div class="card"><div class="ck"><u>✓</u><span>Ziel: <b>80 % um 07:00 Uhr</b></span></div></div><div class="card"><div class="ck"><u>✓</u><span>Mobilitätsreserve <b>40 %</b> bleibt geschützt</span></div></div><p class="p sm">Einstecken. Den Rest übernimmt die App.</p>`},
+ {cls:'violet',html:`<div class="kick">Abend &amp; Abendspitze</div><h2 class="s">Das Haus läuft aus dem Auto.</h2><div class="flow"><div class="n"><i>60 %</i>Start</div><span class="a">→</span><div class="n"><i>52 %</i>Haus versorgt</div><span class="a">→</span><div class="n"><i>48 %</i>Abendspitze</div></div><div class="card"><div class="t3">6,5 kWh fürs Haus = 2,08 € gespart</div><div class="t4">Netzbezug zu 32 ct/kWh vermieden.</div></div><div class="card"><div class="t3">3 kWh ins Netz = +0,75 €*</div><div class="t4">Abendspitze, Beispielpreis 25 ct/kWh.</div></div><p class="note">*Nur mit eyond-Stromvertrag und wo zulässig.</p>`},
+ {cls:'blue',html:`<div class="kick">Nacht &amp; Morgen · 07:00 Uhr</div><div class="big m">2,83 €</div><h2 class="s">Dein erster Euro.</h2><p class="p">Nachts lädt das Auto günstig von 48 % auf <b>80 %</b>. Pünktlich zur Abfahrt.</p><div><span class="pill">Badge: Erste Nacht</span><span class="pill">Badge: Erster Euro</span></div><div class="card"><div class="t3">Doch früher los?</div><div class="t4" style="opacity:.9">Override per Fingertipp: Das Auto lädt sofort.</div></div>`},
+ cta(null,'Level 2 erreicht: Sonnenfänger.','Steck morgen Abend wieder ein. Ich zeige dir, wie sich dein Eigenverbrauch entwickelt.','Jetzt Home Check starten')
+]});
+EPS.push({id:'6',badge:'Folge 6/6',phase:'Nutzung · Empfehlung',tps:[12,13,14],tpl:'TP 12–14',cd:'Jetzt am Markt',date:'Mo 08.02.2027',tr:{ev:89,euro:'52 €',lvl:4},
+caption:`<b>eyond.home</b> Was bringt’s wirklich? Szenario Familie Keller nach dem ersten Monat: Eigenverbrauch von 50 % auf 89 %, ca. 52 € gespart, Level 4: Autarkie-Profi. Spitzenwert im Beispiel: bis zu 95 %.\nAuch der Installateur sieht die Zahlen im Dashboard. Du kennst jemanden, der auch starten will? Empfiehl weiter.\nBeispielwerte, illustratives Szenario.\n<span class="tag">#eyond #Eigenverbrauch #Autarkie</span>`,
+alt:'Familie Keller im Garten, im Vordergrund Handy mit Tracker: 89 % Eigenverbrauch.',
+story:['Handy: Tracker zählt von 50 % auf 89 %','Installateur-Dashboard: Familie Keller grün','Level-4-Badge und „Empfehlen“-Button'],
+flag:'Prinzip P5 und P6. „Monat 1“ ist ein Szenario, echte Pilotdaten erst später. Tracker-Werte und Rechenweg vor Veröffentlichung verifizieren.',
+slides:[
+ cover('house','Familie Keller im Garten, Handy mit App in der Hand, Haus im Hintergrund',"Was bringt’s wirklich?",'Monat 1: Die Bilanz.','Folge 6: Szenario nach vier Wochen.'),
+ {cls:'dark',html:`<div class="kick">Eigenverbrauch</div><div class="big">89<small>%</small></div><div class="bars"><div class="br"><span>Vorher</span><div><i style="width:50%">50 %</i></div></div><div class="br"><span>Monat 1</span><div><i class="al" style="width:89%">89 %</i></div></div></div><p class="p">Spitzenwert im Beispiel: bis zu 95 %. Spannbreite: 70–95 %.</p>`},
+ {cls:'light',html:`<div class="kick">Dein Nutzen</div><div class="big" style="color:var(--blue)">52<small>€</small></div><h2 class="s">im ersten Monat gespart.</h2><div class="card"><div class="t3">Rechenweg (Spitzenwert)</div><div class="t4" style="opacity:.85;font-size:2.8cqw">6.650 kWh × (95 % − 50 %) = 2.993 kWh<br>2.993 kWh × (0,32 € − 0,08 €) = ca. 718 € pro Jahr<br><b>≈ 60 € pro Monat</b></div></div><p class="note">Illustrative Berechnung. Monat 1 bei 89 %: ca. 52 €.</p>`},
+ {cls:'green',html:`<div class="kick">Auch dein Installateur sieht’s</div><h2 class="s">Zufriedene Übergabe. Klare Zahlen.</h2><div class="dash"><div class="dh"><span>Installateur-Dashboard</span><span>Beispiel</span></div><div class="kp"><div><b>12</b><span>Anlagen</span></div><div><b>84 %</b><span>Ø Eigenverbrauch</span></div><div><b>3</b><span>Upgrade-Anfragen</span></div></div><div class="cl hi">Familie Keller<b>89 % · Lv 4 · ✓ Übergabe</b></div><div class="cl">[Kunde B]<b>76 % · Lv 3</b></div><div class="cl">[Kunde C]<b>71 % · Lv 3</b></div></div>`},
+ {cls:'dark',html:`<div class="kick">Level-up</div><h2 class="s">Level 4: Autarkie-Profi.</h2>${trk({ev:89,euro:'52 €',lvl:4})}<div class="lv">${LV.map((n,i)=>`<div class="${i===3?'on':''}"><b>${i+1}</b>${n}</div>`).join('')}</div><div><span class="pill">Erste Nacht</span><span class="pill">Erster Euro</span><span class="pill">Override genutzt</span><span class="pill lock">100 € gespart</span></div>${agent('Level 5 wartet bei 95 %. Ich schlage dir ein Upgrade vor, sobald es sich lohnt.')}<div class="btn">Weiterempfehlen. Starte die nächste Journey.</div>`}
+]});
+/* Tracker pro Folge einsetzen */
+EPS.forEach(ep=>ep.slides.forEach(s=>{s.html=s.html.replace('%%TRK%%',trk(ep.tr));}));
+
+/* ---------- Render ---------- */
+const feed=document.getElementById('feed'),grid=document.getElementById('grid'),st=document.getElementById('stories');
+const ico={heart:'<path d="M12 21s-7-4.6-9.3-9.2C1.1 8.5 3 5 6.4 5c2 0 3.4 1.1 5.6 3.5C14.200 6.100 15.600 5 17.600 5 21 5 22.900 8.500 21.300 11.800 19 16.400 12 21 12 21z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.800 7L3 21l2-5.400A8 8 0 1 1 21 12z"/>',send:'<path d="M22 3 2 10.500l7 3 3 7z"/><path d="M22 3 9 13.500"/>',save:'<path d="M6 3h12v18l-6-4.500L6 21z"/>'};
+EPS.forEach((ep,k)=>{
+  const id='p'+k, nm=ep.id==='T'?'Trailer':'F'+ep.id;
+  st.insertAdjacentHTML('beforeend',`<button class="st" data-t="${id}"><div class="ring"><i>${nm}</i></div><span>${ep.id==='T'?'Trailer':'Folge '+ep.id}</span></button>`);
+  const slides=ep.slides.map((s,i)=>slideHTML(ep,i,s)).join('');
+  const dots=ep.slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  feed.insertAdjacentHTML('beforeend',`<article class="post" id="${id}">
+   <div class="ph"><div class="av">e</div><div><div class="n">eyond.home</div><div class="s">Staffel 1 · ${ep.id==='T'?'Trailer':'Folge '+ep.id+' von 6'} · ${ep.date}</div></div><div class="dots">···</div></div>
+   <div class="carw"><div class="cnt">1/5</div><button class="arr l" hidden>‹</button><button class="arr r">›</button><div class="car">${slides}</div></div>
+   <div class="act"><svg viewBox="0 0 24 24">${ico.heart}</svg><svg viewBox="0 0 24 24">${ico.chat}</svg><svg viewBox="0 0 24 24">${ico.send}</svg><div class="pd">${dots}</div><svg class="sp" viewBox="0 0 24 24">${ico.save}</svg></div>
+   <div class="lk">Gefällt ${[212,148,131,176,264,389,302][k]} Mal</div>
+   <div class="cap">${ep.caption}</div>
+   <div class="dt">${ep.date}</div>
+   <details class="notes"><summary>Interne Notizen (nicht sichtbar für Kund:innen)</summary><div><h5>Alt-Text</h5>${ep.alt}<h5>Teaser-Storyboard (9:16, 15–20 s)</h5>${ep.story.map((x,i)=>`${i+1}. ${x}`).join('<br>')}<h5>Hinweis</h5><div class="flag">${ep.flag}</div></div></details>
+  </article>`);
+  grid.insertAdjacentHTML('beforeend',`<div class="cell" data-t="${id}">${slideHTML(ep,0,ep.slides[0])}</div>`);
+});
+/* Carousel-Logik */
+document.querySelectorAll('.post').forEach(p=>{
+  const car=p.querySelector('.car'),cnt=p.querySelector('.cnt'),l=p.querySelector('.arr.l'),r=p.querySelector('.arr.r'),ds=[...p.querySelectorAll('.pd i')];
+  const upd=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);cnt.textContent=(i+1)+'/5';ds.forEach((d,j)=>d.classList.toggle('on',j===i));l.hidden=i===0;r.hidden=i===4;};
+  car.addEventListener('scroll',upd);
+  l.onclick=()=>car.scrollBy({left:-car.clientWidth,behavior:'smooth'});
+  r.onclick=()=>car.scrollBy({left:car.clientWidth,behavior:'smooth'});
+});
+/* Navigation */
+const app=document.getElementById('app');
+function go(id){app.classList.remove('mode-grid');setTabs('feed');setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth'}),30)}
+document.querySelectorAll('[data-t]').forEach(e=>e.addEventListener('click',()=>go(e.dataset.t)));
+const tabs=document.querySelectorAll('.tabs button');
+function setTabs(m){tabs[0].classList.toggle('on',m==='feed');tabs[1].classList.toggle('on',m==='grid')}
+tabs[0].onclick=()=>{app.classList.remove('mode-grid');setTabs('feed')};
+tabs[1].onclick=()=>{app.classList.add('mode-grid');setTabs('grid');window.scrollTo(0,0)};
+let notes=true;tabs[2].onclick=()=>{notes=!notes;app.classList.toggle('hide-notes',!notes);tabs[2].textContent='Interne Notizen: '+(notes?'an':'aus')};
+</script>
+</body>
+</html>

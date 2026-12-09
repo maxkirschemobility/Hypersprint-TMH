@@ -1,0 +1,11 @@
+/* Lead-Details und Lead-Karten mit Status in „Deine Leads“ (components/partner/LeadDetail.tsx, Leads.tsx) */
+.ld-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+.ld .pa-card h3 { margin: 0; }
+.ld-liste { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ld-liste div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 2px 12px; }
+.ld-liste dt { font-weight: 600; font-size: .9rem; }
+.ld-liste dd { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
+.ld-status { align-self: flex-start; }
+.ld-gruende { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.ld-abgeschlossen .pa-lead-item { opacity: .92; }
+@media (max-width: 520px) { .ld-liste div { grid-template-columns: minmax(0, 1fr); } }

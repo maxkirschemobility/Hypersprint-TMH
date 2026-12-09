@@ -6,6 +6,7 @@ owner: creative-studio
 status: entwurf
 decisions: ["[[20261202-design-system-quick-landing]]"]
 related: ["[[constitution]]"]
+confluence: 6888849411
 ---
 
 **In einem Satz:** Alles, was die Asset Factory baut, nutzt das TMH-Design-System aus `quick-landing/design-system/`. Es gibt keine eigenen Farben oder Schriften.

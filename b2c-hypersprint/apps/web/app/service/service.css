@@ -1,0 +1,17 @@
+.sv-lead { max-width: 720px; font-size: 1.1rem; }
+.sv-zwei, .sv-karten, .sv-stufen { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .sv-zwei { grid-template-columns: 1fr 1fr; } .sv-karten { grid-template-columns: repeat(4, 1fr); } .sv-stufen { grid-template-columns: repeat(3, 1fr); } }
+.sv-card ul { margin: 0; padding-left: 1.2em; color: var(--neutral-80); }
+.sv-arch { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: stretch; }
+@media (min-width: 900px) { .sv-arch { grid-template-columns: 1fr 1.2fr 1.4fr 1fr; } }
+.sv-spalte { display: flex; flex-direction: column; gap: 10px; }
+.sv-spalte h3 { font-size: 1rem; margin: 0; }
+.sv-box { background: var(--white); border: 2px solid var(--blue-0); border-radius: 16px; padding: 12px 16px; font-size: .95rem; }
+.sv-box small { display: block; color: var(--neutral-80); }
+.sv-kern { background: var(--blue-0); color: var(--white); }
+.sv-kern small { color: var(--neutral-10); }
+.sv-freigabe { border-style: dashed; text-align: center; }
+.sv-pfeil { text-align: center; font-size: 1.4rem; color: var(--blue-50); }
+.sv-systeme { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sv-systeme span { border-radius: 999px; padding: 6px 14px; background: var(--neutral-10); border: 1px solid var(--neutral-60); font-size: .9rem; }
+.sv-stufe-nr { font-family: var(--font-head); font-size: 2rem; color: var(--blue-50); }

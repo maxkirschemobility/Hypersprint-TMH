@@ -1,0 +1,43 @@
+/* Typenschild fotografieren: Knopf, Zustände, Ergebniskarte. Basis-Klassen (.btn, .chip, .compat-result) aus globals.css. */
+.ts { margin: 0 0 16px; }
+.ts__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ts__knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.ts__knopf:focus-visible { outline: 3px solid var(--blue-50); outline-offset: 3px; }
+.ts__knopf[disabled] { background: var(--neutral-60); cursor: default; }
+.ts__icon { flex: none; }
+.ts__demo { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--blue-50); font: inherit; font-size: .95rem; text-decoration: underline; cursor: pointer; }
+.ts__demo[disabled] { color: var(--neutral-60); cursor: default; }
+.ts__hinweis { margin: 8px 0 0; color: var(--neutral-80); font-size: .9rem; }
+.ts__laedt { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; }
+.ts__spinner { width: 18px; height: 18px; flex: none; border: 3px solid var(--neutral-10); border-top-color: var(--blue-50); border-radius: 50%; animation: ts-dreh .8s linear infinite; }
+@keyframes ts-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ts__spinner { animation: none; } }
+.ts__fehler { margin-top: 12px; }
+.ts__fehler p { margin: 0 0 8px; }
+.ts__fehler .chip { min-height: 44px; }
+
+.ts-karte { margin: 0 0 16px; }
+.ts-karte p { margin: 0; }
+.ts-karte p + p { margin-top: 6px; }
+.ts-karte__kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; overflow-wrap: anywhere; }
+.ts-karte__unsicher { color: var(--neutral-80); font-size: .9rem; }
+
+/* Zuhause-Check: Marke an der Zeile, gleicher Stil wie .bs-marke der Bestellstrecke */
+.ts-marke { margin-left: 8px; border-radius: 999px; background: #E5EEFF; padding: 1px 10px; font-size: .75rem; font-weight: 500; color: var(--neutral-80); }
+.compat-home__row .ts-marke { display: table; margin: 4px 0 0; white-space: nowrap; }
+.bs-ts { margin-bottom: 20px; }
+
+/* Dialog „Mit dem Handy fotografieren“ */
+.ts-dialog__schritte { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.ts-dialog__qr { width: min(260px, 100%); height: auto; align-self: center; border-radius: 12px; background: var(--white); }
+.ts-dialog__link { font-size: .85rem; color: var(--neutral-80); }
+.ts-dialog__link span { overflow-wrap: anywhere; color: var(--blue-0); }
+.ts-dialog__wartet { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+.ts-dialog .ui-dialog__aktionen .btn, .ts-dialog__zu { min-height: 44px; }
+.ts-dialog__zu { background: var(--neutral-10); }
+.ts-dialog__hochladen { display: inline-flex; align-items: center; align-self: center; }
+.ts-dialog__hochladen:focus-within { outline: 3px solid var(--blue-50); outline-offset: 3px; }
+
+@media (max-width: 480px) {
+  .ts__knopf { width: 100%; justify-content: center; }
+}

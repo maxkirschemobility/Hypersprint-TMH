@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flex Value Rechner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#01011F;--card:#0A0A2E;--line:rgba(255,255,255,.09);--blue:#0B62FF;--blue2:#3D82FF;--txt:#FFFFFF;--mut:#9A9DBA;--mut2:#6C6F92}
+*{box-sizing:border-box}
+body{margin:0;padding:72px 32px 64px;font-family:Inter,Segoe UI,sans-serif;background:var(--bg);color:var(--txt);position:relative;overflow-x:hidden;min-height:100vh}
+.deco{position:absolute;left:-60px;top:110px;width:420px;height:620px;pointer-events:none;opacity:.9}
+.w{max-width:1040px;margin:auto;position:relative}
+.crumb{font:600 15px Manrope,sans-serif;color:var(--mut);margin-bottom:22px}
+.crumb b{color:#fff}
+h1{font:800 clamp(40px,6vw,68px)/1.05 Manrope,sans-serif;letter-spacing:-.025em;margin:0 0 20px;max-width:760px}
+.sub{font-size:20px;line-height:1.6;color:var(--mut);max-width:620px;margin:0 0 40px}
+.g{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+@media(max-width:820px){.g{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.r{margin-bottom:26px}
+.r:last-child{margin-bottom:6px}
+.l{display:flex;justify-content:space-between;align-items:center;font:700 16px Manrope,sans-serif;margin-bottom:12px}
+.l input{width:96px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#13133D;color:#fff;text-align:right;font:500 15px Inter,sans-serif}
+.l input:focus{outline:none;border-color:var(--blue2)}
+.l span{font:400 14px Inter,sans-serif;color:var(--mut);margin-left:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;margin:8px 0 12px;background:linear-gradient(90deg,var(--blue) var(--p,50%),#24244F var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--blue);box-shadow:0 0 0 4px rgba(11,98,255,.25)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--blue);box-shadow:0 0 0 4px rgba(11,98,255,.25)}
+.t{position:relative;height:16px;font-size:12px;color:var(--mut2);margin:0 8px}
+.t span{position:absolute;top:0;white-space:nowrap}
+.o{margin-bottom:24px}
+.o small{display:block;font:700 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.o div{font:800 46px/1.1 Manrope,sans-serif;letter-spacing:-.02em;margin:10px 0 6px}
+.o em{font-size:14px;color:rgba(255,255,255,.8);font-style:normal}
+.o p{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.75)}
+.f{background:linear-gradient(140deg,#1F6FFF,#0546C9);border-color:transparent}
+.k{background:var(--card)}
+.k small{color:var(--blue2)}
+#w{background:rgba(255,190,60,.1);border:1px solid rgba(255,190,60,.35);color:#FFD27A;border-radius:14px;padding:10px 14px;font-size:13px;display:none;margin-top:12px}
+#m{font-size:14px;line-height:1.5;color:var(--mut);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.sw{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sw b{font:700 16px Manrope,sans-serif;color:var(--mut)}
+.seg{display:inline-flex;background:#0F0F38;border:1px solid var(--line);border-radius:999px;padding:5px}
+.seg button{border:0;background:none;padding:11px 30px;border-radius:999px;font:700 16px Manrope,sans-serif;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--blue);color:#fff}
+</style></head><body>
+<svg class="deco" viewBox="0 0 420 620" fill="none" stroke="#0B62FF" stroke-width="2" aria-hidden="true"><path d="M110 0 L420 310 L110 620"/><path d="M-60 170 L170 400 L-60 630"/></svg>
+<div class="w">
+<div class="crumb">Tools / <b>Flex Value Rechner</b></div>
+<h1>Flex Value &amp; Energiekosten Rechner</h1>
+<p class="sub">Berechne, was PV, Speicher, Wärmepumpe und bidirektionales Laden deinem Zuhause pro Jahr bringen.</p>
+<div class="sw"><b>Szenario</b><div class="seg" id="sz"><button data-v="H1G" class="on">H1G</button><button data-v="H2G">H2G</button></div></div>
+<div class="g">
+<div class="c"><div id="in"></div><div id="w"></div></div>
+<div>
+<div class="c o f"><small>Dein Flex Value</small><div id="oF">-</div><em>Euro pro Jahr</em><p id="dF"></p></div>
+<div class="c o k"><small>Deine Energiekosten</small><div id="oC">-</div><em id="cN">Euro pro Jahr</em><p id="dC"></p></div>
+<div id="m"></div>
+</div></div></div>
+<script>
+/* ===== Schätz-Annahmen (hier anpassen) =====
+   Szenarien: H1G = Simulationsdaten unverändert.
+   H2G = geschätzt: Flex Value x fx, zusätzlicher Flex-Ertrag senkt die Kosten um cx x Basis-Flex-Value.
+   ev = Anteil des E-Auto-Flexpotenzials, der im Szenario nutzbar ist. */
+var S={H1G:{fx:1.00,cx:0.00,ev:0.4},H2G:{fx:1.20,cx:0.20,ev:1.0}};
+var EV={verbrauch:18,   /* kWh pro 100 km */
+        netz:0.32,      /* €/kWh Netzstrom */
+        einsp:0.08,     /* €/kWh entgangene Einspeisevergütung bei PV-Ladung */
+        flex:0.07};     /* € Flex Value pro geladener kWh bei vollem Potenzial */
+/* Ohne PV (0 kWp): Ankerwerte, zwischen 0 und 5 kWp wird linear übergeblendet.
+   Unterhalb von BESS 5 kWh und WP 2.000 kWh werden die Simulationswerte linear fortgeschrieben. */
+var NOPV={preis:0.24,   /* €/kWh effektiver Strompreis (aus den Simulationsdaten abgeleitet) */
+          bessKosten:8, /* € Ersparnis pro kWh Speicher durch Preis-Arbitrage */
+          fBasis:40,    /* € Flex Value Haushalt ohne Anlagen */
+          fWp:0.03,     /* € Flex Value pro kWh Wärmepumpe */
+          fBess:16};    /* € Flex Value pro kWh Speicher */
+/* =========================================== */
+var P=[
+{n:'PV-Anlage',u:'kWp',s:[5,10,15],t:0.5,lo:0},
+{n:'Batteriespeicher (BESS)',u:'kWh',s:[5,15,20],t:1,lo:0},
+{n:'Haushaltsverbrauch',u:'kWh',s:[3000,4000,5000],t:100,lo:3000},
+{n:'Wärmepumpe',u:'kWh',s:[2000,4000,6000],t:100,lo:0}];
+var PE={n:'Bidirektionales E-Auto',u:'km',s:[0,15000,30000],t:500,lo:0};
+var F=[
+[344.4,342.5,374.7,322.2,333.6,363.0,299.6,318.2,379.4],
+[379.9,396.4,420.9,367.2,365.8,422.8,338.1,371.1,423.1],
+[455.9,472.8,509.8,434.5,466.6,510.4,428.6,475.6,526.0],
+[360.8,354.1,352.5,327.8,322.2,323.1,307.8,286.7,344.3],
+[416.3,382.9,358.3,350.5,333.7,305.9,305.4,282.5,265.7],
+[478.8,435.1,399.3,406.8,368.1,359.6,351.5,315.2,296.3],
+[341.5,334.3,288.9,307.7,278.8,252.6,270.3,232.3,283.5],
+[504.4,454.5,435.9,435.3,405.7,383.7,369.9,360.0,325.1],
+[601.3,521.4,484.4,514.1,462.8,422.5,445.4,399.0,367.8]];
+var C=[
+[501.4,973.2,1415.2,738.4,1198.6,1649.2,978.7,1431.7,1856.1],
+[222.0,685.0,1157.3,456.8,946.2,1390.4,712.3,1177.5,1627.7],
+[123.5,580.7,1041.2,356.1,819.0,1280.7,592.4,1050.7,1509.6],
+[70.1,526.9,983.9,303.9,764.9,1222.0,530.9,1008.2,1411.4],
+[-306.1,150.2,613.3,-69.3,380.1,855.0,155.1,620.7,1094.0],
+[-425.5,28.2,501.6,-196.6,270.9,722.4,31.5,506.4,972.6],
+[-276.8,174.2,654.3,-51.6,415.8,891.0,177.8,662.5,1068.7],
+[-752.2,-308.1,130.8,-534.3,-92.7,356.7,-305.3,128.4,594.3],
+[-904.7,-452.8,-9.4,-680.1,-241.4,217.3,-466.3,-13.0,440.3]];
+var V=P.map(function(p){return p.s[1]}),km=PE.s[1],sz='H1G';
+function tk(p){var v=p.lo<p.s[0]?[p.lo].concat(p.s):p.s,a=v[0],b=v[v.length-1];
+return v.map(function(x,j){var q=(x-a)/(b-a)*100,tr=j===0?'0':j===v.length-1?'-100%':'-50%';
+return '<span style="left:'+q+'%;transform:translateX('+tr+')">'+x.toLocaleString('de-DE')+'</span>'}).join('')}
+function row(box,p,val,set){
+var d=document.createElement('div');d.className='r';
+d.innerHTML='<div class="l">'+p.n+'<div><input type="number" step="'+p.t+'" value="'+val+'"><span>'+p.u+'</span></div></div><input type="range" min="'+p.lo+'" max="'+p.s[2]+'" step="'+p.t+'" value="'+val+'"><div class="t">'+tk(p)+'</div>';
+box.appendChild(d);
+var n=d.querySelector('input[type=number]'),r=d.querySelector('input[type=range]');
+n.oninput=function(){r.value=n.value;set(parseFloat(n.value));calc()};
+r.oninput=function(){n.value=r.value;set(parseFloat(r.value));calc()};
+}
+P.forEach(function(p,i){row(document.getElementById('in'),p,V[i],function(v){V[i]=v})});
+row(document.getElementById('in'),PE,km,function(v){km=v});
+document.querySelectorAll('#sz button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('#sz button').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');sz=b.dataset.v;calc()}});
+function loc(s,x){x=Math.min(x,s[2]);if(x<s[0])return [0,(x-s[0])/(s[1]-s[0])];var i=x>=s[1]?1:0;return [i,(x-s[i])/(s[i+1]-s[i])]}
+/* Basiswerte Haus: Simulation (mit Fortschreibung), unter 5 kWp PV Überblendung zum Ankerwert ohne PV */
+function haus(X){
+var pv=X[0],L=X.map(function(v,i){return loc(P[i].s,i===0?Math.max(v,5):v)});
+var f=ip(F,L),c=ip(C,L);
+if(pv<5){var a=pv/5,
+f0=NOPV.fBasis+X[3]*NOPV.fWp+X[1]*NOPV.fBess,
+c0=(X[2]+X[3])*NOPV.preis-X[1]*NOPV.bessKosten;
+f=a*f+(1-a)*f0;c=a*c+(1-a)*c0}
+return [f,c]}
+function ip(M,L){var s=0;for(var m=0;m<16;m++){var w=1,ix=[];for(var k=0;k<4;k++){var b=(m>>k)&1;w*=b?L[k][1]:1-L[k][1];ix.push(L[k][0]+b)}if(w!==0)s+=w*M[ix[0]*3+ix[1]][ix[2]*3+ix[3]]}return s}
+function eur(v){return v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function calc(){
+document.querySelectorAll('input[type=range]').forEach(function(r){var a=+r.min,b=+r.max;r.style.setProperty('--p',((r.value-a)/(b-a)*100)+'%')});
+var X=V.map(function(v,i){v=isNaN(v)?P[i].s[1]:v;return Math.min(Math.max(v,P[i].lo),P[i].s[2])});
+var K=isNaN(km)?PE.s[1]:Math.min(Math.max(km,PE.lo),PE.s[2]);
+var H=haus(X),fb=H[0],cb=H[1],s=S[sz];
+/* Szenario */
+var f=fb*s.fx,c=cb-fb*s.cx;
+/* E-Auto (Schätzung) */
+var pv=X[0],bs=X[1];
+var kwh=K*EV.verbrauch/100;
+var pvAnteil=pv>0?Math.min(0.6,pv*0.035+bs*0.005):0;      /* Anteil der Ladung aus eigener PV */
+var evC=kwh*(1-pvAnteil)*EV.netz+kwh*pvAnteil*EV.einsp;
+var verf=1-0.25*K/PE.s[2];                                  /* weniger Standzeit bei viel Fahrleistung */
+var evF=kwh*EV.flex*verf*s.ev;
+f+=evF;c+=evC;
+document.getElementById('oF').textContent=eur(f);
+document.getElementById('oC').textContent=eur(c);
+document.getElementById('cN').textContent=c<0?'Euro pro Jahr (negativ = Erlös)':'Euro pro Jahr';
+document.getElementById('dF').textContent=K>0?'davon E-Auto: '+eur(evF):'';
+document.getElementById('dC').textContent=K>0?'davon Laden E-Auto: '+eur(evC):'';
+var ex=X.every(function(v,i){return P[i].s.indexOf(v)>-1});
+var t=ex?'Stützpunkt: Hauswerte direkt aus der Simulation.':'Modellierter Zwischenwert: linear aus den Simulationspunkten abgeleitet.';
+document.getElementById('m').textContent=t;
+var out=P.filter(function(p,i){return V[i]<p.lo||V[i]>p.s[2]}).map(function(p){return p.n});
+if(km<PE.lo||km>PE.s[2])out.push(PE.n);
+var w=document.getElementById('w');
+if(out.length){w.style.display='block';w.textContent='Außerhalb des Bereichs: '+out.join(', ')+'. Es wird mit dem Randwert gerechnet.'}else w.style.display='none';
+}
+calc();
+</script></body></html>
